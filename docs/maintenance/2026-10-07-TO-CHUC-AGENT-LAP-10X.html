@@ -105,7 +105,8 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li><strong>Hole/gap:</strong> repository chưa có refs từ <code>git ls-remote</code>; cần giữ nguyên byte archive khi Git chuẩn hóa dòng.</li>
 <li><strong>Sửa:</strong> khởi tạo repo local, dùng push thông thường; <code>.gitattributes</code> tắt chuyển đổi text trong <code>-old/</code>, <code>.gitignore</code> bỏ cache/QA tạm. Không lưu credential vào tài liệu.</li>
 <li><strong>Bằng chứng staging:</strong> 126 tệp được stage; 49/49 bản gốc khớp SHA-256 cả trong Git index; kiểm whitespace của tài liệu hiện hành PASS. Cache và ảnh QA tạm không được stage; ảnh QA lịch sử vẫn trong archive.</li>
-<li><strong>Còn lại:</strong> kết quả push; cập nhật bản ghi xuất bản sau khi remote nhận commit.</li>
+<li><strong>Xuất bản:</strong> commit đầu <code>5a68ea53ba58d28379dd3c22f9f4600b54fd5c75</code> đã push lên <code>refs/heads/main</code>; <code>git ls-remote</code> xác nhận remote cùng SHA. Bản ghi này được cập nhật và đồng bộ trong commit tiếp theo.</li>
+<li><strong>Còn lại:</strong> 0 hole/gap mở trong phạm vi cập nhật/xuất bản tài liệu; trạng thái SaaS chưa thực thi được giữ rõ.</li>
 </ul>
 <h2 id="trang-thai-ban-giao-tai-lieu">Trạng thái bàn giao tài liệu</h2>
 <ul>
@@ -113,7 +114,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>☑ Done — Thư mục công việc/skills, guide và nguồn tham chiếu hiện hành.</li>
 <li>☑ Done — Kho cũ có manifest/checksum và không bị render lại.</li>
 <li>☑ Done — Đánh giá SaaS, TODO/cổng production và nguồn official.</li>
-<li>☐ Not done — Xác nhận toàn bộ commit đã lên GitHub.</li>
+<li>☑ Done — Xác nhận bộ tài liệu đầy đủ đã lên GitHub <code>officialneaven/instructions</code>, nhánh <code>main</code>.</li>
 </ul>
 <p>Những mục Done này là kết quả cập nhật bộ instruction. Các checklist dự án/SaaS vẫn Not done, chưa có sản phẩm hoặc <code>green_bug_free</code> đã thực thi.</p>
 </div></body></html>

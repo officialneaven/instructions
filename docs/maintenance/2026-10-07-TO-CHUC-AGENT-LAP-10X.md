@@ -77,7 +77,8 @@
 - **Hole/gap:** repository chưa có refs từ `git ls-remote`; cần giữ nguyên byte archive khi Git chuẩn hóa dòng.
 - **Sửa:** khởi tạo repo local, dùng push thông thường; `.gitattributes` tắt chuyển đổi text trong `-old/`, `.gitignore` bỏ cache/QA tạm. Không lưu credential vào tài liệu.
 - **Bằng chứng staging:** 126 tệp được stage; 49/49 bản gốc khớp SHA-256 cả trong Git index; kiểm whitespace của tài liệu hiện hành PASS. Cache và ảnh QA tạm không được stage; ảnh QA lịch sử vẫn trong archive.
-- **Còn lại:** kết quả push; cập nhật bản ghi xuất bản sau khi remote nhận commit.
+- **Xuất bản:** commit đầu `5a68ea53ba58d28379dd3c22f9f4600b54fd5c75` đã push lên `refs/heads/main`; `git ls-remote` xác nhận remote cùng SHA. Bản ghi này được cập nhật và đồng bộ trong commit tiếp theo.
+- **Còn lại:** 0 hole/gap mở trong phạm vi cập nhật/xuất bản tài liệu; trạng thái SaaS chưa thực thi được giữ rõ.
 
 ## Trạng thái bàn giao tài liệu
 
@@ -85,6 +86,6 @@
 - ☑ Done — Thư mục công việc/skills, guide và nguồn tham chiếu hiện hành.
 - ☑ Done — Kho cũ có manifest/checksum và không bị render lại.
 - ☑ Done — Đánh giá SaaS, TODO/cổng production và nguồn official.
-- ☐ Not done — Xác nhận toàn bộ commit đã lên GitHub.
+- ☑ Done — Xác nhận bộ tài liệu đầy đủ đã lên GitHub `officialneaven/instructions`, nhánh `main`.
 
 Những mục Done này là kết quả cập nhật bộ instruction. Các checklist dự án/SaaS vẫn Not done, chưa có sản phẩm hoặc `green_bug_free` đã thực thi.
