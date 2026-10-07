@@ -4,13 +4,13 @@
 <title>Quy trình phối hợp 8 Agent — từ yêu cầu đến vận hành</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
-body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
 .wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
 a{color:var(--accent)}
 h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
 h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
 h3{font-size:16px;margin-top:28px}
-code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
 pre code{background:none;border:0;color:inherit;padding:0}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../README.html">instruction</a> · framework</div>
-<div class="meta">Tự động render từ <code>framework\QUY-TRINH-MULTI-AGENT.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>framework\QUY-TRINH-MULTI-AGENT.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="quy-trinh-phoi-hop-8-agent-tu-yeu-cau-en-van-hanh">Quy trình phối hợp 8 Agent — từ yêu cầu đến vận hành</h1>
 <blockquote>
 <p>Đọc hiểu toàn bộ đầu vào; cải thiện bằng cách tổ chức lại, hợp nhất phần trùng và bổ sung phần thiếu, không làm mất yêu cầu. Tập trung hoàn thành từng tính năng đến khi có tín hiệu <code>green_bug_free</code> trong phạm vi đã kiểm chứng.</p>
@@ -279,6 +279,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </tbody>
 </table></div>
 <p>Xem <a href="../docs/README.html">cấu trúc và cách sử dụng</a>. Các thư mục mới chỉ chuẩn bị nơi làm việc; báo cáo vòng và bằng chứng được tạo khi thực thi thật. Bản cũ được giữ nguyên trong <code>-old/</code>, có manifest đường dẫn và SHA-256; script đồng bộ không render lại kho này.</p>
+<p><a href="../docs/maintenance/2026-10-07-BTALK-SKILLS-REVIEW.html">Skills chắt lọc từ Btalk</a> bổ sung kỹ năng cụ thể cho đủ 8 vai trò và một nền tảng chung. Các Agent áp dụng chúng ở giai đoạn liên quan của từng chu trình; không dùng schema/roadmap/trạng thái hoặc cấu hình runtime của Btalk làm mặc định cho dự án mới.</p>
 <h2 id="9-khi-dung-quy-trinh-e-xay-saas">9. Khi dùng quy trình để xây SaaS</h2>
 <p>Áp dụng thêm <a href="../docs/plan/architect/skills/SAAS-PRODUCTION-READINESS.html">checklist SaaS và cổng vận hành</a>: tenant, danh tính/quyền, bảo mật, dữ liệu/khôi phục, billing khi áp dụng, CI/CD, vận hành và evals AI. BAData chốt mục áp dụng và acceptance; Architect giao một owner cho từng việc, cùng QC/Security/Platform chốt bằng chứng; giữ các mốc bàn giao ở mục 2. Yêu cầu này nằm trong mọi giai đoạn của chu trình, có kiểm tra tác động và hồi quy cho từng thay đổi.</p>
 <p>Trong chế độ SaaS, bảo vệ tenant, phân quyền, secret và dữ liệu phải được thiết kế/kiểm tra từ đầu; chỉ kiểm thử bảo mật tổng hợp có thể ở bước cuối. Tín hiệu tính năng có <code>DEFERRED</code> không cấp phép chạy production. Key trên bảng trạng thái là định danh/dữ liệu cần theo dõi; secret/credential lưu tại kho secret và chỉ dẫn chiếu trạng thái quản lý.</p>

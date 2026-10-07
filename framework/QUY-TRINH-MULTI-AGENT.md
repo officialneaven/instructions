@@ -131,6 +131,8 @@ Data, BE và FE bám phiên bản BAData được bàn giao; thực thi/recheck 
 
 Xem [cấu trúc và cách sử dụng](../docs/README.html). Các thư mục mới chỉ chuẩn bị nơi làm việc; báo cáo vòng và bằng chứng được tạo khi thực thi thật. Bản cũ được giữ nguyên trong `-old/`, có manifest đường dẫn và SHA-256; script đồng bộ không render lại kho này.
 
+[Skills chắt lọc từ Btalk](../docs/maintenance/2026-10-07-BTALK-SKILLS-REVIEW.html) bổ sung kỹ năng cụ thể cho đủ 8 vai trò và một nền tảng chung. Các Agent áp dụng chúng ở giai đoạn liên quan của từng chu trình; không dùng schema/roadmap/trạng thái hoặc cấu hình runtime của Btalk làm mặc định cho dự án mới.
+
 ## 9. Khi dùng quy trình để xây SaaS
 
 Áp dụng thêm [checklist SaaS và cổng vận hành](../docs/plan/architect/skills/SAAS-PRODUCTION-READINESS.html): tenant, danh tính/quyền, bảo mật, dữ liệu/khôi phục, billing khi áp dụng, CI/CD, vận hành và evals AI. BAData chốt mục áp dụng và acceptance; Architect giao một owner cho từng việc, cùng QC/Security/Platform chốt bằng chứng; giữ các mốc bàn giao ở mục 2. Yêu cầu này nằm trong mọi giai đoạn của chu trình, có kiểm tra tác động và hồi quy cho từng thay đổi.

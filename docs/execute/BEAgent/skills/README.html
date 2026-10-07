@@ -4,13 +4,13 @@
 <title>Skills — BE Agent</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
-body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
 .wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
 a{color:var(--accent)}
 h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
 h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
 h3{font-size:16px;margin-top:28px}
-code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
 pre code{background:none;border:0;color:inherit;padding:0}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
@@ -25,11 +25,15 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / BEAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs\execute\BEAgent\skills\README.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs\execute\BEAgent\skills\README.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="skills-be-agent">Skills — BE Agent</h1>
 <p>Tài liệu tại đây bổ sung cách xây dựng và kiểm chứng Backend; không thay thế <a href="../../../../framework/QUY-TRINH-MULTI-AGENT.html">quy trình phối hợp</a> hoặc đặc tả hiện hành tại <code>docs/plan/BAData/roundXX.md</code>.</p>
-<h2 id="nguon-can-bo-sung">Nguồn cần bổ sung</h2>
-<p>Hiện thư mục chưa có tài liệu chuyên biệt về Backend. Bổ sung nguồn phù hợp công nghệ của dự án về API/socket, xử lý nghiệp vụ, lưu output vào DB, đồng bộ, xử lý lỗi và các cơ chế continue/zombie/reopen-update đã được BAData định nghĩa; ghi xuất xứ, phiên bản và phạm vi áp dụng cho mỗi nguồn.</p>
+<h2 id="tai-lieu-tham-chieu">Tài liệu tham chiếu</h2>
+<ul>
+<li><a href="KY-NANG-BACKEND-CONTRACT.md">KY-NANG-BACKEND-CONTRACT.md</a>: contract, xử lý/lưu/phục vụ dữ liệu, runtime và phục hồi; chắt lọc từ Btalk.</li>
+<li><a href="../../../plan/architect/skills/ENGINEERING-BASELINE.html">Nền tảng kỹ thuật chung</a>: chuẩn dùng chung, không chép lại theo từng Agent.</li>
+</ul>
+<p>Tiếp tục bổ sung nguồn chính thức theo stack/phiên bản của dự án về API/socket, xử lý nghiệp vụ, đồng bộ và continue/zombie/reopen-update đã được BAData định nghĩa; ghi xuất xứ, phiên bản và phạm vi. Tài liệu nền hiện có không thay hướng dẫn của công nghệ cụ thể.</p>
 <h2 id="cach-ap-dung">Cách áp dụng</h2>
 <ol>
 <li>Đọc các tài liệu được đưa vào <code>skills/</code> trước khi triển khai và đọc phần mới khi thư mục được bổ sung. Chọn hướng dẫn phù hợp stack, phiên bản API và phụ thuộc dữ liệu của dự án.</li>

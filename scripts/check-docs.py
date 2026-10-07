@@ -62,6 +62,8 @@ def main() -> int:
         body = re.search(r'<div class="meta">.*?</div>\n(.*)\n</div></body></html>\s*$', html, re.S)
         if body is None or body.group(1) != rendered:
             errors.append(f"Stale HTML body: {label(target)}")
+        if f"<style>{sync.CSS}</style>" not in html:
+            errors.append(f"Stale HTML style: {label(target)}")
         pages[target.resolve()] = Page(html)
 
     for source, page in list(pages.items()):
@@ -88,11 +90,21 @@ def main() -> int:
         if not (folder / "README.md").is_file():
             errors.append(f"Missing skills entry: {label(folder)}")
 
-    manifest = json.loads((ROOT / "-old/archive-manifest.json").read_text(encoding="utf-8-sig"))
-    for record in manifest["files"]:
-        archived = ROOT / record["archived"]
-        if not archived.is_file() or hashlib.sha256(archived.read_bytes()).hexdigest() != record["sha256"]:
-            errors.append(f"Archive checksum mismatch: {record['archived']}")
+    manifests = [ROOT / "-old/archive-manifest.json"]
+    manifests += sorted((ROOT / "-old").glob("*-skills-manifest.json"))
+    archive_count = 0
+    adaptation_count = 0
+    for manifest_path in manifests:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+        for record in manifest["files"]:
+            archive_count += 1
+            archived = ROOT / record["archived"]
+            if not archived.is_file() or hashlib.sha256(archived.read_bytes()).hexdigest() != record["sha256"]:
+                errors.append(f"Archive checksum mismatch: {record['archived']}")
+            for reference in record.get("active_references", []):
+                adaptation_count += 1
+                if not (ROOT / reference).is_file():
+                    errors.append(f"Missing adaptation: {reference}")
     references = json.loads((ROOT / "-old/active-reference-map.json").read_text(encoding="utf-8-sig"))
     for record in references:
         for key in ("archived_source", "active_reference"):
@@ -100,8 +112,8 @@ def main() -> int:
                 errors.append(f"Missing reference: {record[key]}")
 
     print(f"Checked {len(active)} Markdown/HTML pairs, {link_count} local links, "
-          f"{len(skills)} skills entries, {len(manifest['files'])} archive hashes, "
-          f"{len(references)} reference mappings.")
+          f"{len(skills)} skills entries, {archive_count} archive hashes, "
+          f"{len(references)} original reference mappings, {adaptation_count} adaptation mappings.")
     for error in errors:
         print(f"ERROR: {error}")
     print(f"{'FAIL' if errors else 'PASS'}: {len(errors)} error(s).")

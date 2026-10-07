@@ -2,9 +2,12 @@
 
 Tài liệu tại đây bổ sung cách triển khai và kiểm chứng dữ liệu; không thay thế [quy trình phối hợp](../../../../framework/QUY-TRINH-MULTI-AGENT.html) hoặc đặc tả hiện hành tại `docs/plan/BAData/roundXX.md`.
 
-## Nguồn cần bổ sung
+## Tài liệu tham chiếu
 
-Hiện thư mục chưa có tài liệu chuyên biệt về triển khai dữ liệu. Bổ sung nguồn phù hợp công nghệ của dự án về schema, key/quan hệ/ràng buộc, migration, toàn vẹn dữ liệu, import/export và hợp đồng với BE/FE; ghi xuất xứ, phiên bản và phạm vi áp dụng cho mỗi nguồn.
+- [KY-NANG-DU-LIEU-CONTRACT.md](KY-NANG-DU-LIEU-CONTRACT.md): data dictionary, bất biến, migration/import/export và kiểm chứng; rút từ BA/BE/QC Btalk vì nguồn chưa có Data Agent riêng.
+- [Nền tảng kỹ thuật chung](../../../plan/architect/skills/ENGINEERING-BASELINE.html): chuẩn dùng chung, không chép lại theo từng Agent.
+
+Tiếp tục bổ sung nguồn chính thức theo database/phiên bản dự án về schema, key/quan hệ/ràng buộc, migration, toàn vẹn dữ liệu, import/export và hợp đồng với BE/FE; ghi xuất xứ, phiên bản và phạm vi. Tài liệu nền không thay hướng dẫn của database cụ thể.
 
 ## Cách áp dụng
 

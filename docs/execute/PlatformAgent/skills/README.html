@@ -4,13 +4,13 @@
 <title>Skills — Platform Agent</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
-body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
 .wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
 a{color:var(--accent)}
 h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
 h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
 h3{font-size:16px;margin-top:28px}
-code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
 pre code{background:none;border:0;color:inherit;padding:0}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
@@ -25,9 +25,14 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / PlatformAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs\execute\PlatformAgent\skills\README.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs\execute\PlatformAgent\skills\README.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="skills-platform-agent">Skills — Platform Agent</h1>
 <p>Tài liệu tại đây bổ sung cách vận hành, không thay <a href="../../../../framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng</a>, <a href="../../../../framework/QUY-TRINH-MULTI-AGENT.html">quy trình Agent</a> hoặc đặc tả hiện hành. <a href="../../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html">Checklist SaaS</a> là nguồn chung về các yêu cầu production.</p>
+<h2 id="tai-lieu-tham-chieu">Tài liệu tham chiếu</h2>
+<ul>
+<li><a href="KY-NANG-RELEASE-OPERATIONS.md">KY-NANG-RELEASE-OPERATIONS.md</a>: pipeline/runtime, release, artifact và kiểm chứng sau deploy; chắt lọc từ Deliver/Integration/PM Btalk.</li>
+<li><a href="../../../plan/architect/skills/ENGINEERING-BASELINE.html">Nền tảng kỹ thuật chung</a>: chuẩn dùng chung.</li>
+</ul>
 <h2 id="nguon-can-bo-sung">Nguồn cần bổ sung</h2>
 <p>Bổ sung tài liệu chính thức theo nền tảng của dự án về CI/CD, môi trường/secret, artifact, deploy/rollback, migration, database backup/restore, SLO, logging/metrics/tracing, alert, runbook, load/failure test và chi phí. Ghi nhà cung cấp/nguồn, phiên bản/ngày kiểm tra, môi trường và phạm vi áp dụng; không mặc định dự án dùng một cloud hay nhà cung cấp cụ thể.</p>
 <h2 id="cach-ap-dung">Cách áp dụng</h2>
@@ -38,5 +43,5 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>Giữ <code>☐ Not done</code> khi chưa chạy phép thử/drill bắt buộc; chỉ <code>☑ Done</code> khi có evidence cho đúng phiên bản và cổng. Cấu hình, pipeline hoặc runbook tồn tại không tự chứng nhận production.</li>
 <li>Mâu thuẫn với đặc tả/kiến trúc báo Architect/BAData và owner liên quan; không vượt cổng thiếu/FAIL. Artifact phải redaction, chỉ dẫn chiếu kho secret và quyền quản lý.</li>
 </ol>
-<p>Hiện chưa có tài liệu chuyên biệt theo hạ tầng hoặc evidence vận hành của sản phẩm cụ thể.</p>
+<p>Đã có hướng dẫn nền và phần chắt lọc từ Btalk; chưa có nguồn chuyên biệt theo hạ tầng hoặc evidence vận hành của sản phẩm cụ thể.</p>
 </div></body></html>

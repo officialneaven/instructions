@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rà soát Btalk skills và tích hợp vào 8 Agent</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../README.html">instruction</a> · docs / maintenance</div>
+<div class="meta">Tự động render từ <code>docs\maintenance\2026-10-07-BTALK-SKILLS-REVIEW.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="ra-soat-btalk-skills-va-tich-hop-vao-8-agent">Rà soát Btalk skills và tích hợp vào 8 Agent</h1>
+<p><strong>Nguồn:</strong> <code>D:\Work\RnD\Btalk\skills</code>, đọc 10 file YAML ngày 2026-10-07. Người dùng yêu cầu kiểm tra và bổ sung phần hữu ích thành skills từng Agent. Bản gốc ở ổ D được giữ nguyên; bản tham chiếu nguyên byte tại <code>-old/references/Btalk-skills-2026-10-07/</code>, có <a href="../../-old/btalk-skills-manifest.json">manifest SHA-256 và mapping</a>.</p>
+<h2 id="noi-dung-huu-ich-a-ap-dung">Nội dung hữu ích đã áp dụng</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Nguồn</th>
+<th>Vai trò nhận</th>
+<th>Phần chuyển thành kỹ năng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pm.yaml</code>, <code>reviewer.yaml</code>, <code>import_roov12b.yaml</code></td>
+<td>Architect</td>
+<td>Onboarding, hợp đồng giao việc, checkpoint, routing theo finding, review kiến trúc và quyết định có bằng chứng.</td>
+</tr>
+<tr>
+<td><code>ba.yaml</code>, BA standards trong <code>qc.yaml</code></td>
+<td>BA</td>
+<td>Goal/Constraints/Output/Failure, task nguyên tử, đường dẫn/owner, reuse/dependency/risk, acceptance và API contract.</td>
+</tr>
+<tr>
+<td>Dữ liệu trong <code>ba.yaml</code>, <code>be-dev.yaml</code>, <code>qc.yaml</code></td>
+<td>Data</td>
+<td>Dictionary/kiểu/đơn vị, schema/constraint/index, migration, tính toàn vẹn và dữ liệu xuyên DB→API→FE. Nguồn không có Data Agent riêng.</td>
+</tr>
+<tr>
+<td><code>be-dev.yaml</code>, <code>integration.yaml</code></td>
+<td>BE</td>
+<td>Contract, async/cleanup/log, truy vấn tham số, timeout/rate/idempotency, xử lý→lưu→phục vụ và runtime verification.</td>
+</tr>
+<tr>
+<td><code>fe-dev.yaml</code>, <code>vision.yaml</code></td>
+<td>FE</td>
+<td>Component/state/API client, React khi áp dụng, semantic/a11y, responsive và bàn giao visual.</td>
+</tr>
+<tr>
+<td><code>qc.yaml</code>, <code>integration.yaml</code>, <code>vision.yaml</code></td>
+<td>QC Automation</td>
+<td>Integration fail fast, contract/runtime/console/network, responsive visual, regression và evidence độc lập.</td>
+</tr>
+<tr>
+<td>Security standards trong <code>qc.yaml</code>, <code>be-dev.yaml</code>, <code>fe-dev.yaml</code></td>
+<td>Security</td>
+<td>Secret, injection/queries, input-to-command, resource/CORS; mở rộng bằng tenant/auth/data của SaaS hiện hành.</td>
+</tr>
+<tr>
+<td><code>deliver.yaml</code>, <code>integration.yaml</code>, <code>pm.yaml</code></td>
+<td>Platform</td>
+<td>Build/start/health, artifact/release/migration/rollback, checkpoint, retention và xác minh sau deploy.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Có <strong>8 tài liệu kỹ năng theo vai trò</strong> và <a href="../plan/architect/skills/ENGINEERING-BASELINE.html">1 nền tảng kỹ thuật chung</a>. README skills của từng Agent dẫn đúng tài liệu. PM/Reviewer gắn vào Architect; Integration/Vision vào QC phối hợp Platform; Deliver vào Platform. Giữ 8 vai trò cốt lõi, không tạo thêm vai trò chỉ vì tên mode khác.</p>
+<h2 id="nhung-phan-can-chinh-khi-tai-su-dung">Những phần cần chỉnh khi tái sử dụng</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Phát hiện trong nguồn</th>
+<th>Cách xử lý ở bản hiện hành</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Có schema/ports/package/hằng số trading, roadmap và trạng thái DONE/FULL PASS riêng Btalk.</td>
+<td>Giữ nguyên trong archive để truy vết; chỉ rút nguyên tắc chung. Không đưa trạng thái hoặc kết quả Btalk sang dự án mới.</td>
+</tr>
+<tr>
+<td>Import tham chiếu CHECK-01–08, ARCH-01–06, DEPLOY-01–06; Vision nhắc VIS-05 nhưng file chỉ định nghĩa VIS-01–04.</td>
+<td>Viết phép kiểm cụ thể trong skills mới, yêu cầu lệnh/expected/actual/evidence. Không tuyên bố các mã thiếu định nghĩa đã được thực hiện.</td>
+</tr>
+<tr>
+<td>YAML khai báo 8–80 workers, autoscaling, cân bằng tải, signature và artifact memory/TTL.</td>
+<td>Đây là cấu hình/ý tưởng, không có runtime kèm thư mục để chứng minh cơ chế hoạt động. Chỉ áp dụng khi có triển khai và phép thử.</td>
+</tr>
+<tr>
+<td>Auto-approve toàn bộ, wildcard command, fileRegex rộng; dựa vào prose để giữ ranh giới vai trò.</td>
+<td>Task/file ownership và quyền tool thực tế theo chu trình/ủy quyền. Không tự bật quyền từ tài liệu nguồn.</td>
+</tr>
+<tr>
+<td>Skip nhiều stage theo số dòng; retry/timeouts có ngưỡng khác nhau và tự hỏi người dùng khi gặp lỗi lặp.</td>
+<td>Chọn độ sâu theo tác động/rủi ro, giữ cổng bắt buộc và 5/5/2/2/2/10. Dùng retry/checkpoint chung; Architect xử lý trong thẩm quyền trước.</td>
+</tr>
+<tr>
+<td>Fallback source review/build khi không kiểm được browser; QC “trusts Vision output”.</td>
+<td>Ghi giới hạn/Not done cho phép thử chưa chạy; build/source/ảnh không thay bằng chứng hành vi và đối chiếu độc lập đúng phiên bản.</td>
+</tr>
+<tr>
+<td>Lệnh/tool names, cấu trúc Roo, React/Python/cloud và quy tắc như UPSERT/memoization mang tính cụ thể.</td>
+<td>Chọn theo stack/capability/semantics thực tế, không coi là quy tắc chung bắt buộc cho mọi SaaS.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gan-vao-chu-trinh">Gắn vào chu trình</h2>
+<ol>
+<li><strong>Yêu cầu/thiết kế:</strong> Architect/BA đọc phần điều phối/contract; Data/BE/FE khóa hợp đồng; Security và Platform review; QC lập test từ acceptance.</li>
+<li><strong>Tích hợp/staging:</strong> các Agent dùng kỹ năng triển khai đúng lớp; QC kiểm runtime/visual/hồi quy độc lập, Security kiểm chứng finding và Platform chạy pipeline.</li>
+<li><strong>Release/sau deploy:</strong> Platform áp dụng release/operations; Data xác minh dữ liệu; QC/Security kiểm phần liên quan; Architect chốt cổng và checkpoint bằng nguồn chung.</li>
+</ol>
+<p>Chi tiết cổng, ownership, checkpoint và retry nằm một lần trong <a href="../../framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng</a>. Skills bổ sung phép thực hiện/kiểm chứng, không thay đặc tả BAData hay tự trở thành package SKILL.md có thể cài vào Codex/Claude.</p>
+<p><strong>Trạng thái:</strong> đã đọc và chuyển phần dùng chung thành tài liệu tham chiếu. Các checklist SaaS và kỹ năng thực thi vẫn <code>☐ Not done</code> cho đến khi có dự án/phiên bản và bằng chứng thật. Kết quả kiểm tài liệu ghi trong <a href="2026-10-07-CHU-TRINH-8-AGENT-LAP-10X.html">log 10X</a>.</p>
+</div></body></html>

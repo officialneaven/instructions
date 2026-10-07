@@ -4,6 +4,8 @@ Tài liệu tại đây bổ sung nghiên cứu nghiệp vụ và cách mô tả
 
 ## Tài liệu tham chiếu
 
+- [KY-NANG-DAC-TA-CONTRACT.md](KY-NANG-DAC-TA-CONTRACT.md): Goal/Constraints/Output/Failure, task có owner và hợp đồng kiểm chứng được từ nguồn Btalk.
+- [Nền tảng kỹ thuật chung](../../../plan/architect/skills/ENGINEERING-BASELINE.html): chuẩn dùng chung, không chép lại theo từng Agent.
 - [MAU-TRA-LOI-ONE-SHOT.md](MAU-TRA-LOI-ONE-SHOT.md): mẫu chuẩn bị yêu cầu, thông tin, giao diện, tương tác và kiểm chứng trước khi code.
 
 ## Cách áp dụng

@@ -7,7 +7,7 @@ docs/
 ├── PROJECT-STATUS.md / .html          # Architect tổng hợp trạng thái
 ├── plan/
 │   ├── architect/
-│   │   ├── skills/                    # Lặp 10X và mẫu log
+│   │   ├── skills/                    # nền tảng chung, điều phối/review, SaaS, Lặp 10X
 │   │   └── roundXX.md, arch_final_roundXX.md  # tạo khi thực thi
 │   └── BAData/
 │       └── roundXX.md                 # một nguồn đặc tả chung
@@ -27,6 +27,7 @@ docs/
 ## Cách dùng
 
 - Đọc README tại thư mục vai trò và trong skills trước mỗi tác vụ; kiểm kê tất cả tài liệu mới, chọn phần phù hợp và ghi nguồn/phiên bản trong báo cáo.
+- Bộ [skills chắt lọc từ Btalk](maintenance/2026-10-07-BTALK-SKILLS-REVIEW.html) đã có tài liệu riêng cho đủ 8 vai trò, đọc cùng nền tảng kỹ thuật chung; YAML gốc được lưu trong archive để truy vết, không tự chạy làm cấu hình Agent.
 - Chuyển hướng dẫn áp dụng thành TODO có mã, yêu cầu, Agent, tiêu chí đạt và bằng chứng. Dùng `☐ Not done` / `☑ Done` theo quy trình chung; việc `DEFERRED` vẫn chưa hoàn thành.
 - Tạo báo cáo `round01.md`, `round02.md`… khi đã bắt đầu vòng thật; không tạo file giả để đủ số vòng. Khi kết thúc vòng, giữ bản cũ và tạo vòng mới.
 - QC tạo các thư mục `round02/`, `round03/`… khi cần; giữ ảnh theo `feat_XX.png`, tăng số ảnh trong từng vòng.

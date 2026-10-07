@@ -4,13 +4,13 @@
 <title>Quy trình Audit theo vòng — audit_N → fixReport_N → audit_N+1</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
-body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
 .wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
 a{color:var(--accent)}
 h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
 h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
 h3{font-size:16px;margin-top:28px}
-code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
 pre code{background:none;border:0;color:inherit;padding:0}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
@@ -25,11 +25,12 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / QCAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs\execute\QCAgent\skills\QUY-TRINH-AUDIT-THEO-VONG.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs\execute\QCAgent\skills\QUY-TRINH-AUDIT-THEO-VONG.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="quy-trinh-audit-theo-vong-audit_n-fixreport_n-audit_n1">Quy trình Audit theo vòng — audit_N → fixReport_N → audit_N+1</h1>
 <blockquote>
 <p>Chuẩn của Danny (2026-10-06): <strong>mỗi lần audit là một vòng riêng, nằm trong folder riêng</strong>. Fix xong lại audit lại — vòng mới, số mới, không ghi đè vòng cũ. Lịch sử audit phải đọc được từ đầu đến cuối như một cuốn sổ.</p>
 </blockquote>
+<p><strong>Áp dụng trong instruction hiện hành:</strong> báo cáo canonical là <code>docs/execute/QCAgent/roundXX.md</code>, ảnh/artifact trong <code>roundXX/</code>; các mẫu <code>audit_N</code>/<code>fixReport_N</code> bên dưới có thể dùng làm artifact được dẫn chiếu, không tạo nguồn nghiệm thu thứ hai. Một vòng 0 finding là vòng đạt; điều kiện đóng nghiệm thu vẫn cần đủ 10 vòng còn hiệu lực theo <a href="../../../../framework/QUY-TRINH-MULTI-AGENT.html">quy trình 8 Agent</a>. Giữ các ví dụ folder bên dưới để tham chiếu phương pháp/lịch sử.</p>
 <h2 id="1-cau-truc-folder">1. Cấu trúc folder</h2>
 <pre><code class="language-text">&lt;TênDựÁn&gt;/audit/
   vong-01/

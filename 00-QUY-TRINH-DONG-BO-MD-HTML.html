@@ -4,13 +4,13 @@
 <title>Quy trình đồng bộ .md ↔ .html — ĐỌC VÀ CẬP NHẬT LIÊN TỤC</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
-body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
 .wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
 a{color:var(--accent)}
 h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
 h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
 h3{font-size:16px;margin-top:28px}
-code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
 pre code{background:none;border:0;color:inherit;padding:0}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="README.html">instruction</a> · gốc</div>
-<div class="meta">Tự động render từ <code>00-QUY-TRINH-DONG-BO-MD-HTML.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>00-QUY-TRINH-DONG-BO-MD-HTML.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="quy-trinh-ong-bo-md-html-oc-va-cap-nhat-lien-tuc">Quy trình đồng bộ .md ↔ .html — ĐỌC VÀ CẬP NHẬT LIÊN TỤC</h1>
 <blockquote>
 <p>Quy tắc vàng: <strong>.md là bản chuẩn (source of truth). .html là bản trình bày.</strong> Mọi thay đổi nội dung thực hiện trên .md, sau đó render lại .html. Không sửa nội dung trực tiếp trên .html.</p>
@@ -45,7 +45,9 @@ python3 scripts/sync-md-html.py --watch
 <p>Script bỏ qua <code>-old/</code>, <code>.git/</code>, <code>scripts/</code>, <code>node_modules/</code> và <code>.venv/</code>; các bản lịch sử không bị render lại. Có thể truyền nhiều file Markdown trong cùng một lệnh để render riêng.</p>
 <h2 id="render-toan-bo-mot-lan">Render toàn bộ một lần</h2>
 <pre><code class="language-bash">python3 scripts/sync-md-html.py
+python3 scripts/check-docs.py
 </code></pre>
+<p><code>check-docs.py</code> chỉ đọc để kiểm nội dung Markdown/HTML đồng bộ, local links/anchors, README skills của 8 vai trò và checksum/mapping nguồn archive. Kiểm hiển thị bằng browser là bước riêng; lệnh này không chạy kiểm thử sản phẩm SaaS.</p>
 <h2 id="quy-uoc-at-ten">Quy ước đặt tên</h2>
 <ul>
 <li>Mỗi <code>ten-file.md</code> → <code>ten-file.html</code> cùng thư mục.</li>

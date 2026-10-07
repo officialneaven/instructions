@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kỹ năng Platform — build, release và vận hành có bằng chứng</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / PlatformAgent / skills</div>
+<div class="meta">Tự động render từ <code>docs\execute\PlatformAgent\skills\KY-NANG-RELEASE-OPERATIONS.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="ky-nang-platform-build-release-va-van-hanh-co-bang-chung">Kỹ năng Platform — build, release và vận hành có bằng chứng</h1>
+<p>Nguồn: <a href="../../../../-old/references/Btalk-skills-2026-10-07/deliver.yaml">deliver.yaml</a>, <a href="../../../../-old/references/Btalk-skills-2026-10-07/integration.yaml">integration.yaml</a>, phần execution/checkpoint/artifact của <a href="../../../../-old/references/Btalk-skills-2026-10-07/pm.yaml">pm.yaml</a>. Đọc <a href="../../../plan/architect/skills/ENGINEERING-BASELINE.html">nền tảng chung</a>. Deliver/Integration chuyển vào Platform phối hợp QC; không mặc định dùng cloud hay cấu trúc container của Btalk.</p>
+<ul>
+<li>☐ Not done — <strong>BT-PLAT-01:</strong> Ghi toolchain/dependency version, lệnh build/lint/type/test/start/health thật, môi trường và artifact; pipeline tái tạo được, config/secret tách đúng phạm vi. Xác minh capability/tool hiện có trước khi dùng; không giả tool MCP hoặc lệnh YAML chạy được.</li>
+<li>☐ Not done — <strong>BT-PLAT-02:</strong> Kiểm startup/process supervision/graceful shutdown, proxy/routing, stream/SSE buffering, timeout/reconnect và health theo stack thực tế. QC kiểm hành trình người dùng; endpoint health trả 200 không đủ chứng minh ứng dụng hoạt động đúng.</li>
+<li>☐ Not done — <strong>BT-PLAT-03:</strong> Release có artifact/version, notes, migration của Data, kế hoạch deploy/rollback/restore và go/no-go đúng cổng. Tag/push/deploy theo thẩm quyền đã giao; không tạo bước xin lại xác nhận khi hành động đã được cho phép. Sau deploy kiểm bản artifact, smoke, dữ liệu, telemetry/alert và ngưỡng recovery.</li>
+<li>☐ Not done — <strong>BT-PLAT-04:</strong> Evidence dùng kho bền vững phù hợp, gắn commit/env/time và chính sách retention; giữ finding mở và nguồn cần tái hiện. Memory store/TTL 180 phút hay xóa sau 7/90 ngày trong nguồn không mặc định áp dụng. Checkpoint, retry budget và artifact archive theo <a href="../../../../framework/CHU-TRINH-XAY-DUNG.html">chu trình</a>.</li>
+<li>☐ Not done — <strong>BT-PLAT-05:</strong> Đo backup/restore/rollback và RPO/RTO cùng Data, load/failure/SLO theo <a href="../../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html">SaaS readiness</a>. Worker limit/autoscaling/signal signature trong YAML chỉ được dùng khi có runtime triển khai và phép thử, không phải cơ chế tự xuất hiện từ cấu hình.</li>
+</ul>
+<p><strong>Bằng chứng bàn giao:</strong> build/pipeline logs, artifact, release/migration plan, smoke/restore/rollback/monitoring results và checkpoint. Nguồn nhắc DEPLOY-01–06 nhưng chưa có định nghĩa chi tiết; các task thực tế phải có lệnh và acceptance riêng.</p>
+</div></body></html>

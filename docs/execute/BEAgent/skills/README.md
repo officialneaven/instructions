@@ -2,9 +2,12 @@
 
 Tài liệu tại đây bổ sung cách xây dựng và kiểm chứng Backend; không thay thế [quy trình phối hợp](../../../../framework/QUY-TRINH-MULTI-AGENT.html) hoặc đặc tả hiện hành tại `docs/plan/BAData/roundXX.md`.
 
-## Nguồn cần bổ sung
+## Tài liệu tham chiếu
 
-Hiện thư mục chưa có tài liệu chuyên biệt về Backend. Bổ sung nguồn phù hợp công nghệ của dự án về API/socket, xử lý nghiệp vụ, lưu output vào DB, đồng bộ, xử lý lỗi và các cơ chế continue/zombie/reopen-update đã được BAData định nghĩa; ghi xuất xứ, phiên bản và phạm vi áp dụng cho mỗi nguồn.
+- [KY-NANG-BACKEND-CONTRACT.md](KY-NANG-BACKEND-CONTRACT.md): contract, xử lý/lưu/phục vụ dữ liệu, runtime và phục hồi; chắt lọc từ Btalk.
+- [Nền tảng kỹ thuật chung](../../../plan/architect/skills/ENGINEERING-BASELINE.html): chuẩn dùng chung, không chép lại theo từng Agent.
+
+Tiếp tục bổ sung nguồn chính thức theo stack/phiên bản của dự án về API/socket, xử lý nghiệp vụ, đồng bộ và continue/zombie/reopen-update đã được BAData định nghĩa; ghi xuất xứ, phiên bản và phạm vi. Tài liệu nền hiện có không thay hướng dẫn của công nghệ cụ thể.
 
 ## Cách áp dụng
 

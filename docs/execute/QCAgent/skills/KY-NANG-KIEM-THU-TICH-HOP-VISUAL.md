@@ -1,0 +1,11 @@
+# Kỹ năng QC — tích hợp, visual và hồi quy độc lập
+
+Nguồn: [qc.yaml](../../../../-old/references/Btalk-skills-2026-10-07/qc.yaml), [integration.yaml](../../../../-old/references/Btalk-skills-2026-10-07/integration.yaml), [vision.yaml](../../../../-old/references/Btalk-skills-2026-10-07/vision.yaml). Integration/Vision là chuyên môn trong QC phối hợp Platform, không thêm hai Agent thường trực. Áp dụng [nền tảng chung](../../../plan/architect/skills/ENGINEERING-BASELINE.html).
+
+- ☐ Not done — **BT-QC-01:** Từ acceptance lập TEST-ID, fixture và kết quả mong đợi độc lập; ưu tiên kiểm tích hợp sớm: build/import/start/health, request/response/error, FE→BE→DB, auth/tenant. Build hoặc health riêng lẻ không chứng minh hợp đồng hay nghiệp vụ đúng.
+- ☐ Not done — **BT-QC-02:** Kiểm visual trên bản build/chạy được, viewport theo sản phẩm (có thể bắt đầu 375/768/1280px), trạng thái chính/lỗi và tương tác. So với wireframe/baseline khi có; thiếu nguồn so sánh phải dùng acceptance hiện hành. Chụp ảnh theo `docs/execute/QCAgent/roundXX/feat_XX.png`, giữ metadata trang/state/viewport/commit.
+- ☐ Not done — **BT-QC-03:** Kiểm console, network và DOM/runtime, keyboard/focus, accessibility, layout overflow và performance theo phạm vi. Dùng Chromium + Playwright theo quy trình; DevTools/MCP bổ sung khi có. Không có browser/tool thì ghi giới hạn và Not done cho kiểm tra chưa chạy; source review/build không thay screenshot hoặc hành vi thật.
+- ☐ Not done — **BT-QC-04:** Finding có REQ/TEST-ID, severity/tác động, bước tái hiện, expected/actual, owner và evidence. Agent triển khai sửa; QC kiểm chứng lại/hồi quy, Security xác minh bảo mật, Platform cung cấp evidence vận hành. Không tin signal/ảnh của người triển khai mà thiếu đối chiếu phiên bản và acceptance.
+- ☐ Not done — **BT-QC-05:** Giữ đủ audit A–E trong từng vòng áp dụng và 10 vòng không lỗi còn hiệu lực; mỗi vòng có trọng tâm, không chạy cùng happy path để lấy số lượng. Đưa regression tái tạo được vào CI cùng Platform; release và sau deploy dùng [chu trình chung](../../../../framework/CHU-TRINH-XAY-DUNG.html).
+
+**Bằng chứng bàn giao:** test suite/lệnh/môi trường, log, screenshot, finding/recheck và kết luận có phạm vi. Nguồn nhắc CHECK-01–08/VIS-05 nhưng không định nghĩa đủ; dùng phép thử cụ thể ở trên và không tuyên bố đã chạy các mã thiếu nội dung.

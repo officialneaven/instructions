@@ -2,6 +2,8 @@
 
 > Chuẩn của Danny (2026-10-06): **mỗi lần audit là một vòng riêng, nằm trong folder riêng**. Fix xong lại audit lại — vòng mới, số mới, không ghi đè vòng cũ. Lịch sử audit phải đọc được từ đầu đến cuối như một cuốn sổ.
 
+**Áp dụng trong instruction hiện hành:** báo cáo canonical là `docs/execute/QCAgent/roundXX.md`, ảnh/artifact trong `roundXX/`; các mẫu `audit_N`/`fixReport_N` bên dưới có thể dùng làm artifact được dẫn chiếu, không tạo nguồn nghiệm thu thứ hai. Một vòng 0 finding là vòng đạt; điều kiện đóng nghiệm thu vẫn cần đủ 10 vòng còn hiệu lực theo [quy trình 8 Agent](../../../../framework/QUY-TRINH-MULTI-AGENT.html). Giữ các ví dụ folder bên dưới để tham chiếu phương pháp/lịch sử.
+
 ## 1. Cấu trúc folder
 
 ```text

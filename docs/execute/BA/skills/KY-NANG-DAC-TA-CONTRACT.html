@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kỹ năng BA — đặc tả đủ để thực thi</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / BA / skills</div>
+<div class="meta">Tự động render từ <code>docs\execute\BA\skills\KY-NANG-DAC-TA-CONTRACT.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="ky-nang-ba-ac-ta-u-e-thuc-thi">Kỹ năng BA — đặc tả đủ để thực thi</h1>
+<p>Nguồn: <a href="../../../../-old/references/Btalk-skills-2026-10-07/ba.yaml">ba.yaml</a> và phần BA trong <a href="../../../../-old/references/Btalk-skills-2026-10-07/qc.yaml">qc.yaml</a>. Áp dụng cùng <a href="../../../plan/architect/skills/ENGINEERING-BASELINE.html">nền tảng chung</a>; BAData vẫn là nguồn đặc tả duy nhất.</p>
+<ul>
+<li>☐ Not done — <strong>BT-BA-01:</strong> Với mỗi tính năng, chốt <strong>Goal / Constraints / Output / Failure</strong>: nhu cầu người dùng, phạm vi, đầu ra nhìn thấy/thao tác được, điều kiện thất bại và acceptance đo được. Ghi nguồn dữ liệu có sẵn hoặc cần bổ sung; không nhận các trạng thái DONE/roadmap của Btalk làm trạng thái dự án mới.</li>
+<li>☐ Not done — <strong>BT-BA-02:</strong> Chia task theo kết quả có thể kiểm chứng, gắn <code>REQ-ID</code>, owner, file/module thực tế, phụ thuộc, rủi ro và bên nhận. Khảo sát reuse trước khi đề xuất module/dependency mới; Architect chốt dependency và kỹ thuật.</li>
+<li>☐ Not done — <strong>BT-BA-03:</strong> Phối hợp BE/Data chốt contract: method/path hoặc event, quyền/tenant, request/response, tên/kiểu/đơn vị trường, null/default, pagination, validation/error, version và ví dụ. FE/QC xác nhận đủ để triển khai/kiểm thử; không tự đổi contract sau bàn giao.</li>
+<li>☐ Not done — <strong>BT-BA-04:</strong> Chốt mức phức tạp bằng tác động và độ bất định; acceptance nối test/evidence từ đầu. Rà soát đầy đủ luồng lỗi, dữ liệu và giao diện; phần thiếu ghi blocker, không dùng câu “xử lý phù hợp” làm đặc tả.</li>
+</ul>
+<p><strong>Bằng chứng bàn giao:</strong> BAData có phiên bản, task/contract và acceptance; QC/Security/Platform đã review phần liên quan. Giữ 5 vòng BAData; các công việc build/deploy của tài liệu nguồn do Platform thực hiện theo <a href="../../../../framework/CHU-TRINH-XAY-DUNG.html">chu trình</a>.</p>
+</div></body></html>

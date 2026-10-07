@@ -4,6 +4,8 @@ Tài liệu tại đây bổ sung cách điều phối và rà soát; không tha
 
 ## Tài liệu tham chiếu
 
+- [ENGINEERING-BASELINE.md](ENGINEERING-BASELINE.md): chuẩn kỹ thuật dùng chung, chắt lọc một lần từ Btalk cho 8 vai trò.
+- [KY-NANG-DIEU-PHOI-REVIEW.md](KY-NANG-DIEU-PHOI-REVIEW.md): onboarding, handoff, checkpoint và review kiến trúc.
 - [QUY-TRINH-LAP-10X.md](QUY-TRINH-LAP-10X.md): rà soát tác vụ theo vòng, đối chiếu nguồn và xử lý holes/gaps.
 - [MAU-LAP-10X.md](MAU-LAP-10X.md): mẫu ghi nhận từng vòng; phân biệt rà soát tài liệu với nghiệm thu tính năng.
 

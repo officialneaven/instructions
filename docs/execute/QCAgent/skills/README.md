@@ -4,6 +4,8 @@ Tài liệu tại đây bổ sung phương pháp audit và cách lưu bằng ch�
 
 ## Tài liệu tham chiếu
 
+- [KY-NANG-KIEM-THU-TICH-HOP-VISUAL.md](KY-NANG-KIEM-THU-TICH-HOP-VISUAL.md): kiểm tra sớm build/runtime/contract, responsive/console/network và regression; chắt lọc từ QC/Integration/Vision Btalk.
+- [Nền tảng kỹ thuật chung](../../../plan/architect/skills/ENGINEERING-BASELINE.html): chuẩn dùng chung, không chép lại theo từng Agent.
 - [QUY-TRINH-AUDIT-THEO-VONG.md](QUY-TRINH-AUDIT-THEO-VONG.md), [MAU-AUDIT-VONG.md](MAU-AUDIT-VONG.md), [MAU-FIX-REPORT.md](MAU-FIX-REPORT.md): audit, ghi findings, bàn giao sửa và kiểm chứng lại theo vòng.
 - [VISUAL-QA-FAANG.md](VISUAL-QA-FAANG.md): hướng dẫn kiểm tra giao diện và bằng chứng trực quan.
 - [CHECKLIST-UI-TOT.md](CHECKLIST-UI-TOT.md), [CHECKLIST-UI-KEM.md](CHECKLIST-UI-KEM.md): đối chiếu điểm tốt và anti-patterns theo phạm vi áp dụng.

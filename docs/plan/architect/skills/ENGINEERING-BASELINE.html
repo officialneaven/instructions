@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nền tảng kỹ thuật chung — chắt lọc từ Btalk</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / plan / architect / skills</div>
+<div class="meta">Tự động render từ <code>docs\plan\architect\skills\ENGINEERING-BASELINE.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="nen-tang-ky-thuat-chung-chat-loc-tu-btalk">Nền tảng kỹ thuật chung — chắt lọc từ Btalk</h1>
+<p>Áp dụng cho 8 vai trò theo task contract và stack thực tế. Nguồn là nhóm <code>standards.universal</code> trong <a href="../../../../-old/references/Btalk-skills-2026-10-07/reviewer.yaml">reviewer.yaml</a>, <a href="../../../../-old/references/Btalk-skills-2026-10-07/be-dev.yaml">be-dev.yaml</a>, <a href="../../../../-old/references/Btalk-skills-2026-10-07/fe-dev.yaml">fe-dev.yaml</a>, <a href="../../../../-old/references/Btalk-skills-2026-10-07/qc.yaml">qc.yaml</a>. Đây là bản diễn giải dùng chung, không phải cấu hình chạy Agent. Xem <a href="../../../maintenance/2026-10-07-BTALK-SKILLS-REVIEW.html">đánh giá và nguồn</a>.</p>
+<h2 id="chuan-ap-dung">Chuẩn áp dụng</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Mã nguồn</th>
+<th>Cách áp dụng và bằng chứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U-01, U-12, U-20</td>
+<td>Đọc kiến trúc/codemap hiện hành, BAData, trạng thái, findings và đầu ra bước trước; khám phá → lập kế hoạch → thực thi. Cập nhật báo cáo và checkpoint khi bàn giao, không dựa vào trí nhớ của model.</td>
+</tr>
+<tr>
+<td>U-02–05, U-08, U-13</td>
+<td>Diff tập trung đúng acceptance; tận dụng phần có sẵn, chia thay đổi theo khả năng review. Không thêm abstraction, sửa ngoài phạm vi hoặc tạo bản tài liệu cạnh tranh; mở rộng phạm vi phải có quyết định được ghi lại.</td>
+</tr>
+<tr>
+<td>U-06–07</td>
+<td>Validation ở ranh giới tin cậy và nơi bảo vệ bất biến dữ liệu; bao phủ mọi input theo BAData. Chọn lỗi/nhánh có căn cứ, không bỏ validation chỉ vì client đã kiểm tra.</td>
+</tr>
+<tr>
+<td>U-09–10</td>
+<td>Dọn phần hết dùng khi thuộc task và đã đánh giá phụ thuộc; thay đổi compatibility có kế hoạch/version. Giữ yêu cầu, dữ liệu và lịch sử cần thiết; không tự xóa phần chưa hiểu.</td>
+</tr>
+<tr>
+<td>U-14–15</td>
+<td>Hàm/module có trách nhiệm rõ; tách khi giúp kiểm tra hoặc review, không áp một giới hạn dòng tùy tiện. Ghi lý do/quyết định đáng lưu, tránh comment lặp lại code.</td>
+</tr>
+<tr>
+<td>U-16–18</td>
+<td>Một nguồn chuẩn cho path/config và hợp đồng liên lớp; chốt tên trường, kiểu, đơn vị, null/default, version và owner. API/schema đổi thì báo bên phụ thuộc, kiểm chứng tích hợp.</td>
+</tr>
+<tr>
+<td>U-19</td>
+<td>Dọn connection, subscription, timer và worker; kiểm chứng shutdown/cancel/reconnect theo luồng thực tế. Không coi việc process thoát là bằng chứng không mất dữ liệu.</td>
+</tr>
+<tr>
+<td>U-11</td>
+<td>Chạy kiểm tra phù hợp và giữ kết quả gắn commit/môi trường. Build đạt là điều kiện cần; runtime, dữ liệu, visual và bảo mật phải có bằng chứng riêng.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cach-ua-vao-cong-viec">Cách đưa vào công việc</h2>
+<ul>
+<li>☐ Not done — <strong>BASE-01:</strong> Chọn mã áp dụng trong task contract, chỉ rõ owner, tiêu chí và test/evidence; ghi lý do cho phần không áp dụng.</li>
+<li>☐ Not done — <strong>BASE-02:</strong> Đối chiếu diff và đầu ra với acceptance, findings và hợp đồng; chuyển vấn đề cho owner, kiểm chứng bản sửa độc lập.</li>
+<li>☐ Not done — <strong>BASE-03:</strong> Giữ <code>☐ Not done</code> cho thiếu/FAIL/hết hiệu lực; chỉ <code>☑ Done</code> khi đạt cổng. Quy tắc vòng và release theo <a href="../../../../framework/CHU-TRINH-XAY-DUNG.html">chu trình chung</a>, không lấy nguyên timeout/quota/skip stage của Btalk.</li>
+</ul>
+<p>Các quy ước Python, React, cơ sở dữ liệu hoặc cloud chỉ áp dụng khi dự án dùng chúng. Roo Code tool names, ports, trading schema và hằng số Btalk không phải mặc định của SaaS khác.</p>
+</div></body></html>

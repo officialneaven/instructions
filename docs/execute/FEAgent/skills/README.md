@@ -4,6 +4,8 @@ Tài liệu tại đây bổ sung cách thiết kế và triển khai giao diệ
 
 ## Tài liệu tham chiếu
 
+- [KY-NANG-FRONTEND-CONTRACT.md](KY-NANG-FRONTEND-CONTRACT.md): component/runtime, API contract, trạng thái và accessibility; chắt lọc từ Btalk, bổ sung cho các tài liệu thiết kế bên dưới.
+- [Nền tảng kỹ thuật chung](../../../plan/architect/skills/ENGINEERING-BASELINE.html): chuẩn dùng chung, không chép lại theo từng Agent.
 - [FE-ONE-SHOT-FRAMEWORK.md](FE-ONE-SHOT-FRAMEWORK.md): phối hợp BA → UI → UX → Code, trạng thái giao diện và kiểm tra bàn giao.
 - [FE-INFORMATION-HIERARCHY.md](FE-INFORMATION-HIERARCHY.md): chọn, phân tầng và trình bày thông tin theo nhu cầu người dùng.
 - [FFCLS-LAYOUT-SYSTEM.md](FFCLS-LAYOUT-SYSTEM.md): tổ chức frame, layout, spacing và token nhất quán.

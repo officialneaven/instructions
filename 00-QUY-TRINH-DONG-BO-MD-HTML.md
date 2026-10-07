@@ -27,7 +27,10 @@ Script bỏ qua `-old/`, `.git/`, `scripts/`, `node_modules/` và `.venv/`; các
 
 ```bash
 python3 scripts/sync-md-html.py
+python3 scripts/check-docs.py
 ```
+
+`check-docs.py` chỉ đọc để kiểm nội dung Markdown/HTML đồng bộ, local links/anchors, README skills của 8 vai trò và checksum/mapping nguồn archive. Kiểm hiển thị bằng browser là bước riêng; lệnh này không chạy kiểm thử sản phẩm SaaS.
 
 ## Quy ước đặt tên
 - Mỗi `ten-file.md` → `ten-file.html` cùng thư mục.

@@ -4,13 +4,13 @@
 <title>Chu trình xây dựng — 8 vai trò, 6 giai đoạn</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
-body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
 .wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
 a{color:var(--accent)}
 h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
 h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
 h3{font-size:16px;margin-top:28px}
-code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
 pre code{background:none;border:0;color:inherit;padding:0}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../README.html">instruction</a> · framework</div>
-<div class="meta">Tự động render từ <code>framework\CHU-TRINH-XAY-DUNG.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>framework\CHU-TRINH-XAY-DUNG.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="chu-trinh-xay-dung-8-vai-tro-6-giai-oan">Chu trình xây dựng — 8 vai trò, 6 giai đoạn</h1>
 <p>Áp dụng cho tính năng mới, sửa lỗi, refactor và thay đổi dữ liệu, cấu hình, hạ tầng hoặc bảo mật. Mỗi chu trình có một phạm vi, phiên bản đầu vào, chủ sở hữu và bằng chứng; bao gồm Architect, BA, Data, BE, FE, QC Automation, Security và Platform. Agent tham gia phần việc liên quan; không cần chạy cả tám đồng thời.</p>
 <p>Đây là nguồn chung về chu trình, bàn giao và cổng kiểm chứng. <a href="QUY-TRINH-MULTI-AGENT.html">Quy trình Agent</a> giữ checklist vai trò và mốc vòng; <a href="../docs/plan/architect/skills/SAAS-PRODUCTION-READINESS.html">checklist SaaS</a> bổ sung yêu cầu vận hành. Không sao chép chúng thành đặc tả khác.</p>
@@ -126,7 +126,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </tbody>
 </table></div>
 <ul>
-<li>☐ Not done — <strong>CYCLE-01:</strong> Lập hợp đồng và ma trận <code>REQ-ID → TASK-ID → TEST-ID → evidence → gate</code>; mỗi yêu cầu áp dụng có owner và cách kiểm chứng.</li>
+<li>☐ Not done — <strong>CYCLE-01:</strong> Lập hợp đồng và ma trận <code>REQ-ID → TASK-ID → implementation (file/commit) → TEST-ID → evidence → gate</code>; mỗi yêu cầu áp dụng có owner và cách kiểm chứng. Architect giữ ma trận trong báo cáo/kế hoạch hiện hành, các Agent dẫn chiếu cùng bản.</li>
 <li>☐ Not done — <strong>CYCLE-02:</strong> QC, Security và Platform xác định kiểm tra thuộc phạm vi, rủi ro và ngưỡng trước khi triển khai. Mục không áp dụng ghi lý do, phạm vi và người xác nhận; không tự đánh dấu Done/PASS.</li>
 <li>☐ Not done — <strong>CYCLE-03:</strong> Chỉ chuyển task sang <code>☑ Done</code> khi output và bằng chứng đạt cổng của task. Nếu đầu vào thay đổi hoặc test thất bại, đưa phần bị ảnh hưởng về <code>☐ Not done</code>, ghi lý do và giữ lịch sử.</li>
 </ul>
@@ -183,99 +183,11 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <p>Security và Platform tham gia đánh giá trong <strong>mọi chu trình</strong>; loại kiểm tra/độ sâu tùy thay đổi và rủi ro, không đặt một số vòng mới cho hai vai trò này. Không hoãn kiểm soát tenant, quyền, secret hoặc dữ liệu đến cuối. QC Automation là vai trò xuyên suốt, không phải chỉ chạy ở giai đoạn 4.</p>
 <h2 id="4-quy-tac-cong-va-bang-chung">4. Quy tắc cổng và bằng chứng</h2>
 <ul>
-<li>☐ Not done — <strong>GATE-01:</strong> Giữ mốc <strong>Architect 5; BAData 5; Data 2; BE 2; FE 2; QC 10 vòng đạt</strong> theo quy trình hiện hành. Vòng phải có kết quả và góc kiểm tra; không thêm quota cho Security/Platform. Thay đổi sau nghiệm thu phải đánh giá tác động và kiểm tra lại; bằng chứng cũ chỉ tiếp tục dùng cho phần được xác nhận còn hiệu lực.</li>
+<li>☐ Not done — <strong>GATE-01:</strong> Giữ mốc <strong>Architect 5 và BAData 5 vòng bổ sung/rà soát; Data, BE, FE mỗi vai trò 2 vòng thực thi/recheck gating; QC 10 vòng xác nhận không lỗi</strong>. Đường dẫn và điều kiện bàn giao nằm tại <a href="QUY-TRINH-MULTI-AGENT.html#2-luong-ban-giao-va-noi-luu">mục 2 quy trình Agent</a>; bảng giai đoạn phía trên định nghĩa owner, reviewer và bằng chứng từng cổng. Không thêm quota cho Security/Platform. Thay đổi sau nghiệm thu phải đánh giá tác động và kiểm tra lại; bằng chứng cũ chỉ tiếp tục dùng cho phần được xác nhận còn hiệu lực.</li>
+<li>☐ Not done — <strong>GATE-02:</strong> Ghi cùng một phiên bản nghiệm thu ở mỗi cổng: commit/build, schema/config và model/prompt/tool nếu liên quan; lưu lệnh, môi trường, kết quả, artifact, finding và người kiểm chứng. Evidence của phiên bản khác không tự được dùng thay.</li>
+<li>☐ Not done — <strong>GATE-03:</strong> Phân biệt <code>green_bug_free</code> của tính năng với <code>production_release_approved</code> tại G3. Không phát G3 khi kiểm tra bắt buộc còn thiếu, FAIL hoặc finding chặn chưa đóng; Architect không ghi đè các điều kiện này bằng quyết định chủ quan. Người triển khai không tự ký kiểm chứng độc lập; nếu QC/Security sửa code hoặc cấu hình, giao reviewer độc lập kiểm chứng bản sửa đó.</li>
+<li>☐ Not done — <strong>GATE-04:</strong> Chốt trước cửa sổ theo dõi sau deploy, tín hiệu thành công/thất bại, ngưỡng rollback và người xử lý. Trước khi xác minh xong, không ghi công việc sau deploy Done.</li>
 </ul>
-<p>Mốc số vòng giữ nguyên không giảm: <strong>5 vòng</strong> của Architect và BA + Data Engineers là các vòng <strong>bổ sung và rà soát</strong> đối chiếu yêu cầu, hoàn thiện đặc tả/kiến trúc trước khi khóa; <strong>2 vòng</strong> của Data, BE, FE là vòng <strong>thực thi và recheck gating</strong> (triển khai xong kiểm tra lại theo hợp đồng); <strong>10 vòng</strong> của QC là vòng <strong>xác nhận không lỗi</strong> độc lập. Security và Platform theo cổng G1/G2/G3/checkpoint sau deploy, không có số vòng tối thiểu. Bảng định nghĩa ai triển khai, ai kiểm chứng và bằng chứng nào cho phép qua từng cổng:</p>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Vai trò (mốc vòng)</th>
-<th>Cổng ứng</th>
-<th>Triển khai (owner)</th>
-<th>Kiểm chứng (reviewer)</th>
-<th>Bằng chứng cho phép qua cổng</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Architect (5 vòng bổ sung, rà soát)</td>
-<td>G1 → G3</td>
-<td>Lập kế hoạch, chốt task contract, phân công, quyết định cổng</td>
-<td>BA/Data Engineers, QC, Security, Platform đối chiếu mỗi vòng</td>
-<td><code>arch_final_roundXX.md</code> + bản đồ yêu cầu → task → evidence → gate; cổng chưa đạt không ghi <code>production_release_approved</code>.</td>
-</tr>
-<tr>
-<td>BA + Data Engineers (5 vòng bổ sung, rà soát)</td>
-<td>G1</td>
-<td>Nghiên cứu, bóc tách tính năng, chốt acceptance và validation</td>
-<td>Architect, Data Agent, BE/FE, Security, Platform</td>
-<td><code>docs/plan/BAData/roundXX.md</code>; đặc tả, acceptance, phụ thuộc và tiêu chí đã chốt, có phiên bản.</td>
-</tr>
-<tr>
-<td>Data Agent (2 vòng thực thi và recheck gating)</td>
-<td>G3, checkpoint sau deploy</td>
-<td>Schema, ràng buộc, migration, import/export, tính đúng dữ liệu</td>
-<td>QC, Security, Platform (Data tự kiểm tra phần mình)</td>
-<td>Migration/schema đã chạy, dữ liệu/tenant đúng sau thao tác, RPO/RTO đo được.</td>
-</tr>
-<tr>
-<td>BE Dev (2 vòng thực thi và recheck gating)</td>
-<td>G2, G3</td>
-<td>API/socket, continue/zombie/reopen, retry/idempotency, log/metric, health check</td>
-<td>QC, Security, Platform, FE (hợp đồng API)</td>
-<td>API/socket đã lưu/xử lý qua DB thật; kiểm tra quyền/tenant, timeout, lỗi một phần PASS.</td>
-</tr>
-<tr>
-<td>FE Dev (2 vòng thực thi và recheck gating)</td>
-<td>G2, G3</td>
-<td>Giao diện, loading/empty/error/permission/reconnect, accessibility</td>
-<td>QC (E2E/visual), Security (không lộ thông tin), Platform (build/deploy)</td>
-<td>Hành trình FE→BE→DB thật; thay đổi API/schema đã đồng bộ trước nghiệm thu.</td>
-</tr>
-<tr>
-<td>QC Automation (10 vòng xác nhận không lỗi)</td>
-<td>G2, G3, checkpoint</td>
-<td>Thiết kế ca kiểm thử, regression, tự động hóa A–E</td>
-<td>Agent thực thi (kiểm chứng bản sửa), Security, Platform, Data</td>
-<td>10 vòng không lỗi, audit A–E PASS, <code>green_bug_free</code> có phạm vi, release candidate đã xác nhận.</td>
-</tr>
-<tr>
-<td>Security Agent (theo cổng, không số vòng)</td>
-<td>G1, G2, G3, checkpoint</td>
-<td>Threat model, review, kiểm tra quyền/tenant/secret/dữ liệu</td>
-<td>QC đối chiếu, Architect quyết định; không tự phê duyệt phần mình triển khai</td>
-<td>Kiểm tra bắt buộc đã chạy và đạt trên phiên bản nghiệm thu; không còn finding chắn; không được PASS khi chưa chạy.</td>
-</tr>
-<tr>
-<td>Platform Agent (theo cổng, không số vòng)</td>
-<td>G1, G2, G3, checkpoint</td>
-<td>Môi trường, CI/CD, deploy, migration, backup/restore, monitoring, runbook</td>
-<td>QC, Security, Data, Architect</td>
-<td>Staging/migration/rollback/restore, monitoring/runbook phù hợp; smoke và quan sát sau deploy đạt.</td>
-</tr>
-<tr>
-<td>- ☐ Not done — <strong>GATE-02:</strong> Ghi cùng một phiên bản nghiệm thu ở mỗi cổng: commit/build, schema/config và model/prompt/tool nếu liên quan; lưu lệnh, môi trường, kết quả, artifact, finding và người kiểm chứng. Evidence của phiên bản khác không tự được dùng thay.</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>- ☐ Not done — <strong>GATE-03:</strong> Phân biệt <code>green_bug_free</code> của tính năng với quyết định release production. Không phát G3 khi kiểm tra bắt buộc còn thiếu, FAIL hoặc finding chặn chưa đóng; Architect không ghi đè các điều kiện này bằng quyết định chủ quan.</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>- ☐ Not done — <strong>GATE-04:</strong> Chốt trước cửa sổ theo dõi sau deploy, tín hiệu thành công/thất bại, ngưỡng rollback và người xử lý. Trước khi xác minh xong, không ghi công việc sau deploy Done.</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
 <p>Số vòng không thay độ phủ. Tình huống theo phạm vi gồm chức năng, dữ liệu, quyền/tenant, validation, visual/a11y, concurrency, retry/reconnect, lỗi một phần, hiệu năng và recovery; Security/QC/Platform ghi rõ mục nào cần chạy và vì sao. <code>green_bug_free</code> chỉ xác nhận không còn lỗi đã biết trong phạm vi có bằng chứng.</p>
 <h2 id="5-phoi-hop-file-va-xu-ly-blocker">5. Phối hợp file và xử lý blocker</h2>
 <ol>
@@ -284,6 +196,8 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>Khi input thiếu, test thất bại hoặc có mâu thuẫn: ghi blocker kèm tác động, bằng chứng và bên cần xử lý; tiếp tục việc độc lập. Không suy đoán hợp đồng hoặc đánh dấu PASS để vượt cổng.</li>
 <li>Sửa lỗi theo owner của lớp gây lỗi, rồi receiver kiểm chứng lại và QC chạy hồi quy. Architect điều chỉnh phạm vi/thiết kế cùng BA và owner; thay đổi làm mất hiệu lực bằng chứng phải được đánh dấu rõ.</li>
 <li>Lưu quyết định bàn giao, đầu vào/đầu ra và lịch sử theo <code>roundXX.md</code> trong thư mục vai trò; Security tại <code>docs/execute/SecurityAgent/</code>, Platform tại <code>docs/execute/PlatformAgent/</code>. Báo cáo phải phân biệt đánh giá tài liệu với phép thử trên sản phẩm thật.</li>
+<li>Sau mỗi bàn giao, lỗi chặn hoặc trước khi dừng/chuyển phiên làm việc, lưu <strong>checkpoint</strong> trong báo cáo: <code>cycle/task</code>, phiên bản đầu vào/commit/schema/config, branch/worktree, file đã sửa và chưa commit, kết quả/bằng chứng còn hiệu lực, blocker, owner, bước tiếp theo và lệnh cần chạy. Khi tiếp tục, đọc checkpoint, kiểm tra Git/đầu vào/thay đổi thực tế và xác minh lại phần bị ảnh hưởng; không khởi động lại toàn bộ hoặc dùng kết quả hết hiệu lực.</li>
+<li>Chốt giới hạn thời gian/chi phí và thử lại trong task contract. Mặc định <strong>không lặp cùng lỗi với cùng cách làm quá 2 lần</strong>: lưu bằng chứng, đổi giả thuyết/phương án hoặc chuyển blocker cho Architect và owner phụ thuộc; tiếp tục phần độc lập. Đây là giới hạn thử lại vô ích, không rút ngắn số vòng rà soát bắt buộc hay cho phép bỏ cổng. Chỉ cần hỏi người dùng khi thiếu quyết định/đầu vào ngoài thẩm quyền đã giao.</li>
 </ol>
 <h2 id="6-truong-hop-ap-dung-va-chuyen-gia-bo-sung">6. Trường hợp áp dụng và chuyên gia bổ sung</h2>
 <p><strong>Thay đổi chỉ tài liệu:</strong> vẫn có hợp đồng, owner, review QC/Security/Platform về phần liên quan, kiểm tra cấu trúc/liên kết/render/secret và artifact cuối. Ghi G3 và checkpoint sau deploy <strong>không áp dụng</strong> với lý do không phát hành ứng dụng; việc commit/push tài liệu không chứng nhận SaaS. Không chạy giả test FE–BE–DB, restore hoặc production để lấy dấu Done.</p>

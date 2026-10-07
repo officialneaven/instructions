@@ -4,13 +4,13 @@
 <title>Instructions — Quy trình phối hợp 8 Agent</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
-body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
 .wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
 a{color:var(--accent)}
 h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
 h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
 h3{font-size:16px;margin-top:28px}
-code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
 pre code{background:none;border:0;color:inherit;padding:0}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="README.html">instruction</a> · gốc</div>
-<div class="meta">Tự động render từ <code>README.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>README.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="instructions-quy-trinh-phoi-hop-8-agent">Instructions — Quy trình phối hợp 8 Agent</h1>
 <p>Bộ instruction hiện hành cho Architect, BA, Data, BE, FE, QC, Security và Platform. Mỗi chu trình xây dựng có phân tích, triển khai, QA/QC Automation, kiểm tra bảo mật và chuẩn bị vận hành theo phạm vi/rủi ro; kết quả được chốt bằng bằng chứng và cổng tương ứng.</p>
 <h2 id="bat-au">Bắt đầu</h2>
@@ -37,6 +37,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>QC thiết kế kiểm thử từ đặc tả và phối hợp Platform đưa kiểm tra tự động vào CI; dev tự kiểm tra, QC kiểm chứng độc lập/hồi quy, Security xác minh phần bắt buộc theo phạm vi/rủi ro trong từng chu trình.</li>
 <li>Với SaaS, đọc <a href="docs/plan/architect/skills/SAAS-PRODUCTION-READINESS.html">khoảng thiếu và cổng sẵn sàng vận hành</a>; chốt các mục áp dụng trong BAData trước khi triển khai phụ thuộc. Product Design chỉ áp dụng khi phạm vi cần thiết kế sản phẩm; AI Evals chỉ áp dụng khi sản phẩm có AI/Agent hoặc thay đổi liên quan.</li>
 <li><code>green_bug_free</code> của tính năng và phê duyệt release là các cổng riêng. Khi phát hành, Platform, QC và Security lưu bằng chứng sau triển khai theo chu trình chung.</li>
+<li>Đã bổ sung skills từ <a href="docs/maintenance/2026-10-07-BTALK-SKILLS-REVIEW.html">10 YAML Btalk đã rà soát</a>: một nền tảng chung và kỹ năng riêng cho 8 vai trò; nguồn nguyên bản có checksum trong <code>-old/</code>.</li>
 </ol>
 <h2 id="tai-lieu-theo-vai-tro">Tài liệu theo vai trò</h2>
 <div class="table-scroll"><table>
@@ -103,9 +104,10 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <p>Markdown là bản chuẩn; HTML là bản trình bày. <a href="00-QUY-TRINH-DONG-BO-MD-HTML.html">Quy trình đồng bộ</a> áp dụng cho tài liệu hiện hành; script tự bỏ qua <code>-old/</code>.</p>
 <pre><code class="language-powershell">python -m pip install -r requirements.txt
 python scripts/sync-md-html.py
-python scripts/sync-md-html.py --watch
+python scripts/check-docs.py
 </code></pre>
-<p>Có thể render riêng nhiều file bằng <code>python scripts/sync-md-html.py &lt;file1.md&gt; &lt;file2.md&gt;</code>. <code>QA-LAB-TEMPLATE.html</code> trong QC skills là ứng dụng viết tay, không sinh từ Markdown.</p>
+<p>Có thể render riêng nhiều file bằng <code>python scripts/sync-md-html.py &lt;file1.md&gt; &lt;file2.md&gt;</code>, hoặc theo dõi bằng <code>python scripts/sync-md-html.py --watch</code>. Lệnh <code>check-docs.py</code> chỉ đọc, kiểm nội dung render, links/anchors, 8 skills và SHA-256 kho gốc. <code>QA-LAB-TEMPLATE.html</code> trong QC skills là ứng dụng viết tay, không sinh từ Markdown.</p>
+<p>Các Agent tự động bắt đầu tại <a href="AGENTS.md">AGENTS.md</a>; <a href="CLAUDE.md">CLAUDE.md</a> dẫn về cùng nguồn. Lệnh build/test và quyền vận hành của SaaS phải được chốt riêng cho dự án thật trong task contract/checkpoint.</p>
 <h2 id="repository">Repository</h2>
 <p><a href="https://github.com/officialneaven/instructions">officialneaven/instructions</a> chứa toàn bộ instruction hiện hành, skills, mẫu công việc và kho lịch sử. Đây là bộ tài liệu/quy trình; chưa có sản phẩm phần mềm cụ thể được xây dựng hoặc chứng nhận <code>green_bug_free</code>.</p>
 </div></body></html>

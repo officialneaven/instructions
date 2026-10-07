@@ -32,7 +32,7 @@ Architect mở mã chu trình `CYCLE-ID`; BAData chốt `REQ-ID`, mỗi Agent t�
 | Bằng chứng | Commit/build, schema/config/model khi áp dụng, môi trường, lệnh/test, kết quả và đường dẫn artifact đã loại bỏ secret |
 | Bàn giao | Output version, finding còn mở, giới hạn kiểm chứng, receiver và kết quả nhận/từ chối |
 
-- ☐ Not done — **CYCLE-01:** Lập hợp đồng và ma trận `REQ-ID → TASK-ID → TEST-ID → evidence → gate`; mỗi yêu cầu áp dụng có owner và cách kiểm chứng.
+- ☐ Not done — **CYCLE-01:** Lập hợp đồng và ma trận `REQ-ID → TASK-ID → implementation (file/commit) → TEST-ID → evidence → gate`; mỗi yêu cầu áp dụng có owner và cách kiểm chứng. Architect giữ ma trận trong báo cáo/kế hoạch hiện hành, các Agent dẫn chiếu cùng bản.
 - ☐ Not done — **CYCLE-02:** QC, Security và Platform xác định kiểm tra thuộc phạm vi, rủi ro và ngưỡng trước khi triển khai. Mục không áp dụng ghi lý do, phạm vi và người xác nhận; không tự đánh dấu Done/PASS.
 - ☐ Not done — **CYCLE-03:** Chỉ chuyển task sang `☑ Done` khi output và bằng chứng đạt cổng của task. Nếu đầu vào thay đổi hoặc test thất bại, đưa phần bị ảnh hưởng về `☐ Not done`, ghi lý do và giữ lịch sử.
 
@@ -53,22 +53,9 @@ Security và Platform tham gia đánh giá trong **mọi chu trình**; loại ki
 
 ## 4. Quy tắc cổng và bằng chứng
 
-- ☐ Not done — **GATE-01:** Giữ mốc **Architect 5; BAData 5; Data 2; BE 2; FE 2; QC 10 vòng đạt** theo quy trình hiện hành. Vòng phải có kết quả và góc kiểm tra; không thêm quota cho Security/Platform. Thay đổi sau nghiệm thu phải đánh giá tác động và kiểm tra lại; bằng chứng cũ chỉ tiếp tục dùng cho phần được xác nhận còn hiệu lực.
-
-  Mốc số vòng giữ nguyên không giảm: **5 vòng** của Architect và BA + Data Engineers là các vòng **bổ sung và rà soát** đối chiếu yêu cầu, hoàn thiện đặc tả/kiến trúc trước khi khóa; **2 vòng** của Data, BE, FE là vòng **thực thi và recheck gating** (triển khai xong kiểm tra lại theo hợp đồng); **10 vòng** của QC là vòng **xác nhận không lỗi** độc lập. Security và Platform theo cổng G1/G2/G3/checkpoint sau deploy, không có số vòng tối thiểu. Bảng định nghĩa ai triển khai, ai kiểm chứng và bằng chứng nào cho phép qua từng cổng:
-
-  | Vai trò (mốc vòng) | Cổng ứng | Triển khai (owner) | Kiểm chứng (reviewer) | Bằng chứng cho phép qua cổng |
-  |---|---|---|---|---|
-  | Architect (5 vòng bổ sung, rà soát) | G1 → G3 | Lập kế hoạch, chốt task contract, phân công, quyết định cổng | BA/Data Engineers, QC, Security, Platform đối chiếu mỗi vòng | `arch_final_roundXX.md` + bản đồ yêu cầu → task → evidence → gate; cổng chưa đạt không ghi `production_release_approved`. |
-  | BA + Data Engineers (5 vòng bổ sung, rà soát) | G1 | Nghiên cứu, bóc tách tính năng, chốt acceptance và validation | Architect, Data Agent, BE/FE, Security, Platform | `docs/plan/BAData/roundXX.md`; đặc tả, acceptance, phụ thuộc và tiêu chí đã chốt, có phiên bản. |
-  | Data Agent (2 vòng thực thi và recheck gating) | G3, checkpoint sau deploy | Schema, ràng buộc, migration, import/export, tính đúng dữ liệu | QC, Security, Platform (Data tự kiểm tra phần mình) | Migration/schema đã chạy, dữ liệu/tenant đúng sau thao tác, RPO/RTO đo được. |
-  | BE Dev (2 vòng thực thi và recheck gating) | G2, G3 | API/socket, continue/zombie/reopen, retry/idempotency, log/metric, health check | QC, Security, Platform, FE (hợp đồng API) | API/socket đã lưu/xử lý qua DB thật; kiểm tra quyền/tenant, timeout, lỗi một phần PASS. |
-  | FE Dev (2 vòng thực thi và recheck gating) | G2, G3 | Giao diện, loading/empty/error/permission/reconnect, accessibility | QC (E2E/visual), Security (không lộ thông tin), Platform (build/deploy) | Hành trình FE→BE→DB thật; thay đổi API/schema đã đồng bộ trước nghiệm thu. |
-  | QC Automation (10 vòng xác nhận không lỗi) | G2, G3, checkpoint | Thiết kế ca kiểm thử, regression, tự động hóa A–E | Agent thực thi (kiểm chứng bản sửa), Security, Platform, Data | 10 vòng không lỗi, audit A–E PASS, `green_bug_free` có phạm vi, release candidate đã xác nhận. |
-  | Security Agent (theo cổng, không số vòng) | G1, G2, G3, checkpoint | Threat model, review, kiểm tra quyền/tenant/secret/dữ liệu | QC đối chiếu, Architect quyết định; không tự phê duyệt phần mình triển khai | Kiểm tra bắt buộc đã chạy và đạt trên phiên bản nghiệm thu; không còn finding chắn; không được PASS khi chưa chạy. |
-  | Platform Agent (theo cổng, không số vòng) | G1, G2, G3, checkpoint | Môi trường, CI/CD, deploy, migration, backup/restore, monitoring, runbook | QC, Security, Data, Architect | Staging/migration/rollback/restore, monitoring/runbook phù hợp; smoke và quan sát sau deploy đạt. |
+- ☐ Not done — **GATE-01:** Giữ mốc **Architect 5 và BAData 5 vòng bổ sung/rà soát; Data, BE, FE mỗi vai trò 2 vòng thực thi/recheck gating; QC 10 vòng xác nhận không lỗi**. Đường dẫn và điều kiện bàn giao nằm tại [mục 2 quy trình Agent](QUY-TRINH-MULTI-AGENT.html#2-luong-ban-giao-va-noi-luu); bảng giai đoạn phía trên định nghĩa owner, reviewer và bằng chứng từng cổng. Không thêm quota cho Security/Platform. Thay đổi sau nghiệm thu phải đánh giá tác động và kiểm tra lại; bằng chứng cũ chỉ tiếp tục dùng cho phần được xác nhận còn hiệu lực.
 - ☐ Not done — **GATE-02:** Ghi cùng một phiên bản nghiệm thu ở mỗi cổng: commit/build, schema/config và model/prompt/tool nếu liên quan; lưu lệnh, môi trường, kết quả, artifact, finding và người kiểm chứng. Evidence của phiên bản khác không tự được dùng thay.
-- ☐ Not done — **GATE-03:** Phân biệt `green_bug_free` của tính năng với quyết định release production. Không phát G3 khi kiểm tra bắt buộc còn thiếu, FAIL hoặc finding chặn chưa đóng; Architect không ghi đè các điều kiện này bằng quyết định chủ quan.
+- ☐ Not done — **GATE-03:** Phân biệt `green_bug_free` của tính năng với `production_release_approved` tại G3. Không phát G3 khi kiểm tra bắt buộc còn thiếu, FAIL hoặc finding chặn chưa đóng; Architect không ghi đè các điều kiện này bằng quyết định chủ quan. Người triển khai không tự ký kiểm chứng độc lập; nếu QC/Security sửa code hoặc cấu hình, giao reviewer độc lập kiểm chứng bản sửa đó.
 - ☐ Not done — **GATE-04:** Chốt trước cửa sổ theo dõi sau deploy, tín hiệu thành công/thất bại, ngưỡng rollback và người xử lý. Trước khi xác minh xong, không ghi công việc sau deploy Done.
 
 Số vòng không thay độ phủ. Tình huống theo phạm vi gồm chức năng, dữ liệu, quyền/tenant, validation, visual/a11y, concurrency, retry/reconnect, lỗi một phần, hiệu năng và recovery; Security/QC/Platform ghi rõ mục nào cần chạy và vì sao. `green_bug_free` chỉ xác nhận không còn lỗi đã biết trong phạm vi có bằng chứng.
@@ -80,6 +67,8 @@ Số vòng không thay độ phủ. Tình huống theo phạm vi gồm chức n�
 3. Khi input thiếu, test thất bại hoặc có mâu thuẫn: ghi blocker kèm tác động, bằng chứng và bên cần xử lý; tiếp tục việc độc lập. Không suy đoán hợp đồng hoặc đánh dấu PASS để vượt cổng.
 4. Sửa lỗi theo owner của lớp gây lỗi, rồi receiver kiểm chứng lại và QC chạy hồi quy. Architect điều chỉnh phạm vi/thiết kế cùng BA và owner; thay đổi làm mất hiệu lực bằng chứng phải được đánh dấu rõ.
 5. Lưu quyết định bàn giao, đầu vào/đầu ra và lịch sử theo `roundXX.md` trong thư mục vai trò; Security tại `docs/execute/SecurityAgent/`, Platform tại `docs/execute/PlatformAgent/`. Báo cáo phải phân biệt đánh giá tài liệu với phép thử trên sản phẩm thật.
+6. Sau mỗi bàn giao, lỗi chặn hoặc trước khi dừng/chuyển phiên làm việc, lưu **checkpoint** trong báo cáo: `cycle/task`, phiên bản đầu vào/commit/schema/config, branch/worktree, file đã sửa và chưa commit, kết quả/bằng chứng còn hiệu lực, blocker, owner, bước tiếp theo và lệnh cần chạy. Khi tiếp tục, đọc checkpoint, kiểm tra Git/đầu vào/thay đổi thực tế và xác minh lại phần bị ảnh hưởng; không khởi động lại toàn bộ hoặc dùng kết quả hết hiệu lực.
+7. Chốt giới hạn thời gian/chi phí và thử lại trong task contract. Mặc định **không lặp cùng lỗi với cùng cách làm quá 2 lần**: lưu bằng chứng, đổi giả thuyết/phương án hoặc chuyển blocker cho Architect và owner phụ thuộc; tiếp tục phần độc lập. Đây là giới hạn thử lại vô ích, không rút ngắn số vòng rà soát bắt buộc hay cho phép bỏ cổng. Chỉ cần hỏi người dùng khi thiếu quyết định/đầu vào ngoài thẩm quyền đã giao.
 
 ## 6. Trường hợp áp dụng và chuyên gia bổ sung
 

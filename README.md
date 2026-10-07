@@ -11,6 +11,7 @@ Bộ instruction hiện hành cho Architect, BA, Data, BE, FE, QC, Security và 
 5. QC thiết kế kiểm thử từ đặc tả và phối hợp Platform đưa kiểm tra tự động vào CI; dev tự kiểm tra, QC kiểm chứng độc lập/hồi quy, Security xác minh phần bắt buộc theo phạm vi/rủi ro trong từng chu trình.
 6. Với SaaS, đọc [khoảng thiếu và cổng sẵn sàng vận hành](docs/plan/architect/skills/SAAS-PRODUCTION-READINESS.html); chốt các mục áp dụng trong BAData trước khi triển khai phụ thuộc. Product Design chỉ áp dụng khi phạm vi cần thiết kế sản phẩm; AI Evals chỉ áp dụng khi sản phẩm có AI/Agent hoặc thay đổi liên quan.
 7. `green_bug_free` của tính năng và phê duyệt release là các cổng riêng. Khi phát hành, Platform, QC và Security lưu bằng chứng sau triển khai theo chu trình chung.
+8. Đã bổ sung skills từ [10 YAML Btalk đã rà soát](docs/maintenance/2026-10-07-BTALK-SKILLS-REVIEW.html): một nền tảng chung và kỹ năng riêng cho 8 vai trò; nguồn nguyên bản có checksum trong `-old/`.
 
 ## Tài liệu theo vai trò
 
@@ -41,10 +42,12 @@ Markdown là bản chuẩn; HTML là bản trình bày. [Quy trình đồng bộ
 ```powershell
 python -m pip install -r requirements.txt
 python scripts/sync-md-html.py
-python scripts/sync-md-html.py --watch
+python scripts/check-docs.py
 ```
 
-Có thể render riêng nhiều file bằng `python scripts/sync-md-html.py <file1.md> <file2.md>`. `QA-LAB-TEMPLATE.html` trong QC skills là ứng dụng viết tay, không sinh từ Markdown.
+Có thể render riêng nhiều file bằng `python scripts/sync-md-html.py <file1.md> <file2.md>`, hoặc theo dõi bằng `python scripts/sync-md-html.py --watch`. Lệnh `check-docs.py` chỉ đọc, kiểm nội dung render, links/anchors, 8 skills và SHA-256 kho gốc. `QA-LAB-TEMPLATE.html` trong QC skills là ứng dụng viết tay, không sinh từ Markdown.
+
+Các Agent tự động bắt đầu tại [AGENTS.md](AGENTS.md); [CLAUDE.md](CLAUDE.md) dẫn về cùng nguồn. Lệnh build/test và quyền vận hành của SaaS phải được chốt riêng cho dự án thật trong task contract/checkpoint.
 
 ## Repository
 

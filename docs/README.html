@@ -4,13 +4,13 @@
 <title>Cấu trúc công việc của các Agent</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
-body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
 .wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
 a{color:var(--accent)}
 h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
 h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
 h3{font-size:16px;margin-top:28px}
-code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
 pre code{background:none;border:0;color:inherit;padding:0}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
@@ -25,14 +25,14 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../README.html">instruction</a> · docs</div>
-<div class="meta">Tự động render từ <code>docs\README.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs\README.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="cau-truc-cong-viec-cua-cac-agent">Cấu trúc công việc của các Agent</h1>
 <p>Các thư mục đã được tạo cho 8 vai trò cốt lõi. Checklist trách nhiệm nằm trong <a href="../framework/QUY-TRINH-MULTI-AGENT.html">quy trình chung</a>; mọi lần build/thay đổi dùng <a href="../framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng</a>. Ghi trạng thái, phiên bản và bằng chứng thực tế vào báo cáo của tính năng.</p>
 <pre><code class="language-text">docs/
 ├── PROJECT-STATUS.md / .html          # Architect tổng hợp trạng thái
 ├── plan/
 │   ├── architect/
-│   │   ├── skills/                    # Lặp 10X và mẫu log
+│   │   ├── skills/                    # nền tảng chung, điều phối/review, SaaS, Lặp 10X
 │   │   └── roundXX.md, arch_final_roundXX.md  # tạo khi thực thi
 │   └── BAData/
 │       └── roundXX.md                 # một nguồn đặc tả chung
@@ -51,6 +51,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <h2 id="cach-dung">Cách dùng</h2>
 <ul>
 <li>Đọc README tại thư mục vai trò và trong skills trước mỗi tác vụ; kiểm kê tất cả tài liệu mới, chọn phần phù hợp và ghi nguồn/phiên bản trong báo cáo.</li>
+<li>Bộ <a href="maintenance/2026-10-07-BTALK-SKILLS-REVIEW.html">skills chắt lọc từ Btalk</a> đã có tài liệu riêng cho đủ 8 vai trò, đọc cùng nền tảng kỹ thuật chung; YAML gốc được lưu trong archive để truy vết, không tự chạy làm cấu hình Agent.</li>
 <li>Chuyển hướng dẫn áp dụng thành TODO có mã, yêu cầu, Agent, tiêu chí đạt và bằng chứng. Dùng <code>☐ Not done</code> / <code>☑ Done</code> theo quy trình chung; việc <code>DEFERRED</code> vẫn chưa hoàn thành.</li>
 <li>Tạo báo cáo <code>round01.md</code>, <code>round02.md</code>… khi đã bắt đầu vòng thật; không tạo file giả để đủ số vòng. Khi kết thúc vòng, giữ bản cũ và tạo vòng mới.</li>
 <li>QC tạo các thư mục <code>round02/</code>, <code>round03/</code>… khi cần; giữ ảnh theo <code>feat_XX.png</code>, tăng số ảnh trong từng vòng.</li>

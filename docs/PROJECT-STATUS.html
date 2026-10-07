@@ -4,13 +4,13 @@
 <title>Bảng trạng thái dự án — mẫu khởi tạo</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
-body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
 .wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
 a{color:var(--accent)}
 h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
 h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
 h3{font-size:16px;margin-top:28px}
-code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
 pre code{background:none;border:0;color:inherit;padding:0}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../README.html">instruction</a> · docs</div>
-<div class="meta">Tự động render từ <code>docs\PROJECT-STATUS.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs\PROJECT-STATUS.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="bang-trang-thai-du-an-mau-khoi-tao">Bảng trạng thái dự án — mẫu khởi tạo</h1>
 <p><strong>Dự án / tính năng / phiên bản / chu trình:</strong> chưa khởi tạo. Architect cập nhật file này từ báo cáo có bằng chứng của 8 Agent rồi render lại HTML; dùng <a href="../framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng chung</a>.</p>
 <div class="table-scroll"><table>
@@ -103,5 +103,5 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>Product Design: chưa xác định có áp dụng; nếu cần, BA/FE chốt bài toán và bằng chứng trải nghiệm. AI Evals: chưa xác định có áp dụng; nếu sản phẩm dùng AI/Agent, chốt dữ liệu, metric/ngưỡng và bằng chứng đánh giá. Không tự ghi Done cho phần chưa xác định hoặc không áp dụng.</li>
 <li>Với SaaS: các cổng trong <a href="plan/architect/skills/SAAS-PRODUCTION-READINESS.html">SaaS readiness</a> chưa có bằng chứng; không hoãn kiểm soát quyền/tenant/secret, chưa cho phép phát hành production.</li>
 </ul>
-<p><code>☑ Done</code> chỉ dùng khi đủ kết quả và bằng chứng cho phạm vi/cổng tương ứng. Security và Platform không có số vòng tối thiểu mới; mốc <code>5/5/2/2/2/10</code> của 6 vai trò gốc giữ nguyên. Chi tiết "ai triển khai, ai kiểm chứng, bằng chứng nào cho từng cổng" xem <a href="../framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng</a> (bảng GATE-01). Bảng phản ánh phiên bản/tính năng/chu trình hiện hành; chuyển chu trình hoặc tính năng phải giữ snapshot và liên kết lịch sử trong báo cáo Architect.</p>
+<p><code>☑ Done</code> chỉ dùng khi đủ kết quả và bằng chứng cho phạm vi/cổng tương ứng. Security và Platform không có số vòng tối thiểu mới; mốc <code>5/5/2/2/2/10</code> của 6 vai trò gốc giữ nguyên. Chi tiết "ai triển khai, ai kiểm chứng, bằng chứng nào cho từng cổng" xem <a href="../framework/CHU-TRINH-XAY-DUNG.html#3-sau-giai-oan-trong-moi-chu-trinh">sáu giai đoạn trong chu trình</a>. Bảng phản ánh phiên bản/tính năng/chu trình hiện hành; chuyển chu trình hoặc tính năng phải giữ snapshot và liên kết lịch sử trong báo cáo Architect.</p>
 </div></body></html>

@@ -4,13 +4,13 @@
 <title>SaaS — khoảng thiếu và cổng sẵn sàng vận hành</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
-body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
 .wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
 a{color:var(--accent)}
 h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
 h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
 h3{font-size:16px;margin-top:28px}
-code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
 pre code{background:none;border:0;color:inherit;padding:0}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / plan / architect / skills</div>
-<div class="meta">Tự động render từ <code>docs\plan\architect\skills\SAAS-PRODUCTION-READINESS.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs\plan\architect\skills\SAAS-PRODUCTION-READINESS.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="saas-khoang-thieu-va-cong-san-sang-van-hanh">SaaS — khoảng thiếu và cổng sẵn sàng vận hành</h1>
 <p><strong>Đánh giá ngày 2026-10-07 (Asia/Saigon):</strong> bộ instruction đã có phân công, đặc tả chung, TODO, bàn giao và kiểm chứng theo vòng. Đây là mức <strong>thiết kế quy trình</strong>; chưa có sản phẩm, tenant, pipeline hay kiểm thử vận hành để kết luận “rất gần SaaS production”. Bảng trạng thái vẫn 0 vòng, các yêu cầu dưới đây chưa có bằng chứng thực thi.</p>
 <p>Checklist này là phần đánh giá/bổ sung kỹ thuật của bộ instruction, dùng khi dự án là SaaS. Không phải tiêu chuẩn nội bộ hoặc chứng nhận của OpenAI/Anthropic; không gán phần trăm hoàn thiện khi chưa có rubric và sản phẩm để đo.</p>
@@ -39,64 +39,64 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <thead>
 <tr>
 <th>TODO</th>
-<th>Agent phụ trách / phối hợp</th>
+<th>Owner điều phối; triển khai / kiểm chứng</th>
 <th>Đặc tả và bằng chứng tối thiểu</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>☐ Not done — <strong>SAAS-01: sản phẩm và trải nghiệm</strong></td>
-<td>BA, FE, Architect, QC</td>
+<td>BA; FE / QC, Product Design khi cần</td>
 <td>Chốt người dùng, tổ chức/tenant, luồng chính, onboarding, trạng thái loading/empty/error, thiết bị và khả năng truy cập áp dụng; có tiêu chí nghiệm thu và kiểm thử hành trình thật.</td>
 </tr>
 <tr>
 <td>☐ Not done — <strong>SAAS-02: tenant isolation</strong></td>
-<td>Architect, Data, BE, QC</td>
+<td>Architect; Data, BE, FE, Platform / Security, QC</td>
 <td>Chốt mô hình tenant; phân tách ở DB, API, socket, cache, file và background job. Kiểm thử tài khoản tenant A đọc/sửa/xóa dữ liệu tenant B bị từ chối; kết quả vẫn đúng sau reconnect/retry.</td>
 </tr>
 <tr>
 <td>☐ Not done — <strong>SAAS-03: danh tính và quyền</strong></td>
-<td>BA, BE, FE, QC</td>
+<td>BA; BE, FE, Data / Security, QC</td>
 <td>Định nghĩa đăng nhập, mời thành viên, đổi quyền, reset/revoke session, vô hiệu hóa/xóa tài khoản theo phạm vi. Kiểm quyền tại server cho tài nguyên/hành động; có ma trận vai trò và kiểm thử quyền bị thu hồi.</td>
 </tr>
 <tr>
 <td>☐ Not done — <strong>SAAS-04: bảo mật từ thiết kế</strong></td>
-<td>Architect, BE, Data, FE, QC</td>
+<td>Security; BE, Data, FE, Platform / reviewer Security độc lập, QC</td>
 <td>Threat model; quản lý secret, đầu vào/đầu ra, session, dependency và quyền tool. Kiểm tra phù hợp từng thay đổi; ghi finding, mức ảnh hưởng và cách xác minh sửa. Không đưa secret vào repo, HTML trạng thái hoặc log.</td>
 </tr>
 <tr>
 <td>☐ Not done — <strong>SAAS-05: dữ liệu và phục hồi</strong></td>
-<td>Data, BE, Architect, QC</td>
-<td>Schema/constraint/transaction và concurrency; migration có phương án phục hồi/tương thích; backup và restore drill. Chốt RPO/RTO rồi đo bằng lần phục hồi thật, kiểm tra dữ liệu và tenant sau phục hồi.</td>
+<td>Data; BE, Platform / QC, Security</td>
+<td>Schema/constraint/transaction và concurrency; migration có phương án phục hồi/tương thích; backup và restore drill. Data sở hữu migration logic/tính đúng dữ liệu, Platform vận hành backup/restore. Chốt RPO/RTO rồi đo bằng lần phục hồi thật, kiểm tra dữ liệu và tenant sau phục hồi.</td>
 </tr>
 <tr>
 <td>☐ Not done — <strong>SAAS-06: hợp đồng và lỗi tích hợp</strong></td>
-<td>BE, Data, FE, QC</td>
+<td>BE; Data, FE, Platform / QC, Security</td>
 <td>API/socket có phiên bản và lỗi; timeout, retry/backoff, idempotency, duplicate/out-of-order event, queue/dead-letter và reconnect khi áp dụng. Kiểm thử lỗi một phần và các cơ chế continue/zombie/reopen bằng trạng thái cụ thể.</td>
 </tr>
 <tr>
 <td>☐ Not done — <strong>SAAS-07: billing và entitlement</strong></td>
-<td>BA, BE, Data, QC</td>
+<td>BA; BE, Data, FE / Security, QC</td>
 <td>Nếu thu phí: gói/trial/quota, gia hạn/hủy/thất bại/hoàn tiền theo sản phẩm; đồng bộ quyền sử dụng. Xác minh webhook, chống xử lý lặp và đối soát; kiểm thử với môi trường thử của nhà cung cấp trước khi chạy thật.</td>
 </tr>
 <tr>
 <td>☐ Not done — <strong>SAAS-08: CI/CD và release</strong></td>
-<td>Architect, BE, FE, Data, QC</td>
+<td>Platform; BE, FE, Data / QC, Security; Architect chốt go/no-go</td>
 <td>Repo/branch/review, build/lint/type/test phù hợp stack, tách môi trường/cấu hình/secret, staging và smoke test; kế hoạch migration/deploy/rollback, owner go/no-go. Có bản build, commit và log pipeline tái tạo được.</td>
 </tr>
 <tr>
 <td>☐ Not done — <strong>SAAS-09: hiệu năng và vận hành</strong></td>
-<td>Architect, BE, Data, FE, QC</td>
-<td>Chốt SLO, tải/concurrency, độ trễ, lỗi, quota và chi phí theo sản phẩm. Có load/soak/failure test, logs/metrics/traces, alert, runbook và người xử lý sự cố; kiểm tra cảnh báo và đường phục hồi.</td>
+<td>Platform; BE, Data, FE / QC, Security</td>
+<td>Chốt SLO cùng Architect, tải/concurrency, độ trễ, lỗi, quota và chi phí theo sản phẩm. Có load/soak/failure test, logs/metrics/traces, alert, runbook và người xử lý sự cố; kiểm tra cảnh báo và đường phục hồi.</td>
 </tr>
 <tr>
 <td>☐ Not done — <strong>SAAS-10: vòng đời dữ liệu</strong></td>
-<td>BA, Data, BE, QC</td>
+<td>BA; Data, BE, Platform / Security, QC</td>
 <td>Phân loại dữ liệu/PII/secret; chốt quyền truy cập, retention, export/delete, audit và redaction theo thị trường/hợp đồng. Lưu kết quả xử lý cần thiết vào DB theo chính sách đã chốt; không đồng nhất “lưu mọi output” với lưu vô hạn dữ liệu nhạy cảm.</td>
 </tr>
 <tr>
 <td>☐ Not done — <strong>SAAS-11: evals cho AI/Agent</strong></td>
-<td>BA, Architect, BE, QC</td>
+<td>Architect; BA, BE, AI Evals khi áp dụng / QC, Security; Platform đo vận hành</td>
 <td>Nếu dùng AI trong sản phẩm: dữ liệu đại diện và tình huống biên, chuẩn kết quả/metric, baseline theo model/prompt/tool, hallucination, prompt injection, quyền tool, latency/cost và fallback/escalation. Đánh giá lại khi thay đổi; lưu trace và review con người khi cần. Với Agent xây code, kết quả vẫn phải qua kiểm thử sản phẩm.</td>
 </tr>
 </tbody>
@@ -106,13 +106,15 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <p>Quy trình gốc giữ cách tạm hoãn Security trong giai đoạn phát triển, kiểm thử ở bước cuối và công bố <code>DEFERRED</code>. <strong>Đối với SaaS, phần này cần mở rộng:</strong> kiểm soát danh tính, phân quyền, tenant isolation, secret và bảo vệ dữ liệu được thiết kế/kiểm tra ngay từ đầu. Có thể để lần kiểm thử xâm nhập tổng hợp ở cổng cuối; không hoãn toàn bộ bảo mật đến sau khi tính năng hoàn thành.</p>
 <p>Tín hiệu <code>green_bug_free</code> của một phạm vi tính năng không tự cho phép chạy production. Release SaaS không được PASS khi những kiểm tra bảo mật bắt buộc chưa chạy hoặc còn finding chặn. “Toàn bộ key” trên bảng trạng thái là key định danh/dữ liệu cần theo dõi; credential/secret phải nằm trong kho secret, bảng chỉ dẫn chiếu vị trí/trạng thái quản lý.</p>
 <h2 id="4-ba-cong-can-co-bang-chung">4. Ba cổng cần có bằng chứng</h2>
+<p>Các cổng dùng cùng định nghĩa tại <a href="../../../../framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng</a>; checklist này bổ sung bằng chứng đặc thù SaaS:</p>
 <ol>
-<li><strong>Đặc tả sẵn sàng:</strong> BAData và Architect chốt mọi SAAS-ID áp dụng, owner, test và ngưỡng; phần chưa chốt không được dùng làm nền cho triển khai phụ thuộc.</li>
-<li><strong>Tính năng/staging đạt:</strong> giữ các mốc 5/2/10, có kiểm thử chức năng, quyền/tenant và hồi quy; bằng chứng còn hiệu lực cho commit/schema/cấu hình đang xét.</li>
-<li><strong>Production được phép phát hành:</strong> các mục áp dụng đã có bằng chứng đạt; Security bắt buộc PASS, staging smoke/load đạt ngưỡng, migration và restore/rollback có bằng chứng, monitoring/alert/runbook sẵn dùng. Owner chốt go/no-go và ghi phần không áp dụng có lý do.</li>
+<li><strong>G1 — Đặc tả sẵn sàng:</strong> BAData và Architect chốt mọi SAAS-ID áp dụng, owner, test và ngưỡng; Security/Platform/QC review thiết kế. Phần chưa chốt không được dùng làm nền cho triển khai phụ thuộc.</li>
+<li><strong>G2 — Tính năng/staging đạt:</strong> giữ các mốc 5/5/2/2/2/10, có kiểm thử chức năng, quyền/tenant và hồi quy; bằng chứng còn hiệu lực cho commit/schema/cấu hình đang xét.</li>
+<li><strong>G3 — Production được phép phát hành:</strong> các mục áp dụng đã có bằng chứng đạt; Security bắt buộc PASS, QC xác nhận release candidate, Platform có staging smoke/load đạt ngưỡng, migration và restore/rollback có bằng chứng, monitoring/alert/runbook sẵn dùng. Architect chốt go/no-go và ghi phần không áp dụng có lý do; không vượt kiểm tra bắt buộc thiếu hoặc FAIL.</li>
 </ol>
+<p>Sau phát hành, Platform chạy smoke/theo dõi trong cửa sổ đã chốt; QC, Data và Security xác minh phần liên quan. Chỉ đóng chu trình khi checkpoint đạt; finding mới kích hoạt sửa/rollback theo ngưỡng, trở thành regression và cập nhật runbook.</p>
 <p>Mỗi cổng ghi commit, phiên bản schema/cấu hình/model khi áp dụng, lệnh/môi trường kiểm thử, kết quả, artifact, findings và người xác nhận. Chuỗi kiểm tra phải đổi góc nhìn và bổ sung tình huống thực tế; lặp cùng một kiểm tra 10 lần không chứng minh độ phủ.</p>
 <h2 id="5-ap-dung-vao-tung-agent">5. Áp dụng vào từng Agent</h2>
-<p>Architect điều phối các SAAS-ID; BAData chuyển chúng thành đặc tả. Data/BE/FE đọc phần liên quan và bổ sung việc vào báo cáo hiện hành; QC đối chiếu toàn bộ mục áp dụng, kể cả cổng vận hành. Dùng file này làm nguồn chung, không chép thành sáu checklist độc lập dễ lệch phiên bản.</p>
+<p>Architect điều phối các SAAS-ID và giao một owner cho mỗi task; BAData chuyển chúng thành đặc tả. Data/BE/FE triển khai phần liên quan; Security review/kiểm chứng bảo mật, Platform sở hữu môi trường và vận hành, QC Automation thiết kế test từ đầu rồi đối chiếu bằng chứng độc lập. Dùng file này làm nguồn chung xuyên từng chu trình, không chép thành tám checklist độc lập dễ lệch phiên bản.</p>
 <p>Việc bổ sung file này hoàn thiện lớp yêu cầu production của <strong>tài liệu</strong>. Trạng thái triển khai vẫn <code>☐ Not done</code> cho đến khi có dự án và bằng chứng thật; chưa có căn cứ so sánh sản phẩm với chất lượng hoặc quy trình nội bộ OpenAI/Anthropic.</p>
 </div></body></html>

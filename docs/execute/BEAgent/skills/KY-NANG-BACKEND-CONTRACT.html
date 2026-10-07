@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kỹ năng BE — contract, runtime và phục hồi</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / BEAgent / skills</div>
+<div class="meta">Tự động render từ <code>docs\execute\BEAgent\skills\KY-NANG-BACKEND-CONTRACT.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="ky-nang-be-contract-runtime-va-phuc-hoi">Kỹ năng BE — contract, runtime và phục hồi</h1>
+<p>Nguồn: <code>standards.backend</code> của <a href="../../../../-old/references/Btalk-skills-2026-10-07/be-dev.yaml">be-dev.yaml</a>, kiểm chứng trong <a href="../../../../-old/references/Btalk-skills-2026-10-07/integration.yaml">integration.yaml</a>. Áp dụng <a href="../../../plan/architect/skills/ENGINEERING-BASELINE.html">nền tảng chung</a>, contract BAData và quy ước stack thực tế.</p>
+<ul>
+<li>☐ Not done — <strong>BT-BE-01:</strong> Chốt API/socket version, request/response/error và đơn vị/kiểu tên trường cùng Data/FE; tập trung config/path và client tới nguồn ngoài. Cung cấp ví dụ cùng phép thử thành công/thất bại, không chỉ bảng endpoint.</li>
+<li>☐ Not done — <strong>BT-BE-02:</strong> Với Python: tránh bare except/mutable default; dùng quản lý tài nguyên, type hints hữu ích, async đúng cách và structured logging. Với stack khác dùng cơ chế tương đương; giữ cleanup/cancel/graceful shutdown.</li>
+<li>☐ Not done — <strong>BT-BE-03:</strong> Dùng truy vấn tham số, transaction/index theo Data; quyền/tenant kiểm tại server. GET đọc không tự gây tác dụng phụ; thao tác ghi/retry có idempotency khi cần. Dùng timeout, backoff/rate limit, fallback và nguồn thay thế theo acceptance, ghi lỗi một phần.</li>
+<li>☐ Not done — <strong>BT-BE-04:</strong> Chứng minh fetch/process→store→serve trên dữ liệu thật phù hợp; kiểm continue/zombie/reopen-update theo trạng thái đã chốt. Chạy syntax/type/build/import/start, health và contract/runtime tests phù hợp; sau sửa chạy lại test bị ảnh hưởng trước bàn giao QC.</li>
+</ul>
+<p><strong>Bằng chứng bàn giao:</strong> diff/commit, API contract, lệnh/môi trường, kết quả runtime và artifact đã redact. Ports, package trading, constants, routing tài sản và lệnh khởi chạy trong nguồn là riêng Btalk; Platform chốt lệnh thật cho dự án này. Giữ 2 vòng BE.</p>
+</div></body></html>

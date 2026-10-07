@@ -2,6 +2,11 @@
 
 Nguồn tại đây bổ sung chuyên môn, không thay [chu trình xây dựng](../../../../framework/CHU-TRINH-XAY-DUNG.html), [quy trình Agent](../../../../framework/QUY-TRINH-MULTI-AGENT.html) hoặc đặc tả hiện hành. [Checklist SaaS](../../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html) là nguồn chung về yêu cầu/cổng.
 
+## Tài liệu tham chiếu
+
+- [KY-NANG-SECURITY-REVIEW.md](KY-NANG-SECURITY-REVIEW.md): chuyển S-01–06 của Btalk thành kiểm tra cụ thể; phối hợp tenant/auth/data và kiểm chứng độc lập.
+- [Nền tảng kỹ thuật chung](../../../plan/architect/skills/ENGINEERING-BASELINE.html): chuẩn dùng chung.
+
 ## Nguồn cần bổ sung
 
 Bổ sung tài liệu chính thức phù hợp stack về threat modeling, xác minh bảo mật ứng dụng, tenant isolation, auth/session/authorization, secret, API/socket, dependency, storage và bảo vệ dữ liệu. Khi sản phẩm có AI, bổ sung quyền tool, prompt injection, dữ liệu/trace và các tình huống AI cần xác minh. Mỗi nguồn ghi xuất xứ, phiên bản/ngày kiểm tra, phạm vi và yêu cầu áp dụng.
@@ -14,4 +19,4 @@ Bổ sung tài liệu chính thức phù hợp stack về threat modeling, xác 
 4. Giữ `☐ Not done` khi thiếu bằng chứng hoặc còn lỗi; chỉ `☑ Done` khi đạt cổng tương ứng. Mâu thuẫn với đặc tả báo Architect/BAData để chốt; không bỏ kiểm soát bắt buộc hoặc cho release vượt cổng FAIL.
 5. Redact artifact và dùng định danh/trạng thái kho secret thay credential. Báo cáo Security không phải kho dữ liệu nhạy cảm.
 
-Hiện chỉ có hướng dẫn nền; chưa có tài liệu chuyên biệt cho stack hoặc bằng chứng Security của một SaaS.
+Đã có hướng dẫn nền và phần chắt lọc từ Btalk; chưa có nguồn chuyên biệt cho stack hoặc bằng chứng Security của một SaaS.

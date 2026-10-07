@@ -1,0 +1,111 @@
+{
+  "created_at": "2026-10-07",
+  "purpose": "Preserve provided Btalk YAML sources; reusable adaptations in agent skills; originals remain unchanged",
+  "files": [
+    {
+      "original_absolute": "D:\\Work\\RnD\\Btalk\\skills\\ba.yaml",
+      "archived": "-old/references/Btalk-skills-2026-10-07/ba.yaml",
+      "action": "copy-preserve-source",
+      "sha256": "629189d66f9a289bc9cb1452d93c9ba6c353b3bf1bf352cef81441c7e7626935",
+      "active_references": [
+        "docs/execute/BA/skills/KY-NANG-DAC-TA-CONTRACT.md",
+        "docs/execute/DataAgent/skills/KY-NANG-DU-LIEU-CONTRACT.md"
+      ]
+    },
+    {
+      "original_absolute": "D:\\Work\\RnD\\Btalk\\skills\\be-dev.yaml",
+      "archived": "-old/references/Btalk-skills-2026-10-07/be-dev.yaml",
+      "action": "copy-preserve-source",
+      "sha256": "c3a1d216a0039c22d054fff06d299b1178476c1cbae2bd3d0dd814c1fa8be1ef",
+      "active_references": [
+        "docs/execute/BEAgent/skills/KY-NANG-BACKEND-CONTRACT.md",
+        "docs/execute/DataAgent/skills/KY-NANG-DU-LIEU-CONTRACT.md",
+        "docs/execute/SecurityAgent/skills/KY-NANG-SECURITY-REVIEW.md",
+        "docs/plan/architect/skills/ENGINEERING-BASELINE.md"
+      ]
+    },
+    {
+      "original_absolute": "D:\\Work\\RnD\\Btalk\\skills\\deliver.yaml",
+      "archived": "-old/references/Btalk-skills-2026-10-07/deliver.yaml",
+      "action": "copy-preserve-source",
+      "sha256": "acadcb0d6d6bb1aa6ef0440dd23734eea409e030ef8bd5ef1135f54f54c41783",
+      "active_references": [
+        "docs/execute/PlatformAgent/skills/KY-NANG-RELEASE-OPERATIONS.md"
+      ]
+    },
+    {
+      "original_absolute": "D:\\Work\\RnD\\Btalk\\skills\\fe-dev.yaml",
+      "archived": "-old/references/Btalk-skills-2026-10-07/fe-dev.yaml",
+      "action": "copy-preserve-source",
+      "sha256": "bf641c3196f76c8433109d2bbdf14bc74a5843932084391787815b85d8e44ccf",
+      "active_references": [
+        "docs/execute/FEAgent/skills/KY-NANG-FRONTEND-CONTRACT.md",
+        "docs/execute/SecurityAgent/skills/KY-NANG-SECURITY-REVIEW.md",
+        "docs/plan/architect/skills/ENGINEERING-BASELINE.md"
+      ]
+    },
+    {
+      "original_absolute": "D:\\Work\\RnD\\Btalk\\skills\\import_roov12b.yaml",
+      "archived": "-old/references/Btalk-skills-2026-10-07/import_roov12b.yaml",
+      "action": "copy-preserve-source",
+      "sha256": "fc6163dab2571d0fe3c03fade7f666ebe0a07eb5ee35541f93f7cb93b42f4272",
+      "active_references": [
+        "docs/plan/architect/skills/KY-NANG-DIEU-PHOI-REVIEW.md"
+      ]
+    },
+    {
+      "original_absolute": "D:\\Work\\RnD\\Btalk\\skills\\integration.yaml",
+      "archived": "-old/references/Btalk-skills-2026-10-07/integration.yaml",
+      "action": "copy-preserve-source",
+      "sha256": "f961c20ceda3a761ba067b5e4ac629cf56ef3ec7f0fc501941bd3a1439239aab",
+      "active_references": [
+        "docs/execute/QCAgent/skills/KY-NANG-KIEM-THU-TICH-HOP-VISUAL.md",
+        "docs/execute/BEAgent/skills/KY-NANG-BACKEND-CONTRACT.md",
+        "docs/execute/PlatformAgent/skills/KY-NANG-RELEASE-OPERATIONS.md"
+      ]
+    },
+    {
+      "original_absolute": "D:\\Work\\RnD\\Btalk\\skills\\pm.yaml",
+      "archived": "-old/references/Btalk-skills-2026-10-07/pm.yaml",
+      "action": "copy-preserve-source",
+      "sha256": "7123f19abce2609f8efc7c596a649982cb79c8007ecd355be6c2142998eeb28b",
+      "active_references": [
+        "docs/plan/architect/skills/KY-NANG-DIEU-PHOI-REVIEW.md",
+        "docs/execute/PlatformAgent/skills/KY-NANG-RELEASE-OPERATIONS.md"
+      ]
+    },
+    {
+      "original_absolute": "D:\\Work\\RnD\\Btalk\\skills\\qc.yaml",
+      "archived": "-old/references/Btalk-skills-2026-10-07/qc.yaml",
+      "action": "copy-preserve-source",
+      "sha256": "0e50344c554802623e4e293630a4e310f08028de026dd3d8f6b0e352f9fece79",
+      "active_references": [
+        "docs/execute/QCAgent/skills/KY-NANG-KIEM-THU-TICH-HOP-VISUAL.md",
+        "docs/execute/SecurityAgent/skills/KY-NANG-SECURITY-REVIEW.md",
+        "docs/execute/BA/skills/KY-NANG-DAC-TA-CONTRACT.md",
+        "docs/execute/DataAgent/skills/KY-NANG-DU-LIEU-CONTRACT.md",
+        "docs/plan/architect/skills/ENGINEERING-BASELINE.md"
+      ]
+    },
+    {
+      "original_absolute": "D:\\Work\\RnD\\Btalk\\skills\\reviewer.yaml",
+      "archived": "-old/references/Btalk-skills-2026-10-07/reviewer.yaml",
+      "action": "copy-preserve-source",
+      "sha256": "e0e654760277fb97a3ff9d66aca030fa1a9b50827be881e7a45cc3bcecb3ae99",
+      "active_references": [
+        "docs/plan/architect/skills/KY-NANG-DIEU-PHOI-REVIEW.md",
+        "docs/plan/architect/skills/ENGINEERING-BASELINE.md"
+      ]
+    },
+    {
+      "original_absolute": "D:\\Work\\RnD\\Btalk\\skills\\vision.yaml",
+      "archived": "-old/references/Btalk-skills-2026-10-07/vision.yaml",
+      "action": "copy-preserve-source",
+      "sha256": "6951294f38835782ebb767cb31b6f881d09f26c097c481ed152ba3497fa71790",
+      "active_references": [
+        "docs/execute/QCAgent/skills/KY-NANG-KIEM-THU-TICH-HOP-VISUAL.md",
+        "docs/execute/FEAgent/skills/KY-NANG-FRONTEND-CONTRACT.md"
+      ]
+    }
+  ]
+}
