@@ -15,6 +15,10 @@ Tài liệu tại đây bổ sung nghiên cứu nghiệp vụ và cách mô tả
 
 Chủ đề nên bổ sung khi có tài liệu phù hợp: nghiên cứu nguồn, mô hình nghiệp vụ, mapping yêu cầu, hợp đồng dữ liệu/API và tiêu chí nghiệm thu. Mỗi nguồn mới cần ghi xuất xứ, phiên bản và phạm vi áp dụng.
 
+## Trong mỗi chu trình
+
+Theo [chu trình xây dựng chung](../../../../framework/CHU-TRINH-XAY-DUNG.html), BA sở hữu yêu cầu nghiệp vụ và tiêu chí nghiệm thu, phối hợp QC thiết kế kiểm thử ngay từ đặc tả. Architect điều phối kỹ thuật, các Agent chuyên môn bổ sung ràng buộc; BAData giữ một nguồn đặc tả cho phạm vi/rủi ro, cổng tính năng, release và kiểm chứng sau deploy. Product Design/AI Evals chỉ bổ sung khi điều kiện áp dụng đã chốt.
+
 ## SaaS production
 
 [Checklist SaaS](../../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html) là nguồn chung bổ sung tenant/quyền, bảo mật, dữ liệu, release/vận hành và evals. Đọc phần thuộc vai trò, chọn mục áp dụng và đưa vào báo cáo có mã/nguồn/bằng chứng; không sao chép checklist thành nguồn đặc tả khác.

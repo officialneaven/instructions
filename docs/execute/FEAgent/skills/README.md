@@ -17,6 +17,10 @@ Tài liệu tại đây bổ sung cách thiết kế và triển khai giao diệ
 
 Mỗi nguồn mới cần ghi xuất xứ, phiên bản và phạm vi áp dụng; ví dụ riêng của dự án khác chỉ dùng khi đã đối chiếu với nhu cầu hiện tại.
 
+## Trong mỗi chu trình
+
+Theo [chu trình xây dựng chung](../../../../framework/CHU-TRINH-XAY-DUNG.html), FE chọn hướng dẫn cho giao diện/tương tác, tự kiểm tra và phối hợp QC tự động hóa vào CI của Platform. Đối chiếu dữ liệu/quyền cùng Data/BE/Security và bổ sung bằng chứng giao diện sau deploy; giữ mốc 2 vòng của FE. Product Design chỉ bổ sung khi phạm vi cần thiết kế sản phẩm, có tiêu chí trải nghiệm đã chốt với BA.
+
 ## SaaS production
 
 [Checklist SaaS](../../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html) là nguồn chung bổ sung tenant/quyền, bảo mật, dữ liệu, release/vận hành và evals. Đọc phần thuộc vai trò, chọn mục áp dụng và đưa vào báo cáo có mã/nguồn/bằng chứng; không sao chép checklist thành nguồn đặc tả khác.

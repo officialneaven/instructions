@@ -1,6 +1,6 @@
 # Cấu trúc công việc của các Agent
 
-Các thư mục đã được tạo để Agent bắt đầu công việc thật. Checklist trách nhiệm nằm trong [quy trình chung](../framework/QUY-TRINH-MULTI-AGENT.html); ghi trạng thái, phiên bản và bằng chứng thực tế vào báo cáo của tính năng.
+Các thư mục đã được tạo cho 8 vai trò cốt lõi. Checklist trách nhiệm nằm trong [quy trình chung](../framework/QUY-TRINH-MULTI-AGENT.html); mọi lần build/thay đổi dùng [chu trình xây dựng](../framework/CHU-TRINH-XAY-DUNG.html). Ghi trạng thái, phiên bản và bằng chứng thực tế vào báo cáo của tính năng.
 
 ```text
 docs/
@@ -16,9 +16,11 @@ docs/
 │   ├── DataAgent/skills/
 │   ├── BEAgent/skills/
 │   ├── FEAgent/skills/                # chuẩn UI/UX và layout
-│   └── QCAgent/
-│       ├── skills/                    # chuẩn audit, checklist và mẫu
-│       └── round01/                   # nơi lưu ảnh vòng đầu
+│   ├── QCAgent/
+│   │   ├── skills/                    # QA/QC Automation, audit và mẫu
+│   │   └── round01/                   # nơi lưu ảnh vòng đầu
+│   ├── SecurityAgent/skills/          # bảo mật theo phạm vi/rủi ro mỗi chu trình
+│   └── PlatformAgent/skills/          # môi trường, CI/CD và vận hành
 └── maintenance/                      # log cập nhật bộ instruction
 ```
 
@@ -29,6 +31,11 @@ docs/
 - Tạo báo cáo `round01.md`, `round02.md`… khi đã bắt đầu vòng thật; không tạo file giả để đủ số vòng. Khi kết thúc vòng, giữ bản cũ và tạo vòng mới.
 - QC tạo các thư mục `round02/`, `round03/`… khi cần; giữ ảnh theo `feat_XX.png`, tăng số ảnh trong từng vòng.
 - BA và Data Engineers cùng chốt `plan/BAData/roundXX.md`. `execute/BA/` chỉ chứa hướng dẫn vai trò và nguồn tham chiếu, không có bản đặc tả thứ hai.
+- BA sở hữu nghiệp vụ/tiêu chí nghiệm thu; Architect điều phối kỹ thuật. Data chốt schema/migration/tính đúng đắn; Platform phụ trách môi trường, git, build, deploy, backup/restore và vận hành; các bên phối hợp theo phụ thuộc.
+- QC tham gia từ thiết kế kiểm thử, phối hợp dev/Platform tự động hóa vào CI, kiểm chứng độc lập/hồi quy và thu bằng chứng sau deploy. Security xác minh kiểm soát bắt buộc trong mỗi chu trình theo phạm vi/rủi ro; không đợi đến cuối mới tham gia.
+- Giữ mốc Architect/BA/Data/BE/FE/QC là `5/5/2/2/2/10`; Security/Platform có cổng và bằng chứng theo đặc tả, không có số vòng tối thiểu bổ sung. Nhóm audit A–E và 10 vòng QC giữ nguyên.
+- Product Design và AI Evals là phần có điều kiện trong chu trình chung, không phải hai vai trò cốt lõi bắt buộc cho mọi dự án. Ghi rõ điều kiện/phạm vi áp dụng trước khi thực thi.
 - [Bảng trạng thái](PROJECT-STATUS.html) là nơi Architect tổng hợp báo cáo và dẫn về bằng chứng gốc; cập nhật Markdown rồi chạy script đồng bộ HTML.
+- Phân biệt nghiệm thu tính năng `green_bug_free`, phê duyệt release và xác minh sau triển khai; mỗi cổng giữ phiên bản, phạm vi, người xác nhận và bằng chứng riêng.
 
 Báo cáo vòng, feature ID và key của một dự án cụ thể hiện chưa được khởi tạo. Các README và tài liệu skills là hướng dẫn sẵn dùng.

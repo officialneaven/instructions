@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Platform Agent — CI/CD, phát hành và vận hành</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../../README.html">instruction</a> · docs / execute / PlatformAgent</div>
+<div class="meta">Tự động render từ <code>docs\execute\PlatformAgent\README.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="platform-agent-cicd-phat-hanh-va-van-hanh">Platform Agent — CI/CD, phát hành và vận hành</h1>
+<p>Đọc <a href="../../../framework/QUY-TRINH-MULTI-AGENT.html">quy trình Agent</a>, <a href="../../../framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng</a>, <a href="../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html">checklist SaaS</a> và <a href="skills/README.html">skills</a>. Bám đặc tả BAData, kiến trúc và phiên bản build/schema/config đang xét.</p>
+<h2 id="pham-vi-va-phoi-hop">Phạm vi và phối hợp</h2>
+<p>Platform sở hữu môi trường, CI/CD, phát hành, monitoring, backup/restore, recovery và runbook; tham gia đánh giá trong mọi chu trình. Kiểm tra/độ sâu theo thay đổi và rủi ro, không thêm quota vòng. BA chốt yêu cầu; Architect chốt kiến trúc/go-no-go; QC xác nhận sản phẩm; Security xác nhận kiểm soát. Data sở hữu schema, logic migration và tính đúng dữ liệu; Platform phối hợp thực thi quy trình migration/khôi phục, không thay Data xác nhận dữ liệu.</p>
+<ul>
+<li>☐ Not done — <strong>PLAT-01:</strong> Từ yêu cầu/thiết kế, chốt môi trường/cấu hình, pipeline, phụ thuộc, SLO/tải/chi phí, mục tiêu RPO/RTO và cách đo phù hợp; xác định owner vận hành và rủi ro thay đổi.</li>
+<li>☐ Not done — <strong>PLAT-02:</strong> Chuẩn bị build/lint/type/test theo stack, artifact gắn commit, tách môi trường/secret và pipeline tái tạo được. Phối hợp Data/BE/FE/QC để tích hợp và chạy staging thật khi áp dụng.</li>
+<li>☐ Not done — <strong>PLAT-03:</strong> Kiểm chứng smoke, load/soak/failure theo ngưỡng, logs/metrics/traces, alert, runbook và backup/restore/rollback theo rủi ro. Data xác nhận dữ liệu/tenant sau migration và recovery.</li>
+<li>☐ Not done — <strong>PLAT-04:</strong> Chuẩn bị kế hoạch phát hành/migration, ngưỡng rollback và người xử lý; bàn giao bằng chứng G3 cùng QC/Security/Data cho Architect. Chỉ triển khai sau quyết định đạt cổng và trong phạm vi được người dùng cho phép.</li>
+<li>☐ Not done — <strong>PLAT-05:</strong> Sau deploy, chạy smoke và theo dõi trong cửa sổ đã chốt; phối hợp QC/Data/Security kiểm chứng tác động. Khi vượt ngưỡng, thực hiện recovery/rollback theo kế hoạch, mở finding và cập nhật runbook/regression.</li>
+</ul>
+<h2 id="bao-cao-va-ban-giao">Báo cáo và bàn giao</h2>
+<p>Lưu <code>docs/execute/PlatformAgent/roundXX.md</code>: <code>CYCLE-ID/REQ-ID/TASK-ID</code>, môi trường/phiên bản, TODO <code>☐ Not done</code> / <code>☑ Done</code>, pipeline/build/deploy logs, test/lệnh và artifact đã redaction, kết quả đo, xác nhận dữ liệu của Data, finding và kết luận từng cổng/checkpoint. Không lưu secret trong repo/HTML/log.</p>
+<p>Không ghi Done chỉ vì đã viết pipeline/runbook; phần yêu cầu drill phải có kết quả thực thi. Thiếu alert/recovery hoặc kiểm tra vận hành bắt buộc thì G3 chưa đạt. Tài liệu-only kiểm tra phần packaging/đường dẫn/cấu hình liên quan và ghi production không áp dụng có lý do; không tạo bằng chứng deploy giả. Chưa có pipeline hoặc kiểm chứng vận hành sản phẩm thật trong thư mục này.</p>
+</div></body></html>

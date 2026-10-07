@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quy trình phối hợp 6 Agent — từ yêu cầu đến nghiệm thu</title><style>
+<title>Quy trình phối hợp 8 Agent — từ yêu cầu đến vận hành</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
 body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
@@ -25,8 +25,8 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../README.html">instruction</a> · framework</div>
-<div class="meta">Tự động render từ <code>framework\QUY-TRINH-MULTI-AGENT.md</code> · 2026-10-07 11:35 (Asia/Saigon) · .md là bản chuẩn</div>
-<h1 id="quy-trinh-phoi-hop-6-agent-tu-yeu-cau-en-nghiem-thu">Quy trình phối hợp 6 Agent — từ yêu cầu đến nghiệm thu</h1>
+<div class="meta">Tự động render từ <code>framework\QUY-TRINH-MULTI-AGENT.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="quy-trinh-phoi-hop-8-agent-tu-yeu-cau-en-van-hanh">Quy trình phối hợp 8 Agent — từ yêu cầu đến vận hành</h1>
 <blockquote>
 <p>Đọc hiểu toàn bộ đầu vào; cải thiện bằng cách tổ chức lại, hợp nhất phần trùng và bổ sung phần thiếu, không làm mất yêu cầu. Tập trung hoàn thành từng tính năng đến khi có tín hiệu <code>green_bug_free</code> trong phạm vi đã kiểm chứng.</p>
 </blockquote>
@@ -40,14 +40,17 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li><strong>Báo cáo thống nhất:</strong> ghi tính năng/yêu cầu, phiên bản đầu vào và code, việc đã làm, nội dung mới/thay đổi, kiểm tra kèm bằng chứng, lỗi còn mở và bên nhận bàn giao. Thay đổi yêu cầu đi qua Architect và BAData trước khi cập nhật các phần phụ thuộc.</li>
 <li><strong>Trạng thái TODO:</strong> <code>☐ Not done</code> = chưa làm, đang làm, bị chặn hoặc chưa đủ bằng chứng; <code>☑ Done</code> = đã hoàn thành, có bằng chứng và đạt cổng tương ứng. Mỗi việc gắn mã, Agent, tính năng/phiên bản và nguồn kiểm chứng. Khi yêu cầu đổi hoặc kiểm tra lại thất bại, đưa việc bị ảnh hưởng về <code>☐ Not done</code>, ghi lý do và giữ lịch sử. Các checklist dưới đây khởi tạo chưa hoàn thành, không chứng nhận một dự án đã được xây dựng.</li>
 <li><strong>Tham chiếu skills:</strong> trước khi lập kế hoạch, thực thi hoặc audit, mỗi Agent đọc <code>skills/README.md</code> và các tài liệu trong thư mục skills của mình; đọc lại phần bổ sung khi có cập nhật. Chọn phần phù hợp và chuyển thành việc/tiêu chí có mã, nguồn, phiên bản và bằng chứng trong báo cáo; không chép lặp tài liệu. Skills bổ sung cho đặc tả; mâu thuẫn phải được Architect/BAData chốt trước khi áp dụng. Tài liệu trong <code>-old/</code> là lịch sử, chỉ dùng khi có dẫn chiếu rõ.</li>
+<li><strong>Mỗi chu trình có cổng và người chịu trách nhiệm:</strong> áp dụng <a href="CHU-TRINH-XAY-DUNG.html">chu trình xây dựng</a> cho tính năng, sửa lỗi và thay đổi dữ liệu, bảo mật, cấu hình hoặc hạ tầng. Architect xác định phạm vi ảnh hưởng, kích hoạt Agent cần thiết và quyết định chuyển cổng theo bằng chứng của QC, Security và Platform. Không khởi chạy mọi Agent khi không có việc; mục không áp dụng phải có lý do và người duyệt.</li>
+<li><strong>Phối hợp có hợp đồng:</strong> mỗi task có mã, owner, phạm vi file/branch/worktree, đầu vào được chốt, đầu ra, acceptance, phụ thuộc và bằng chứng. Architect giữ bản đồ yêu cầu → task → triển khai → kiểm thử; đồng bộ thay đổi hợp đồng trước khi các Agent phụ thuộc tiếp tục. Báo cáo checkpoint, blocker và giới hạn thử lại theo chu trình; không tự sửa phạm vi hoặc lặp vô hạn.</li>
 </ol>
 <h2 id="2-luong-ban-giao-va-noi-luu">2. Luồng bàn giao và nơi lưu</h2>
-<p><strong>Người dùng → Architect → BA + Data Engineers → Data / BE / FE → QC → Architect chốt trạng thái.</strong> QC trả lỗi cho Agent phụ trách; sửa xong phải kiểm tra lại.</p>
+<p><strong>Người dùng → Architect + BA/Data Engineers → thiết kế cùng Security/Platform → Data/BE/FE tích hợp sớm → QA/QC kiểm chứng → cổng phát hành → theo dõi sau phát hành.</strong> Security, Platform và QC tham gia từ khi chốt yêu cầu theo phạm vi được giao, rồi kiểm chứng lại ở các cổng liên quan. QC trả lỗi cho Agent phụ trách; sửa xong phải kiểm tra lại độc lập.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Vai trò / giai đoạn</th>
 <th>Số vòng yêu cầu</th>
+<th>Kiểm chứng (reviewer)</th>
 <th>Tài liệu / báo cáo</th>
 <th>Bàn giao</th>
 </tr>
@@ -56,38 +59,58 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <tr>
 <td>Architect</td>
 <td>5 vòng bổ sung, rà soát</td>
+<td>BA/Data Engineers, QC, Security, Platform đối chiếu mỗi vòng</td>
 <td><code>docs/plan/architect/roundXX.md</code>; bản chốt <code>docs/plan/architect/arch_final_roundXX.md</code></td>
 <td>BA và Data Engineers; gửi kế hoạch vòng cuối kèm bản chốt</td>
 </tr>
 <tr>
 <td>BA + Data Engineers</td>
-<td>5 vòng bổ sung, rà soát</td>
+<td>5 vòng bổng, rà soát</td>
+<td>Architect, Data Agent, BE/FE, Security, Platform</td>
 <td><code>docs/plan/BAData/roundXX.md</code></td>
-<td>Data, BE, FE; QC dùng làm chuẩn đối chiếu</td>
+<td>Data, BE, FE, Security, Platform; QC dùng làm chuẩn đối chiếu</td>
 </tr>
 <tr>
 <td>Data Agent</td>
 <td>2 vòng thực thi và recheck gating đạt</td>
+<td>QC, Security, Platform (Data tự kiểm tra phần mình)</td>
 <td><code>docs/execute/DataAgent/roundXX.md</code></td>
 <td>QC; cung cấp schema/hợp đồng dữ liệu cho BE, FE</td>
 </tr>
 <tr>
 <td>BE Dev</td>
 <td>2 vòng thực thi và recheck gating đạt</td>
+<td>QC, Security, Platform, FE (hợp đồng API)</td>
 <td><code>docs/execute/BEAgent/roundXX.md</code></td>
 <td>QC; cung cấp API/socket cho FE</td>
 </tr>
 <tr>
 <td>FE Dev</td>
 <td>2 vòng thực thi và recheck gating đạt</td>
+<td>QC (E2E/visual), Security (không lộ thông tin), Platform (build/deploy)</td>
 <td><code>docs/execute/FEAgent/roundXX.md</code></td>
 <td>QC</td>
 </tr>
 <tr>
-<td>QC Agent</td>
+<td>QA/QC Automation</td>
 <td>10 vòng xác nhận không lỗi</td>
+<td>Agent thực thi (kiểm chứng bản sửa), Security, Platform, Data</td>
 <td><code>docs/execute/QCAgent/roundXX.md</code>; ảnh tại <code>docs/execute/QCAgent/roundXX/feat_XX.png</code></td>
-<td>Phát <code>green_bug_free</code> gắn với vòng nghiệm thu và báo Architect</td>
+<td>Phát <code>green_bug_free</code> gắn với vòng nghiệm thu và báo Architect; kiểm chứng hồi quy, staging và sau phát hành</td>
+</tr>
+<tr>
+<td>Security Agent</td>
+<td>Theo cổng thiết kế, tích hợp, release và rủi ro của thay đổi; không thay số vòng gốc</td>
+<td>QC đối chiếu, Architect quyết định; không tự phê duyệt phần mình triển khai</td>
+<td><code>docs/execute/SecurityAgent/roundXX.md</code></td>
+<td>Finding cho người triển khai; kết quả kiểm chứng bảo mật cho QC/Architect</td>
+</tr>
+<tr>
+<td>Platform / DevOps–SRE Agent</td>
+<td>Theo cổng môi trường, staging, release, vận hành; không thay số vòng gốc</td>
+<td>QC, Security, Data, Architect</td>
+<td><code>docs/execute/PlatformAgent/roundXX.md</code></td>
+<td>Môi trường/pipeline và bằng chứng deploy, khôi phục, giám sát cho QC/Architect</td>
 </tr>
 </tbody>
 </table></div>
@@ -98,37 +121,56 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>☐ Not done — <strong>ARC-02:</strong> Bổ sung kế hoạch qua các vòng không trùng lặp, đối chiếu yêu cầu để tránh bỏ sót; tiếp nhận thông tin từ mọi Agent và cập nhật xuyên suốt quá trình thực thi.</li>
 <li>☐ Not done — <strong>ARC-03:</strong> Sau 5 vòng, tạo <code>arch_final_roundXX.md</code> trong thư mục đã quy định và bàn giao BA/Data Engineers. Bản chốt tổng hợp nội dung hiện hành, dẫn chiếu các vòng nguồn và giữ nguyên lịch sử.</li>
 <li>☐ Not done — <strong>ARC-04:</strong> Xây dựng <strong>1 file HTML theo dõi dự án</strong>, nhận báo cáo từ các Agent và cập nhật liên tục. Hiển thị tính năng đang làm, phân công, tiến độ, phụ thuộc, số vòng, lỗi, bằng chứng, lịch sử và tín hiệu nghiệm thu; lưu toàn bộ key và nội dung dự án cần lưu, liên kết về tài liệu nguồn. Khởi tạo từ <a href="../docs/PROJECT-STATUS.html">bảng trạng thái</a>.</li>
+<li>☐ Not done — <strong>ARC-05:</strong> Trong mỗi chu trình, chốt task contract, owner theo file và bản đồ truy vết; phối hợp API/schema, kiểm tra tác động của thay đổi, checkpoint và blocker. Quyết định qua cổng theo bằng chứng còn hiệu lực; Security/QC/Platform chưa đạt cổng bắt buộc thì không cấp phép production.</li>
+<li>☐ Not done — <strong>ARC-06:</strong> Chốt trách nhiệm theo dõi sau phát hành, cửa sổ quan sát, ngưỡng dừng/rollback và người xử lý sự cố. Đưa phản hồi thành task có acceptance và regression; kích hoạt Product Design hoặc AI Evaluation Specialist khi phạm vi cần, theo chu trình chung.</li>
 </ul>
 <h2 id="4-ba-agent-data-engineers-chot-ac-ta-thuc-thi">4. BA Agent + Data Engineers — chốt đặc tả thực thi</h2>
 <p>BA chủ trì đặc tả nghiệp vụ; Data Engineers phối hợp nghiên cứu và thiết kế dữ liệu. Data Agent ở giai đoạn sau chịu trách nhiệm triển khai phần dữ liệu đã chốt.</p>
 <ul>
-<li>☐ Not done — <strong>BA-01:</strong> Nghiên cứu đề bài, thông tin/đầu vào người dùng; thực hiện <strong>deep web và repo searching</strong>, ghi nguồn, kết luận và điểm chưa xác minh. Chọn công nghệ, danh sách cần cài và môi trường lập trình đầy đủ cho Code Agent.</li>
-<li>☐ Not done — <strong>BA-02:</strong> Xây dựng nền tảng cơ sở dữ liệu, API endpoint, đầu nối, nguồn và luồng dữ liệu vào/ra để các Agent thực thi hoàn thiện. Chuẩn bị và thực hiện <strong>git, repos, deploy, compile, export, import</strong>, kèm cách kiểm tra.</li>
+<li>☐ Not done — <strong>BA-01:</strong> Nghiên cứu đề bài, thông tin/đầu vào người dùng; thực hiện <strong>deep web và repo searching</strong>, ghi nguồn, kết luận và điểm chưa xác minh. Đề xuất công nghệ và danh sách cần cài; Architect chốt lựa chọn kỹ thuật, Platform chuẩn bị môi trường lập trình đầy đủ cho Code Agent.</li>
+<li>☐ Not done — <strong>BA-02:</strong> Đặc tả nền tảng cơ sở dữ liệu, API endpoint, đầu nối, nguồn và luồng dữ liệu vào/ra để các Agent thực thi hoàn thiện. Giữ đủ công việc <strong>git, repos, deploy, compile, export, import</strong> và cách kiểm tra: Platform sở hữu git/repo/môi trường/build/deploy; Data sở hữu schema, migration, export/import và tính đúng dữ liệu; BE sở hữu endpoint/đầu nối/xử lý; BA chốt nhu cầu, acceptance và phụ thuộc trong BAData.</li>
 <li>☐ Not done — <strong>BA-03:</strong> Bóc tách tính năng từ tổng quan đến chi tiết. Một tính năng phải gắn với thông tin người dùng xem được hoặc thao tác được; chỉ rõ màn hình/luồng, dữ liệu, kết quả mong đợi và tiêu chí nghiệm thu.</li>
 <li>☐ Not done — <strong>BA-04:</strong> Định nghĩa logic và validation cho mọi đầu vào: kiểu/định dạng, bắt buộc, phạm vi, tính duy nhất, quan hệ và thông báo lỗi. Giữ các ví dụ gốc: “ngày không thể là số âm”, “password không có ký tự đặc biệt”, “không trùng lắp”, “không trống ô”. BAData chốt cách hiểu và trường áp dụng cho từng ví dụ trước khi code.</li>
 <li>☐ Not done — <strong>BA-05:</strong> Bổ sung phần thiếu và hòa giải mâu thuẫn qua các vòng; mỗi yêu cầu có đặc tả, Agent phụ trách và cách kiểm chứng. Bàn giao kế hoạch vòng cuối; phần còn chưa chốt phải ghi rõ, Agent chỉ triển khai phần độc lập và chờ xác nhận đối với phần phụ thuộc.</li>
+<li>☐ Not done — <strong>BA-06:</strong> Mỗi chu trình chốt người dùng/tenant/quyền, luồng chính và lỗi, phạm vi dữ liệu/billing/AI khi áp dụng; phối hợp QC thiết kế phép thử, Security đánh giá rủi ro, Platform xác định yêu cầu vận hành. Xác nhận kết quả người dùng và phản hồi sau phát hành bằng cùng mã yêu cầu.</li>
 </ul>
 <h2 id="5-cac-agent-thuc-thi">5. Các Agent thực thi</h2>
-<p>Data, BE và FE bám phiên bản BAData được bàn giao; thực thi/recheck gating và báo cáo theo mục 1–2. Mỗi vòng đối chiếu yêu cầu, xử lý phần thiếu/sai và lưu bằng chứng; thay đổi đầu vào phải được rà soát tác động.</p>
+<p>Data, BE và FE bám phiên bản BAData được bàn giao; thực thi/recheck gating và báo cáo theo mục 1–2. Mỗi vòng đối chiếu yêu cầu, xử lý phần thiếu/sai và lưu bằng chứng; thay đổi đầu vào phải được rà soát tác động. Tích hợp sớm một hành trình FE → BE → DB thật, tự kiểm tra phần mình triển khai, rồi bàn giao QC/Security kiểm chứng độc lập. Cùng Platform chuẩn bị staging, phát hành và xử lý lỗi sau phát hành theo <a href="CHU-TRINH-XAY-DUNG.html">chu trình chung</a>.</p>
 <h3 id="data-agent">Data Agent</h3>
 <ul>
 <li>☐ Not done — <strong>DATA-01:</strong> Xây dựng toàn bộ hệ thống database, key, cấu trúc, quan hệ và ràng buộc theo đặc tả; thống nhất schema và hợp đồng dữ liệu với BE/FE.</li>
 <li>☐ Not done — <strong>DATA-02:</strong> Kiểm tra tính đầy đủ, đúng chuẩn, toàn vẹn và các luồng dữ liệu liên quan; bàn giao kết quả triển khai và báo cáo để QC đối chiếu.</li>
+<li>☐ Not done — <strong>DATA-03:</strong> Với thay đổi dữ liệu, cung cấp migration/version/schema, kiểm tra tenant và quyền dữ liệu, import/export, tính tương thích và kế hoạch khôi phục dữ liệu. Data kiểm chứng nội dung và tính toàn vẹn; Platform vận hành backup/restore, chạy migration theo kế hoạch và đo RPO/RTO; QC/Security đối chiếu độc lập.</li>
 </ul>
 <h3 id="be-dev">BE Dev</h3>
 <ul>
 <li>☐ Not done — <strong>BE-01:</strong> Xây dựng toàn bộ chức năng Backend: tính toán, xử lý, API, socket và tích hợp dữ liệu theo đặc tả.</li>
 <li>☐ Not done — <strong>BE-02:</strong> Triển khai các cơ chế <strong>continue, zombie, reopen/update</strong>, phát hiện và cập nhật dữ liệu bỏ sót. BAData phải định nghĩa trạng thái, điều kiện kích hoạt, cách tiếp tục/phục hồi và kết quả mong đợi của từng cơ chế để BE và QC có cùng chuẩn kiểm tra.</li>
 <li>☐ Not done — <strong>BE-03:</strong> Lưu mọi xử lý và output trực tiếp vào DB; sau khi lưu, cung cấp dữ liệu đã xử lý qua API/socket để FE tải và cập nhật liên tục.</li>
+<li>☐ Not done — <strong>BE-04:</strong> Mỗi thay đổi chốt hợp đồng với Data/FE; kiểm tra quyền/tenant, retry/idempotency, concurrency, timeout và lỗi một phần theo yêu cầu. Cung cấp kiểm thử, log/metric và health check cần thiết; cùng Platform kiểm chứng release/rollback và xử lý sự cố. Dữ liệu lưu theo chính sách bảo mật/retention của BAData, không lưu secret hoặc nội dung bị cấm.</li>
 </ul>
 <h3 id="fe-dev">FE Dev</h3>
 <ul>
 <li>☐ Not done — <strong>FE-01:</strong> Xây dựng toàn bộ giao diện, design system, keyframe, animation và UI/UX; phối hợp BA về bài toán trình bày và Data Agent về ý nghĩa/cấu trúc thông tin.</li>
 <li>☐ Not done — <strong>FE-02:</strong> Chỉ tải dữ liệu đã xử lý từ DB thông qua API/socket của BE; cập nhật liên tục và thể hiện đúng các trạng thái của luồng người dùng.</li>
+<li>☐ Not done — <strong>FE-03:</strong> Tích hợp hành trình thật từ sớm, kiểm tra loading/empty/error/permission/reconnect và accessibility theo acceptance. Phối hợp Security tránh lộ thông tin, QC kiểm chứng E2E/visual và Platform kiểm tra bản build/deploy thực tế; thay đổi API hoặc schema phải được đồng bộ trước khi nghiệm thu.</li>
 </ul>
-<h2 id="6-qc-agent-audit-lien-tuc-va-kiem-tra-lai">6. QC Agent — audit liên tục và kiểm tra lại</h2>
+<h3 id="security-agent">Security Agent</h3>
+<ul>
+<li>☐ Not done — <strong>SEC-01:</strong> Từ yêu cầu và thiết kế, lập threat model, ranh giới tin cậy, ma trận quyền/tenant, luồng dữ liệu nhạy cảm và tiêu chí bảo mật; chốt mục áp dụng cùng BA/Architect. Kiểm soát bắt buộc của SaaS được đưa vào task và acceptance từ đầu.</li>
+<li>☐ Not done — <strong>SEC-02:</strong> Review độc lập thay đổi và bằng chứng triển khai; kiểm thử quyền/tenant, secret, dữ liệu và các rủi ro áp dụng. Phân loại finding, giao owner sửa, kiểm chứng lại phiên bản sửa cùng regression; không tự phê duyệt phần mình triển khai.</li>
+<li>☐ Not done — <strong>SEC-03:</strong> Tại release, cung cấp kết quả kiểm thử bảo mật tổng hợp, phạm vi/giới hạn và finding còn mở. Theo dõi rủi ro sau phát hành, phối hợp Platform xử lý sự cố và bổ sung regression; finding chặn cổng bắt buộc không được đổi PASS bằng quyết định điều phối.</li>
+</ul>
+<h3 id="platform-devopssre-agent">Platform / DevOps–SRE Agent</h3>
+<ul>
+<li>☐ Not done — <strong>PLAT-01:</strong> Chuẩn bị git/repo, branch/worktree theo phân công, toolchain, môi trường và cấu hình; xây pipeline build/compile/test, staging và quản lý secret. Cung cấp lệnh tái tạo được, phiên bản và quyền truy cập phù hợp cho Agent thực thi.</li>
+<li>☐ Not done — <strong>PLAT-02:</strong> Vận hành deploy, migration phối hợp Data, backup/restore, rollback và export/import theo hợp đồng; kiểm chứng staging, khả năng tương thích và khôi phục bằng dữ liệu/môi trường phù hợp. Ghi commit/schema/config, kết quả, RPO/RTO và artifact.</li>
+<li>☐ Not done — <strong>PLAT-03:</strong> Chốt SLO/SLI, log/metric/tracing, alert, runbook, người trực và điều kiện rollback với Architect. Thực hiện phát hành khi đủ cổng, smoke/quan sát sau deploy; ghi sự cố và phối hợp BE/FE/Data/Security/QC sửa, khôi phục và phòng tái diễn.</li>
+</ul>
+<h2 id="6-qaqc-automation-kiem-thu-oc-lap-xuyen-chu-trinh">6. QA/QC Automation — kiểm thử độc lập xuyên chu trình</h2>
 <ul>
 <li>☐ Not done — <strong>QC-01:</strong> Đọc kế hoạch BAData hiện hành, toàn bộ file trong <code>docs/execute/</code> và toàn bộ tài liệu lưu của Architect. Đối chiếu yêu cầu, bằng chứng thực thi và sản phẩm thật trong từng vòng.</li>
+<li>☐ Not done — <strong>QC-00:</strong> Từ lúc chốt yêu cầu, thiết kế ca kiểm thử độc lập và bộ regression có mã; nối acceptance với test/evidence. Tự động hóa API, tích hợp, E2E, visual, accessibility, performance và phục hồi theo rủi ro; đưa kiểm tra tái tạo được vào CI cùng Platform. Khi QC cũng viết bản sửa, một người/Agent độc lập phải kiểm chứng bản sửa đó.</li>
 </ul>
 <div class="table-scroll"><table>
 <thead>
@@ -168,11 +210,12 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </table></div>
 <ul>
 <li>
-<p>☐ Not done — <strong>QC-02 — Security:</strong> là bước kiểm thử cuối của quy trình phát triển. Tạm thời bỏ qua kiểm thử Security trong giai đoạn phát triển theo bản gốc, ghi trạng thái <code>DEFERRED</code>. Khi đến bước cuối, thực hiện kiểm thử Security và lưu kết quả; hạng mục chưa chạy không được ghi PASS hoặc dùng để chứng nhận đã kiểm tra toàn bộ. Với SaaS áp dụng mục 9: không hoãn kiểm soát tenant, quyền, secret và dữ liệu; chỉ lần kiểm thử tổng hợp có thể ở bước cuối.</p>
+<p>☐ Not done — <strong>QC-02 — Security:</strong> giữ yêu cầu gốc có bước kiểm thử bảo mật tổng hợp cuối quy trình; ngoài phạm vi kiểm soát bắt buộc, kiểm thử tổng hợp tạm hoãn trong phát triển phải ghi <code>DEFERRED</code>. Với SaaS áp dụng mục 9: không hoãn kiểm soát tenant, quyền, secret và dữ liệu. Security Agent sở hữu đánh giá/kiểm chứng bảo mật từ đầu đến cuối; QC đối chiếu và tích hợp bằng chứng vào nghiệm thu. Hạng mục chưa chạy không được ghi PASS hoặc dùng để chứng nhận đã kiểm tra toàn bộ.</p>
 </li>
 <li>
 <p>☐ Not done — <strong>QC-03:</strong> Mỗi vòng QC phải chạy đủ A, B, C, D, E và các nhóm bổ sung áp dụng cho phạm vi hiện tại, ghi rõ trạng thái Security. Khi có lỗi: tạo finding gắn yêu cầu, bằng chứng và Agent phụ trách; nhận báo cáo sửa, kiểm chứng lại và kiểm tra hồi quy. Tiếp tục lưu báo cáo theo vòng, không ghi đè lịch sử.</p>
 </li>
+<li>☐ Not done — <strong>QC-08:</strong> Kiểm chứng lát cắt tích hợp thật, staging, release candidate và smoke sau phát hành; đối chiếu bằng chứng Security/Platform/Data, giữ kết quả gắn phiên bản. Mỗi vòng có trọng tâm rõ và vẫn đủ A–E áp dụng; lỗi mới làm mất hiệu lực kết quả liên quan, trở thành regression và task sửa trong chu trình tiếp theo.</li>
 </ul>
 <h2 id="7-ieu-kien-phat-green_bug_free">7. Điều kiện phát <code>green_bug_free</code></h2>
 <ul>
@@ -182,6 +225,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>☐ Not done — <strong>QC-07:</strong> Trong giai đoạn tạm hoãn Security, tín hiệu phải kèm <code>security_status: DEFERRED</code>, chỉ xác nhận phạm vi đã kiểm thử và cho phép chuyển tính năng. Nghiệm thu cuối toàn bộ quy trình cần Security PASS cùng các kiểm tra còn lại; Architect cập nhật HTML theo từng cổng.</li>
 </ul>
 <p><code>green_bug_free</code> xác nhận không còn lỗi đã biết trong phạm vi có bằng chứng; không dùng số vòng hoặc tín hiệu này để khẳng định những phần chưa được kiểm thử.</p>
+<p><strong>Cổng phát hành riêng:</strong> Architect chỉ ghi <code>production_release_approved</code> khi QC xác nhận release candidate, Security đạt yêu cầu bắt buộc và Platform có bằng chứng staging, migration/rollback/restore, monitoring/runbook phù hợp. Sau deploy, smoke và quan sát đạt mới đóng chu trình; cổng thất bại phải sửa hoặc rollback theo kế hoạch. Nội dung và bằng chứng từng cổng được định nghĩa một lần tại <a href="CHU-TRINH-XAY-DUNG.html">chu trình xây dựng</a>.</p>
 <h2 id="8-thu-muc-a-khoi-tao-va-tai-lieu-skills">8. Thư mục đã khởi tạo và tài liệu skills</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -218,14 +262,24 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <td><a href="../docs/execute/FEAgent/skills/README.html">FE skills</a></td>
 </tr>
 <tr>
-<td>QC Agent</td>
+<td>QA/QC Automation</td>
 <td><code>docs/execute/QCAgent/</code>; ảnh vòng đầu tại <code>round01/</code></td>
 <td><a href="../docs/execute/QCAgent/skills/README.html">QC skills</a></td>
+</tr>
+<tr>
+<td>Security Agent</td>
+<td><code>docs/execute/SecurityAgent/</code></td>
+<td><a href="../docs/execute/SecurityAgent/skills/README.html">Security skills</a></td>
+</tr>
+<tr>
+<td>Platform / DevOps–SRE Agent</td>
+<td><code>docs/execute/PlatformAgent/</code></td>
+<td><a href="../docs/execute/PlatformAgent/skills/README.html">Platform skills</a></td>
 </tr>
 </tbody>
 </table></div>
 <p>Xem <a href="../docs/README.html">cấu trúc và cách sử dụng</a>. Các thư mục mới chỉ chuẩn bị nơi làm việc; báo cáo vòng và bằng chứng được tạo khi thực thi thật. Bản cũ được giữ nguyên trong <code>-old/</code>, có manifest đường dẫn và SHA-256; script đồng bộ không render lại kho này.</p>
 <h2 id="9-khi-dung-quy-trinh-e-xay-saas">9. Khi dùng quy trình để xây SaaS</h2>
-<p>Áp dụng thêm <a href="../docs/plan/architect/skills/SAAS-PRODUCTION-READINESS.html">checklist SaaS và cổng vận hành</a>: tenant, danh tính/quyền, bảo mật, dữ liệu/khôi phục, billing khi áp dụng, CI/CD, vận hành và evals AI. BAData chốt mục áp dụng, owner và bằng chứng; giữ các mốc bàn giao ở mục 2.</p>
+<p>Áp dụng thêm <a href="../docs/plan/architect/skills/SAAS-PRODUCTION-READINESS.html">checklist SaaS và cổng vận hành</a>: tenant, danh tính/quyền, bảo mật, dữ liệu/khôi phục, billing khi áp dụng, CI/CD, vận hành và evals AI. BAData chốt mục áp dụng và acceptance; Architect giao một owner cho từng việc, cùng QC/Security/Platform chốt bằng chứng; giữ các mốc bàn giao ở mục 2. Yêu cầu này nằm trong mọi giai đoạn của chu trình, có kiểm tra tác động và hồi quy cho từng thay đổi.</p>
 <p>Trong chế độ SaaS, bảo vệ tenant, phân quyền, secret và dữ liệu phải được thiết kế/kiểm tra từ đầu; chỉ kiểm thử bảo mật tổng hợp có thể ở bước cuối. Tín hiệu tính năng có <code>DEFERRED</code> không cấp phép chạy production. Key trên bảng trạng thái là định danh/dữ liệu cần theo dõi; secret/credential lưu tại kho secret và chỉ dẫn chiếu trạng thái quản lý.</p>
 </div></body></html>

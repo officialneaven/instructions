@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / QCAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs\execute\QCAgent\skills\README.md</code> · 2026-10-07 11:34 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs\execute\QCAgent\skills\README.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="skills-qc-agent">Skills — QC Agent</h1>
 <p>Tài liệu tại đây bổ sung phương pháp audit và cách lưu bằng chứng; không thay thế <a href="../../../../framework/QUY-TRINH-MULTI-AGENT.html">quy trình phối hợp</a>, đặc tả BAData hoặc các cổng nghiệm thu của dự án.</p>
 <h2 id="tai-lieu-tham-chieu">Tài liệu tham chiếu</h2>
@@ -39,10 +39,12 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <ol>
 <li>Đọc tài liệu trong <code>skills/</code> trước khi lập/chạy audit và đọc phần mới mỗi khi thư mục được bổ sung. Chọn tiêu chí áp dụng rồi đối chiếu thêm toàn bộ đầu vào của QC; checklist tham chiếu không giới hạn phạm vi yêu cầu dự án.</li>
 <li>Chuyển phần áp dụng thành việc có mã trong TODO/báo cáo QC; ghi nguồn, phiên bản, nhóm audit, tiêu chí đạt và bằng chứng. Finding cần yêu cầu liên quan, Agent phụ trách và kết quả kiểm chứng sửa/hồi quy.</li>
-<li>Giữ <code>☐ Not done</code> cho kiểm tra chưa chạy, FAIL, chưa đủ cổng hoặc đang tạm hoãn; chỉ ghi <code>☑ Done</code> khi có bằng chứng đạt. Security <code>DEFERRED</code> không phải PASS; chỉ phát <code>green_bug_free</code> theo phạm vi, phiên bản và điều kiện trong quy trình chính.</li>
+<li>Giữ <code>☐ Not done</code> cho kiểm tra chưa chạy, FAIL, chưa đủ cổng hoặc đang tạm hoãn; chỉ ghi <code>☑ Done</code> khi có bằng chứng đạt. Security <code>DEFERRED</code> chỉ cho phần được phép hoãn có lý do/kế hoạch và không phải PASS; chỉ phát <code>green_bug_free</code> theo phạm vi, phiên bản và điều kiện trong quy trình chính.</li>
 <li>Khi nguồn hoặc tiêu chí mâu thuẫn, báo Architect và BAData để chốt; cập nhật phạm vi kiểm thử và các bên liên quan. Không bỏ yêu cầu hoặc tính bằng chứng đã hết hiệu lực vào các vòng đạt.</li>
 </ol>
 <p>Mỗi nguồn mới cần ghi xuất xứ, phiên bản và phạm vi áp dụng; ví dụ audit dự án khác không thay thế quan sát sản phẩm hiện tại.</p>
+<h2 id="trong-moi-chu-trinh">Trong mỗi chu trình</h2>
+<p>Theo <a href="../../../../framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng chung</a>, QC dùng nguồn phù hợp để thiết kế test sớm, phối hợp dev/Platform tự động hóa vào CI, rồi kiểm chứng độc lập/hồi quy với bằng chứng phiên bản và môi trường. Giữ đủ nhóm A–E, nhóm bổ sung áp dụng và 10 vòng không lỗi; đối chiếu Security theo phạm vi/rủi ro. Cổng release và kiểm chứng sau deploy tách khỏi <code>green_bug_free</code> tính năng. AI Evals chỉ áp dụng khi sản phẩm có AI/Agent, theo dữ liệu và metric/ngưỡng BAData đã chốt.</p>
 <h2 id="saas-production">SaaS production</h2>
 <p><a href="../../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html">Checklist SaaS</a> là nguồn chung bổ sung tenant/quyền, bảo mật, dữ liệu, release/vận hành và evals. Đọc phần thuộc vai trò, chọn mục áp dụng và đưa vào báo cáo có mã/nguồn/bằng chứng; không sao chép checklist thành nguồn đặc tả khác.</p>
 </div></body></html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Architect — kế hoạch và điều phối</title><style>
+<title>Architect — kế hoạch và điều phối kỹ thuật</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
 body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
@@ -25,13 +25,15 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../README.html">instruction</a> · docs / plan / architect</div>
-<div class="meta">Tự động render từ <code>docs\plan\architect\README.md</code> · 2026-10-07 11:34 (Asia/Saigon) · .md là bản chuẩn</div>
-<h1 id="architect-ke-hoach-va-ieu-phoi">Architect — kế hoạch và điều phối</h1>
+<div class="meta">Tự động render từ <code>docs\plan\architect\README.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="architect-ke-hoach-va-ieu-phoi-ky-thuat">Architect — kế hoạch và điều phối kỹ thuật</h1>
 <p>Đọc <a href="../../../framework/QUY-TRINH-MULTI-AGENT.html#3-architect-agent-ieu-phoi-va-giu-toan-canh">checklist Architect</a> và <a href="skills/README.html">skills</a> trước khi lập kế hoạch.</p>
 <ul>
 <li>Lưu kế hoạch theo <code>roundXX.md</code>; sau 5 vòng tạo <code>arch_final_roundXX.md</code> và bàn giao BA/Data Engineers.</li>
 <li>Giữ phân công, phụ thuộc, trạng thái TODO, phiên bản và bằng chứng; tập trung toàn bộ nhân lực vào tính năng hiện tại.</li>
+<li>Điều phối 8 vai trò theo <a href="../../../framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng chung</a>: BA chốt nghiệp vụ/nghiệm thu; các Agent chuyên môn phối hợp thiết kế, build, kiểm tra và vận hành trong từng chu trình. Chốt phạm vi/rủi ro và cổng áp dụng trước khi triển khai phần phụ thuộc.</li>
 <li>Tổng hợp báo cáo vào <a href="../../PROJECT-STATUS.html">bảng trạng thái</a>, giữ toàn bộ key/nội dung cần lưu và dẫn nguồn.</li>
+<li>Phân biệt <code>green_bug_free</code> của tính năng với phê duyệt release; điều phối kiểm chứng sau deploy cùng Platform/QC/Security. Product Design và AI Evals chỉ tham gia khi phạm vi áp dụng được chốt.</li>
 <li>Chỉ ghi <code>☑ Done</code> khi đạt cổng; nếu chưa làm hoặc chưa đủ bằng chứng, giữ <code>☐ Not done</code>.</li>
 </ul>
 <p>Chưa tạo báo cáo thực thi hoặc tín hiệu nghiệm thu cho một dự án cụ thể.</p>

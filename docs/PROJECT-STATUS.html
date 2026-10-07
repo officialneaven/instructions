@@ -25,15 +25,15 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../README.html">instruction</a> · docs</div>
-<div class="meta">Tự động render từ <code>docs\PROJECT-STATUS.md</code> · 2026-10-07 11:34 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs\PROJECT-STATUS.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="bang-trang-thai-du-an-mau-khoi-tao">Bảng trạng thái dự án — mẫu khởi tạo</h1>
-<p><strong>Dự án / tính năng / phiên bản:</strong> chưa khởi tạo. Architect cập nhật file này từ báo cáo có bằng chứng của các Agent rồi render lại HTML.</p>
+<p><strong>Dự án / tính năng / phiên bản / chu trình:</strong> chưa khởi tạo. Architect cập nhật file này từ báo cáo có bằng chứng của 8 Agent rồi render lại HTML; dùng <a href="../framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng chung</a>.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Agent</th>
 <th>Trạng thái</th>
-<th>Vòng hoàn thành</th>
+<th>Vòng / cổng hoàn thành</th>
 <th>Nguồn báo cáo</th>
 </tr>
 </thead>
@@ -74,6 +74,18 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <td>0 / 10</td>
 <td><code>docs/execute/QCAgent/roundXX.md</code></td>
 </tr>
+<tr>
+<td>Security</td>
+<td>☐ Not done</td>
+<td>Chưa xác minh cổng của phạm vi/rủi ro</td>
+<td><code>docs/execute/SecurityAgent/roundXX.md</code></td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>☐ Not done</td>
+<td>Chưa xác minh cổng môi trường/release/vận hành</td>
+<td><code>docs/execute/PlatformAgent/roundXX.md</code></td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="thong-tin-can-cap-nhat">Thông tin cần cập nhật</h2>
@@ -82,9 +94,14 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>Key/định danh và nội dung dự án cần lưu: chưa có dữ liệu; bổ sung đầy đủ và dẫn nguồn khi dự án bắt đầu.</li>
 <li>Công việc đã làm, TODO và bằng chứng: chưa có báo cáo thực thi.</li>
 <li>Lỗi mở, bên sửa và kết quả kiểm tra lại: chưa kiểm thử.</li>
-<li><code>green_bug_free</code>: chưa phát.</li>
-<li>Security: chưa kiểm thử; ghi <code>DEFERRED</code> trong giai đoạn được tạm hoãn, chỉ PASS sau bước kiểm thử cuối.</li>
+<li>QA/QC Automation: chưa thiết kế/chạy kiểm thử, chưa có log CI hoặc bằng chứng kiểm chứng độc lập/hồi quy; nhóm A–E và 10 vòng QC chưa thực hiện.</li>
+<li><code>green_bug_free</code> của tính năng: chưa phát; không phải phê duyệt release.</li>
+<li>Phê duyệt release: ☐ Not done; chưa có người xác nhận, artifact, môi trường, bằng chứng staging, migration/rollback hoặc go/no-go.</li>
+<li>Security: ☐ Not done; chưa chốt phạm vi/rủi ro, kiểm soát và kiểm tra bắt buộc cho chu trình. Mục bắt buộc chưa chạy không được PASS; chỉ ghi <code>DEFERRED</code> cho phần được phép hoãn có lý do và kế hoạch, không hoãn toàn bộ bảo mật.</li>
+<li>Platform: ☐ Not done; chưa có môi trường/pipeline, log build/deploy, backup/restore, giám sát/cảnh báo hoặc bằng chứng vận hành.</li>
+<li>Sau triển khai: ☐ Not done; chưa có smoke/regression, kiểm tra bảo mật, dữ liệu và telemetry trên phiên bản/môi trường đích; Platform, QC và Security bổ sung bằng chứng tương ứng khi thực hiện.</li>
+<li>Product Design: chưa xác định có áp dụng; nếu cần, BA/FE chốt bài toán và bằng chứng trải nghiệm. AI Evals: chưa xác định có áp dụng; nếu sản phẩm dùng AI/Agent, chốt dữ liệu, metric/ngưỡng và bằng chứng đánh giá. Không tự ghi Done cho phần chưa xác định hoặc không áp dụng.</li>
 <li>Với SaaS: các cổng trong <a href="plan/architect/skills/SAAS-PRODUCTION-READINESS.html">SaaS readiness</a> chưa có bằng chứng; không hoãn kiểm soát quyền/tenant/secret, chưa cho phép phát hành production.</li>
 </ul>
-<p><code>☑ Done</code> chỉ dùng khi đủ kết quả và bằng chứng cho phạm vi tương ứng. Bảng này phản ánh một phiên bản/tính năng hiện hành; chuyển tính năng phải giữ snapshot và liên kết lịch sử trong báo cáo Architect.</p>
+<p><code>☑ Done</code> chỉ dùng khi đủ kết quả và bằng chứng cho phạm vi/cổng tương ứng. Security và Platform không có số vòng tối thiểu mới; mốc <code>5/5/2/2/2/10</code> của 6 vai trò gốc giữ nguyên. Chi tiết "ai triển khai, ai kiểm chứng, bằng chứng nào cho từng cổng" xem <a href="../framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng</a> (bảng GATE-01). Bảng phản ánh phiên bản/tính năng/chu trình hiện hành; chuyển chu trình hoặc tính năng phải giữ snapshot và liên kết lịch sử trong báo cáo Architect.</p>
 </div></body></html>
