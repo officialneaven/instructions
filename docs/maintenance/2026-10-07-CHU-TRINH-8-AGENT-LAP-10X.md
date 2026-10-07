@@ -76,7 +76,8 @@
 - **Làm:** đối chiếu lần cuối toàn bộ phạm vi và chuẩn bị commit bổ sung readiness/checkpoint/skills Btalk.
 - **Gap:** publication và các byte trong Git index phải được xác nhận riêng sau staging/push; kiểm tài liệu không tự chứng minh repo remote đã cập nhật.
 - **Bằng chứng staging:** 94 tệp; 59/59 SHA-256 archive khớp cả trong Git index, 10/10 nguồn ổ D không đổi; whitespace hiện hành PASS, không stage cache/QA tạm.
-- ☐ Not done — Kiểm staged archive bytes, push và xác nhận remote SHA; ghi kết quả thực tế sau khi hoàn tất.
+- **Xuất bản:** commit nội dung `f84740f887aef996b0e7f3dce8be1afe17a620f2` đã push lên `main`; `git ls-remote origin refs/heads/main` xác nhận cùng SHA. Working tree sạch và checker PASS sau push. Bản ghi xác nhận này được đồng bộ/push trong commit tiếp theo.
+- **Còn:** 0 hole/gap mở trong phạm vi tài liệu; cổng production sản phẩm không áp dụng.
 
 ## Trạng thái bàn giao
 
@@ -84,6 +85,6 @@
 - ☑ Done — Task contract, traceability, file ownership, checkpoint/resume và retry có giới hạn.
 - ☑ Done — 8 kỹ năng theo vai trò + 1 nền tảng chung, có nguồn và giới hạn áp dụng.
 - ☑ Done — Bảo toàn 49 nguồn gốc và 10 YAML Btalk; tài liệu/render/links và visual đạt trong phạm vi đã kiểm.
-- ☐ Not done — Xác nhận commit bổ sung trên GitHub `main`.
+- ☑ Done — Xác nhận commit bổ sung trên GitHub `main`, có SHA remote trùng bản nội dung.
 
 Các trạng thái Done này chỉ nghiệm thu bộ tài liệu. TODO triển khai/kiểm thử SaaS vẫn Not done; release application và checkpoint production không áp dụng trong tác vụ này.
