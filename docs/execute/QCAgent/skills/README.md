@@ -13,10 +13,14 @@ Tài liệu tại đây bổ sung phương pháp audit và cách lưu bằng ch�
 
 1. Đọc tài liệu trong `skills/` trước khi lập/chạy audit và đọc phần mới mỗi khi thư mục được bổ sung. Chọn tiêu chí áp dụng rồi đối chiếu thêm toàn bộ đầu vào của QC; checklist tham chiếu không giới hạn phạm vi yêu cầu dự án.
 2. Chuyển phần áp dụng thành việc có mã trong TODO/báo cáo QC; ghi nguồn, phiên bản, nhóm audit, tiêu chí đạt và bằng chứng. Finding cần yêu cầu liên quan, Agent phụ trách và kết quả kiểm chứng sửa/hồi quy.
-3. Giữ `☐ Not done` cho kiểm tra chưa chạy, FAIL, chưa đủ cổng hoặc đang tạm hoãn; chỉ ghi `☑ Done` khi có bằng chứng đạt. Security `DEFERRED` không phải PASS; chỉ phát `green_bug_free` theo phạm vi, phiên bản và điều kiện trong quy trình chính.
+3. Giữ `☐ Not done` cho kiểm tra chưa chạy, FAIL, chưa đủ cổng hoặc đang tạm hoãn; chỉ ghi `☑ Done` khi có bằng chứng đạt. Security `DEFERRED` chỉ cho phần được phép hoãn có lý do/kế hoạch và không phải PASS; chỉ phát `green_bug_free` theo phạm vi, phiên bản và điều kiện trong quy trình chính.
 4. Khi nguồn hoặc tiêu chí mâu thuẫn, báo Architect và BAData để chốt; cập nhật phạm vi kiểm thử và các bên liên quan. Không bỏ yêu cầu hoặc tính bằng chứng đã hết hiệu lực vào các vòng đạt.
 
 Mỗi nguồn mới cần ghi xuất xứ, phiên bản và phạm vi áp dụng; ví dụ audit dự án khác không thay thế quan sát sản phẩm hiện tại.
+
+## Trong mỗi chu trình
+
+Theo [chu trình xây dựng chung](../../../../framework/CHU-TRINH-XAY-DUNG.html), QC dùng nguồn phù hợp để thiết kế test sớm, phối hợp dev/Platform tự động hóa vào CI, rồi kiểm chứng độc lập/hồi quy với bằng chứng phiên bản và môi trường. Giữ đủ nhóm A–E, nhóm bổ sung áp dụng và 10 vòng không lỗi; đối chiếu Security theo phạm vi/rủi ro. Cổng release và kiểm chứng sau deploy tách khỏi `green_bug_free` tính năng. AI Evals chỉ áp dụng khi sản phẩm có AI/Agent, theo dữ liệu và metric/ngưỡng BAData đã chốt.
 
 ## SaaS production
 

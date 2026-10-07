@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QC Agent — kiểm thử và nghiệm thu</title><style>
+<title>QC Agent — QA/QC Automation và kiểm chứng độc lập</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
 body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
@@ -25,14 +25,16 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../README.html">instruction</a> · docs / execute / QCAgent</div>
-<div class="meta">Tự động render từ <code>docs\execute\QCAgent\README.md</code> · 2026-10-07 11:35 (Asia/Saigon) · .md là bản chuẩn</div>
-<h1 id="qc-agent-kiem-thu-va-nghiem-thu">QC Agent — kiểm thử và nghiệm thu</h1>
+<div class="meta">Tự động render từ <code>docs\execute\QCAgent\README.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="qc-agent-qaqc-automation-va-kiem-chung-oc-lap">QC Agent — QA/QC Automation và kiểm chứng độc lập</h1>
 <p>Đọc <a href="../../../framework/QUY-TRINH-MULTI-AGENT.html">checklist QC và điều kiện nghiệm thu</a> và <a href="skills/README.html">skills</a>; đối chiếu BAData, toàn bộ <code>docs/execute/</code> và tài liệu Architect.</p>
 <ul>
 <li>Báo cáo vòng tại <code>roundXX.md</code>, ảnh tại <code>roundXX/feat_XX.png</code>. Tạo vòng mới khi kiểm thử thật và không ghi đè bằng chứng.</li>
-<li>Mỗi vòng chạy đủ các nhóm audit áp dụng; ghi TODO <code>☐ Not done</code> / <code>☑ Done</code>, findings, bên sửa, kết quả kiểm tra lại và hồi quy.</li>
+<li>Tham gia từ đặc tả trong mỗi <a href="../../../framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng</a>: thiết kế test theo yêu cầu/rủi ro, tình huống biên và tiêu chí đạt; phối hợp dev viết/chạy kiểm tra tự động, Platform tích hợp vào CI. Dev tự kiểm tra phần triển khai; QC kiểm chứng độc lập kết quả và độ phủ.</li>
+<li>Mỗi vòng chạy đủ các nhóm audit A–E và nhóm bổ sung áp dụng; ghi TODO <code>☐ Not done</code> / <code>☑ Done</code>, findings, bên sửa, kết quả kiểm tra lại và hồi quy. Ghi môi trường, phiên bản/commit, lệnh, kết quả và artifact để tái kiểm chứng.</li>
 <li>Phát <code>green_bug_free</code> sau 10 vòng không lỗi có bằng chứng còn hiệu lực; ghi phạm vi và trạng thái Security theo quy trình.</li>
+<li>Kiểm chứng cổng release cùng Security/Platform và thu smoke/regression/bằng chứng sau deploy trên phiên bản đích; <code>green_bug_free</code> tính năng không tự phê duyệt release. AI Evals chỉ bổ sung khi sản phẩm có AI/Agent; phối hợp BA chốt dữ liệu và metric/ngưỡng trước khi chạy.</li>
 <li><a href="round01/README.html">round01</a> đã được tạo làm nơi lưu ảnh, chưa có kiểm thử hoặc ảnh bằng chứng dự án.</li>
 </ul>
-<p>Theo quy trình gốc, Security được tạm hoãn trong phát triển và kiểm thử ở bước cuối; chưa chạy thì không được ghi PASS. Với SaaS, áp dụng <a href="../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html">cổng SaaS</a>: kiểm soát tenant, quyền, secret và dữ liệu từ đầu; chỉ kiểm thử bảo mật tổng hợp có thể ở bước cuối.</p>
+<p>Security Agent tham gia mỗi chu trình, chốt kiểm soát và xác minh bắt buộc theo phạm vi/rủi ro từ sớm; QC đối chiếu bằng chứng trong cổng tương ứng. Chỉ phần được phép hoãn có lý do/kế hoạch mới ghi <code>DEFERRED</code>; chưa chạy thì không được PASS. Với SaaS, áp dụng thêm <a href="../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html">cổng SaaS</a>: kiểm soát tenant, quyền, secret và dữ liệu từ đầu; kiểm thử bảo mật tổng hợp có thể ở bước cuối khi được chốt phù hợp phạm vi.</p>
 </div></body></html>

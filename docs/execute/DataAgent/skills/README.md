@@ -13,6 +13,10 @@ Hiện thư mục chưa có tài liệu chuyên biệt về triển khai dữ li
 3. Giữ `☐ Not done` khi chưa triển khai, chưa kiểm chứng hoặc chưa đủ cổng; chỉ ghi `☑ Done` khi có bằng chứng đạt. Không bỏ yêu cầu dữ liệu của dự án vì tài liệu skills chưa bao quát.
 4. Nếu nguồn mâu thuẫn với đặc tả, báo Architect và BAData để chốt và cập nhật các phần phụ thuộc trước khi triển khai thay đổi.
 
+## Trong mỗi chu trình
+
+Theo [chu trình xây dựng chung](../../../../framework/CHU-TRINH-XAY-DUNG.html), Data chọn hướng dẫn phù hợp để thiết kế/kiểm tra schema, migration và tính đúng đắn, phối hợp QC tự động hóa các case dữ liệu. Security chốt kiểm soát bắt buộc theo phạm vi/rủi ro; Platform vận hành migration/backup/restore và Data kiểm chứng dữ liệu sau triển khai/phục hồi. Dẫn về báo cáo hiện hành, giữ mốc 2 vòng của Data.
+
 ## SaaS production
 
 [Checklist SaaS](../../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html) là nguồn chung bổ sung tenant/quyền, bảo mật, dữ liệu, release/vận hành và evals. Đọc phần thuộc vai trò, chọn mục áp dụng và đưa vào báo cáo có mã/nguồn/bằng chứng; không sao chép checklist thành nguồn đặc tả khác.

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skills — Security Agent</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / SecurityAgent / skills</div>
+<div class="meta">Tự động render từ <code>docs\execute\SecurityAgent\skills\README.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="skills-security-agent">Skills — Security Agent</h1>
+<p>Nguồn tại đây bổ sung chuyên môn, không thay <a href="../../../../framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng</a>, <a href="../../../../framework/QUY-TRINH-MULTI-AGENT.html">quy trình Agent</a> hoặc đặc tả hiện hành. <a href="../../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html">Checklist SaaS</a> là nguồn chung về yêu cầu/cổng.</p>
+<h2 id="nguon-can-bo-sung">Nguồn cần bổ sung</h2>
+<p>Bổ sung tài liệu chính thức phù hợp stack về threat modeling, xác minh bảo mật ứng dụng, tenant isolation, auth/session/authorization, secret, API/socket, dependency, storage và bảo vệ dữ liệu. Khi sản phẩm có AI, bổ sung quyền tool, prompt injection, dữ liệu/trace và các tình huống AI cần xác minh. Mỗi nguồn ghi xuất xứ, phiên bản/ngày kiểm tra, phạm vi và yêu cầu áp dụng.</p>
+<h2 id="cach-ap-dung">Cách áp dụng</h2>
+<ol>
+<li>Đọc tài liệu liên quan trước yêu cầu, thiết kế, review/test và khi skills thay đổi; Security vẫn tham gia đánh giá mọi chu trình, không chỉ cuối release.</li>
+<li>Chuyển phần áp dụng thành <code>SEC/TASK-ID</code>, threat/kiểm soát, owner sửa, test/ngưỡng và evidence trong <code>roundXX.md</code>; ghi lý do cho mục không áp dụng. Không chép lại checklist thành nguồn khác.</li>
+<li>Duy trì kiểm chứng độc lập, chọn phép thử phù hợp rủi ro; phân biệt scan/review với bằng chứng hành vi thật. Findings phải gắn phiên bản, mức ảnh hưởng và recheck sau sửa.</li>
+<li>Giữ <code>☐ Not done</code> khi thiếu bằng chứng hoặc còn lỗi; chỉ <code>☑ Done</code> khi đạt cổng tương ứng. Mâu thuẫn với đặc tả báo Architect/BAData để chốt; không bỏ kiểm soát bắt buộc hoặc cho release vượt cổng FAIL.</li>
+<li>Redact artifact và dùng định danh/trạng thái kho secret thay credential. Báo cáo Security không phải kho dữ liệu nhạy cảm.</li>
+</ol>
+<p>Hiện chỉ có hướng dẫn nền; chưa có tài liệu chuyên biệt cho stack hoặc bằng chứng Security của một SaaS.</p>
+</div></body></html>

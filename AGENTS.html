@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng dẫn Agent trong repository</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="README.html">instruction</a> · gốc</div>
+<div class="meta">Tự động render từ <code>AGENTS.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="huong-dan-agent-trong-repository">Hướng dẫn Agent trong repository</h1>
+<p>Đọc <a href="framework/QUY-TRINH-MULTI-AGENT.html">quy trình 8 Agent</a>, <a href="framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng</a> và README skills của vai trò được giao trước khi làm việc. Các tài liệu này là nguồn chung cho task contract, owner, bàn giao, kiểm chứng và giới hạn thử lại; không sao chép thành một quy trình khác.</p>
+<p>Repository này chứa bộ instruction. Cập nhật tài liệu không đồng nghĩa đã xây hoặc nghiệm thu SaaS; chỉ đánh dấu <code>☑ Done</code> cho công việc có bằng chứng đúng phạm vi. Báo cáo sản phẩm chưa chạy giữ <code>☐ Not done</code>, không tạo vòng, kết quả test hay <code>green_bug_free</code> giả.</p>
+<ul>
+<li>Markdown là nguồn chuẩn; sửa <code>.md</code>, rồi chạy <code>python scripts/sync-md-html.py</code> để đồng bộ HTML. App HTML viết tay được ghi rõ trong hướng dẫn đồng bộ.</li>
+<li>Chạy <code>python scripts/check-docs.py</code>: kiểm bản render, liên kết/anchor, cấu trúc skills và SHA-256 archive; mở HTML đã thay đổi để kiểm hiển thị.</li>
+<li>Giữ bản gốc trong <code>-old/</code> nguyên byte; không render hoặc chỉnh nguồn lịch sử. Phiên bản tài liệu hiện hành được lưu trong Git; chỉ archive nguồn hết hiệu lực có dẫn chiếu rõ.</li>
+<li>Chốt file owner và phiên bản đầu vào trước khi sửa song song. Agent triển khai cung cấp bằng chứng; QC/Security hoặc reviewer độc lập kiểm chứng. Tài liệu chung do owner tích hợp, không để nhiều Agent ghi đè nhau.</li>
+<li>Kiểm tra trạng thái Git trước khi stage; giữ thay đổi của người dùng. Push theo chỉ định đã được người dùng cho phép và xác nhận commit trên remote, không lưu credential trong repo.</li>
+</ul>
+<p>Khi áp dụng instruction vào một dự án phần mềm, Architect phải ghi lệnh build/test/migration/deploy thật và giới hạn quyền trong task contract/checkpoint của dự án đó; không suy diễn lệnh hay hạ tầng từ repository tài liệu này.</p>
+</div></body></html>

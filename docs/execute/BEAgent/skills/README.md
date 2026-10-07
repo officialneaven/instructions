@@ -13,6 +13,10 @@ Hiện thư mục chưa có tài liệu chuyên biệt về Backend. Bổ sung n
 3. Giữ `☐ Not done` khi chưa triển khai, chưa kiểm chứng hoặc chưa đủ cổng; chỉ ghi `☑ Done` khi có bằng chứng đạt. Không bỏ yêu cầu dự án hoặc coi code đã viết là chức năng đã nghiệm thu.
 4. Nếu nguồn mâu thuẫn với đặc tả, báo Architect và BAData để chốt và cập nhật các phần phụ thuộc trước khi triển khai thay đổi.
 
+## Trong mỗi chu trình
+
+Theo [chu trình xây dựng chung](../../../../framework/CHU-TRINH-XAY-DUNG.html), BE chọn hướng dẫn cho tự kiểm tra nghiệp vụ/API/socket và phục hồi; phối hợp QC tự động hóa, Platform tích hợp CI/build/deploy và Security xác minh phần bắt buộc theo phạm vi/rủi ro. Báo cáo bằng chứng trên phiên bản đích sau deploy, giữ mốc 2 vòng của BE. AI Evals chỉ bổ sung khi sản phẩm có AI/Agent.
+
 ## SaaS production
 
 [Checklist SaaS](../../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html) là nguồn chung bổ sung tenant/quyền, bảo mật, dữ liệu, release/vận hành và evals. Đọc phần thuộc vai trò, chọn mục áp dụng và đưa vào báo cáo có mã/nguồn/bằng chứng; không sao chép checklist thành nguồn đặc tả khác.

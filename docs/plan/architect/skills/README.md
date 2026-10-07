@@ -16,6 +16,10 @@ Tài liệu tại đây bổ sung cách điều phối và rà soát; không tha
 
 Chủ đề nên bổ sung khi có tài liệu phù hợp: phân rã tính năng, phụ thuộc, lịch trình, quản lý thay đổi và theo dõi nghiệm thu. Mỗi nguồn mới cần ghi xuất xứ, phiên bản và phạm vi áp dụng.
 
+## Trong mỗi chu trình
+
+Theo [chu trình xây dựng chung](../../../../framework/CHU-TRINH-XAY-DUNG.html), Architect điều phối kỹ thuật và phụ thuộc của 8 Agent; đưa QA/QC Automation, Security và Platform vào kế hoạch từ đầu, chốt phạm vi/rủi ro và các cổng bằng chứng. Phân biệt nghiệm thu tính năng, phê duyệt release và kiểm chứng sau deploy; Product Design/AI Evals chỉ áp dụng khi đã xác định điều kiện trong đặc tả.
+
 ## SaaS production
 
 [Checklist SaaS](SAAS-PRODUCTION-READINESS.html) là nguồn chung bổ sung tenant/quyền, bảo mật, dữ liệu, release/vận hành và evals. Đọc phần thuộc vai trò, chọn mục áp dụng và đưa vào báo cáo có mã/nguồn/bằng chứng; không sao chép checklist thành nguồn đặc tả khác.

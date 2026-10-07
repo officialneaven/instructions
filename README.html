@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Instructions — Quy trình phối hợp 6 Agent</title><style>
+<title>Instructions — Quy trình phối hợp 8 Agent</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
 body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
@@ -25,16 +25,18 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="README.html">instruction</a> · gốc</div>
-<div class="meta">Tự động render từ <code>README.md</code> · 2026-10-07 11:34 (Asia/Saigon) · .md là bản chuẩn</div>
-<h1 id="instructions-quy-trinh-phoi-hop-6-agent">Instructions — Quy trình phối hợp 6 Agent</h1>
-<p>Bộ instruction hiện hành cho Architect, BA, Data, BE, FE và QC. Đọc yêu cầu dự án, dùng checklist có bằng chứng và hoàn thành từng tính năng theo cổng 5/2/10 vòng.</p>
+<div class="meta">Tự động render từ <code>README.md</code> · 2026-10-07 11:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="instructions-quy-trinh-phoi-hop-8-agent">Instructions — Quy trình phối hợp 8 Agent</h1>
+<p>Bộ instruction hiện hành cho Architect, BA, Data, BE, FE, QC, Security và Platform. Mỗi chu trình xây dựng có phân tích, triển khai, QA/QC Automation, kiểm tra bảo mật và chuẩn bị vận hành theo phạm vi/rủi ro; kết quả được chốt bằng bằng chứng và cổng tương ứng.</p>
 <h2 id="bat-au">Bắt đầu</h2>
 <ol>
-<li>Đọc <a href="framework/QUY-TRINH-MULTI-AGENT.html">quy trình phối hợp và checklist từng Agent</a> — <a href="framework/QUY-TRINH-MULTI-AGENT.md">bản Markdown</a>.</li>
+<li>Đọc <a href="framework/QUY-TRINH-MULTI-AGENT.html">quy trình phối hợp và checklist từng Agent</a> — <a href="framework/QUY-TRINH-MULTI-AGENT.md">bản Markdown</a>, rồi dùng <a href="framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng chung</a> cho mọi lần build/thay đổi.</li>
 <li>Đọc <a href="docs/README.html">cấu trúc công việc</a> và <code>skills/README.md</code> của vai trò được giao; dùng phần phù hợp để bổ sung kế hoạch, thực thi hoặc audit.</li>
-<li>Architect khởi tạo tính năng và phiên bản trong <a href="docs/PROJECT-STATUS.html">bảng trạng thái dự án</a>, BA/Data chốt đặc tả tại <code>docs/plan/BAData/</code>.</li>
+<li>Architect điều phối kỹ thuật, khởi tạo tính năng và phiên bản trong <a href="docs/PROJECT-STATUS.html">bảng trạng thái dự án</a>; BA chủ trì nghiệp vụ/nghiệm thu, Data và các Agent chuyên môn phối hợp chốt đặc tả tại <code>docs/plan/BAData/</code>.</li>
 <li>Cập nhật báo cáo <code>roundXX.md</code> theo quy trình; đồng bộ Markdown sang HTML sau khi sửa. Các checklist khởi tạo không phải báo cáo đã hoàn thành.</li>
-<li>Với SaaS, đọc <a href="docs/plan/architect/skills/SAAS-PRODUCTION-READINESS.html">khoảng thiếu và cổng sẵn sàng vận hành</a>; chốt các mục áp dụng trong BAData trước khi triển khai phụ thuộc.</li>
+<li>QC thiết kế kiểm thử từ đặc tả và phối hợp Platform đưa kiểm tra tự động vào CI; dev tự kiểm tra, QC kiểm chứng độc lập/hồi quy, Security xác minh phần bắt buộc theo phạm vi/rủi ro trong từng chu trình.</li>
+<li>Với SaaS, đọc <a href="docs/plan/architect/skills/SAAS-PRODUCTION-READINESS.html">khoảng thiếu và cổng sẵn sàng vận hành</a>; chốt các mục áp dụng trong BAData trước khi triển khai phụ thuộc. Product Design chỉ áp dụng khi phạm vi cần thiết kế sản phẩm; AI Evals chỉ áp dụng khi sản phẩm có AI/Agent hoặc thay đổi liên quan.</li>
+<li><code>green_bug_free</code> của tính năng và phê duyệt release là các cổng riêng. Khi phát hành, Platform, QC và Security lưu bằng chứng sau triển khai theo chu trình chung.</li>
 </ol>
 <h2 id="tai-lieu-theo-vai-tro">Tài liệu theo vai trò</h2>
 <div class="table-scroll"><table>
@@ -76,6 +78,16 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <td><code>docs/execute/QCAgent/</code></td>
 <td><a href="docs/execute/QCAgent/skills/README.html">QC skills</a></td>
 </tr>
+<tr>
+<td>Security</td>
+<td><code>docs/execute/SecurityAgent/</code></td>
+<td><a href="docs/execute/SecurityAgent/skills/README.html">Security skills</a></td>
+</tr>
+<tr>
+<td>Platform</td>
+<td><code>docs/execute/PlatformAgent/</code></td>
+<td><a href="docs/execute/PlatformAgent/skills/README.html">Platform skills</a></td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="trang-thai-va-luu-lich-su">Trạng thái và lưu lịch sử</h2>
@@ -84,7 +96,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li><strong>☑ Done:</strong> đã hoàn thành và được kiểm chứng; gắn tính năng, phiên bản, vòng và bằng chứng.</li>
 <li>Yêu cầu/bằng chứng thay đổi: rà soát tác động và đưa việc không còn đạt về <code>☐ Not done</code>, giữ lý do và lịch sử.</li>
 <li>Đặc tả chung chỉ có một nguồn tại BAData; skills dùng làm tham chiếu, không tạo thêm bản yêu cầu cạnh tranh.</li>
-<li>Mọi tác vụ deliverable áp dụng <a href="docs/plan/architect/skills/QUY-TRINH-LAP-10X.html">Lặp 10X</a>; giữ nguyên các mốc bàn giao của quy trình 6 Agent.</li>
+<li>Mọi tác vụ deliverable áp dụng <a href="docs/plan/architect/skills/QUY-TRINH-LAP-10X.html">Lặp 10X</a>. Giữ các mốc Architect/BA/Data/BE/FE/QC là <code>5/5/2/2/2/10</code>; Security và Platform theo cổng của phạm vi được chốt, không đặt thêm số vòng tối thiểu.</li>
 <li><a href="-old/ARCHIVE.md">Kho bản cũ</a> lưu nguyên bản và checksum; các bản tham chiếu còn áp dụng được đặt trong skills với đường dẫn hiện hành. Không dùng kho cũ làm chuẩn mặc định.</li>
 </ul>
 <h2 id="ong-bo-html">Đồng bộ HTML</h2>
