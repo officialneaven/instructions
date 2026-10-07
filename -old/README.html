@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>📁 INSTRUCTION — Bộ chuẩn thực thi mọi dự án</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="README.html">instruction</a> · gốc</div>
+<div class="meta">Tự động render từ <code>README.md</code> · 2026-10-07 11:19 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="instruction-bo-chuan-thuc-thi-moi-du-an">📁 INSTRUCTION — Bộ chuẩn thực thi mọi dự án</h1>
+<blockquote>
+<p>Tổng hợp và tổng quát hóa từ thư mục <code>.instruction</code> trên Drive của Danny (2026-10-04). Mọi tài liệu ở đây áp dụng cho <strong>mọi dự án</strong>, không riêng dự án nào.</p>
+</blockquote>
+<h2 id="thu-tu-oc-bat-buoc-cho-nguoiai-moi-vao-du-an">Thứ tự đọc (bắt buộc cho người/AI mới vào dự án)</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Đọc để biết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>00-QUY-TRINH-DONG-BO-MD-HTML.md</code></td>
+<td>Quy tắc .md là chuẩn, .html render theo — đọc/sửa xong phải sync</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>framework/FE-ONE-SHOT-FRAMEWORK.md</code></td>
+<td>Hệ thống quyết định: BA → UI → UX → Code, audit 5 mục, Definition of Done</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>framework/FE-INFORMATION-HIERARCHY.md</code></td>
+<td>Bài toán trình bày thông tin: 4 tầng, thang điểm, giới hạn cứng</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>framework/FFCLS-LAYOUT-SYSTEM.md</code></td>
+<td>Hệ layout Full-Fill Constraint: gap thay margin, token, frame</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>framework/UNIVERSAL-BUILD-OS.md</code></td>
+<td>Vòng đời build: brief → demo → increment, bằng chứng quyết định trạng thái</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>audits/CHECKLIST-UI-TOT.md</code></td>
+<td>200 điểm UI tốt — checklist đối chiếu</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>audits/CHECKLIST-UI-KEM.md</code></td>
+<td>200 anti-patterns — việc cấm làm</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>framework/QUY-TRINH-LAP-10X.md</code></td>
+<td>Vòng lặp 10X: mọi tác vụ làm 10 lần, check holes/gaps với ref, ghi .md mỗi vòng</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>framework/QUY-TRINH-AUDIT-THEO-VONG.md</code></td>
+<td>Audit theo vòng: vong-01/audit_1.md → fixReport_1.md → vong-02/audit_2.md...</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="framework/QUY-TRINH-MULTI-AGENT.html">framework/QUY-TRINH-MULTI-AGENT.md</a></td>
+<td>Phân công 6 Agent, bàn giao 5/2/10 vòng, báo cáo và điều kiện green_bug_free</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cau-truc-thu-muc">Cấu trúc thư mục</h2>
+<pre><code class="language-text">instruction/
+├── README.md                        ← bạn đang đọc
+├── 00-QUY-TRINH-DONG-BO-MD-HTML.md   ← bước đọc &amp; cập nhật .html liên tục
+├── framework/                       ← chuẩn chung, áp dụng mọi dự án
+├── templates/                       ← mẫu tái dùng (tách từ tài liệu dự án khác)
+├── audits/                          ← checklist tốt / kém
+├── vi-du/                           ← ví dụ từ dự án cụ thể (HR29) — tham khảo, không phải chuẩn
+└── scripts/sync-md-html.py          ← render .md → .html
+</code></pre>
+<h2 id="nguyen-tac-khi-themsua-tai-lieu">Nguyên tắc khi thêm/sửa tài liệu</h2>
+<ol>
+<li><strong>Tách chuẩn chung khỏi ví dụ dự án.</strong> Tài liệu gốc từ một dự án (như HR29) là template tốt — giữ phần checklist/quy tắc, chuyển phần riêng của dự án vào <code>vi-du/</code> hoặc ghi rõ "ví dụ minh họa".</li>
+<li><strong>.md là chuẩn.</strong> Sửa nội dung trên .md rồi chạy sync để cập nhật .html (xem file <code>00-...</code>).</li>
+<li><strong>Mọi giả định phải có bằng chứng thực tế</strong> (mô hình QA Lab: Lý thuyết vs Bằng chứng → Đúng/Sai/Lẫn lộn).</li>
+<li><strong>Không giao hàng khi chưa qua kiểm thử thực tế.</strong></li>
+<li><strong>Vòng lặp 10X cho mọi tác vụ</strong>: làm 10 lần, mỗi lần đối chiếu ref bắt holes/gaps, ghi <code>.md</code> từng vòng, sửa cải thiện liên tục — chi tiết tại <code>framework/QUY-TRINH-LAP-10X.md</code>.</li>
+</ol>
+<h2 id="templates-san-dung">Templates sẵn dùng</h2>
+<ul>
+<li><code>templates/MAU-TRA-LOI-ONE-SHOT.md</code> — điền trước khi code bất kỳ tính năng nào</li>
+<li><code>templates/MAU-LAP-10X.md</code> — file log 10 vòng cho mọi tác vụ (copy ra cạnh deliverable, điền từng vòng)</li>
+<li><code>templates/MAU-AUDIT-VONG.md</code> — mẫu báo cáo <code>audit_N.md</code> cho từng vòng audit</li>
+<li><code>templates/MAU-FIX-REPORT.md</code> — mẫu báo cáo <code>fixReport_N.md</code> cho từng vòng sửa</li>
+<li><code>templates/QA-LAB-TEMPLATE.html</code> — bảng theo dõi Giả định vs Bằng chứng (mở trên browser, chỉnh trực tiếp, lưu localStorage)</li>
+</ul>
+</div></body></html>

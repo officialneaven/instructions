@@ -1,0 +1,18 @@
+# Skills — BE Agent
+
+Tài liệu tại đây bổ sung cách xây dựng và kiểm chứng Backend; không thay thế [quy trình phối hợp](../../../../framework/QUY-TRINH-MULTI-AGENT.html) hoặc đặc tả hiện hành tại `docs/plan/BAData/roundXX.md`.
+
+## Nguồn cần bổ sung
+
+Hiện thư mục chưa có tài liệu chuyên biệt về Backend. Bổ sung nguồn phù hợp công nghệ của dự án về API/socket, xử lý nghiệp vụ, lưu output vào DB, đồng bộ, xử lý lỗi và các cơ chế continue/zombie/reopen-update đã được BAData định nghĩa; ghi xuất xứ, phiên bản và phạm vi áp dụng cho mỗi nguồn.
+
+## Cách áp dụng
+
+1. Đọc các tài liệu được đưa vào `skills/` trước khi triển khai và đọc phần mới khi thư mục được bổ sung. Chọn hướng dẫn phù hợp stack, phiên bản API và phụ thuộc dữ liệu của dự án.
+2. Chuyển phần áp dụng thành việc có mã trong TODO/báo cáo BE; ghi nguồn, phiên bản, yêu cầu liên quan, tiêu chí đạt và bằng chứng cần thu. Dẫn chiếu hợp đồng đã chốt và phối hợp Data/FE khi thay đổi đầu ra.
+3. Giữ `☐ Not done` khi chưa triển khai, chưa kiểm chứng hoặc chưa đủ cổng; chỉ ghi `☑ Done` khi có bằng chứng đạt. Không bỏ yêu cầu dự án hoặc coi code đã viết là chức năng đã nghiệm thu.
+4. Nếu nguồn mâu thuẫn với đặc tả, báo Architect và BAData để chốt và cập nhật các phần phụ thuộc trước khi triển khai thay đổi.
+
+## SaaS production
+
+[Checklist SaaS](../../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html) là nguồn chung bổ sung tenant/quyền, bảo mật, dữ liệu, release/vận hành và evals. Đọc phần thuộc vai trò, chọn mục áp dụng và đưa vào báo cáo có mã/nguồn/bằng chứng; không sao chép checklist thành nguồn đặc tả khác.

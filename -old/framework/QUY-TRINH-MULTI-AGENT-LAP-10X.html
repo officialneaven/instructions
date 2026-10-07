@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAP-10X — Biên tập quy trình phối hợp 6 Agent</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · framework</div>
+<div class="meta">Tự động render từ <code>framework\QUY-TRINH-MULTI-AGENT-LAP-10X.md</code> · 2026-10-07 11:19 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="lap-10x-bien-tap-quy-trinh-phoi-hop-6-agent">LAP-10X — Biên tập quy trình phối hợp 6 Agent</h1>
+<ul>
+<li><strong>Ref:</strong> toàn bộ ảnh do người dùng gửi; yêu cầu bảo toàn nội dung, tránh trùng, đầy đủ và súc tích; quy tắc đồng bộ MD/HTML và Lặp 10X của thư mục instruction.</li>
+<li><strong>Ngày:</strong> 2026-10-07, Asia/Saigon.</li>
+<li><strong>Deliverable:</strong> <a href="QUY-TRINH-MULTI-AGENT.html">Quy trình phối hợp 6 Agent</a>.</li>
+<li><strong>Phạm vi xác minh:</strong> chất lượng tài liệu, không phải thực thi dự án phần mềm trong quy trình.</li>
+<li><strong>Bổ sung khi biên tập:</strong> mã yêu cầu, nơi chốt đặc tả, phiên bản/bằng chứng, cách giữ ảnh và trạng thái Security là các làm rõ tổ chức; không giả định ảnh gốc đã nêu đầy đủ các chi tiết này.</li>
+</ul>
+<h2 id="vong-1-kiem-ke-yeu-cau-goc">Vòng 1 — Kiểm kê yêu cầu gốc</h2>
+<ul>
+<li><strong>Làm:</strong> đọc ảnh và kiểm kê trách nhiệm của 6 Agent, nhận checklist độc lập.</li>
+<li><strong>Hole/gap:</strong> các quy tắc lưu báo cáo và bàn giao lặp ở nhiều vai trò; mốc vòng và tên file nằm rải rác.</li>
+<li><strong>Sửa:</strong> gom quy tắc chung, lập bảng luồng/số vòng/đường dẫn; giữ đủ 5/5/2/2/2/10.</li>
+<li><strong>Còn lại:</strong> làm rõ nguồn đặc tả và phân vai BA/Data ở vòng 2.</li>
+</ul>
+<h2 id="vong-2-ac-ta-va-phan-vai">Vòng 2 — Đặc tả và phân vai</h2>
+<ul>
+<li><strong>Làm:</strong> đối chiếu luồng Architect → BA/Data → thực thi → QC với ảnh.</li>
+<li><strong>Hole/gap:</strong> BA &amp; Data Engineers và Data Agent chưa rõ trách nhiệm; thiếu nơi chốt đặc tả chung.</li>
+<li><strong>Sửa:</strong> BA chủ trì nghiệp vụ, Data Engineers phối hợp thiết kế, Data Agent triển khai; BAData giữ yêu cầu/hợp đồng hiện hành và phiên bản.</li>
+<li><strong>Còn lại:</strong> rà soát cách lưu lịch sử ở vòng 3.</li>
+</ul>
+<h2 id="vong-3-luu-tru-va-lich-su">Vòng 3 — Lưu trữ và lịch sử</h2>
+<ul>
+<li><strong>Làm:</strong> kiểm tra mọi đường dẫn, tăng số vòng, append nội dung và bản chốt Architect.</li>
+<li><strong>Hole/gap:</strong> tên bản cuối Architect chưa có thư mục; ảnh lặp tên có thể mất lịch sử; kế hoạch chốt dễ chép lặp vào báo cáo.</li>
+<li><strong>Sửa:</strong> đặt bản chốt trong thư mục Architect; số ảnh tăng dần; giữ vòng cũ và dùng dẫn chiếu trong báo cáo.</li>
+<li><strong>Còn lại:</strong> kiểm tra tính đầy đủ các chi tiết kỹ thuật ở vòng 4.</li>
+</ul>
+<h2 id="vong-4-bao-toan-chi-tiet-ky-thuat">Vòng 4 — Bảo toàn chi tiết kỹ thuật</h2>
+<ul>
+<li><strong>Làm:</strong> đối chiếu research, git/repos/deploy/compile/export/import, API/DB/socket, keyframe/animation và validation với ảnh.</li>
+<li><strong>Hole/gap:</strong> continue/zombie/reopen chưa có hành vi kiểm thử; ví dụ ngày/mật khẩu chưa rõ cách áp dụng.</li>
+<li><strong>Sửa:</strong> giữ nguyên thuật ngữ/ví dụ; yêu cầu BAData chốt trạng thái, điều kiện, kết quả và trường áp dụng; bảo toàn trách nhiệm xây dựng nền tảng của BA/Data Engineers, mọi xử lý/output vào DB của BE và chỉ tải dữ liệu đã xử lý của FE.</li>
+<li><strong>Còn lại:</strong> hòa giải Security và green_bug_free ở vòng 5.</li>
+</ul>
+<h2 id="vong-5-pham-vi-nghiem-thu">Vòng 5 — Phạm vi nghiệm thu</h2>
+<ul>
+<li><strong>Làm:</strong> đối chiếu yêu cầu tạm hoãn Security, kiểm thử cuối, các nhóm audit và 10 vòng không lỗi.</li>
+<li><strong>Hole/gap:</strong> có thể hiểu green_bug_free đã bao gồm Security dù chưa kiểm tra; có thể cộng vòng PASS của các phiên bản khác nhau.</li>
+<li><strong>Sửa:</strong> ghi DEFERRED trong phát triển; bước cuối kiểm tra Security; tín hiệu gắn phạm vi/phiên bản và 10 vòng không lỗi có bằng chứng còn hiệu lực.</li>
+<li><strong>Còn lại:</strong> rà soát tính súc tích ở vòng 6.</li>
+</ul>
+<h2 id="vong-6-rut-gon-phan-lap">Vòng 6 — Rút gọn phần lặp</h2>
+<ul>
+<li><strong>Làm:</strong> đọc lại toàn văn, kiểm tra những ý đã có ở bảng và quy tắc chung.</li>
+<li><strong>Hole/gap:</strong> trách nhiệm Architect nhắc lại tập trung nguồn lực; số vòng lặp trong phần thực thi; một số câu dài.</li>
+<li><strong>Sửa:</strong> gộp xử lý vướng mắc vào nhiệm vụ điều phối, bỏ câu lặp, dẫn chiếu bảng vòng và báo cáo, rút gọn câu.</li>
+<li><strong>Còn lại:</strong> kiểm tra độc lập và các trường hợp biên ở vòng 7–9.</li>
+</ul>
+<h2 id="vong-7-review-oc-lap">Vòng 7 — Review độc lập</h2>
+<ul>
+<li><strong>Làm:</strong> hai Agent đọc bản nháp và đối chiếu lại ảnh/luồng; nhận findings, không coi đây là kiểm thử phần mềm.</li>
+<li><strong>Hole/gap:</strong> wording giảm nghĩa BA/BE/FE/nguồn lực; thiếu so sánh nội dung cùng loại; QC đầu vào bị thu hẹp; quy tắc reset 10 vòng mới quá cứng; chưa rõ chuyển tính năng khi Security DEFERRED.</li>
+<li><strong>Sửa:</strong> giữ toàn bộ nhân lực và toàn bộ file QC; giữ ví dụ validation trong ngoặc kép; bổ sung so sánh; đổi reset máy móc thành đánh giá tác động và kiểm lại bằng chứng mất hiệu lực; chốt cổng tính năng và cổng cuối riêng.</li>
+<li><strong>Còn lại:</strong> kiểm bản HTML và liên kết ở vòng 8; thử phá điều kiện nghiệm thu ở vòng 9.</li>
+</ul>
+<h2 id="vong-8-ong-bo-va-kiem-tra-hien-thi">Vòng 8 — Đồng bộ và kiểm tra hiển thị</h2>
+<ul>
+<li><strong>Làm:</strong> render MD → HTML bằng script hiện có; mở bản HTML bằng Playwright/Edge headless, xem ảnh đầu tài liệu, bảng audit và bảng bàn giao.</li>
+<li><strong>Hole/gap:</strong> đường dẫn dài làm bảng tràn màn hình hẹp; lệnh script nhiều đối số chỉ render đối số đầu; Chromium mặc định của MCP không có tại đường dẫn cấu hình.</li>
+<li><strong>Sửa:</strong> thêm wrapper cuộn ngang cho bảng và xuống dòng code trong ô vào script đồng bộ; gọi <code>sync_once</code> với danh sách file; dùng Edge có sẵn để kiểm tra, không cài trình duyệt mới.</li>
+<li><strong>Bằng chứng:</strong> viewport 1440 có contentWidth 1440; viewport 390 có contentWidth 390, bảng cuộn riêng rộng 640. Các ảnh QA nằm trong <code>scripts/.qa-multi-agent/</code>.</li>
+<li><strong>Còn lại:</strong> kiểm điều kiện nghiệm thu và chốt đồng bộ ở vòng 9–10.</li>
+</ul>
+<h2 id="vong-9-thu-cac-cach-nghiem-thu-sai">Vòng 9 — Thử các cách nghiệm thu sai</h2>
+<ul>
+<li><strong>Làm:</strong> đọc lại toàn bộ bản sửa cuối, thử các trường hợp tạo đủ file nhưng không kiểm tra, vòng FAIL vẫn được tính, cộng bằng chứng đã hết hiệu lực, tuyên bố Security PASS khi chưa chạy, triển khai phần phụ thuộc chưa chốt.</li>
+<li><strong>Hole/gap:</strong> không phát hiện đường cho phép các trường hợp trên; hai câu Audit_A/C còn có thể giảm nghĩa tương tác IDE và thông tin người dùng không nên thấy.</li>
+<li><strong>Sửa:</strong> bỏ điều kiện “khi cần” ở tương tác IDE; ghi rõ thông tin người dùng không cần/không nên thấy. Giữ 10 vòng có bằng chứng còn hiệu lực và phân biệt cổng tính năng với nghiệm thu cuối.</li>
+<li><strong>Còn lại:</strong> render lại đúng bản cuối, xác nhận liên kết và log đủ 10 vòng ở vòng 10.</li>
+</ul>
+<h2 id="vong-10-chot-tai-lieu">Vòng 10 — Chốt tài liệu</h2>
+<ul>
+<li><strong>Làm:</strong> đối chiếu bản cuối với checklist gốc, kiểm tra cả MD và HTML; nhận xác nhận bảo toàn từ reviewer độc lập; kiểm tra liên kết các file vừa tạo/cập nhật.</li>
+<li><strong>Hole/gap:</strong> kiểm tra cuối phát hiện nav của README ở thư mục gốc dùng sai đường dẫn tương đối, thời gian render chưa ghi theo Asia/Saigon.</li>
+<li><strong>Sửa:</strong> tính nav theo vị trí file và render timestamp theo UTC+7; render lại tài liệu, mục lục và log. Những sửa script chỉ phục vụ trình bày/đồng bộ, không thay đổi yêu cầu quy trình.</li>
+<li><strong>Bằng chứng:</strong> 26/26 chi tiết trọng yếu có trong MD và HTML; mốc 5/5/2/2/2/10 giữ nguyên; không có dòng dài trùng nguyên văn hoặc ký tự thay thế UTF-8 trong bản chính; 0 liên kết hỏng ở cả 3 HTML; reviewer không còn finding bảo toàn nội dung.</li>
+<li><strong>Còn lại:</strong> 0 hole/gap mở trong phạm vi biên tập và trình bày tài liệu.</li>
+</ul>
+<h2 id="chot">Chốt</h2>
+<ul>
+<li>[x] 0 hole mở trong phạm vi tài liệu.</li>
+<li>[x] 0 gap mở trong phạm vi tài liệu.</li>
+<li>[x] Đủ 10 vòng có ghi nhận.</li>
+<li><strong>Kết luận:</strong> hoàn thành biên tập; bàn giao MD, HTML và log. Không phát <code>green_bug_free</code> cho một sản phẩm phần mềm, không tuyên bố đã thực thi các Agent, database, UI hay kiểm thử Security của một dự án.</li>
+</ul>
+</div></body></html>

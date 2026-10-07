@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VISUAL QA — Chuẩn FAANG cho mọi sản phẩm</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · audits</div>
+<div class="meta">Tự động render từ <code>audits/VISUAL-QA-FAANG.md</code> · 2026-10-05 20:57 · .md là bản chuẩn</div>
+<h1 id="visual-qa-chuan-faang-cho-moi-san-pham">VISUAL QA — Chuẩn FAANG cho mọi sản phẩm</h1>
+<blockquote>
+<p>Tiêu chuẩn của Danny (2026-10-04): <strong>mọi sản phẩm phải qua check visual thực tế</strong> — render thật, chụp thật, đo thật. Sản phẩm phải đạt mức <strong>outstanding, chuẩn FAANG</strong> (Facebook/Apple/Amazon) mới được giao.</p>
+</blockquote>
+<h2 id="1-nguyen-tac">1. Nguyên tắc</h2>
+<ol>
+<li><strong>Không tin code, chỉ tin mắt thấy.</strong> Sản phẩm chưa qua render thực tế = chưa xong.</li>
+<li><strong>3 viewport bắt buộc:</strong> mobile 390px · tablet 768px · desktop 1440px.</li>
+<li><strong>0 lỗi console</strong> (định nghĩa chặt tại mục 1a). 1 lỗi ngoài allowlist = FAIL.</li>
+<li><strong>0px tràn ngang</strong> ở mọi viewport = FAIL nếu có.</li>
+<li>Mọi màn hình phải có đủ: <strong>loading (skeleton) · empty · error</strong> — thiếu 1 trạng thái = chưa đạt.</li>
+</ol>
+<h2 id="1a-inh-nghia-console-sach-console_clean">1a. Định nghĩa console sạch (CONSOLE_CLEAN)</h2>
+<p>"0 lỗi console" nghĩa là <strong>0 lỗi không được giải thích hoặc cho phép bằng allowlist có bằng chứng</strong>. Trong suốt scenario kiểm thử (từ trước navigation đến sau thao tác cuối cùng), tất cả các mục sau phải bằng 0, trừ mục đã vào allowlist:</p>
+<ul>
+<li>0 <code>pageerror</code> (lỗi trang: uncaught exception)</li>
+<li>0 unhandled promise rejection</li>
+<li>0 <code>console.error</code> bất ngờ</li>
+<li>0 request failed (tài nguyên/API tải lỗi)</li>
+<li>0 HTTP 4xx/5xx bất ngờ</li>
+<li>0 lỗi CSP / CORS / mixed content</li>
+<li>0 hydration error (React/Vue/SSR)</li>
+<li>0 lỗi phát sinh sau từng thao tác (click, nhập liệu, chuyển trang, cuộn)</li>
+</ul>
+<p>Không yêu cầu xóa mọi warning. Warning chỉ cần ghi nhận, không tính FAIL — trừ khi warning đó che giấu một lỗi thật.</p>
+<p><strong>Allowlist:</strong> mỗi mục được cho phép phải ghi rõ lý do + bằng chứng (ví dụ: script bên thứ ba của nhà cung cấp X, đã xác minh không ảnh hưởng chức năng). Allowlist không kèm bằng chứng = không hợp lệ.</p>
+<p><strong>Playwright (bắt buộc):</strong> gắn listener <strong>trước</strong> navigation — <code>page.on('pageerror')</code>, <code>page.on('console')</code>, <code>page.on('requestfailed')</code>, <code>page.on('response')</code>. Thu log console + network trong suốt scenario. FAIL nếu có lỗi ngoài allowlist. Lưu console log, network log, trace và screenshot làm bằng chứng.</p>
+<p><strong>Kiểm tra thủ công bổ sung:</strong> mở DevTools → tab Console + Network, thao tác lại các luồng chính, xác nhận không có lỗi đỏ. Automation pass không tự chứng minh DevTools sạch — đây là lớp xác minh bổ sung, không thay thế automation.</p>
+<h2 id="2-checklist-visual-cham-atkhong-at-tung-muc">2. Checklist visual (chấm Đạt/Không đạt từng mục)</h2>
+<p><strong>Layout &amp; Spacing</strong>
+- [ ] Không tràn ngang ở 390/768/1440
+- [ ] Khoảng cách đều theo bước (4/8/12/16/24), không giá trị lẻ
+- [ ] Căn lề pixel-perfect: các mép thẳng hàng khi soi screenshot
+- [ ] Body không scroll lạ; vùng scroll nằm đúng frame con</p>
+<p><strong>Typography</strong>
+- [ ] Font chữ nhỏ nhất ≥ 11px, thang size nhất quán
+- [ ] Không vỡ dòng kỳ lạ, không chữ bị cắt ở mobile
+- [ ] Tiêu đề phân tầng rõ (H1 &gt; H2 &gt; body)</p>
+<p><strong>Màu sắc &amp; Token</strong>
+- [ ] Màu dùng từ token định nghĩa trước, không hex rải rác
+- [ ] Tương phản chữ/nền đọc được (không chữ mờ)</p>
+<p><strong>Trạng thái &amp; Tương tác</strong>
+- [ ] Loading có skeleton shimmer (không màn hình trắng)
+- [ ] Empty state có nội dung hướng dẫn, không trang trống
+- [ ] Mọi nút bấm được đều phản hồi (hover/active/feedback)
+- [ ] Modal: căn giữa, có Esc đóng, focus đúng</p>
+<p><strong>Motion</strong>
+- [ ] Animation mượt, không giật; không <code>transition: all</code> bừa bãi
+- [ ] Tôn trọng <code>prefers-reduced-motion</code></p>
+<p><strong>A11y tối thiểu</strong>
+- [ ] Nút chỉ có icon phải có aria-label
+- [ ] Tab đi hết được các control chính</p>
+<h2 id="3-quy-trinh-thuc-thi-bat-buoc-truoc-khi-giao">3. Quy trình thực thi (bắt buộc trước khi giao)</h2>
+<pre><code class="language-text">1. Render sản phẩm trên browser thật (Playwright/Chromium)
+2. Chụp screenshot ở 390 / 768 / 1440
+3. Chạy check tự động: scripts/visual-qa.js &lt;file-hoặc-url&gt;
+   → console errors, tràn ngang, title, thời gian load
+   → áp định nghĩa CONSOLE_CLEAN tại mục 1a; lưu console log, network log, trace, screenshot
+4. Soi screenshot bằng mắt, chấm checklist mục 2
+5. Ghi kết quả vào bảng QA Lab (Lý thuyết vs Bằng chứng → Đúng/Sai/Lẫn lộn)
+6. FAIL mục nào → sửa → chạy lại từ bước 1
+7. PASS hết → mới được giao cho Danny
+</code></pre>
+<h2 id="4-chuan-faang-la-gi-inh-nghia-thuc-te">4. Chuẩn FAANG là gì (định nghĩa thực tế)</h2>
+<table>
+<thead>
+<tr>
+<th>Hãng</th>
+<th>Điểm học được</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple</td>
+<td>Pixel-perfect, khoảng trắng thở được, motion mượt như nhung, chi tiết nhỏ cũng chỉn chu</td>
+</tr>
+<tr>
+<td>Facebook</td>
+<td>Mọi trạng thái đều có UI (loading/empty/error), scale được cho hàng tỷ user, không bao giờ màn hình trắng</td>
+</tr>
+<tr>
+<td>Amazon</td>
+<td>Mật độ thông tin cao nhưng vẫn rõ ràng, mọi nút đều làm đúng việc nó nói, checkout không bao giờ lỗi lặt vặt</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tóm lại:</strong> nhìn vào phải thấy "người làm kỹ" — không lệch 1px, không trạng thái trống, không lỗi console, mobile đẹp như desktop.</p>
+<h2 id="5-ngoai-le-trung-thuc">5. Ngoại lệ trung thực</h2>
+<ul>
+<li><strong>APK:</strong> VM không chạy được emulator (đã chứng minh) → visual check runtime do Danny làm trên máy thật. Phía con: verify chữ ký, manifest, resources đầy đủ + báo rõ giới hạn này.</li>
+</ul>
+</div></body></html>

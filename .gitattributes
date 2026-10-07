@@ -1,0 +1,3 @@
+* text=auto eol=lf
+-old/** -text
+*.png -text

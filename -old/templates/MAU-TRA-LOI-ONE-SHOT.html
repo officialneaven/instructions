@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEMPLATE — Mẫu trả lời One-Shot (điền trước khi code)</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · templates</div>
+<div class="meta">Tự động render từ <code>templates/MAU-TRA-LOI-ONE-SHOT.md</code> · 2026-10-04 21:59 · .md là bản chuẩn</div>
+<h1 id="template-mau-tra-loi-one-shot-ien-truoc-khi-code">TEMPLATE — Mẫu trả lời One-Shot (điền trước khi code)</h1>
+<blockquote>
+<p>Tách từ Phụ lục của <code>FE-ONE-SHOT-FRAMEWORK.md</code>. Áp dụng cho <strong>mọi dự án</strong>: nhận input tính năng → điền mẫu này → mới được code.</p>
+</blockquote>
+<h2 id="cach-dung">Cách dùng</h2>
+<ol>
+<li>Nhận danh sách tính năng từ người yêu cầu (khuyến nghị 5 tính năng/lần giao).</li>
+<li>Với mỗi tính năng: xác định Entity (Item/Record/Relation/Aggregate/Config/Request), Component (theo bảng tra cứu ở framework), Frame chiếm, Hành động + Quyền, Non-goal.</li>
+<li>Điền bảng dưới, gửi người yêu cầu duyệt <strong>trước khi code</strong>.</li>
+</ol>
+<hr />
+<h2 id="phan-tich-tinh-nang">Phân tích tính năng</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Feature</th>
+<th>Entity</th>
+<th>Component</th>
+<th>Frame chiếm</th>
+<th>Hành động</th>
+<th>Quyền</th>
+<th>Non-goal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><em>(tên tính năng)</em></td>
+<td><em>(1 trong 6 entity)</em></td>
+<td><em>(theo bảng tra cứu)</em></td>
+<td><em>(tỉ lệ frame)</em></td>
+<td><em>(xem/tạo/sửa/xóa/duyệt)</em></td>
+<td><em>(view/create/edit/delete/approve)</em></td>
+<td><em>(tối đa 3)</em></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="layout-ti-le">Layout tỉ lệ</h2>
+<ul>
+<li><em>(Màn hình 1)</em>: <code>minmax(0,7fr) minmax(0,3fr)</code> <em>(ví dụ)</em></li>
+<li><em>(Màn hình 2)</em>: <code>minmax(0,4fr) minmax(0,1fr)</code> <em>(ví dụ)</em></li>
+</ul>
+<h2 id="chuoi-tuong-tac-chung">Chuỗi tương tác chung</h2>
+<p>Click bất kỳ ô/chip/row → Modal giữa → Edit từng mục (nếu có quyền) → Save/Cancel</p>
+<h2 id="checklist-truoc-khi-gui-mau-nay">Checklist trước khi gửi mẫu này</h2>
+<ul>
+<li>[ ] Mỗi feature đã trả lời đủ 6 câu BA (thực thể, dữ liệu, quan hệ, hành động, ai dùng, không làm gì)</li>
+<li>[ ] Mỗi hành động đã gắn quyền (không quyền = không render nút)</li>
+<li>[ ] Mỗi feature có tối đa 3 non-goal</li>
+<li>[ ] Layout tuân thủ giới hạn cứng: 1 Hero · 4 KPI · 8 cột · 4 tab · 8 field · 3 nút</li>
+</ul>
+</div></body></html>

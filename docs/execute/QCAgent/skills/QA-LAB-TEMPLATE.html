@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual QA Lab — Bảng tổng dự án v1</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f8fafc; --card:#ffffff; --border:#e2e8f0; --border-soft:#f1f5f9;
+  --text:#0f172a; --muted:#64748b; --muted2:#94a3b8;
+  --radius:12px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  margin:0;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1560px;margin:0 auto;padding:28px 20px 70px}
+header.top{margin-bottom:18px}
+h1{font-size:27px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px}
+.sub{font-size:15px;color:var(--muted);margin:0 0 8px}
+.meta{font-size:12.5px;color:var(--muted2);margin-bottom:12px}
+.meta b{color:var(--muted);font-weight:600}
+.legend{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px 18px;font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:18px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.legend b{color:var(--text)}
+.legend code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:0 6px;
+  font-size:12px;font-family:ui-monospace,Menlo,monospace}
+/* tabs */
+.tabs{display:inline-flex;background:#eef2f7;border:1px solid var(--border);border-radius:10px;
+  padding:4px;gap:2px;margin-bottom:14px;flex-wrap:wrap}
+.tab{border:0;background:transparent;padding:8px 18px;border-radius:7px;font-weight:600;
+  font-size:13.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab.active{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.tab .cnt{display:inline-block;min-width:22px;text-align:center;font-size:11.5px;font-weight:700;
+  background:#f1f5f9;border:1px solid var(--border);border-radius:999px;padding:1px 7px;margin-left:7px;color:var(--muted)}
+.summary{font-size:12.5px;color:var(--muted);margin:0 0 12px;display:flex;gap:16px;flex-wrap:wrap}
+.summary b{color:var(--text)}
+.dot{width:8px;height:8px;border-radius:999px;display:inline-block;margin-right:6px;vertical-align:1px}
+/* card + table */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:1060px}
+#tab-rnd table{min-width:1320px}
+thead th{text-align:left;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--muted);padding:11px 14px;border-bottom:1px solid var(--border);
+  background:#f8fafc;white-space:nowrap;position:sticky;top:0;z-index:1}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-soft);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#f8fafc}
+tbody tr.group td{background:#eef2f7;font-weight:700;font-size:14px;padding:12px 14px;
+  border-bottom:1px solid var(--border);border-top:1px solid var(--border)}
+tbody tr.group:first-child td{border-top:0}
+tbody tr.group:hover td{background:#eef2f7}
+tbody tr.group .route{font-weight:400;color:var(--muted);font-size:12px;margin-left:10px;
+  font-family:ui-monospace,Menlo,monospace}
+tbody tr.mech td{background:#fbfcfe}
+tbody tr.mech td.feat{padding-left:30px;color:#475569;font-size:13px}
+tbody tr.mech:hover td{background:#f4f7fb}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;color:#92400e;background:#fef3c7;
+  border:1px solid #fcd34d;border-radius:5px;padding:1px 7px;margin-right:7px;vertical-align:1px}
+td.stt{font-family:ui-monospace,Menlo,monospace;color:var(--muted);font-size:12px;white-space:nowrap}
+td.feat{font-weight:500}
+td.git{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted);white-space:nowrap}
+/* pills */
+.pill{border:1px solid;border-radius:999px;padding:4px 11px;font:700 11.5px/1 inherit;
+  color:var(--muted);background:#fff;cursor:pointer;white-space:nowrap;
+  transition:transform .08s}
+.pill:hover{transform:translateY(-1px)}
+.pill::before{content:"";width:7px;height:7px;border-radius:999px;background:currentColor;display:inline-block}
+.pill.open{color:#be123c;background:#fff1f2;border-color:#fecdd3}
+.pill.indev{color:#b45309;background:#fffbeb;border-color:#fde68a}
+.pill.completed{color:#047857;background:#ecfdf5;border-color:#a7f3d0}
+.pill.approved{color:#047857;background:#ecfdf5;border-color:#a7f3d0}
+.pill.cancelled{color:#be123c;background:#fff1f2;border-color:#fecdd3}
+.pill.pending{color:#b45309;background:#fffbeb;border-color:#fde68a}
+/* ---------- changelog ---------- */
+.cl-form{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;align-items:center}
+.cl-form input[type=date]{border:1px solid var(--border);background:#fff}
+.cl-form input[type=text]{flex:2;min-width:220px;border:1px solid var(--border);border-radius:8px;
+  padding:9px 13px;font-size:13px;font-family:inherit;background:#fff}
+.cl-form input[type=text]:focus{outline:2px solid #bfdbfe;border-color:#93c5fd}
+.cl-item{border:1px solid var(--border);border-radius:10px;padding:13px 17px;margin-bottom:10px;background:#fff}
+.cl-item .cl-date{font-size:11.5px;font-weight:700;color:#2563eb;font-family:ui-monospace,Menlo,monospace}
+.cl-item .cl-ver{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#0f172a;
+  border-radius:5px;padding:1px 8px;margin:0 9px}
+.cl-item p{margin:6px 0 0;font-size:13.5px;line-height:1.7;color:#334155}
+.cl-extra{border-left:3px solid #10b981}
+/* dev select */select.devsel{font-size:12.5px;font-weight:600;color:var(--text);background:#f8fafc;
+  border:1px solid var(--border);border-radius:7px;padding:5px 8px;cursor:pointer;max-width:130px}
+select.devsel:focus{outline:2px solid #bfdbfe;border-color:#93c5fd}
+/* percent */
+.pctcell{display:flex;align-items:center;gap:9px;cursor:pointer;min-width:130px}
+.bar{width:84px;height:7px;background:#eef2f7;border-radius:999px;overflow:hidden;flex:none}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#10b981);border-radius:999px;
+  transition:width .25s}
+.pctnum{font-size:12.5px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;min-width:38px}
+/* date */
+input[type=date]{font-size:12.5px;color:var(--muted);border:1px solid transparent;border-radius:7px;
+  padding:5px 6px;background:transparent;font-family:inherit;cursor:pointer}
+input[type=date]:hover{border-color:var(--border);background:#f8fafc}
+/* note */
+.notebtn{border:0;background:transparent;padding:0;font-size:12.5px;color:var(--muted);cursor:pointer;
+  text-align:left;font-family:inherit;line-height:1.5;max-width:230px}
+.notebtn:hover{color:var(--text);text-decoration:underline}
+.notebtn.empty{color:var(--muted2);font-style:italic}
+.notebtn.has{color:#475569}
+/* RnD: ly do gia dinh vs bang chung thuc te */
+td.why,td.evid{font-size:12.5px;line-height:1.6;vertical-align:top;max-width:330px}
+td.why{color:#334155}
+td.evid{color:#475569;font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
+td.evid b{color:#047857;font-weight:700}
+td.evid s{color:#be123c;font-weight:700}
+.rndlink{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#2563eb;
+  background:#eff6ff;border:1px solid #bfdbfe;border-radius:5px;padding:2px 6px;white-space:nowrap}
+.outcome{font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;white-space:nowrap;
+  display:inline-block}
+.outcome.hit{color:#047857;background:#ecfdf5;border:1px solid #a7f3d0}
+.outcome.miss{color:#be123c;background:#fff1f2;border:1px solid #fecdd3}
+.outcome.mixed{color:#b45309;background:#fffbeb;border:1px solid #fde68a}
+/* popover for pct */
+#pctpop{position:fixed;z-index:60;background:#fff;border:1px solid var(--border);border-radius:10px;
+  box-shadow:0 8px 24px rgba(0,0,0,.12);padding:12px 14px;display:none;align-items:center;gap:10px}
+#pctpop input[type=range]{width:150px;accent-color:#10b981}
+#pctpop b{font-size:13px;min-width:42px;text-align:right}
+/* modal editor (notion-like) */
+#overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(2px);
+  display:none;align-items:flex-start;justify-content:center;z-index:50;padding:8vh 16px 16px}
+#overlay.show{display:flex}
+.editor{background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.25);
+  width:640px;max-width:100%;max-height:76vh;display:flex;flex-direction:column;overflow:hidden;
+  animation:pop .16s ease-out}
+@keyframes pop{from{transform:translateY(10px) scale(.985);opacity:0}to{transform:none;opacity:1}}
+.e-head{padding:18px 22px 0}
+.e-title{font-size:16px;font-weight:700;letter-spacing:-.01em;margin-bottom:2px}
+.e-sub{font-size:12px;color:var(--muted2);margin-bottom:10px}
+.e-body{padding:0 22px;flex:1;display:flex}
+.e-body textarea{flex:1;min-height:260px;border:0;resize:vertical;font-size:14.5px;line-height:1.7;
+  font-family:inherit;color:var(--text);padding:4px 2px}
+.e-body textarea:focus{outline:none}
+.e-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 22px;border-top:1px solid var(--border-soft)}
+.btn{border:1px solid var(--border);background:#fff;border-radius:8px;padding:8px 16px;
+  font-size:13px;font-weight:600;cursor:pointer;color:var(--text)}
+.btn:hover{background:#f8fafc}
+.btn.primary{background:#0f172a;border-color:#0f172a;color:#fff}
+.btn.primary:hover{background:#1e293b}
+.hint{font-size:12px;color:var(--muted2);margin-top:10px}
+tfoot td{padding:12px 14px;font-size:12.5px;color:var(--muted);background:#f8fafc;
+  border-top:1px solid var(--border)}
+.hidden{display:none!important}
+@media(max-width:720px){
+  h1{font-size:21px}
+  .tabs{padding:3px}
+  .tab{padding:7px 11px;font-size:12.5px}
+  .wrap{padding:18px 12px 50px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>Visual QA Lab</h1>
+  <p class="sub">B&agrave;ng tổng dự án · 10M case Playwright + live browser witness — v1</p>
+  <div class="meta">Nhánh <b>master</b> · HEAD <b>071f1d9</b> · 10 commit · dựng 2026-10-03 · mọi chỉnh sửa (trạng thái/dev/%/ngày/ghi chú) lưu trên trình duyệt này</div>
+  <div class="legend">
+    <b>Nguyên tắc:</b> l&yacute; thuyết phải đi đ&ocirc;i với thực hành để biết giả định nào đúng, cái nào sai.
+    V&igrave; vậy tab <b>RnD</b> tách rõ <b>Lý do giả định</b> v&agrave; <b>Bằng chứng thực tế</b>, kèm cột <b>Kết quả</b>
+    (Đúng / Sai / Lẫn lộn) để soi lại sau này.<br>
+    <b>Quyết định</b> — <b>Approved</b> (l&agrave;m) · <b>Cancelled</b> (bỏ). Click pill để đổi.<br>
+    <b>Tính năng</b> = thứ người dùng nh&igrave;n thấy. Cơ chế kỹ thuật l&agrave; d&ograve;ng nested <span class="tag">cơ chế</span> ↳;
+    cơ chế cross-cutting gom ở nhóm <b>5. Cơ chế nền tảng</b>.<br>
+    <b>Trạng thái</b> — <b>Open</b> · <b>In Dev</b> · <b>Completed</b> (click đổi, tự gợi ý % 0/50/100).<br>
+    <b>Cột RnD</b> trong bảng Tính năng là m&atilde; trỏ về d&ograve;ng quyết định tương ứng ở tab RnD.
+  </div>
+</header>
+<div class="tabs">
+  <button class="tab active" data-tab="project">Hiện trạng dự án <span class="cnt">30</span></button>
+  <button class="tab" data-tab="rnd">RnD <span class="cnt">22</span></button>
+  <button class="tab" data-tab="team">Nhân sự &amp; nguồn lực <span class="cnt">13</span></button>
+  <button class="tab" data-tab="changelog">Changelog</button>
+</div>
+
+<section id="tab-project">
+  <p class="summary js-sum"></p>
+  <div class="card"><div class="table-scroll"><table>
+    <thead><tr><th>STT</th><th>Tính năng</th><th>RnD</th><th>Dev</th><th>%</th><th>Trạng thái</th><th>Git</th><th>Ngày update</th><th>Ghi chú</th></tr></thead>
+    <tbody>
+<tr class="group"><td colspan="9">1. Bộ sinh case — 10M tổ hợp trình duyệt<span class="route">core/case-space.ts</span></td></tr>
+<tr data-id="1.1"><td class="stt">1.1</td><td class="feat">Case space - Sinh 587.520 base case × 17 replica = 10.000.000</td><td><span class="rndlink">RND-01</span></td><td><select class="devsel"><option value="">—</option><option>Core-Agent1</option><option>Core-Agent2</option><option>QA-Agent1</option><option>QA-Agent2</option><option>FE-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">3b3459c</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="1.2"><td class="stt">1.2</td><td class="feat">Device matrix - 34 thiết bị (desktop/laptop/tablet/fold/mobile) với DPR riêng</td><td><span class="rndlink">RND-02</span></td><td><select class="devsel"><option value="">—</option><option>Core-Agent1</option><option>QA-Agent1</option><option>FE-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">3b3459c</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="34 thiết bị, 9 loại gập">34 thiết bị, 9 loại gập</button></td></tr>
+<tr data-id="1.3"><td class="stt">1.3</td><td class="feat">Cell map - Quy đổi vị trí ô lưới vuông sang toạ độ pixel theo từng viewport</td><td><span class="rndlink">RND-03</span></td><td><select class="devsel"><option value="">—</option><option>Core-Agent2</option><option>QA-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">3b3459c</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr class="mech" data-id="1.3.a"><td class="stt">1.3.a</td><td class="feat"><span class="tag">cơ chế</span>↳ Lưới 160 cột, số hàng = round(h·160/w) ⇒ 16:9 ra đúng 160×90</td><td><span class="rndlink">RND-03</span></td><td><select class="devsel"><option value="">—</option><option>Core-Agent2</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">3b3459c</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="cellW,cellH là phần trăm">cellW,cellH là phần trăm</button></td></tr>
+<tr data-id="1.4"><td class="stt">1.4</td><td class="feat">Fold transitions - 5 cặp chuyển trạng thái gập (folded/unfolded)</td><td><span class="rndlink">RND-02</span></td><td><select class="devsel"><option value="">—</option><option>Core-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">3b3459c</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr class="group"><td colspan="9">2. Chạy test &amp; thu bằng chứng<span class="route">server/runner.ts</span></td></tr>
+<tr data-id="2.1"><td class="stt">2.1</td><td class="feat">Runner - Chạy danh sách case, phát sự kiện tiến trình theo thời gian thực</td><td><span class="rndlink">RND-04</span></td><td><select class="devsel"><option value="">—</option><option>QA-Agent1</option><option>QA-Agent2</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">3b3459c</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="2.2"><td class="stt">2.2</td><td class="feat">Bug card - Lưới card lỗi: ảnh chụp thật, badge loại lỗi, selector, chi tiết, ô lỗi</td><td><span class="rndlink">RND-05</span></td><td><select class="devsel"><option value="">—</option><option>FE-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">14d4e62</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="2.3"><td class="stt">2.3</td><td class="feat">Bug modal - Xem 1 lỗi ở kích thước gốc, không crop, có đánh dấu vùng lỗi</td><td><span class="rndlink">RND-06</span></td><td><select class="devsel"><option value="">—</option><option>FE-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">1e86629</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="2.4"><td class="stt">2.4</td><td class="feat">Screenshot lỗi - Đường dẫn ô đỏ vẽ đúng toạ độ, ảnh sắc nét ở mọi màn hình</td><td><span class="rndlink">RND-06</span></td><td><select class="devsel"><option value="">—</option><option>FE-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">1e86629</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr class="group"><td colspan="9">3. Mini browser — trình duyệt thật điều khiển thật<span class="route">server/live-browser.ts</span></td></tr>
+<tr data-id="3.1"><td class="stt">3.1</td><td class="feat">Live browser - Mở Chromium thật, stream frame về UI qua screencast CDP</td><td><span class="rndlink">RND-07</span></td><td><select class="devsel"><option value="">—</option><option>QA-Agent2</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">37fcff2</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="verify-live 12/12">verify-live 12/12</button></td></tr>
+<tr data-id="3.2"><td class="stt">3.2</td><td class="feat">Điều khiển từ UI - Rê chuột / click / gõ phím / cuộn gửi ngược vào trình duyệt thật</td><td><span class="rndlink">RND-08</span></td><td><select class="devsel"><option value="">—</option><option>QA-Agent2</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">37fcff2</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="3.3"><td class="stt">3.3</td><td class="feat">URL web - Gõ địa chỉ bất kỳ, server tự thêm scheme và điều hướng</td><td><span class="rndlink">RND-09</span></td><td><select class="devsel"><option value="">—</option><option>QA-Agent2</option><option>FE-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">14e037e</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="đã test example.com, example.org">đã test example.com, example.org</button></td></tr>
+<tr data-id="3.4"><td class="stt">3.4</td><td class="feat">Con trỏ Playwright - Hiện vị trí chuột do Playwright điều khiển, bật/tắt được</td><td><span class="rndlink">RND-10</span></td><td><select class="devsel"><option value="">—</option><option>FE-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">14e037e</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr class="mech" data-id="3.4.a"><td class="stt">3.4.a</td><td class="feat"><span class="tag">cơ chế</span>↳ Quy đổi toạ độ viewport của CDP sang khung canvas đã thu nhỏ</td><td><span class="rndlink">RND-10</span></td><td><select class="devsel"><option value="">—</option><option>FE-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">14e037e</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr class="group"><td colspan="9">4. Chọn nguồn mã<span class="route">server/source-scanner.ts</span></td></tr>
+<tr data-id="4.1"><td class="stt">4.1</td><td class="feat">Trình duyệt thư mục - Duyệt &amp; chọn thư mục thật trên máy chủ</td><td><span class="rndlink">RND-11</span></td><td><select class="devsel"><option value="">—</option><option>Core-Agent2</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">071f1d9</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="thay webkitdirectory">thay webkitdirectory</button></td></tr>
+<tr data-id="4.2"><td class="stt">4.2</td><td class="feat">Quét dự án - Đọc cây file, đếm dòng, nhận diện framework và lệnh dev</td><td><span class="rndlink">RND-11</span></td><td><select class="devsel"><option value="">—</option><option>Core-Agent2</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">3b3459c</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="4.3"><td class="stt">4.3</td><td class="feat">Xem mã nguồn - Duyệt cây file và đọc nội dung trong tab Mã nguồn</td><td><span class="rndlink">RND-12</span></td><td><select class="devsel"><option value="">—</option><option>FE-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">071f1d9</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr class="group"><td colspan="9">5. Cơ chế nền tảng<span class="route">server/index.ts · core/</span></td></tr>
+<tr class="mech" data-id="5.1"><td class="stt">5.1</td><td class="feat"><span class="tag">cơ chế</span>↳ WebSocket kênh <code>run</code> và <code>live</code> cho tiến trình và stream</td><td><span class="rndlink">RND-13</span></td><td><select class="devsel"><option value="">—</option><option>Core-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">37fcff2</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="đổi localhost -> 127.0.0.1">đổi localhost -> 127.0.0.1</button></td></tr>
+<tr class="mech" data-id="5.2"><td class="stt">5.2</td><td class="feat"><span class="tag">cơ chế</span>↳ Dev server manager - Tự nhận diện &amp; chạy lệnh dev của dự án đã chọn</td><td><span class="rndlink">RND-11</span></td><td><select class="devsel"><option value="">—</option><option>Core-Agent2</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">3b3459c</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr class="mech" data-id="5.3"><td class="stt">5.3</td><td class="feat"><span class="tag">cơ chế</span>↳ Assert layer - Phát hiện tràn, đè, lệch bố cục, lỗi console</td><td><span class="rndlink">RND-01</span></td><td><select class="devsel"><option value="">—</option><option>QA-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">3b3459c</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr class="mech" data-id="5.4"><td class="stt">5.4</td><td class="feat"><span class="tag">cơ chế</span>↳ Selftest 30 ca - Kiểm tra tính bất biến của case engine</td><td><span class="rndlink">RND-14</span></td><td><select class="devsel"><option value="">—</option><option>QA-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">3b3459c</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="30 pass / 0 fail">30 pass / 0 fail</button></td></tr>
+<tr class="group"><td colspan="9">6. UI/UX — tái cấu trúc theo ưu tiên người dùng<span class="route">public/</span></td></tr>
+<tr data-id="6.1"><td class="stt">6.1</td><td class="feat">Ưu tiên kết quả - Danh sách lỗi làm màn hình mặc định thay vì mini browser</td><td><span class="rndlink">RND-15</span></td><td><select class="devsel"><option value="">—</option><option>FE-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">14e037e</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="6.2"><td class="stt">6.2</td><td class="feat">Bỏ trang thừa - Gộp 4 view + select Follow thành 3 tab có nhãn chữ</td><td><span class="rndlink">RND-15</span></td><td><select class="devsel"><option value="">—</option><option>FE-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">14e037e</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="xoá view Projects chết">xoá view Projects chết</button></td></tr>
+<tr data-id="6.3"><td class="stt">6.3</td><td class="feat">Mở dần thông tin - Số liệu 10M gói sau nút i; 8 bộ lọc còn 4 hiện luôn</td><td><span class="rndlink">RND-15</span></td><td><select class="devsel"><option value="">—</option><option>FE-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">14e037e</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="6.4"><td class="stt">6.4</td><td class="feat">Card lỗi đọc được - Thumbnail 248px -&gt; 190px để thấy trọn badge, selector, chi tiết</td><td><span class="rndlink">RND-16</span></td><td><select class="devsel"><option value="">—</option><option>FE-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">14e037e</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="phát hiện qua ảnh chụp">phát hiện qua ảnh chụp</button></td></tr>
+<tr class="group"><td colspan="9">7. Kiểm chứng tự động<span class="route">scripts/</span></td></tr>
+<tr data-id="7.1"><td class="stt">7.1</td><td class="feat">verify-integrity - Kiểm tra toàn vẹn ma trận case</td><td><span class="rndlink">RND-14</span></td><td><select class="devsel"><option value="">—</option><option>QA-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">3b3459c</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="7.2"><td class="stt">7.2</td><td class="feat">check-client - Nạp UI thật, kiểm tra option đã đổ đầy, bắt lỗi JS</td><td><span class="rndlink">RND-13</span></td><td><select class="devsel"><option value="">—</option><option>QA-Agent2</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">cb7967d</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="34/34 thiết bị">34/34 thiết bị</button></td></tr>
+<tr data-id="7.3"><td class="stt">7.3</td><td class="feat">verify-ui - Chụp &amp; kiểm tra từng màn hình, số card lỗi, marker trong modal</td><td><span class="rndlink">RND-16</span></td><td><select class="devsel"><option value="">—</option><option>FE-Agent1</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">14e037e</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="7.4"><td class="stt">7.4</td><td class="feat">verify-live - Kiem chung mini browser qua WebSocket: frame, input, cursor</td><td><span class="rndlink">RND-08</span></td><td><select class="devsel"><option value="">—</option><option>QA-Agent2</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">37fcff2</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="12 pass / 0 fail">12 pass / 0 fail</button></td></tr>
+<tr class="mech" data-id="7.4.a"><td class="stt">7.4.a</td><td class="feat"><span class="tag">cơ chế</span>↳ Trang mẫu dài riêng — đo cuộn chuột không đo nhầm trên trang không đổi</td><td><span class="rndlink">RND-17</span></td><td><select class="devsel"><option value="">—</option><option>QA-Agent2</option></select></td><td><div class="pctcell" title="Click để chỉnh %"><div class="bar"><i style="width:100%"></i></div><span class="pctnum">100%</span></div></td><td><button class="pill completed">Completed</button></td><td class="git">37fcff2</td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="tách lỗi đo sai khỏi lỗi thật">tách lỗi đo sai khỏi lỗi thật</button></td></tr>
+    </tbody>
+  </table></div></div>
+</section>
+<section id="tab-rnd" class="hidden">
+  <p class="summary js-sum-rnd"></p>
+  <div class="card"><div class="table-scroll"><table>
+    <thead><tr><th>STT</th><th>Ý tưởng</th><th>Quyết định</th><th>Lý do giả định</th><th>Bằng chứng thực tế</th><th>Kết quả</th><th>Ngày</th><th>Ghi chú</th></tr></thead>
+    <tbody>
+<tr class="group"><td colspan="8">A. Nguồn mã<span class="route">/api/scan · /api/fs</span></td></tr>
+<tr data-id="RND-11"><td class="stt">RND-11</td><td class="feat">Đọc nguồn qua <code>&lt;input webkitdirectory&gt;</code></td><td><button class="pill cancelled">Cancelled</button></td><td class="why">Input cho đường dẫn tương đối đủ để server dựng cây thư mục.</td><td class="evid"><b>Sai</b> · client gửi {name,files}, server chỉ nhận {path} &rarr; 400 mỗi lần bấm. Playwright từ chối: <s>webkitdirectory requires a directory path</s></td><td><span class="outcome miss">Sai</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="Trình duyệt không bao giờ lộ đường dẫn tuyệt đối">Trình duyệt không bao giờ lộ đường dẫn tuyệt đối</button></td></tr>
+<tr data-id="RND-11b"><td class="stt">RND-11b</td><td class="feat">Trình duyệt thư mục chạy trên server <code>GET /api/fs</code></td><td><button class="pill approved">Approved</button></td><td class="why">API trên máy chủ giữ được đường dẫn tuyệt đối — thứ duy nhất làm được.</td><td class="evid"><b>Đúng</b> · duyệt &rarr; chọn server/ &rarr; 5 file, mở source-scanner.ts đọc được nội dung, 0 lỗi JS</td><td><span class="outcome hit">Đúng</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="ẩn node_modules/.git/dist, đánh dấu thư mục có package.json">ẩn node_modules/.git/dist, đánh dấu có package.json</button></td></tr>
+<tr class="group"><td colspan="8">B. Mini browser &amp; con trỏ</td></tr>
+<tr data-id="RND-09"><td class="stt">RND-09</td><td class="feat">Xem web thật bằng ô URL nhập tay</td><td><button class="pill approved">Approved</button></td><td class="why">targetUrl() hardcode demo-bugs.html nên không xem được trang khác.</td><td class="evid"><b>Đúng</b> · example.com &rarr; server tự thêm https:// &rarr; 46 frame; example.org &rarr; 58 frame; URL hỏng báo lỗi chứ không treo</td><td><span class="outcome hit">Đúng</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="RND-10"><td class="stt">RND-10</td><td class="feat">Hiện con trỏ do Playwright điều khiển</td><td><button class="pill approved">Approved</button></td><td class="why">Server đã phát live-cursor từ lâu, chỉ client bỏ qua bằng <code>break</code>.</td><td class="evid"><b>Đúng</b> · chỉ cần nối lại, không phải viết mới. verify-live: move/click &rarr; +3 sự kiện</td><td><span class="outcome hit">Đúng</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="RND-08"><td class="stt">RND-08</td><td class="feat">Gửi input UI sang trình duyệt thật</td><td><button class="pill approved">Approved</button></td><td class="why">Rê/click/gõ/cuộn đều cần điều khiển Chromium thật.</td><td class="evid"><b>Đúng</b> · 12/12 pass. Lưu ý: wheel cố tình không phát cursor vì con trỏ không dịch</td><td><span class="outcome hit">Đúng</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="wheel cố tình không phát live-cursor">wheel cố tình không phát live-cursor</button></td></tr>
+<tr class="group"><td colspan="8">C. Đo lường &amp; kiểm chứng</td></tr>
+<tr data-id="RND-22"><td class="stt">RND-22</td><td class="feat">Thay m&agrave;u hardcode trong pill b&#7851;ng design token</td><td><button class="pill cancelled">Cancelled</button></td><td class="why">Token ho&agrave;n to&agrave;n, d&ugrave;ng m&agrave;u trong app (shadcn) n&ecirc;n gi&#7843;i t&#7841;i t&#432;ng m&agrave;u.</td><td class="evid"><b>Sai</b> &middot; WCAG 2.1 do b&#7843;ng script: --warning 3.07:1, --success 3.58:1, --danger 4.28:1 &rarr; c&#7847; 3 FAIL. M&agrave;u c&#361; #b47800 t&#432;ng 6.84:1, t&ocirc;i l&#432;ng t&#432;ng h&#417;ng kh&ocirc;ng gi&#7843;i m&agrave;u</td><td><span class="outcome miss">Sai</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="M&agrave;u accent &#273;&oacute;ng cho n&#7871;n nh&#432;ng qu&aacute; nh&#7841;t &#273;&#7875; in ch&#7911; &mdash; t&#432;ng b&#7855;ng --x-accent v&agrave; --x-ink">M&agrave;u accent &#273;&oacute;ng cho n&#7871;n nh&#432;ng qu&aacute; nh&#7841;t &#273;&#7875; in ch&#7911; &mdash; t&#432;ng b&#7855;ng --x-accent v&agrave; --x-ink</button></td></tr>
+<tr data-id="RND-17"><td class="stt">RND-17</td><td class="feat">Đo "wheel sinh frame" trên trang <code>index.html</code></td><td><button class="pill cancelled">Cancelled</button></td><td class="why">index.html dài hơn demo nên cuộn sẽ phát frame mới.</td><td class="evid"><b>Sai</b> · index.html cao đúng 100vh <b>và</b> app.css đặt body{overflow:hidden} &rarr; scrollY=0 dù đã gửi wheel. Cả mouse.wheel lẫn CDP thô đều không cuộn</td><td><span class="outcome miss">Sai</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="đo sai, không phải live browser hỏng">đo sai, không phải live browser hỏng</button></td></tr>
+<tr data-id="RND-17b"><td class="stt">RND-17b</td><td class="feat">Trang mẫu dài <code>public/long.html</code> không nạp app.css</td><td><button class="pill approved">Approved</button></td><td class="why">Muốn đo khác biệt do input, cần trang cuộn được.</td><td class="evid"><b>Đúng</b> · wheel +11 frame, 12/12 pass</td><td><span class="outcome hit">Đúng</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="RND-13"><td class="stt">RND-13</td><td class="feat">Dùng <code>ctx.route</code> chặn <code>/ws</code> trong test</td><td><button class="pill cancelled">Cancelled</button></td><td class="why">Chặn lọc request sẽ ổn định luồng test.</td><td class="evid"><b>Sai</b> · kích hoạt Local Network Access blocking của Chromium, WebSocket loopback chết</td><td><span class="outcome miss">Sai</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="chuyển localhost -> 127.0.0.1">chuyển localhost -> 127.0.0.1</button></td></tr>
+<tr data-id="RND-14"><td class="stt">RND-14</td><td class="feat">Selftest 30 ca cho case engine</td><td><button class="pill approved">Approved</button></td><td class="why">10M case phải có tính bất biến thì mới tin được.</td><td class="evid"><b>Đúng</b> · 30 pass / 0 fail</td><td><span class="outcome hit">Đúng</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr class="group"><td colspan="8">D. Trình bày thông tin (UI/UX)</td></tr>
+<tr data-id="RND-15"><td class="stt">RND-15</td><td class="feat">Giữ nguyên 4 view + select "Follow"</td><td><button class="pill cancelled">Cancelled</button></td><td class="why">Tách bảng tính năng khỏi bảng bug là hợp lý.</td><td class="evid"><b>Sai</b> · 8 nút cho 4 view, trùng lặp hoàn toàn. Thêm nữa: view Projects gọi renderProjectCards() <b>chưa từng được định nghĩa</b> &rarr; bấm là ném ReferenceError</td><td><span class="outcome miss">Sai</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="lỗi ReferenceError chỉ lộ khi bấm">lỗi ReferenceError chỉ lộ khi bấm</button></td></tr>
+<tr data-id="RND-15b"><td class="stt">RND-15b</td><td class="feat">3 view, Kết quả làm mặc định, mở dần thông tin</td><td><button class="pill approved">Approved</button></td><td class="why">Sau khi chạy, câu hỏi duy nhất của người QA là "UI tôi hỏng ở đâu".</td><td class="evid"><b>Đúng</b> · 22 card lỗi hiện ngay; số 10M gói sau nút i; lọc còn 4 hiện luôn, 4 gấp. state.view mặc định còn là 'canvas' — không khớp view nào</td><td><span class="outcome hit">Đúng</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="RND-16"><td class="stt">RND-16</td><td class="feat">Thumbnail lỗi giữ nguyên 248px</td><td><button class="pill cancelled">Cancelled</button></td><td class="why">Ảnh to hơn thì nhìn rõ lỗi hơn.</td><td class="evid"><b>Sai</b> · ảnh đẩy badge/selector xuống dưới tầm nhìn, card bị cắt. Giảm còn 190px thì hiện trọn</td><td><span class="outcome miss">Sai</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="phát hiện qua ảnh chụp, không qua code">phát hiện qua ảnh chụp, không qua code</button></td></tr>
+<tr data-id="RND-18"><td class="stt">RND-18</td><td class="feat">Kiểm cân bằng ngoặc CSS sau mỗi lần sửa</td><td><button class="pill approved">Approved</button></td><td class="why">Chèn giữa rule sẽ làm hỏng CSS.</td><td class="evid"><b>Đúng</b> · app.css lệch 276/277, popup thư mục hiện như text thô. Bài check này chưa từng chạy &mdash; đã thêm</td><td><span class="outcome hit">Đúng</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr class="group"><td colspan="8">E. Nền tảng case space</td></tr>
+<tr data-id="RND-01"><td class="stt">RND-01</td><td class="feat">Case space 587.520 base &times; 17 replica = 10.000.000</td><td><button class="pill approved">Approved</button></td><td class="why">Tách base case khỏi biến thể thiết bị để không lặp nội dung.</td><td class="evid"><b>Đúng</b> · verify-integrity xác nhận đúng 10.000.000</td><td><span class="outcome hit">Đúng</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="RND-02"><td class="stt">RND-02</td><td class="feat">Device matrix 34 thiết bị có trạng thái gập</td><td><button class="pill approved">Approved</button></td><td class="why">Lỗi bố cục hay chỉ xuất hiện ở thiết bị gập cụ thể.</td><td class="evid"><b>Đúng</b> · 34 option, 9 loại gập</td><td><span class="outcome hit">Đúng</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="RND-03"><td class="stt">RND-03</td><td class="feat">Lưới ô vuông 160 cột, hàng = round(h&middot;160/w)</td><td><button class="pill approved">Approved</button></td><td class="why">Ô vuông giữ được tỉ lệ giữa mọi tỉ lệ màn hình.</td><td class="evid"><b>Đúng</b> · 16:9 ra đúng 160&times;90</td><td><span class="outcome hit">Đúng</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="RND-04"><td class="stt">RND-04</td><td class="feat">Runner phát sự kiện tiến trình thời gian thực</td><td><button class="pill approved">Approved</button></td><td class="why">10M case chạy lâu, cần thấy tiến trình.</td><td class="evid"><b>Đúng</b> · seq tăng đều, UI cập nhật không tắc</td><td><span class="outcome hit">Đúng</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="RND-05"><td class="stt">RND-05</td><td class="feat">Bug card dạng lưới thay vì bảng</td><td><button class="pill approved">Approved</button></td><td class="why">Nhìn nhiều lỗi cùng lúc nhanh hơn bảng nhiều dòng.</td><td><span class="outcome hit">Đúng</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="RND-06"><td class="stt">RND-06</td><td class="feat">Ảnh chụp lỗi không crop, marker đúng toạ độ</td><td><button class="pill approved">Approved</button></td><td class="why">Bằng chứng phải là ảnh thật, không phải ảnh đã cắt.</td><td class="evid"><b>Đúng</b> · ảnh đầy đủ, sắc nét, marker đúng ô</td><td><span class="outcome hit">Đúng</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="RND-07"><td class="stt">RND-07</td><td class="feat">Live browser stream frame qua CDP screencast</td><td><button class="pill approved">Approved</button></td><td class="why">Cần thấy trình duyệt thật đang chạy, không chỉ tin báo cáo.</td><td class="evid"><b>Đúng</b> · 12/12 pass</td><td><span class="outcome hit">Đúng</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="RND-12"><td class="stt">RND-12</td><td class="feat">Xem mã nguồn trong tab riêng</td><td><button class="pill approved">Approved</button></td><td class="why">Đọc code ngay cạnh kết quả lỗi.</td><td class="evid"><b>Đúng</b> · chọn server/ &rarr; cây file 5 mục &rarr; mở file đọc nội dung</td><td><span class="outcome hit">Đúng</span></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+    </tbody>
+  </table></div></div>
+  <p class="hint">Nguyên tắc: <b>Lý do giả định</b> viết trước khi làm, <b>Bằng chứng thực tế</b> cập nhật sau khi chạy.
+  Giả định sai không phải lỗi &mdash; đó là dữ liệu để sửa cách nghĩ lần sau. Click pill Quyết định để đổi trạng thái.</p>
+</section>
+<section id="tab-team" class="hidden">
+  <p class="summary"><span>Vai trò theo cột <b>Dev</b> của bảng Tính năng. Architect điều phối, phân việc và là đầu mối duy nhất khi cần chốt quyết định.</span></p>
+  <div class="card"><div class="table-scroll"><table style="min-width:1020px">
+    <thead><tr><th>Vai trò</th><th>Phạm vi phụ trách</th><th>Nhiệm vụ đang mở</th><th>Nguyên tắc bắt buộc</th><th>Trạng thái</th><th>Ngày</th><th>Ghi chú</th></tr></thead>
+    <tbody>
+<tr class="group"><td colspan="7">Nhân sự — team thực thi</td></tr>
+<tr data-id="T-ARCH"><td class="stt">Architect</td><td class="feat">Điều phối toàn bộ · chốt quyết định kiến trúc · quản lý nhân sự &amp; nguồn lực</td><td>Chốt hướng sửa cho 3 phát hiện: overflow chặn cuộn, bảo mật /api/fs, kiểm chứng tài liệu</td><td>Quyết định phải kèm bằng chứng; giả định sai ghi vào tab RnD thay vì xoá</td><td><button class="pill indev">In Dev</button></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="Phân việc theo cột Dev, không tự ý đổi phạm vi">Phân việc theo cột Dev</button></td></tr>
+<tr data-id="T-C1"><td class="stt">Core-Agent1</td><td class="feat">Case engine — core/case-space.ts, cellmap.ts, devices.ts, assert layer</td><td>Rà soát tính bất biến 10M case; đối chiếu giả định RND-01…RND-07</td><td>Mọi thay đổi kèm selftest 30/30 + verify-integrity</td><td><button class="pill indev">In Dev</button></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="T-C2"><td class="stt">Core-Agent2</td><td class="feat">Server — index.ts, source-scanner.ts, dev-server.ts, live-browser.ts</td><td>Rà bảo mật <code>/api/fs</code>: chặn trèo ra ngoài hệ thống tập tin</td><td>tsc sạch; API mới phải kiểm chứng bằng request thật</td><td><button class="pill indev">In Dev</button></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="allow-list gốc thay vì chặn bằng ../">allow-list gốc thay vì chặn bằng ../</button></td></tr>
+<tr data-id="T-Q1"><td class="stt">QA-Agent1</td><td class="feat">Kiểm chứng nền — verify-integrity, selftest, verify-probes</td><td>Thêm <code>verify-docs.ts</code> kiểm tra bảng tài liệu (ngoặc, thẻ, số pill)</td><td>Phân biệt lỗi thật với lỗi đo sai — không để pass giả</td><td><button class="pill indev">In Dev</button></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="T-Q2"><td class="stt">QA-Agent2</td><td class="feat">Kiểm chứng giao diện &amp; live — verify-ui, verify-live, check-client</td><td>Kiểm chứng 4 yêu cầu UI/UX trên app đang chạy, có ảnh chụp</td><td>Phải soi ảnh mắt, không chỉ đếm selector</td><td><button class="pill indev">In Dev</button></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="T-F1"><td class="stt">FE-Agent1</td><td class="feat">Giao diện — public/index.html, app.js, app.css</td><td>Khắc phục mini browser không cuộn được (body overflow:hidden)</td><td>Sau mỗi lần sửa CSS phải kiểm cân bằng ngoặc</td><td><button class="pill indev">In Dev</button></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr class="group"><td colspan="7">Nguồn lực — môi trường &amp; công cụ</td></tr>
+<tr data-id="R-ENV"><td class="stt">Môi trường</td><td class="feat">Node + Playwright + Chromium, server cổng 4317</td><td>Giữ server chạy ổn định qua mỗi đợt kiểm chứng</td><td>Restart sạch trước khi verify; log lưu ra file bị git-ignore</td><td><button class="pill completed">Completed</button></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="srv.log / srv.err đã gitignore">srv.log / srv.err đã gitignore</button></td></tr>
+<tr data-id="R-NODE"><td class="stt">Dependency</td><td class="feat"><code>node_modules/</code> — Playwright, ws, tsx</td><td>Không cài thêm mạng; dùng sẵn bộ đang có</td><td>Không commit node_modules</td><td><button class="pill completed">Completed</button></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="R-DOC"><td class="stt">Tài liệu</td><td class="feat">Bảng tổng dự án v1 (file này) + <code>docs/</code> trong repo</td><td>Giữ bảng và repo đồng bộ: sửa bảng thì copy vào repo</td><td>Bảng là nguồn sự thật; repo là bản phân phối</td><td><button class="pill completed">Completed</button></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="đã commit 89a5f5e">đã commit 89a5f5e</button></td></tr>
+<tr data-id="R-GIT"><td class="stt">Kho mã</td><td class="feat">GitHub <code>officialneaven/Testa</code> (private) · nhánh master</td><td>Push sau mỗi đợt hoàn thành; xác minh SHA qua API</td><td>Không tin lời "up-to-date" — kiểm tra SHA local vs remote</td><td><button class="pill completed">Completed</button></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="R-TOKEN"><td class="stt">Truy cập</td><td class="feat">Git Credential Manager — user <code>officialneaven</code></td><td>Repo private nên lệnh không xác thực trả 404/401 — phải kèm token</td><td>Không in token ra báo cáo</td><td><button class="pill completed">Completed</button></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn has" data-full="token 40 ký tự, không ghi ra log">token 40 ký tự, không ghi ra log</button></td></tr>
+<tr data-id="R-OPEN"><td class="stt">Hạn chế biết</td><td class="feat"><code>body{overflow:hidden}</code> chặn cuộn trang dùng chung app.css</td><td>FE-Agent1 đang sửa; chưa đóng</td><td>Không sửa bằng cách phá layout ứng dụng</td><td><button class="pill open">Open</button></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+<tr data-id="R-SEC"><td class="stt">Rủi ro</td><td class="feat"><code>/api/fs</code> có thể bị trèo ra ngoài bằng <code>../</code></td><td>Core-Agent2 đang kiểm chứng; chưa xác nhận</td><td>Không vá mù quáng — đo trước, vá sau</td><td><button class="pill open">Open</button></td><td><input type="date" value="2026-10-03"></td><td><button class="notebtn empty">+ Ghi chú</button></td></tr>
+    </tbody>
+  </table></div></div>
+  <p class="hint">Cách dùng: Architect gán <b>Vai trò</b> vào cột Dev của bảng Tính năng và giao nhiệm vụ qua danh sách nhân sự này.
+  Mỗi thành phần chỉ sửa trong phạm vi được giao; việc chung phải qua Architect.</p>
+</section>
+<section id="tab-changelog" class="hidden">
+  <div class="cl-form">
+    <input type="date" id="cl-date" value="2026-10-03">
+    <input type="text" id="cl-text" placeholder="Việc đã làm… (ví dụ: sửa RND-17, thêm quyết định mới)">
+    <button class="btn primary" id="cl-add">+ Thêm entry</button>
+  </div>
+  <div id="cl-list">
+<div class="cl-item"><span class="cl-date">2026-10-03</span><span class="cl-ver">v1</span><p>Dựng bảng tổng dự án Visual QA Lab theo mẫu Bảng v8 (pill 3 mức, note editor, localStorage, cột dev/%/ngày). Thêm <b>cột RnD</b> trong bảng Tính năng trỏ về quyết định tương ứng, và <b>tab RnD</b> đầy đủ: 22 quyết định chia làm Approved / Cancelled, tách rõ <b>Lý do giả định</b> với <b>Bằng chứng thực tế</b> + cột <b>Kết quả</b> (Đúng/Sai) để kiểm chứng giả thuyết bằng thực hành.</p></div>
+  </div>
+  <p class="hint">Nguyên tắc: làm tới đâu lưu tới đó — append-only, không sửa entry cũ. Entry tự thêm được lưu trên trình duyệt này.</p>
+</section>
+</div>
+
+<div id="pctpop"><input type="range" id="pctrange" min="0" max="100" step="5"><b id="pctval">100%</b></div>
+<div id="overlay"><div class="editor">
+  <div class="e-head"><div class="e-title" id="eTitle"></div><div class="e-sub" id="eSub"></div></div>
+  <div class="e-body"><textarea id="eText" placeholder="Viết ghi chú…"></textarea></div>
+  <div class="e-foot"><span class="hint" style="margin-right:auto">Tự lưu vào trình duyệt khi bấm Lưu</span>
+    <button class="btn" id="eCancel">Đóng</button><button class="btn primary" id="eSave">Lưu</button></div>
+</div></div>
+<script>
+const LS_KEY = "vqalab-v1";
+const store = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+const save = () => localStorage.setItem(LS_KEY, JSON.stringify(store));
+const rowState = id => (store[id] = store[id] || {});
+
+const STATUS_ORDER = ["open","indev","completed"];
+const STATUS_LABEL = {open:"Open", indev:"In Dev", completed:"Completed"};
+const STATUS_PCT   = {open:0, indev:50, completed:100};
+
+const DECISION_ORDER = ["approved","cancelled","pending"];
+const DECISION_LABEL = {approved:"Approved", cancelled:"Cancelled", pending:"Pending"};
+
+function setStatus(tr, st){
+  const pill = tr.querySelector(".pill");
+  pill.className = "pill " + st;
+  pill.textContent = DECISION_LABEL[st] || STATUS_LABEL[st];
+  setPct(tr, STATUS_PCT[st]);
+  rowState(tr.dataset.id).status = st;
+  save(); updateSummary();
+}
+function setPct(tr, v){
+  v = Math.max(0, Math.min(100, Math.round(v)));
+  tr.querySelector(".bar i").style.width = v + "%";
+  tr.querySelector(".pctnum").textContent = v + "%";
+  rowState(tr.dataset.id).pct = v;
+  save();
+}
+function setDev(tr, v){ tr.querySelector(".devsel").value = v; rowState(tr.dataset.id).dev = v; save(); }
+function setDate(tr, v){ tr.querySelector('input[type=date]').value = v; rowState(tr.dataset.id).date = v; save(); }
+function setNote(tr, text){
+  const btn = tr.querySelector(".notebtn");
+  if(text){
+    btn.className = "notebtn has";
+    btn.dataset.full = text;
+    btn.textContent = text.length > 70 ? text.slice(0,70) + "…" : text;
+  }else{
+    btn.className = "notebtn empty";
+    btn.dataset.full = "";
+    btn.textContent = "+ Ghi chú";
+  }
+  rowState(tr.dataset.id).note = text;
+  save();
+}
+function setDecision(tr, st){
+  const pill = tr.querySelector(".pill");
+  pill.className = "pill " + st;
+  pill.textContent = DECISION_LABEL[st];
+  rowState(tr.dataset.id).status = st;
+  save(); updateSummary();
+}
+// apply saved edits
+document.querySelectorAll("tr[data-id]").forEach(tr => {
+  const s = store[tr.dataset.id];
+  if(!s) return;
+  const pill = tr.querySelector(".pill");
+  const isRnd = !!pill.classList.contains("approved") || pill.classList.contains("cancelled")
+                || pill.classList.contains("pending");
+  if(s.status){
+    pill.className = "pill " + s.status;
+    pill.textContent = isRnd ? (DECISION_LABEL[s.status] || DECISION_LABEL.cancelled)
+                             : STATUS_LABEL[s.status];
+  }
+  const bar = tr.querySelector(".bar i");
+  if(s.pct!=null && bar){ bar.style.width = s.pct + "%"; tr.querySelector(".pctnum").textContent = s.pct + "%"; }
+  if(s.dev!=null) tr.querySelector(".devsel").value = s.dev;
+  if(s.date) tr.querySelector('input[type=date]').value = s.date;
+  if(s.note!=null) setNote(tr, s.note);
+});
+
+// status / decision cycle
+document.addEventListener("click", e => {
+  const pill = e.target.closest(".pill");
+  if(pill){
+    const tr = pill.closest("tr");
+    const isRnd = pill.classList.contains("approved") || pill.classList.contains("cancelled")
+                  || pill.classList.contains("pending");
+    if(isRnd){
+      const cur = DECISION_ORDER.find(s => pill.classList.contains(s)) || "cancelled";
+      setDecision(tr, DECISION_ORDER[(DECISION_ORDER.indexOf(cur)+1)%2]); // approved <-> cancelled
+    }else{
+      const cur = STATUS_ORDER.find(s => pill.classList.contains(s)) || "completed";
+      setStatus(tr, STATUS_ORDER[(STATUS_ORDER.indexOf(cur)+1)%3]);
+    }
+    return;
+  }
+  const pc = e.target.closest(".pctcell");
+  if(pc){ openPctPop(pc); return; }
+  const nb = e.target.closest(".notebtn");
+  if(nb){ openEditor(nb.closest("tr")); return; }
+  if(!e.target.closest("#pctpop")) hidePctPop();
+});
+document.addEventListener("change", e => {
+  const tr = e.target.closest("tr"); if(!tr) return;
+  if(e.target.classList.contains("devsel")) setDev(tr, e.target.value);
+  if(e.target.type === "date") setDate(tr, e.target.value);
+});
+
+// pct popover
+const pop = document.getElementById("pctpop");
+const range = document.getElementById("pctrange");
+const pval = document.getElementById("pctval");
+let popTr = null;
+function openPctPop(cell){
+  popTr = cell.closest("tr");
+  const v = parseInt(popTr.querySelector(".pctnum").textContent) || 0;
+  range.value = v; pval.textContent = v + "%";
+  const r = cell.getBoundingClientRect();
+  pop.style.display = "flex";
+  pop.style.left = Math.min(r.left, innerWidth-220) + "px";
+  pop.style.top = (r.bottom + 6 + scrollY) + "px";
+}
+function hidePctPop(){ pop.style.display = "none"; popTr = null; }
+range.addEventListener("input", () => {
+  pval.textContent = range.value + "%";
+  if(popTr) setPct(popTr, +range.value);
+});
+
+// notion-like note editor
+const overlay = document.getElementById("overlay");
+const eTitle = document.getElementById("eTitle");
+const eSub = document.getElementById("eSub");
+const eText = document.getElementById("eText");
+let editTr = null;
+function openEditor(tr){
+  editTr = tr;
+  const featCell = tr.querySelector("td.feat") || tr.cells[1];
+  eTitle.textContent = featCell ? featCell.textContent.trim().slice(0,90) : tr.dataset.id;
+  eSub.textContent = "ID " + tr.dataset.id + " · click Lưu để ghi lại (lưu trên trình duyệt này)";
+  eText.value = tr.querySelector(".notebtn").dataset.full || "";
+  overlay.classList.add("show");
+  setTimeout(()=>eText.focus(), 60);
+}
+function closeEditor(){ overlay.classList.remove("show"); editTr = null; }
+document.getElementById("eSave").onclick = () => {
+  if(editTr) setNote(editTr, eText.value.trim());
+  closeEditor();
+};
+document.getElementById("eCancel").onclick = closeEditor;
+overlay.addEventListener("click", e => { if(e.target === overlay) closeEditor(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape"){ closeEditor(); hidePctPop(); } });
+
+// tabs (generic)
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".tab").forEach(b => {
+      const sec = document.getElementById("tab-" + b.dataset.tab);
+      if(sec) sec.classList.toggle("hidden", b !== btn);
+    });
+  };
+});
+
+// summary counts
+function updateSummary(){
+  const ps = document.querySelector("#tab-project");
+  if(ps){
+    const c = {open:0, indev:0, completed:0};
+    ps.querySelectorAll(".pill").forEach(p => {
+      if(p.classList.contains("open")) c.open++;
+      else if(p.classList.contains("indev")) c.indev++;
+      else if(p.classList.contains("completed")) c.completed++;
+    });
+    ps.querySelector(".js-sum").innerHTML =
+      `<span><span class="dot" style="background:#f43f5e"></span>Open <b>${c.open}</b></span>` +
+      `<span><span class="dot" style="background:#f59e0b"></span>In Dev <b>${c.indev}</b></span>` +
+      `<span><span class="dot" style="background:#10b981"></span>Completed <b>${c.completed}</b></span>`;
+  }
+  const rs = document.querySelector("#tab-rnd");
+  if(rs){
+    let a=0, x=0;
+    rs.querySelectorAll(".pill").forEach(p => {
+      if(p.classList.contains("approved")) a++;
+      else if(p.classList.contains("cancelled")) x++;
+    });
+    const hits = rs.querySelectorAll(".outcome.hit").length;
+    const miss = rs.querySelectorAll(".outcome.miss").length;
+    const sum = rs.querySelector(".js-sum-rnd");
+    if(sum) sum.innerHTML =
+      `<span><span class="dot" style="background:#10b981"></span>Approved <b>${a}</b></span>` +
+      `<span><span class="dot" style="background:#f43f5e"></span>Cancelled <b>${x}</b></span>` +
+      `<span>giả định đúng <b>${hits}</b> · sai <b>${miss}</b></span>`;
+  }
+}
+updateSummary();
+
+// changelog: append-only + localStorage
+var CL_KEY = "vqalab-changelog";
+var clExtra = [];
+try { clExtra = JSON.parse(localStorage.getItem(CL_KEY) || "[]"); } catch(e) { clExtra = []; }
+function renderCl(){
+  var box = document.getElementById("cl-list");
+  if(!box) return;
+  box.querySelectorAll(".cl-extra").forEach(function(e){ e.remove(); });
+  clExtra.forEach(function(e){
+    var d = document.createElement("div");
+    d.className = "cl-item cl-extra";
+    var s = document.createElement("span"); s.className = "cl-date"; s.textContent = e.date;
+    var p = document.createElement("p"); p.textContent = e.text;
+    d.appendChild(s); d.appendChild(p);
+    box.insertBefore(d, box.firstChild);
+  });
+}
+document.getElementById("cl-add").addEventListener("click", function(){
+  var t = document.getElementById("cl-text").value.trim();
+  if(!t) return;
+  var d = document.getElementById("cl-date").value || new Date().toISOString().slice(0,10);
+  clExtra.push({date:d, text:t});
+  try { localStorage.setItem(CL_KEY, JSON.stringify(clExtra)); } catch(e) {}
+  document.getElementById("cl-text").value = "";
+  renderCl();
+});
+renderCl();
+</script>
+</body>
+</html>

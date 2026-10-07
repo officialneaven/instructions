@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quy trình Audit theo vòng — audit_N → fixReport_N → audit_N+1</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / QCAgent / skills</div>
+<div class="meta">Tự động render từ <code>docs\execute\QCAgent\skills\QUY-TRINH-AUDIT-THEO-VONG.md</code> · 2026-10-07 11:34 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="quy-trinh-audit-theo-vong-audit_n-fixreport_n-audit_n1">Quy trình Audit theo vòng — audit_N → fixReport_N → audit_N+1</h1>
+<blockquote>
+<p>Chuẩn của Danny (2026-10-06): <strong>mỗi lần audit là một vòng riêng, nằm trong folder riêng</strong>. Fix xong lại audit lại — vòng mới, số mới, không ghi đè vòng cũ. Lịch sử audit phải đọc được từ đầu đến cuối như một cuốn sổ.</p>
+</blockquote>
+<h2 id="1-cau-truc-folder">1. Cấu trúc folder</h2>
+<pre><code class="language-text">&lt;TênDựÁn&gt;/audit/
+  vong-01/
+    audit_1.md         ← kết quả audit vòng 1 (holes/gaps so với ref)
+    fixReport_1.md     ← đã sửa gì cho các findings vòng 1
+  vong-02/
+    audit_2.md         ← audit lại sau fix: verify + tìm lỗi mới/hồi quy
+    fixReport_2.md
+  vong-03/
+    audit_3.md
+    fixReport_3.md
+  ...
+</code></pre>
+<h2 id="2-noi-dung-tung-file">2. Nội dung từng file</h2>
+<h3 id="audit_nmd-bao-cao-audit-vong-n">audit_N.md — báo cáo audit vòng N</h3>
+<ul>
+<li><strong>ref</strong> dùng để audit (checklist, chuẩn, spec...). Không có ref = không audit.</li>
+<li><strong>Phạm vi</strong> vòng này audit những gì.</li>
+<li><strong>Bảng findings</strong>: mỗi dòng một hole/gap — ID, mô tả, ref yêu cầu gì, thực tế ra sao, mức độ (blocker/major/minor), bằng chứng (ảnh, log, câu lệnh).</li>
+<li><strong>Kết luận vòng</strong>: PASS / FAIL + số findings còn mở.</li>
+</ul>
+<p>Mẫu: <code>docs/execute/QCAgent/skills/MAU-AUDIT-VONG.md</code>.</p>
+<h3 id="fixreport_nmd-bao-cao-sua-cho-vong-n">fixReport_N.md — báo cáo sửa cho vòng N</h3>
+<ul>
+<li>Ứng với từng finding của <code>audit_N.md</code>: nguyên nhân gốc, cách sửa, file đã đổi, cách verify (lệnh/bằng chứng).</li>
+<li>Finding nào chưa sửa được: ghi rõ lý do + hẹn vòng nào sửa.</li>
+<li>Đề nghị kiểm tra cho <code>audit_N+1</code>.</li>
+</ul>
+<p>Mẫu: <code>docs/execute/QCAgent/skills/MAU-FIX-REPORT.md</code>.</p>
+<h3 id="audit_n1md-audit-lai-sau-fix">audit_N+1.md — audit lại sau fix</h3>
+<ul>
+<li><strong>Verify lại</strong> từng fix của <code>fixReport_N</code> (đóng finding hoặc mở lại).</li>
+<li><strong>Check hồi quy</strong>: sửa chỗ này có làm hỏng chỗ khác không.</li>
+<li><strong>Tìm findings mới</strong> (ref có thể đã được bổ sung sau vòng N).</li>
+<li>Bắt buộc đọc <code>audit_N.md</code> và <code>fixReport_N.md</code> trước — audit lại là kiểm chứng, không phải làm lại từ số 0.</li>
+</ul>
+<h2 id="3-quy-tac-bat-buoc">3. Quy tắc bắt buộc</h2>
+<ol>
+<li><strong>Không ghi đè.</strong> Vòng mới = số mới = folder mới (<code>vong-02</code>, <code>vong-03</code>...).</li>
+<li><strong>Đủ cặp.</strong> Mỗi vòng audit phải có <code>fixReport</code> đi kèm — kể cả khi 0 finding thì ghi "không có gì để sửa, đề nghị cho vòng sau".</li>
+<li><strong>Số thứ tự liên tục</strong>, không nhảy số, không tái dùng số cũ.</li>
+<li><strong>audit_N+1 luôn dẫn chiếu audit_N</strong> — trong file ghi rõ "kiểm chứng fixReport_N".</li>
+<li><strong>Dừng khi</strong> <code>audit_N</code> cho kết quả 0 finding mở.</li>
+<li><strong>Kết hợp vòng lặp 10X</strong> (<code>docs/plan/architect/skills/QUY-TRINH-LAP-10X.md</code>): với tác vụ kiểm thử, mỗi vòng audit là một vòng trong LAP-10X — findings chính là holes/gaps của vòng đó.</li>
+</ol>
+<h2 id="4-at-folder-audit-o-au">4. Đặt folder audit ở đâu</h2>
+<ul>
+<li>Audit của dự án: <code>&lt;dự-án&gt;/audit/</code> (local) hoặc <code>.repo/&lt;TênDựÁn&gt;/audit/</code> (Drive) — một dự án chỉ dùng một chỗ, thống nhất từ đầu.</li>
+<li><strong>Không nhầm</strong> với <code>docs/execute/QCAgent/skills/</code> — đó là nơi chứa <strong>chuẩn</strong> audit (checklist tốt/kém), không phải báo cáo vòng audit của dự án.</li>
+</ul>
+</div></body></html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quy trình đồng bộ .md ↔ .html — ĐỌC VÀ CẬP NHẬT LIÊN TỤC</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · gốc</div>
+<div class="meta">Tự động render từ <code>00-QUY-TRINH-DONG-BO-MD-HTML.md</code> · 2026-10-04 21:59 · .md là bản chuẩn</div>
+<h1 id="quy-trinh-ong-bo-md-html-oc-va-cap-nhat-lien-tuc">Quy trình đồng bộ .md ↔ .html — ĐỌC VÀ CẬP NHẬT LIÊN TỤC</h1>
+<blockquote>
+<p>Quy tắc vàng: <strong>.md là bản chuẩn (source of truth). .html là bản trình bày.</strong> Mọi thay đổi nội dung thực hiện trên .md, sau đó render lại .html. Không sửa nội dung trực tiếp trên .html.</p>
+</blockquote>
+<h2 id="buoc-bat-buoc-sau-moi-lan-ocsua-md">Bước bắt buộc sau mỗi lần đọc/sửa .md</h2>
+<pre><code class="language-text">1. ĐỌC  .md cần thay đổi
+2. SỬA  nội dung trên .md
+3. CHẠY  python3 scripts/sync-md-html.py &lt;file-vừa-sửa.md&gt;
+       → file .html cùng tên được cập nhật ngay
+4. KIỂM  mở .html xem lại một lượt
+</code></pre>
+<h2 id="che-o-lien-tuc-khuyen-dung-khi-ang-bien-tap-nhieu-file">Chế độ liên tục (khuyên dùng khi đang biên tập nhiều file)</h2>
+<pre><code class="language-bash">cd ~/workspace/instruction
+python3 scripts/sync-md-html.py --watch
+</code></pre>
+<p>Script theo dõi mọi .md trong thư mục — file nào vừa lưu là .html tương ứng tự render lại trong 2 giây. Để chạy nền khi làm việc lâu.</p>
+<h2 id="render-toan-bo-mot-lan">Render toàn bộ một lần</h2>
+<pre><code class="language-bash">python3 scripts/sync-md-html.py
+</code></pre>
+<h2 id="quy-uoc-at-ten">Quy ước đặt tên</h2>
+<ul>
+<li>Mỗi <code>ten-file.md</code> → <code>ten-file.html</code> cùng thư mục.</li>
+<li>File .html nào <strong>không</strong> sinh từ .md (ví dụ <code>templates/QA-LAB-TEMPLATE.html</code> là app tương tác viết tay) thì <strong>không</strong> đưa vào quy trình này — ghi chú rõ trong file.</li>
+</ul>
+<h2 id="checklist-khi-them-tai-lieu-moi-vao-instruction">Checklist khi thêm tài liệu mới vào instruction/</h2>
+<ul>
+<li>[ ] Đặt .md đúng thư mục (<code>framework/</code> = chuẩn chung, <code>templates/</code> = mẫu tái dùng, <code>audits/</code> = checklist, <code>vi-du/</code> = ví dụ dự án cụ thể)</li>
+<li>[ ] Nếu tài liệu gốc từ một dự án cụ thể (như HR29): tách phần chuẩn chung giữ lại, phần riêng của dự án chuyển vào <code>vi-du/</code> hoặc ghi rõ là ví dụ minh họa</li>
+<li>[ ] Chạy sync để sinh .html</li>
+<li>[ ] Cập nhật <code>README.md</code> (mục lục) nếu thêm file mới</li>
+</ul>
+</div></body></html>

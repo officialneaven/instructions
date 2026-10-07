@@ -1,0 +1,54 @@
+﻿[
+    {
+        "archived_source":  "-old/framework/QUY-TRINH-LAP-10X.md",
+        "active_reference":  "docs/plan/architect/skills/QUY-TRINH-LAP-10X.md"
+    },
+    {
+        "archived_source":  "-old/templates/MAU-LAP-10X.md",
+        "active_reference":  "docs/plan/architect/skills/MAU-LAP-10X.md"
+    },
+    {
+        "archived_source":  "-old/templates/MAU-TRA-LOI-ONE-SHOT.md",
+        "active_reference":  "docs/execute/BA/skills/MAU-TRA-LOI-ONE-SHOT.md"
+    },
+    {
+        "archived_source":  "-old/framework/FE-ONE-SHOT-FRAMEWORK.md",
+        "active_reference":  "docs/execute/FEAgent/skills/FE-ONE-SHOT-FRAMEWORK.md"
+    },
+    {
+        "archived_source":  "-old/framework/FE-INFORMATION-HIERARCHY.md",
+        "active_reference":  "docs/execute/FEAgent/skills/FE-INFORMATION-HIERARCHY.md"
+    },
+    {
+        "archived_source":  "-old/framework/FFCLS-LAYOUT-SYSTEM.md",
+        "active_reference":  "docs/execute/FEAgent/skills/FFCLS-LAYOUT-SYSTEM.md"
+    },
+    {
+        "archived_source":  "-old/framework/QUY-TRINH-AUDIT-THEO-VONG.md",
+        "active_reference":  "docs/execute/QCAgent/skills/QUY-TRINH-AUDIT-THEO-VONG.md"
+    },
+    {
+        "archived_source":  "-old/templates/MAU-AUDIT-VONG.md",
+        "active_reference":  "docs/execute/QCAgent/skills/MAU-AUDIT-VONG.md"
+    },
+    {
+        "archived_source":  "-old/templates/MAU-FIX-REPORT.md",
+        "active_reference":  "docs/execute/QCAgent/skills/MAU-FIX-REPORT.md"
+    },
+    {
+        "archived_source":  "-old/audits/VISUAL-QA-FAANG.md",
+        "active_reference":  "docs/execute/QCAgent/skills/VISUAL-QA-FAANG.md"
+    },
+    {
+        "archived_source":  "-old/audits/CHECKLIST-UI-TOT.md",
+        "active_reference":  "docs/execute/QCAgent/skills/CHECKLIST-UI-TOT.md"
+    },
+    {
+        "archived_source":  "-old/audits/CHECKLIST-UI-KEM.md",
+        "active_reference":  "docs/execute/QCAgent/skills/CHECKLIST-UI-KEM.md"
+    },
+    {
+        "archived_source":  "-old/templates/QA-LAB-TEMPLATE.html",
+        "active_reference":  "docs/execute/QCAgent/skills/QA-LAB-TEMPLATE.html"
+    }
+]

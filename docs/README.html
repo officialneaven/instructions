@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cấu trúc công việc của các Agent</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · docs</div>
+<div class="meta">Tự động render từ <code>docs\README.md</code> · 2026-10-07 11:34 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="cau-truc-cong-viec-cua-cac-agent">Cấu trúc công việc của các Agent</h1>
+<p>Các thư mục đã được tạo để Agent bắt đầu công việc thật. Checklist trách nhiệm nằm trong <a href="../framework/QUY-TRINH-MULTI-AGENT.html">quy trình chung</a>; ghi trạng thái, phiên bản và bằng chứng thực tế vào báo cáo của tính năng.</p>
+<pre><code class="language-text">docs/
+├── PROJECT-STATUS.md / .html          # Architect tổng hợp trạng thái
+├── plan/
+│   ├── architect/
+│   │   ├── skills/                    # Lặp 10X và mẫu log
+│   │   └── roundXX.md, arch_final_roundXX.md  # tạo khi thực thi
+│   └── BAData/
+│       └── roundXX.md                 # một nguồn đặc tả chung
+├── execute/
+│   ├── BA/skills/                     # nguồn nghiệp vụ; không nhân bản BAData
+│   ├── DataAgent/skills/
+│   ├── BEAgent/skills/
+│   ├── FEAgent/skills/                # chuẩn UI/UX và layout
+│   └── QCAgent/
+│       ├── skills/                    # chuẩn audit, checklist và mẫu
+│       └── round01/                   # nơi lưu ảnh vòng đầu
+└── maintenance/                      # log cập nhật bộ instruction
+</code></pre>
+<h2 id="cach-dung">Cách dùng</h2>
+<ul>
+<li>Đọc README tại thư mục vai trò và trong skills trước mỗi tác vụ; kiểm kê tất cả tài liệu mới, chọn phần phù hợp và ghi nguồn/phiên bản trong báo cáo.</li>
+<li>Chuyển hướng dẫn áp dụng thành TODO có mã, yêu cầu, Agent, tiêu chí đạt và bằng chứng. Dùng <code>☐ Not done</code> / <code>☑ Done</code> theo quy trình chung; việc <code>DEFERRED</code> vẫn chưa hoàn thành.</li>
+<li>Tạo báo cáo <code>round01.md</code>, <code>round02.md</code>… khi đã bắt đầu vòng thật; không tạo file giả để đủ số vòng. Khi kết thúc vòng, giữ bản cũ và tạo vòng mới.</li>
+<li>QC tạo các thư mục <code>round02/</code>, <code>round03/</code>… khi cần; giữ ảnh theo <code>feat_XX.png</code>, tăng số ảnh trong từng vòng.</li>
+<li>BA và Data Engineers cùng chốt <code>plan/BAData/roundXX.md</code>. <code>execute/BA/</code> chỉ chứa hướng dẫn vai trò và nguồn tham chiếu, không có bản đặc tả thứ hai.</li>
+<li><a href="PROJECT-STATUS.html">Bảng trạng thái</a> là nơi Architect tổng hợp báo cáo và dẫn về bằng chứng gốc; cập nhật Markdown rồi chạy script đồng bộ HTML.</li>
+</ul>
+<p>Báo cáo vòng, feature ID và key của một dự án cụ thể hiện chưa được khởi tạo. Các README và tài liệu skills là hướng dẫn sẵn dùng.</p>
+</div></body></html>

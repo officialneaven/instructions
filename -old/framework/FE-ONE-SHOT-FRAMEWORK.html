@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>﻿# FE ONE-SHOT FRAMEWORK</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · framework</div>
+<div class="meta">Tự động render từ <code>framework/FE-ONE-SHOT-FRAMEWORK.md</code> · 2026-10-04 21:59 · .md là bản chuẩn</div>
+<p>﻿# FE ONE-SHOT FRAMEWORK</p>
+<h3 id="he-thong-quyet-inh-noi-dung-gi-thiet-ke-gi-lam-the-nao">Hệ thống quyết định: Nội dung gì → Thiết kế gì → Làm thế nào</h3>
+<p><strong>Phiên bản:</strong> 1.0
+<strong>Mục tiêu:</strong> Từ input <strong>5 đầu tính năng</strong> → giao diện hoàn chỉnh, chạy được, đúng yêu cầu, trong 1 lần giao.</p>
+<table>
+<thead>
+<tr>
+<th>Tầng</th>
+<th>Câu hỏi</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BA</strong></td>
+<td>Nội dung gì?</td>
+<td>Inventory nội dung + Ma trận quyền</td>
+</tr>
+<tr>
+<td><strong>UI</strong></td>
+<td>Nên thiết kế gì?</td>
+<td>Component đã quyết + Frame layout</td>
+</tr>
+<tr>
+<td><strong>UX</strong></td>
+<td>Làm thế nào?</td>
+<td>Chuỗi tương tác + Motion</td>
+</tr>
+<tr>
+<td><strong>Code</strong></td>
+<td>Hiện thực ra sao?</td>
+<td>File + Token + Contract</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Thứ tự bắt buộc:</strong> BA → UI → UX → Code. Không bao giờ đảo.</p>
+<hr />
+<h1 id="part-1-ba-noi-dung-gi">PART 1 — BA: NỘI DUNG GÌ</h1>
+<h2 id="11-input-contract">1.1 Input contract</h2>
+<p>Input tối thiểu: <strong>tên 5 tính năng</strong>. Không cần biết trước màu sắn, layout, hay thư viện.</p>
+<pre><code class="language-yaml">input:
+  - feature_1: &quot;Lịch chấm công&quot;
+  - feature_2: &quot;Quản lý nhân sự&quot;
+  - feature_3: &quot;Duyệt đơn nghỉ phép&quot;
+  - feature_4: &quot;Teams&quot;
+  - feature_5: &quot;Cài đặt&quot;
+</code></pre>
+<h2 id="12-buoc-ba-1-nhan-ban-noi-dung-moi-feature-tra-loi-6-cau">1.2 Bước BA-1: Nhân bản nội dung — mỗi feature trả lời 6 câu</h2>
+<p>Với <strong>TỪNG</strong> feature. Không câu nào trả lời "không rõ" — không rõ = non-goal.</p>
+<pre><code class="language-yaml">feature: &quot;Lịch chấm công&quot;
+1_thuc_the:  &quot;Xem lịch theo ngày, thấy ai đi muộn/nghỉ/vắng&quot;
+2_du_lieu:   [&quot;ngày&quot;, &quot;nhân viên&quot;, &quot;trạng thái&quot;, &quot;giờ check-in&quot;]
+3_quan_he:   &quot;ngày 1-n nhân viên; nhân viên 1-1 nhân sự&quot;
+4_hanh_dong: [&quot;xem&quot;, &quot;duyệt/từ chối&quot;, &quot;sửa&quot;]
+5_ai_dc:     [&quot;quản trị&quot;, &quot;nhân viên&quot;]
+6_khong_lam: [&quot;in lịch&quot;, &quot;gửi email&quot;]      # non-goal
+</code></pre>
+<h2 id="13-buoc-ba-2-chuan-hoa-thanh-entity">1.3 Bước BA-2: Chuẩn hoá thành Entity</h2>
+<p>Mọi feature phải quy về 1 trong 6 entity gốc. Không thêm entity mới.</p>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Bản chất</th>
+<th>Dấu hiệu nhận biết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Item</code></td>
+<td>Bản ghi có mốc thời gian</td>
+<td>"khi nào xảy ra"</td>
+</tr>
+<tr>
+<td><code>Record</code></td>
+<td>Bản ghi vĩnh viễn</td>
+<td>"thông tin này tồn tại"</td>
+</tr>
+<tr>
+<td><code>Relation</code></td>
+<td>Nhiều-nhiều</td>
+<td>"A thuộc B, B thuộc A"</td>
+</tr>
+<tr>
+<td><code>Aggregate</code></td>
+<td>Số liệu tổng hợp</td>
+<td>"bao nhiêu / tỉ lệ"</td>
+</tr>
+<tr>
+<td><code>Config</code></td>
+<td>Thiết lập</td>
+<td>"người quản trị đặt"</td>
+</tr>
+<tr>
+<td><code>Request</code></td>
+<td>Việc cần duyệt</td>
+<td>"chờ ai quyết"</td>
+</tr>
+</tbody>
+</table>
+<h2 id="14-buoc-ba-3-ma-tran-quyen-bat-buoc">1.4 Bước BA-3: Ma trận quyền (bắt buộc)</h2>
+<p>Mỗi hành động gắn 1 quyền. <strong>Không có quyền = không render nút</strong>, không phải disable.</p>
+<table>
+<thead>
+<tr>
+<th>Hành động</th>
+<th>Quyền</th>
+<th>Nếu không có quyền</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xem</td>
+<td><code>view</code></td>
+<td>Ẩn cả khung</td>
+</tr>
+<tr>
+<td>Tạo</td>
+<td><code>create</code></td>
+<td>Ẩn nút</td>
+</tr>
+<tr>
+<td>Sửa</td>
+<td><code>edit</code></td>
+<td>Ẩn icon edit từng field</td>
+</tr>
+<tr>
+<td>Xóa</td>
+<td><code>delete</code></td>
+<td>Ẩn nút</td>
+</tr>
+<tr>
+<td>Duyệt</td>
+<td><code>approve</code></td>
+<td>Ẩn nút duyệt, chỉ cho xem</td>
+</tr>
+</tbody>
+</table>
+<h2 id="15-buoc-ba-4-content-inventory">1.5 Bước BA-4: Content inventory</h2>
+<pre><code class="language-yaml">inventory:
+  - id: kpi_nhan_su
+    type: Aggregate
+    primary:   &quot;Tổng nhân sự&quot;                     # chữ lớn nhất
+    secondary: [&quot;tăng/giảm %&quot;, &quot;so với tháng trước&quot;]  # tối đa 2
+    action:    &quot;click → mở danh sách&quot;
+    ssot: true
+</code></pre>
+<h2 id="16-ssot-quy-tac-compaction">1.6 SSOT — Quy tắc compaction</h2>
+<blockquote>
+<p><strong>1 nội dung lớn chính + tối đa 2 dòng phụ nhỏ + "Xem thêm" → popup.</strong></p>
+</blockquote>
+<pre><code class="language-text">┌─ card 280×112 ────────────────────┐
+│  NGUY HIỂM                  ← 1 nội dung chính (text-2xl)  │
+│  Đang chờ duyệt             ← phụ 1 (text-xs tertiary)      │
+│  Từ 3 nguồn · 2h trước     ← phụ 2 (text-xs tertiary)      │
+│                     [Xem thêm →] ← 1 hành động duy nhất      │
+└────────────────────────────────────┘
+</code></pre>
+<ul>
+<li>Chiều cao: <code>64px + 2×18px + 14px = 114px → token 112px</code></li>
+<li>Bề rộng chữ: <code>min(240px, 60% frame)</code></li>
+<li><strong>Cấm 3 dòng phụ trở lên.</strong> 3 dòng phụ = phải tách thành 2 card.</li>
+</ul>
+<h2 id="17-buoc-ba-5-non-goal">1.7 Bước BA-5: Non-goal</h2>
+<p>Mỗi feature tối đa <strong>3 non-goal</strong>. Đây là hàng rào chống scope creep.</p>
+<hr />
+<h1 id="part-2-ui-nen-thiet-ke-gi">PART 2 — UI: NÊN THIẾT KẾ GÌ</h1>
+<h2 id="21-bang-tra-cuu-entity-component">2.1 Bảng tra cứu — Entity → Component</h2>
+<table>
+<thead>
+<tr>
+<th>Entity / Dạng dữ liệu</th>
+<th>Component bắt buộc</th>
+<th>Frame chiếm</th>
+<th>Không được dùng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Aggregate đơn lẻ</strong></td>
+<td>StatCard</td>
+<td>1/6 chiều ngang</td>
+<td>Bảng</td>
+</tr>
+<tr>
+<td><strong>Aggregate nhiều chiều</strong></td>
+<td>ChartCard</td>
+<td>2/3 chiều ngang</td>
+<td>StatCard lặp</td>
+</tr>
+<tr>
+<td><strong>Time-slot</strong></td>
+<td>GridCalendar</td>
+<td>1fr (rộng nhất)</td>
+<td>Bảng</td>
+</tr>
+<tr>
+<td><strong>Record nhiều, cột cố định</strong></td>
+<td>DataTable</td>
+<td>1fr</td>
+<td>Card grid</td>
+</tr>
+<tr>
+<td><strong>Record ít, giàu text/ảnh</strong></td>
+<td>CardGrid</td>
+<td>1fr</td>
+<td>Bảng</td>
+</tr>
+<tr>
+<td><strong>Relation</strong> (tag, team, kỹ năng)</td>
+<td>Chip</td>
+<td>intrinsic</td>
+<td>Pill to</td>
+</tr>
+<tr>
+<td><strong>Trạng thái đơn lẻ</strong></td>
+<td>Badge</td>
+<td>intrinsic</td>
+<td>Chip</td>
+</tr>
+<tr>
+<td><strong>Việc chờ duyệt</strong></td>
+<td>KanbanBoard</td>
+<td>1fr</td>
+<td>Table</td>
+</tr>
+<tr>
+<td><strong>Cấu hình</strong></td>
+<td>FormPanel</td>
+<td>1/3 chiều ngang</td>
+<td>Modal</td>
+</tr>
+<tr>
+<td><strong>Chi tiết 1 record</strong></td>
+<td>Modal giữa màn hình</td>
+<td>900px cố định</td>
+<td>Drawer</td>
+</tr>
+<tr>
+<td><strong>Nội dài &gt; 3 dòng</strong></td>
+<td>Popover/Modal</td>
+<td>theo nội dung</td>
+<td>Tooltip</td>
+</tr>
+</tbody>
+</table>
+<h2 id="22-vi-du-chuan-hoa-lich-cham-cong">2.2 Ví dụ chuẩn hoá — Lịch chấm công</h2>
+<pre><code class="language-yaml">feature: &quot;Lịch chấm công&quot;
+quyet_dinh:
+  - &quot;Theo dõi theo ngày&quot;     → Time-slot → GridCalendar 7 cột
+  - &quot;1 ngày có nhiều người&quot;  → mỗi ô = Cell chứa Chip
+  - &quot;3 trạng thái&quot;           → Chip color theo Badge token
+  - &quot;muốn xem ai&quot;            → Cell clickable → Modal giữa màn hình
+  - &quot;sửa từng mục&quot;           → Modal có Edit từng chip → form → Save/Cancel
+  - &quot;không phải ai cũng sửa&quot; → can(perm.edit) mới render nút Edit
+</code></pre>
+<p><strong>Kết quả bắt buộc:</strong></p>
+<h2 id="23-layout-frame-system-dan-giao-co-inh">2.3 Layout frame system — dàn giáo cố định</h2>
+<h3 id="nguyen-tac-cot-loi">Nguyên tắc cốt lõi</h3>
+<blockquote>
+<p><strong>Body KHÔNG BAO GIỜ scroll. Mỗi frame con tự scroll riêng.</strong></p>
+</blockquote>
+<pre><code class="language-css">/* L0 — Viewport */
+html, body, #root { height: 100%; overflow: hidden; }
+
+/* L1 — Body frame: dàn giáo cố định */
+.app-body {
+  display: grid;
+  grid-template-columns: 64px minmax(0,256px) minmax(0,1fr);
+  grid-template-rows: 56px minmax(0,1fr);
+  height: 100dvh;
+  overflow: hidden;
+  min-width: 0; min-height: 0;
+}
+
+/* L2 — Mỗi ô của dàn giáo = 1 frame độc lập */
+.app-frame {
+  display: flex; flex-direction: column;
+  min-width: 0;
+  min-height: 0;          /* BẮT BUỘC — thiếu nó là con phá kích thước */
+  overflow: hidden;
+}
+
+/* L3 — Vùng scroll duy nhất trong frame */
+.app-frame__scroll { flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; }
+</code></pre>
+<h3 id="quy-tac-fill-khong-vuot-frame-cha">Quy tắc Fill — không vượt frame cha</h3>
+<pre><code class="language-css">.frame {
+  display:flex; flex-direction:column;
+  min-width:0; min-height:0;
+  gap:var(--gap); padding:var(--pad);
+}
+.frame__fill { flex:1; min-width:0; min-height:0; }  /* CHIẾM HẾT */
+.frame__fit  { flex:0 0 auto; }                      /* GIỮ KÍCH THƯỚC */
+</code></pre>
+<h2 id="24-ma-tran-truncate-wrap-scroll">2.4 Ma trận Truncate / Wrap / Scroll</h2>
+<table>
+<thead>
+<tr>
+<th>Loại nội dung</th>
+<th>Quy tắc</th>
+<th>CSS bắt buộc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text 1 dòng ngắn (nhãn, tag)</td>
+<td>Không cắt</td>
+<td><code>white-space: nowrap</code></td>
+</tr>
+<tr>
+<td>Text có thể dài (tên, email)</td>
+<td><strong>Truncate</strong></td>
+<td><code>min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap</code></td>
+</tr>
+<tr>
+<td>Text đa dòng (mô tả)</td>
+<td><strong>Clamp</strong></td>
+<td><code>display:-webkit-box; -webkit-line-clamp:2; overflow:hidden</code></td>
+</tr>
+<tr>
+<td>Chip trong ô lịch</td>
+<td>Truncate + giới hạn số</td>
+<td><code>slice(0,3)</code> + <code>+N</code></td>
+</tr>
+<tr>
+<td>Bảng dài</td>
+<td>Scroll bên trong</td>
+<td>wrapper <code>overflow:auto</code> + <code>min-h-0</code></td>
+</tr>
+<tr>
+<td>Cột bảng rộng</td>
+<td><code>minWidth</code> chứ không <code>width</code></td>
+<td>cho phép co giãn</td>
+</tr>
+<tr>
+<td>Danh sách card</td>
+<td>Wrap, không scroll ngang</td>
+<td><code>flex-wrap: wrap</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Điều kiện của Truncate:</strong> mọi tầng cha phải có <code>min-width: 0</code>. Không có nó thì <code>truncate</code> không hoạt động.</p>
+</blockquote>
+<h2 id="25-ti-le-thong-tin-bai-toan-trinh-bay-5-tinh-nang-mvp">2.5 Tỉ lệ thông tin — bài toán trình bày 5 tính năng MVP</h2>
+<h3 id="251-nguyen-tac">2.5.1 Nguyên tắc</h3>
+<blockquote>
+<p><strong>Không chia đều. Chia theo mức độ ra quyết định.</strong>
+Thông tin dùng để <strong>quyết</strong> chiếm nhiều diện tích hơn thông tin dùng để <strong>tra cứu</strong>.</p>
+</blockquote>
+<h3 id="252-ti-le-chuan-theo-vai-tro">2.5.2 Tỉ lệ chuẩn theo vai trò</h3>
+<pre><code class="language-text">┌──────────── 100% chiều ngang Main ────────────┐
+│  A. VÙNG QUYẾT ĐỊNH   62%  │  B. VÙNG TRA CỨU  38% │
+│  (KPI, biểu đồ, hành động)  │  (bảng, lịch, form)   │
+└─────────────────────────────────────────────────┘
+</code></pre>
+<p><strong>Phân bổ chiều cao trong Main:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tầng</th>
+<th>% cao</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 — Toolbar</td>
+<td>8% (fixed 56px)</td>
+<td>Tìm kiếm, filter, action</td>
+</tr>
+<tr>
+<td>T2 — Primary</td>
+<td>45%</td>
+<td>Grid lịch / Chart / Kanban</td>
+</tr>
+<tr>
+<td>T3 — Secondary</td>
+<td>35%</td>
+<td>Bảng / Danh sách</td>
+</tr>
+<tr>
+<td>T4 — Tertiary</td>
+<td>12%</td>
+<td>Stat nhỏ, chú thích</td>
+</tr>
+</tbody>
+</table>
+<h3 id="253-ap-dung-cho-5-feature">2.5.3 Áp dụng cho 5 feature</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Feature</th>
+<th>Layout tỉ lệ</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Dashboard</strong></td>
+<td>cols <code>minmax(0,7fr) minmax(0,3fr)</code>; rows <code>minmax(0,2fr) minmax(0,3fr)</code></td>
+<td>KPI dẫn dắt · Chart phụ; Row2: Bảng 2fr · Status 3fr</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Lịch chấm công</strong></td>
+<td><code>minmax(0,4fr) minmax(0,1fr)</code></td>
+<td>Lịch 4/5 (đọc là chính) · Panel chi tiết 1/5</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Quản lý nhân sự</strong></td>
+<td><strong>100% ngang</strong>, rows <code>minmax(0,1fr)</code></td>
+<td>Bảng là toàn bộ giá trị; chia nhỏ sẽ làm hỏng bảng</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Duyệt đơn</strong></td>
+<td><code>repeat(N, minmax(0,1fr))</code></td>
+<td>Kanban chia đều vì các cột cùng quyền ưu tiên</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Cài đặt</strong></td>
+<td><code>minmax(0,1fr) minmax(0,3fr)</code></td>
+<td>Menu nhỏ 1fr · Form rộng 3fr (form cần bề ngang)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="254-cay-quyet-inh-chon-ti-le">2.5.4 Cây quyết định chọn tỉ lệ</h3>
+<pre><code class="language-text">Có bao nhiêu khối ngang hàng?
+├─ 1 khối           → 100%, không chia
+├─ 2 khối
+│   ├─ Một khối dẫn dắt quyết định → 7fr : 3fr
+│   ├─ Cả hai ngang quyền ưu tiên    → 1fr : 1fr
+│   └─ Một khối cần bề ngang (form)  → 1fr : 3fr
+└─ N khối (3–6)
+
+---
+
+# PART 3 — UX: LÀM THẾ NÀO
+
+## 3.1 Chuỗi tương tác chuẩn (Click chéo tham chiếu)
+
+```text
+BƯỚC 1  Click vào bất kỳ đơn vị thông tin nào (cell / chip / row / stat)
+   ↓
+BƯỚC 2  Modal mở GIỮA MÀN HÌNH (không phải sidebar, không phải drawer)
+   ↓
+BƯỚC 3  Modal hiện: tiêu đề + nội dung chi tiết đầy đủ
+   ↓        └─ mỗi hạng mục có icon Edit riêng (nếu có quyền edit)
+   ↓
+BƯỚC 4  Bấm Edit hạng mục đó → riêng hạng mục đó chuyển sang form
+   ↓
+BƯỚC 5  Save  → lưu + đóng form + giữ modal
+        Cancel → hoàn tác + giữ modal
+   ↓
+BƯỚC 6  Đóng modal (Esc / click nền) → trở về đúng vị trí đang xem
+</code></pre>
+<p><strong>Bất biến của chuỗi này:</strong>
+- Modal <strong>luôn ở giữa màn hình</strong>, max-width cố định, cao tối đa 90dvh, tự scroll bên trong
+- Edit <strong>theo từng hạng mục</strong>, không edit cả modal một lần
+- Save/Cancel <strong>luôn hiện</strong> khi đang edit, nằm trong modal
+- Không có quyền <code>edit</code> → không có icon Edit ở đâu cả</p>
+<h2 id="32-contract-cua-modal">3.2 Contract của Modal</h2>
+<pre><code class="language-jsx">&lt;DetailModal
+  open={open} onClose={close} title={record.title}
+  sections={[
+    { id:'basic',  label:'Thông tin cơ bản', fields:[...], editable: can('edit') },
+    { id:'job',    label:'Công việc',        fields:[...], editable: can('edit') },
+    { id:'history',label:'Lịch sử',         fields:[...], editable: false },
+  ]}
+/&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Thuộc tính</th>
+<th>Giá trị bắt buộc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vị trí</td>
+<td><code>position:fixed; inset:0; display:grid; place-items:center</code></td>
+</tr>
+<tr>
+<td>Bề rộng</td>
+<td><code>min(900px, 100vw - 2*var(--pad-outer))</code></td>
+</tr>
+<tr>
+<td>Chiều cao</td>
+<td><code>max-height:90dvh; overflow-y:auto; min-height:0</code></td>
+</tr>
+<tr>
+<td>Focus</td>
+<td>Tự focus khi mở; trả focus về trigger khi đóng</td>
+</tr>
+<tr>
+<td>A11y</td>
+<td><code>role="dialog" aria-modal="true" aria-labelledby</code></td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Đóng</td>
+</tr>
+<tr>
+<td>Backdrop</td>
+<td>Click đóng, nhưng <strong>không</strong> đóng khi đang edit</td>
+</tr>
+</tbody>
+</table>
+<h2 id="33-quyet-inh-tuong-tac-theo-oi-tuong">3.3 Quyết định tương tác theo đối tượng</h2>
+<table>
+<thead>
+<tr>
+<th>Đối tượng</th>
+<th>Click vào →</th>
+<th>Khi không có quyền</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>StatCard</td>
+<td>Modal danh sách liên quan</td>
+<td>Ẩn card</td>
+</tr>
+<tr>
+<td>Chip trong Cell</td>
+<td>Modal nhân viên đó</td>
+<td>Chip readonly, không pointer</td>
+</tr>
+<tr>
+<td>Cell lịch</td>
+<td>Modal ngày đó</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Table row</td>
+<td>Modal record</td>
+<td>Row không pointer</td>
+</tr>
+<tr>
+<td>Kanban card</td>
+<td>Modal chi tiết</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Form field</td>
+<td>Vào chế độ edit nếu có quyền</td>
+<td>Hiện dạng text tĩnh</td>
+</tr>
+</tbody>
+</table>
+<h2 id="34-trang-thai-bat-buoc-cua-moi-component-tuong-tac">3.4 Trạng thái bắt buộc của mọi component tương tác</h2>
+<pre><code class="language-text">default → hover → focus-visible → active → selected → disabled
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Trạng thái</th>
+<th>Dấu hiệu bắt buộc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hover</td>
+<td>nền sáng hơn 4–6%</td>
+</tr>
+<tr>
+<td>focus-visible</td>
+<td>viền 2px <code>--color-focus</code> + <code>outline-offset: 2px</code></td>
+</tr>
+<tr>
+<td>active</td>
+<td>nền tối hơn 4%</td>
+</tr>
+<tr>
+<td>selected</td>
+<td>viền accent + nền accent 10%</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td><code>opacity:.45; cursor:not-allowed</code> + không bắt sự kiện</td>
+</tr>
+</tbody>
+</table>
+<h2 id="35-feedback-bat-buoc-cho-moi-hanh-ong">3.5 Feedback bắt buộc cho mọi hành động</h2>
+<table>
+<thead>
+<tr>
+<th>Hành động</th>
+<th>Feedback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lưu thành công</td>
+<td>Toast success, tự ẩn sau 4s</td>
+</tr>
+<tr>
+<td>Lỗi</td>
+<td>Toast error, <strong>không</strong> tự ẩn</td>
+</tr>
+<tr>
+<td>Hủy</td>
+<td>Không cần toast</td>
+</tr>
+<tr>
+<td>Xóa</td>
+<td>Toast có nút <strong>Undo</strong></td>
+</tr>
+<tr>
+<td>Tải &gt; 300ms</td>
+<td>Skeleton — không spinner overlay</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="part-4-motion-polish">PART 4 — MOTION &amp; POLISH</h1>
+<h2 id="41-nguyen-tac">4.1 Nguyên tắc</h2>
+<blockquote>
+<p><strong>Không static.</strong> Mọi chuyển trạng thái phải có chuyển động.
+Nhưng chuyển động phải <strong>phục vụ nhận thức</strong>, không phải để trang trí.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Giá trị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mục đích</td>
+<td>Dẫn mắt mắt tới nơi thay đổi</td>
+</tr>
+<tr>
+<td>Thời lượng</td>
+<td>120–320ms</td>
+</tr>
+<tr>
+<td>easing vào</td>
+<td><code>cubic-bezier(0.16, 1, 0.3, 1)</code> (decelerate)</td>
+</tr>
+<tr>
+<td>easing ra</td>
+<td><code>cubic-bezier(0.4, 0, 1, 1)</code> (accelerate)</td>
+</tr>
+<tr>
+<td>easing cả hai</td>
+<td><code>cubic-bezier(0.4, 0, 0.2, 1)</code></td>
+</tr>
+<tr>
+<td>Số thuộc tính động</td>
+<td>≤ 2 mỗi lần</td>
+</tr>
+</tbody>
+</table>
+<h2 id="42-motion-tokens">4.2 Motion tokens</h2>
+<pre><code class="language-css">:root {
+  --motion-1: 120ms;  /* micro  : hover, press     */
+  --motion-2: 180ms;  /* element: chip add/remove */
+  --motion-3: 240ms;  /* panel  : expand/collapse  */
+  --motion-4: 320ms;  /* modal, page transition   */
+  --ease-in:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out:  cubic-bezier(0.4, 0, 1, 1);
+  --ease-both: cubic-bezier(0.4, 0, 0.2, 1);
+}
+</code></pre>
+<h2 id="43-keyframe-library">4.3 Keyframe library</h2>
+<pre><code class="language-css">/* --- Enter --- */
+@keyframes fade-in     { from{opacity:0}                            to{opacity:1} }
+@keyframes fade-in-up  { from{opacity:0;transform:translateY(8px)}   to{opacity:1;transform:none} }
+@keyframes scale-in    { from{opacity:0;transform:scale(.96)}        to{opacity:1;transform:none} }
+@keyframes slide-down  { from{opacity:0;transform:translateY(-6px)}  to{opacity:1;transform:none} }
+@keyframes slide-right { from{opacity:0;transform:translateX(24px)}  to{opacity:1;transform:none} }
+
+/* --- Exit --- */
+@keyframes fade-out    { from{opacity:1} to{opacity:0} }
+@keyframes scale-out   { from{opacity:1;transform:scale(1)}   to{opacity:0;transform:scale(.96)} }
+@keyframes slide-out-right { from{opacity:1;transform:none} to{opacity:0;transform:translateX(100%)} }
+
+/* --- Feedback --- */
+@keyframes shake {
+  10%,90% { transform:translateX(-1px) }
+  20%,80% { transform:translateX(2px)  }
+  30%,50%,70% { transform:translateX(-4px) }
+  40%,60% { transform:translateX(4px)  }
+}
+@keyframes pulse-soft   { 0%,100%{opacity:1} 50%{opacity:.45} }
+@keyframes skeleton-sweep {
+  0%   { background-position: 200% 0 }
+  100% { background-position: -200% 0 }
+}
+
+/* --- Data --- */
+@keyframes count-in { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+@keyframes bar-grow { from{transform:scaleY(0)} to{transform:scaleY(1)} }
+</code></pre>
+<p><strong>Cách dùng trong Tailwind:</strong></p>
+<pre><code class="language-js">// tailwind.config.js
+keyframes: {
+  'fade-in-up': {'0%':{opacity:0,transform:'translateY(8px)'},'100%':{opacity:1,transform:'none'}},
+  'scale-in':   {'0%':{opacity:0,transform:'scale(.96)'},'100%':{opacity:1,transform:'none'}},
+  'shake':      {'10%,90%':{transform:'translateX(-1px)'},'40%,60%':{transform:'translateX(4px)'}},
+  'slide-right':{'0%':{opacity:0,transform:'translateX(24px)'},'100%':{opacity:1,transform:'none'}},
+},
+animation: {
+  'fade-in-up':'fade-in-up var(--motion-3) var(--ease-out) both',
+  'scale-in':'scale-in var(--motion-2) var(--ease-in) both',
+  'shake':'shake 400ms var(--ease-out)',
+  'slide-right':'slide-right var(--motion-3) var(--ease-out) both',
+}
+</code></pre>
+<h2 id="44-bang-anh-xa-su-kien-animation">4.4 Bảng ánh xạ — Sự kiện → Animation</h2>
+<table>
+<thead>
+<tr>
+<th>Sự kiện</th>
+<th>Animation</th>
+<th>Duration</th>
+<th>Easing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hover card</td>
+<td><code>translateY(-1px)</code> + shadow</td>
+<td><code>--motion-1</code></td>
+<td>ease-both</td>
+</tr>
+<tr>
+<td>Press button</td>
+<td><code>scale(.97)</code></td>
+<td><code>--motion-1</code></td>
+<td>ease-out</td>
+</tr>
+<tr>
+<td>Chip thêm</td>
+<td><code>scale-in</code></td>
+<td><code>--motion-2</code></td>
+<td>ease-in</td>
+</tr>
+<tr>
+<td>Chip xoá</td>
+<td><code>scale-out</code> + collapse width</td>
+<td><code>--motion-2</code></td>
+<td>ease-out</td>
+</tr>
+<tr>
+<td>Panel mở</td>
+<td><code>slide-down</code></td>
+<td><code>--motion-3</code></td>
+<td>ease-in</td>
+</tr>
+<tr>
+<td>Modal vào</td>
+<td><code>fade-in</code> overlay + <code>scale-in</code> box</td>
+<td><code>--motion-4</code></td>
+<td>ease-out</td>
+</tr>
+<tr>
+<td>Modal ra</td>
+<td><code>fade-out</code> + <code>scale-out</code></td>
+<td><code>--motion-2</code></td>
+<td>ease-out</td>
+</tr>
+<tr>
+<td>Toast vào</td>
+<td><code>slide-in-right</code></td>
+<td><code>--motion-3</code></td>
+<td>ease-out</td>
+</tr>
+<tr>
+<td>Toast ra</td>
+<td><code>slide-out-right</code></td>
+<td><code>--motion-2</code></td>
+<td>ease-in</td>
+</tr>
+<tr>
+<td>Loading</td>
+<td><code>pulse-soft</code> vô hạn</td>
+<td>1200ms</td>
+<td>linear</td>
+</tr>
+<tr>
+<td>Skeleton</td>
+<td><code>skeleton-sweep</code></td>
+<td>1400ms</td>
+<td>linear</td>
+</tr>
+<tr>
+<td>Drag card</td>
+<td><code>rotate(3deg) scale(1.02)</code> + shadow</td>
+<td><code>--motion-2</code></td>
+<td>ease-out</td>
+</tr>
+<tr>
+<td>Drop vào cột</td>
+<td><code>scale(1.03)</code> highlight</td>
+<td><code>--motion-2</code></td>
+<td>ease-out</td>
+</tr>
+<tr>
+<td>Lỗi form</td>
+<td><code>shake</code></td>
+<td>400ms</td>
+<td>ease-out</td>
+</tr>
+<tr>
+<td>Số liệu đổi</td>
+<td><code>count-in</code></td>
+<td><code>--motion-3</code></td>
+<td>ease-out</td>
+</tr>
+<tr>
+<td>Chart render</td>
+<td><code>bar-grow</code> (stagger 40ms)</td>
+<td>600ms</td>
+<td>ease-out</td>
+</tr>
+<tr>
+<td>Tooltip</td>
+<td><code>fade-in-up</code></td>
+<td><code>--motion-1</code></td>
+<td>ease-out</td>
+</tr>
+<tr>
+<td>Dropdown</td>
+<td><code>slide-down</code> + fade</td>
+<td><code>--motion-2</code></td>
+<td>ease-out</td>
+</tr>
+<tr>
+<td>Route đổi</td>
+<td><code>fade-in</code> content</td>
+<td><code>--motion-3</code></td>
+<td>ease-out</td>
+</tr>
+<tr>
+<td>Focus ring</td>
+<td><code>box-shadow</code> transition</td>
+<td><code>--motion-1</code></td>
+<td>ease-out</td>
+</tr>
+</tbody>
+</table>
+<h2 id="45-stagger-chuyen-ong-theo-bac">4.5 Stagger — chuyển động theo bậc</h2>
+<pre><code class="language-css">.stagger &gt; * { animation: fade-in-up var(--motion-3) both; }
+.stagger &gt; *:nth-child(1){ animation-delay:  0ms }
+.stagger &gt; *:nth-child(2){ animation-delay: 40ms }
+.stagger &gt; *:nth-child(3){ animation-delay: 80ms }
+/* +40ms mỗi phần tử, tối đa 8 */
+</code></pre>
+<p>Dùng cho: card list vừa load, KPI row, 6 dòng table đầu.</p>
+<h2 id="46-motion-thuan-cho-react-khong-can-thu-vien">4.6 Motion thuần cho React — không cần thư viện</h2>
+<pre><code class="language-jsx">function useEnter(delay = 0) {
+  const [on, setOn] = useState(false);
+  useEffect(() =&gt; {
+    const t = requestAnimationFrame(() =&gt; setOn(true));
+    return () =&gt; cancelAnimationFrame(t);
+  }, []);
+  return { className: on ? 'animate-fade-in-up' : 'opacity-0',
+           style: { animationDelay: `${delay}ms` } };
+}
+</code></pre>
+<pre><code class="language-js">// tailwind.config.js — dùng token, không hardcode ms
+theme: { extend: {
+  keyframes: {
+    'fade-in-up':  {'0%':{opacity:0,transform:'translateY(8px)'},'100%':{opacity:1,transform:'none'}},
+    'scale-in':    {'0%':{opacity:0,transform:'scale(.96)'},'100%':{opacity:1,transform:'none'}},
+    'slide-right': {'0%':{opacity:0,transform:'translateX(24px)'},'100%':{opacity:1,transform:'none'}},
+    'shake':       {'10%,90%':{transform:'translateX(-1px)'},'40%,60%':{transform:'translateX(4px)'}},
+  },
+  animation: {
+    'fade-in-up': 'fade-in-up var(--motion-3) var(--ease-out) both',
+    'scale-in':   'scale-in   var(--motion-2) var(--ease-in)  both',
+    'slide-right':'slide-right var(--motion-3) var(--ease-out) both',
+    'shake':      'shake 400ms var(--ease-out)',
+  },
+}}
+</code></pre>
+<p><strong>Lưu ý:</strong> Tailwind không đọc được CSS variable trong <code>theme.extend</code> cho keyframes, nên khai báo duration ở class (<code>animate-*</code>) dùng giá trị số, hoặc dùng class <code>.animate-*</code> tự viết trong <code>base.css</code> để giữ 100% token discipline. Khuyến nghị: <strong>viết animation class trong CSS</strong>, không dùng <code>tailwind.config.js</code>, để mọi giá trị đều đi qua token.</p>
+<h2 id="47-transition-nen-tang-polish-bat-buoc">4.7 Transition nền tảng — polish bắt buộc</h2>
+<pre><code class="language-css">:root {
+  --t-fast: 120ms cubic-bezier(.4,0,.2,1);
+  --t-base: 180ms cubic-bezier(.4,0,.2,1);
+  --t-slow: 320ms cubic-bezier(.4,0,.2,1);
+}
+
+/* CHỌN LỌC — KHÔNG dùng `* { transition: all }` */
+.card,.btn,.chip,.input,.table-row,.nav-item {
+  transition:
+    background-color var(--t-fast),
+    border-color     var(--t-fast),
+    color            var(--t-fast),
+    transform        var(--t-fast),
+    box-shadow       var(--t-base),
+    opacity          var(--t-fast);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-1) 25%, var(--surface-2) 37%, var(--surface-1) 63%);
+  background-size: 200% 100%;
+  animation: skeleton-sweep 1400ms linear infinite;
+  border-radius: var(--radius-1);
+}
+</code></pre>
+<h2 id="48-ton-trong-nguoi-dung-bat-buoc">4.8 Tôn trọng người dùng — BẮT BUỘC</h2>
+<pre><code class="language-css">@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</code></pre>
+<h2 id="49-checklist-khong-static">4.9 Checklist "không static"</h2>
+<ul>
+<li>[ ] Hover mọi element tương tác có phản hồi ≤120ms</li>
+<li>[ ] Modal có vào/ra, không xuất hiện đột ngột</li>
+<li>[ ] Toast trượt vào, không hiện cứng</li>
+<li>[ ] Chip thêm/xoá có animation</li>
+<li>[ ] Bảng có stagger khi load (6 dòng đầu)</li>
+<li>[ ] Chart có animation khi render data</li>
+<li>[ ] Dropdown/tooltip có fade</li>
+<li>[ ] Skeleton có shimmer, không phải block xám tĩnh</li>
+<li>[ ] Số liệu thay đổi có <code>count-in</code></li>
+<li>[ ] Lỗi form có <code>shake</code></li>
+<li>[ ] Focus ring chuyển động mượt</li>
+<li>[ ] Có <code>prefers-reduced-motion</code></li>
+</ul>
+<hr />
+<h1 id="part-5-code-hien-thuc-ra-sao">PART 5 — CODE: HIỆN THỰC RA SAO</h1>
+<h2 id="51-cau-truc-thu-muc-bat-buoc">5.1 Cấu trúc thư mục bắt buộc</h2>
+<pre><code class="language-text">src/
+├── styles/
+│   ├── tokens.css        ← SSOT: màu, space, radius, motion, font, z
+│   ├── base.css          ← reset + html/body overflow:hidden + reduced-motion
+│   └── utilities.css     ← .frame, .frame__fill, .frame__scroll, .truncate-1
+├── primitives/           ← contract ổn định, KHÔNG chứa domain
+│   └── Card, Button, Chip, Badge, Modal, Toast, Input, Select, Table, Skeleton
+├── patterns/             ← có layout riêng, dùng lại được
+│   └── DataTable, GridCalendar, KanbanBoard, StatCard, ChartCard, FormPanel
+├── features/             ← MỖI 1 feature = 1 thư mục
+│   ├── attendance/  { CalendarView.jsx, store.js, schema.js }
+│   ├── employees/   { EmployeesView.jsx, columns.js }
+│   └── requests/    { RequestsBoard.jsx, approve.js }
+├── lib/                  ← useEnter, useCan, useToast
+└── app/
+    ├── AppShell.jsx      ← dàn giáo grid cố định
+    └── router.jsx
+</code></pre>
+<p><strong>Quy tắc phụ thuộc (1 chiều, không bao giờ đảo):</strong></p>
+<pre><code class="language-text">app → features → patterns → primitives → styles
+</code></pre>
+<h2 id="52-token-file-ssot-duy-nhat">5.2 Token file — SSOT duy nhất</h2>
+<pre><code class="language-css">/* tokens.css — KHÔNG token nào được khai ở file khác */
+:root {
+  /* Color — semantic, tối đa 6 giá trị mỗi family */
+  --surface-0:#0b0d10; --surface-1:#14171c; --surface-2:#1c2027;
+  --surface-3:#262b33; --surface-hover:#2a303a;
+  --text-1:#e8edf4;    --text-2:#98a3b3;     --text-3:#667085;
+  --accent:#3b82f6;    --accent-weak:rgba(59,130,246,.12);
+  --success:#10b981;   --warning:#f59e0b;     --danger:#ef4444;  --info:#38bdf8;
+  --border-1:#232830;  --border-2:#313945;
+
+  /* Space — 6 giá trị */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
+
+  /* Radius — 5 giá trị */
+  --radius-1:4px; --radius-2:8px; --radius-3:12px; --radius-4:16px; --radius-full:999px;
+
+  /* Font — 6 bậc, KHÔNG có 9px/10px */
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:14px; --fs-5:16px; --fs-6:20px;
+
+  /* Motion */
+  --motion-1:120ms; --motion-2:180ms; --motion-3:240ms; --motion-4:320ms;
+
+  /* Z — 6 bậc */
+  --z-base:1; --z-sticky:10; --z-card:20; --z-overlay:40; --z-modal:50; --z-toast:90;
+
+  /* Frame */
+  --canvas-max:2560px; --pad-outer:16px;
+  --rail-w:64px; --sidebar-w:256px; --header-h:56px;
+}
+</code></pre>
+<h2 id="53-base-nen-tang-bat-buoc">5.3 Base — nền tảng bắt buộc</h2>
+<pre><code class="language-css">*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; overflow: hidden; }
+body { font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+</code></pre>
+<h2 id="54-workflow-code-10-buoc-bat-buoc">5.4 Workflow Code — 10 bước bắt buộc</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Bước</th>
+<th>Output</th>
+<th>Điều kiện qua</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Viết <code>schema.js</code></td>
+<td>entity + field + quyền</td>
+<td>Không field nào chưa có quyền</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Viết <code>tokens.css</code></td>
+<td>Toàn bộ giá trị</td>
+<td>Không literal px trong component</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Viết <code>AppShell</code></td>
+<td>Dàn giáo grid</td>
+<td><code>body</code> không scroll</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Viết primitives</td>
+<td>8 component nền</td>
+<td>Mỗi cái có contract rõ</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Viết patterns</td>
+<td>6 pattern layout</td>
+<td>Dùng <code>minmax(0,1fr)</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Viết feature view</td>
+<td>5 view</td>
+<td>Mỗi view là <code>frame</code> + 3 tầng</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Gắn interaction</td>
+<td>Modal + Edit + Save/Cancel</td>
+<td>Chuỗi 6 bước chạy hết</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Gắn motion</td>
+<td>Keyframe theo bảng 4.4</td>
+<td>Có <code>prefers-reduced-motion</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Gắn a11y</td>
+<td>role, aria, focus</td>
+<td>Tab đi hết được</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Chạy audit</td>
+<td>Báo cáo 5 mục</td>
+<td>0 FAIL</td>
+</tr>
+</tbody>
+</table>
+<h2 id="55-component-contract-chuan">5.5 Component contract chuẩn</h2>
+<pre><code class="language-jsx">function Chip({ label, tone = 'neutral', onRemove, removable, ...rest }) {
+  return (
+    &lt;span className={cx('chip', `chip--${tone}`, removable &amp;&amp; 'chip--removable')} {...rest}&gt;
+      &lt;span className=&quot;chip__label truncate-1&quot;&gt;{label}&lt;/span&gt;
+      {removable &amp;&amp; (
+        &lt;button className=&quot;chip__x&quot; onClick={onRemove} aria-label={`Xóa ${label}`}&gt;
+          &lt;X size={12} /&gt;
+        &lt;/button&gt;
+      )}
+    &lt;/span&gt;
+  );
+}
+</code></pre>
+<p><strong>Ràng buộc:</strong>
+- Nhận <code>tone</code> (semantic) chứ không nhận <code>color</code> (thực tế)
+- Không nhận <code>style</code> từ ngoài (tránh phá token)
+- Nếu component con tự có margin → parent lo <code>gap</code></p>
+<h2 id="56-hook-quyen">5.6 Hook quyền</h2>
+<pre><code class="language-js">const can = (action) =&gt; PERMISSIONS[role].includes(action);
+// Ẩn nút:  {can('create') &amp;&amp; &lt;Button/&gt;}   ← KHÔNG dùng disabled
+</code></pre>
+<hr />
+<h1 id="part-6-audit-flow">PART 6 — AUDIT FLOW</h1>
+<h2 id="61-audit-5-muc-chay-truoc-khi-ban-giao">6.1 Audit 5 mục — chạy trước khi bàn giao</h2>
+<h3 id="audit-1-token-compliance">Audit 1 — Token compliance</h3>
+<pre><code class="language-bash"># Cấm: literal px trong component
+grep -rn &quot;fontSize: '[0-9]&quot; src/            # kết quả phải = 0
+grep -rn &quot;marginTop\|marginBottom\|marginLeft\|marginRight&quot; src/  # = 0
+grep -rn &quot;#[0-9a-fA-F]\{6\}&quot; src/ | grep -v tokens.css  # chỉ được 0 hoặc trong palette
+grep -rn &quot;transition: all\|transition:'all'&quot; src/  # = 0
+</code></pre>
+<p><strong>Pass:</strong> 0 vi phạm.</p>
+<h3 id="audit-2-layout-constraint">Audit 2 — Layout constraint</h3>
+<pre><code class="language-bash">grep -rn &quot;fr\b&quot; src/ | wc -l            # phải &gt; 0
+grep -rn &quot;minmax(&quot; src/ | wc -l        # phải &gt; 0
+grep -rn &quot;100vh\|100vw&quot; src/           # = 0 (phải dùng dvh/dvw)
+grep -rn &quot;min-h-0&quot; src/ | wc -l        # phải ≥ số scroll container
+</code></pre>
+<p><strong>Pass:</strong> có <code>fr</code>, có <code>minmax</code>, không <code>100vh</code>, <code>min-h-0</code> đủ.</p>
+<h3 id="audit-3-scroll-ownership">Audit 3 — Scroll ownership</h3>
+<pre><code class="language-bash">grep -rn &quot;overflow-y-auto\|overflow-auto&quot; src/ | wc -l
+</code></pre>
+<p><strong>Pass:</strong> mỗi vùng scroll nằm trong 1 frame có <code>flex:1; min-height:0</code>; <code>body</code> không bao giờ scroll.</p>
+<h3 id="audit-4-a11y">Audit 4 — A11y</h3>
+<pre><code class="language-bash">grep -rn &quot;onClick=&quot; src/ | wc -l
+grep -rn &quot;aria-label\|role=&quot; src/ | wc -l
+grep -rn &quot;prefers-reduced-motion&quot; src/  # phải có ≥1
+</code></pre>
+<p><strong>Pass:</strong> mọi icon-only button có <code>aria-label</code>; có <code>role="dialog"</code>; có reduced-motion.</p>
+<h3 id="audit-5-motion">Audit 5 — Motion</h3>
+<pre><code class="language-bash">grep -rn &quot;@keyframes&quot; src/ | wc -l    # phải ≥ 6
+grep -rn &quot;animation:&quot; src/ | wc -l
+</code></pre>
+<p><strong>Pass:</strong> có keyframe cho enter/exit/loading/skeleton/error; có bảng 4.4 áp dụng.</p>
+<h2 id="62-checklist-ban-giao-definition-of-done">6.2 Checklist bàn giao (Definition of Done)</h2>
+<p><strong>Frame &amp; Layout</strong>
+- [ ] <code>html,body,#root { overflow: hidden }</code>
+- [ ] AppShell dùng <code>grid-template</code> cố định + <code>minmax(0,1fr)</code>
+- [ ] Mọi frame con có <code>min-width:0; min-height:0</code>
+- [ ] Body không scroll; frame con tự scroll
+- [ ] Không có <code>100vh/100vw</code>
+- [ ] Dùng <code>fr</code> + <code>minmax()</code> ít nhất 1 chỗ cho mỗi view</p>
+<p><strong>Token</strong>
+- [ ] 1 file <code>tokens.css</code> duy nhất
+- [ ] 0 literal px trong component
+- [ ] 0 màu hex ngoài tokens.css
+- [ ] Mỗi category ≤ 6 giá trị
+- [ ] Font không có bậc &lt; 11px</p>
+<p><strong>Component</strong>
+- [ ] <code>gap</code> thay <code>margin</code> ở mọi sibling
+- [ ] Có <code>PageHeader</code>, <code>StatCard</code>, <code>Chip</code>, <code>Badge</code>, <code>Modal</code>, <code>Toast</code>, <code>Skeleton</code>, <code>DataTable</code>
+- [ ] Chip/Table có truncate + <code>+N</code>
+- [ ] Mọi tương tác có 6 trạng thái</p>
+<p><strong>UX</strong>
+- [ ] Chuỗi click → modal → edit → save/cancel chạy hết
+- [ ] Modal ở giữa, có Esc, có focus trap
+- [ ] Edit theo từng hạng mục
+- [ ] Quyền: ẩn nút, không disable
+- [ ] Mọi hành động có feedback (toast/skeleton)</p>
+<p><strong>Motion</strong>
+- [ ] ≥ 6 keyframe (enter/exit/loading/skeleton/error/stagger)
+- [ ] Không dùng <code>transition: all</code> toàn cục
+- [ ] Có <code>prefers-reduced-motion</code>
+- [ ] Skeleton có shimmer
+- [ ] Bảng/chart có animation khi load</p>
+<h2 id="63-quy-trinh-khi-co-bug-layout">6.3 Quy trình khi có bug layout</h2>
+<pre><code class="language-text">1. Viewport → 2. Body frame → 3. Frame cha → 4. Padding/Gap cha
+→ 5. Grid/Flex track → 6. min-size con → 7. Padding con → 8. Content
+</code></pre>
+<p>Hỏi: <strong>"Frame cha nào đang sai?"</strong> — Không bao giờ sửa con trước.</p>
+<hr />
+<h1 id="phu-luc-mau-tra-loi-1-lan">PHỤ LỤC — MẪU TRẢ LỜI 1 LẦN</h1>
+<p>Khi nhận input 5 tính năng, trả lời theo mẫu này <strong>trước khi code</strong>:</p>
+<pre><code class="language-markdown">## Phân tích 5 tính năng
+
+| # | Feature | Entity | Component | Frame chiếm | Hành động | Quyền | Non-goal |
+|---|---------|--------|-----------|--------------|-----------|-------|----------|
+| 1 | Lịch chấm công | Item | GridCalendar | 4/5 ngang | xem, duyệt | view, approve | in lịch |
+| 2 | Nhân sự      | Record | DataTable   | 100% ngang | xem, sửa, xoá | view, edit, delete | import hàng loạt |
+| 3 | Duyệt đơn    | Request | KanbanBoard | 1fr, N cột | duyệt, từ chối | approve | phân công |
+| 4 | Teams        | Relation | CardGrid   | 1/3 ngang | xem, sửa | view, edit | phân quyền |
+| 5 | Cài đặt      | Config  | FormPanel  | 3/4 ngang | sửa | edit | đặt lịch năm |
+
+## Layout tỉ lệ
+- Dashboard: `minmax(0,7fr) minmax(0,3fr)`
+- Lịch: `minmax(0,4fr) minmax(0,1fr)`
+- Nhân sự: `100% ngang`
+- Duyệt đơn: `repeat(N, minmax(0,1fr))`
+- Cài đặt: `minmax(0,1fr) minmax(0,3fr)`
+
+## Chuỗi tương tác chung
+Click bất kỳ ô/chip/row → Modal giữa → Edit từng mục (nếu có quyền) → Save/Cancel
+</code></pre>
+<hr />
+<p><strong>Kết luận:</strong> Framework này biến "5 t��nh năng" thành quyết định layout cụ thể, không cần suy nghĩ lại ở mỗi lần giao.</p>
+<pre><code>    &lt;button className="chip__x" onClick={onRemove} aria-label={`Xóa ${label}`}&gt;
+      &lt;X size={12} /&gt;
+    &lt;/button&gt;
+  )}
+&lt;/span&gt;
+</code></pre>
+<p>);
+}
+```</p>
+<p><strong>Ràng buộc:</strong>
+- Nhận <code>tone</code> (semantic) chứ không nhận <code>color</code> (thực tế)
+- Không nhận <code>style</code> từ ngoài (tránh phá token)
+- Nếu component con tự có margin → parent lo <code>gap</code></p>
+</div></body></html>

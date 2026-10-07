@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skills — BA Agent</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / BA / skills</div>
+<div class="meta">Tự động render từ <code>docs\execute\BA\skills\README.md</code> · 2026-10-07 11:34 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="skills-ba-agent">Skills — BA Agent</h1>
+<p>Tài liệu tại đây bổ sung nghiên cứu nghiệp vụ và cách mô tả tính năng; không thay thế <a href="../../../../framework/QUY-TRINH-MULTI-AGENT.html">quy trình phối hợp</a>, yêu cầu dự án hoặc đặc tả đã chốt. Kế hoạch chung của BA và Data Engineers vẫn lưu tại <code>docs/plan/BAData/roundXX.md</code>; thư mục BA dẫn chiếu nguồn này, không tạo bản đặc tả thứ hai.</p>
+<h2 id="tai-lieu-tham-chieu">Tài liệu tham chiếu</h2>
+<ul>
+<li><a href="MAU-TRA-LOI-ONE-SHOT.md">MAU-TRA-LOI-ONE-SHOT.md</a>: mẫu chuẩn bị yêu cầu, thông tin, giao diện, tương tác và kiểm chứng trước khi code.</li>
+</ul>
+<h2 id="cach-ap-dung">Cách áp dụng</h2>
+<ol>
+<li>Đọc tài liệu trong <code>skills/</code> trước khi phân tích và đọc phần mới mỗi khi thư mục được bổ sung. Chọn phần phù hợp bài toán, dữ liệu, validation và hành vi người dùng.</li>
+<li>Bổ sung việc có mã vào TODO của BA; ghi nguồn, phiên bản, yêu cầu liên quan, tiêu chí đạt và bằng chứng. Các kết luận thay đổi đặc tả phải được cập nhật một lần tại BAData rồi dẫn chiếu khi bàn giao.</li>
+<li>Giữ <code>☐ Not done</code> đến khi kết quả có bằng chứng và đạt cổng bàn giao; sau đó mới ghi <code>☑ Done</code>. Không bỏ yêu cầu dự án hoặc coi mẫu đã điền là bằng chứng đã triển khai.</li>
+<li>Nếu tài liệu skills mâu thuẫn với đầu vào hoặc đặc tả, phối hợp Architect và BAData để chốt, lưu lý do và thông báo thay đổi cho các Agent phụ thuộc.</li>
+</ol>
+<p>Chủ đề nên bổ sung khi có tài liệu phù hợp: nghiên cứu nguồn, mô hình nghiệp vụ, mapping yêu cầu, hợp đồng dữ liệu/API và tiêu chí nghiệm thu. Mỗi nguồn mới cần ghi xuất xứ, phiên bản và phạm vi áp dụng.</p>
+<h2 id="saas-production">SaaS production</h2>
+<p><a href="../../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html">Checklist SaaS</a> là nguồn chung bổ sung tenant/quyền, bảo mật, dữ liệu, release/vận hành và evals. Đọc phần thuộc vai trò, chọn mục áp dụng và đưa vào báo cáo có mã/nguồn/bằng chứng; không sao chép checklist thành nguồn đặc tả khác.</p>
+</div></body></html>

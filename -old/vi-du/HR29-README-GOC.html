@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HR29 — TÀI LIỆU CHUẨN</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · vi-du</div>
+<div class="meta">Tự động render từ <code>vi-du/HR29-README-GOC.md</code> · 2026-10-04 21:59 · .md là bản chuẩn</div>
+<h1 id="hr29-tai-lieu-chuan">HR29 — TÀI LIỆU CHUẨN</h1>
+<p><strong>Ngày tạo:</strong> 2026-10-01</p>
+<hr />
+<h2 id="0-fe-information-hierarchymd-bai-toan-trinh-bay-thong-tin-oc-truoc-tien">0. <code>FE-INFORMATION-HIERARCHY.md</code> — BÀI TOÁN TRÌNH BÀY THÔNG TIN (đọc trước tiên)</h2>
+<blockquote>
+<p><strong>Câu hỏi trả lời:</strong> Trong 100 thông tin, đâu là 12 thông tin đáng hiển thị?
+Layout phải phục vụ <strong>câu hỏi của người dùng</strong> — không phục vụ cấu trúc dữ liệu.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Phần</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PHẦN 1</strong></td>
+<td>4 tầng thông tin (Hero · KPI · List · Detail) · 3 câu hỏi phân loại</td>
+</tr>
+<tr>
+<td><strong>PHẦN 2</strong></td>
+<td>Thang chấm điểm 0–10 · Ngưỡng xếp tầng · <strong>Giới hạn cứng</strong>: 1 Hero · 4 KPI · 8 cột · 4 tab · 8 field · 3 nút</td>
+</tr>
+<tr>
+<td><strong>PHẦN 3</strong></td>
+<td><strong>Mô hình 5s / 30s / 5p</strong> · 4 câu hỏi bắt buộc trong 5 giây · Thang chi tiết theo độ dài · Quy trình sửa 5 bước</td>
+</tr>
+<tr>
+<td><strong>PHẦN 4</strong></td>
+<td><strong>Triệt tiêu thao tác</strong>: 0 click xem tổng quan · 1 click xem chi tiết · 2 click sửa · 7 cách cắt click · Ctrl+K · Người dùng càng dùng càng hiểu</td>
+</tr>
+<tr>
+<td><strong>PHẦN 5</strong></td>
+<td>Cây phân rã · Bảng điều hướng chéo · Ma trận Grid/List/Detail · <strong>Thứ tự ưu tiên 4 cột đầu</strong> · Phân bổ % không gian · Xử lý danh sách dài</td>
+</tr>
+<tr>
+<td><strong>PHẦN 6</strong></td>
+<td>Ví dụ "Quản lý Nguồn lực công ty" — bảng phân tầng 5 nhóm + 3 ca chi tiết (Tài sản / Nhân lực / Lịch)</td>
+</tr>
+<tr>
+<td><strong>PHẦN 7</strong></td>
+<td><strong>Bộ 50 câu hỏi × 5 màn hình</strong> (Dashboard · Nhân viên · Tài sản · Lịch · Cài đặt) → mỗi câu gắn "ra layout"</td>
+</tr>
+<tr>
+<td><strong>PHẦN 8</strong></td>
+<td>5 checklist đo lường · Công thức tự chấm điểm · Áp dụng ngược vào code hiện có</td>
+</tr>
+</tbody>
+</table>
+<p><strong>10 quy tắc vàng</strong> ở cuối file — in ra dán cạnh màn hình.</p>
+<hr />
+<h2 id="1-fe-one-shot-frameworkmd-framework-oc-sau">1. <code>FE-ONE-SHOT-FRAMEWORK.md</code> — FRAMEWORK (đọc sau)</h2>
+<p>Hệ thống quyết định: <strong>5 tính năng → giao diện hoàn chỉnh trong 1 lần giao.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PART 1 — BA</strong></td>
+<td>Nội dung gì? 6 câu nhân bản · 6 entity gốc · Ma trận quyền · Quy tắc SSOT compaction (1 chính + 2 phụ + "Xem thêm") · Non-goal</td>
+</tr>
+<tr>
+<td><strong>PART 2 — UI</strong></td>
+<td>Nên thiết kế gì? Bảng Entity→Component · Layout frame system (dàn giáo cố định, body không scroll) · Ma trận Truncate/Wrap/Scroll · <strong>Tỉ lệ thông tin cho 5 feature MVP</strong></td>
+</tr>
+<tr>
+<td><strong>PART 3 — UX</strong></td>
+<td>Làm thế nào? Chuỗi 6 bước click→modal→edit→save/cancel · Contract Modal · 6 trạng thái bắt buộc · Feedback</td>
+</tr>
+<tr>
+<td><strong>PART 4 — MOTION</strong></td>
+<td>18 keyframe · Bảng ánh xạ 20 sự kiện→animation · Stagger · Transition nền tảng · <code>prefers-reduced-motion</code></td>
+</tr>
+<tr>
+<td><strong>PART 5 — CODE</strong></td>
+<td>Cấu trúc thư mục · Token SSOT · Base bắt buộc · Workflow 10 bước · Component contract</td>
+</tr>
+<tr>
+<td><strong>PART 6 — AUDIT</strong></td>
+<td>5 audit lệnh shell · Checklist bàn giao · Quy trình debug layout</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-ui-audit-2026-10-01-amd-200-noi-dung-tot-hon-instruction">2. <code>UI-AUDIT-2026-10-01-A.md</code> — 200 NỘI DUNG TỐT HƠN INSTRUCTION</h2>
+<p>Những hạng mục UI hiện tại <strong>đã làm đúng và vượt chuẩn FFCLS</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Mục</th>
+<th>Nội dung chính</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 Frame &amp; Shell</td>
+<td>1–20</td>
+<td>3 tầng rõ ràng, semantic tags, collapse 2 chiều</td>
+</tr>
+<tr>
+<td>A2 Spacing &amp; Gap</td>
+<td>21–45</td>
+<td><code>gap-3</code> là step trung tâm, không giá trị lạ</td>
+</tr>
+<tr>
+<td>A3 Token</td>
+<td>46–70</td>
+<td>6 category × ≤6 giá trị, dùng thật 702 lần</td>
+</tr>
+<tr>
+<td>A4 Component Contract</td>
+<td>71–90</td>
+<td><code>Card</code>/<code>Button</code>/<code>Chip</code> là primitive thật</td>
+</tr>
+<tr>
+<td>A5 Table</td>
+<td>91–115</td>
+<td>Sticky header + z-index, minWidth có chủ đích</td>
+</tr>
+<tr>
+<td>A6 Chips</td>
+<td>116–145</td>
+<td>5 biến thể có chủ đích, có count, có icon</td>
+</tr>
+<tr>
+<td>A7 Grid</td>
+<td>146–170</td>
+<td>Đúng ngữ cảnh, luôn có gap, 11/11 view nhất quán</td>
+</tr>
+<tr>
+<td>A8 Responsive</td>
+<td>171–190</td>
+<td>Breakpoint có ý thức, desktop-first</td>
+</tr>
+<tr>
+<td>A9 Interaction</td>
+<td>191–200</td>
+<td>Promise API, undo/redo stack, 4 loại scrollbar</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-ui-audit-2026-10-01-bmd-200-noi-dung-kem-hon-instruction">3. <code>UI-AUDIT-2026-10-01-B.md</code> — 200 NỘI DUNG KÉM HƠN INSTRUCTION</h2>
+<p>Những hạng mục UI hiện tại <strong>vi phạm hoặc thiếu</strong> so với chuẩn FFCLS.</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Mục</th>
+<th>Mức</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1 Viewport &amp; Frame</td>
+<td>1–20</td>
+<td>🔴 CRITICAL</td>
+</tr>
+<tr>
+<td>B2 Margin Violations</td>
+<td>21–45</td>
+<td>🔴 CRITICAL</td>
+</tr>
+<tr>
+<td>B3 Token Violations</td>
+<td>46–70</td>
+<td>🔴 CRITICAL</td>
+</tr>
+<tr>
+<td>B4 Typography</td>
+<td>71–90</td>
+<td>🟠 HIGH</td>
+</tr>
+<tr>
+<td>B5 Grid &amp; Ratio</td>
+<td>91–115</td>
+<td>🟠 HIGH</td>
+</tr>
+<tr>
+<td>B6 Table</td>
+<td>116–135</td>
+<td>🟠 HIGH</td>
+</tr>
+<tr>
+<td>B7 Chip &amp; Badge</td>
+<td>136–155</td>
+<td>🟡 MEDIUM</td>
+</tr>
+<tr>
+<td>B8 Div &amp; Wrapper</td>
+<td>156–175</td>
+<td>🟡 MEDIUM</td>
+</tr>
+<tr>
+<td>B9 Skeleton, Motion, Responsive</td>
+<td>176–190</td>
+<td>🟠 HIGH</td>
+</tr>
+<tr>
+<td>B10 Quality &amp; Semantics</td>
+<td>191–200</td>
+<td>🟡 MEDIUM</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-chuan-oi-chieu">4. Chuẩn đối chiếu</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Vị trí</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FFCLS Layout System</td>
+<td><code>E:\Work Hold\.instruction\FE_Full_Fill_Constraint_Layout_System.md</code></td>
+</tr>
+<tr>
+<td>Universal Build OS</td>
+<td><code>E:\Work Hold\.instruction\UNIVERSAL_BUILD_OS_V1.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-oi-tuong-kiem-toan">5. Đối tượng kiểm toán</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Kích thước</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/App.jsx</code></td>
+<td>6.541 dòng / 318.926 bytes</td>
+</tr>
+<tr>
+<td><code>src/index.css</code></td>
+<td>657 dòng</td>
+</tr>
+<tr>
+<td><code>src/App.css</code></td>
+<td>42 dòng (template Vite còn sót, KHÔNG import)</td>
+</tr>
+<tr>
+<td><code>tailwind.config.js</code></td>
+<td>Không có design token</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-thu-tu-su-dung">6. Thứ tự sử dụng</h2>
+<pre><code class="language-text">1. Đọc FE-ONE-SHOT-FRAMEWORK.md    → hiểu hệ thống quyết định
+2. Nhận 5 tính năng               → điền mẫu Phụ Lục trong framework
+3. Dựng theo Workflow Code 10 bước
+4. Chạy Audit 5 mục               → phải 0 FAIL
+5. Đối chiếu Part B nếu tái sử dụng code HR29 hiện tại
+</code></pre>
+</div></body></html>

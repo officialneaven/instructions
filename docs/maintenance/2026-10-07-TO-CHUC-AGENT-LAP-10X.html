@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAP-10X — Checklist, thư mục, skills và GitHub</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../README.html">instruction</a> · docs / maintenance</div>
+<div class="meta">Tự động render từ <code>docs\maintenance\2026-10-07-TO-CHUC-AGENT-LAP-10X.md</code> · 2026-10-07 11:36 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="lap-10x-checklist-thu-muc-skills-va-github">LAP-10X — Checklist, thư mục, skills và GitHub</h1>
+<ul>
+<li><strong>Ngày:</strong> 2026-10-07, Asia/Saigon.</li>
+<li><strong>Ref:</strong> yêu cầu người dùng thêm <code>☐ Not done</code> / <code>☑ Done</code> cho từng Agent, tạo đủ thư mục và skills, archive bản cũ vào <code>-old</code>, đẩy toàn bộ lên <code>officialneaven/instructions</code>; giữ đầy đủ quy trình đã biên tập từ ảnh.</li>
+<li><strong>Phạm vi:</strong> chỉnh lý và xuất bản bộ instruction; không thực thi sản phẩm hay cấp tín hiệu <code>green_bug_free</code> cho dự án.</li>
+</ul>
+<h2 id="vong-1-kiem-ke-va-pham-vi">Vòng 1 — Kiểm kê và phạm vi</h2>
+<ul>
+<li><strong>Làm:</strong> đọc quy trình hiện hành, mục lục, script sync và cây tài liệu; nhận review độc lập về cấu trúc và BA/BAData.</li>
+<li><strong>Hole/gap:</strong> chưa có thư mục công việc/skills hoặc trạng thái TODO; nguồn cũ nằm rải rác, có workflow và ví dụ ngoài phạm vi mới.</li>
+<li><strong>Sửa:</strong> chọn kiến trúc 6 Agent; giữ BAData làm nguồn chung, BA có hướng dẫn/skills trong execute; phân loại nguồn tham chiếu để đưa vào skills.</li>
+<li><strong>Còn lại:</strong> archive nguyên bản và tạo cấu trúc ở vòng 2–3.</li>
+</ul>
+<h2 id="vong-2-archive-va-bao-toan">Vòng 2 — Archive và bảo toàn</h2>
+<ul>
+<li><strong>Làm:</strong> move hoặc snapshot 49 tệp gốc vào <code>-old/</code>, giữ cây lịch sử; tạo manifest đường dẫn/hành động/SHA-256.</li>
+<li><strong>Hole/gap:</strong> chỉ move sẽ làm mất vị trí bản trước của main/README và làm khó truy vết.</li>
+<li><strong>Sửa:</strong> lưu snapshot main, guide đồng bộ và script; giữ README cũ, bộ nguồn và ảnh QA cũ; kiểm checksum 49/49 khớp.</li>
+<li><strong>Còn lại:</strong> tạo bản skills hiện hành từ nguồn phù hợp, giữ archive bất biến.</li>
+</ul>
+<h2 id="vong-3-thu-muc-cong-viec">Vòng 3 — Thư mục công việc</h2>
+<ul>
+<li><strong>Làm:</strong> tạo 21 thư mục cấu trúc gồm plan, execute, 6 skills, QC round01, maintenance và archive.</li>
+<li><strong>Hole/gap:</strong> cần phân biệt BA với BAData và thư mục chuẩn bị với báo cáo đã thực thi.</li>
+<li><strong>Sửa:</strong> các thư mục có README; BAData chỉ giữ đặc tả chung; QC round01 ghi rõ chưa chạy vòng; chưa tạo báo cáo hoặc bằng chứng giả.</li>
+<li><strong>Còn lại:</strong> trạng thái và các tài liệu skills ở vòng 4–5.</li>
+</ul>
+<h2 id="vong-4-checklist-tung-agent">Vòng 4 — Checklist từng Agent</h2>
+<ul>
+<li><strong>Làm:</strong> giữ toàn bộ nội dung trách nhiệm, thêm mã TODO và <code>☐ Not done</code> cho Architect/BA/Data/BE/FE/QC.</li>
+<li><strong>Hole/gap:</strong> có thể nhầm đã viết tài liệu với đã hoàn thành dự án hoặc đổi Done khi chưa đạt cổng.</li>
+<li><strong>Sửa:</strong> định nghĩa <code>☑ Done</code> cần bằng chứng/phạm vi/phiên bản/cổng; việc bị chặn, hoãn hoặc hết hiệu lực giữ/đổi về Not done. Bảng trạng thái khởi tạo toàn bộ 0 vòng, chưa phát green.</li>
+<li><strong>Còn lại:</strong> rà soát độc lập nội dung và các links sau khi sync.</li>
+</ul>
+<h2 id="vong-5-skills-va-tham-chieu">Vòng 5 — Skills và tham chiếu</h2>
+<ul>
+<li><strong>Làm:</strong> Agent hỗ trợ viết 6 README skills; khởi tạo 13 nguồn hiện hành từ archive và ghi source map.</li>
+<li><strong>Hole/gap:</strong> nguồn cũ dùng đường dẫn templates/framework; BE/Data chưa có tài liệu chuyên biệt, không được giả là có.</li>
+<li><strong>Sửa:</strong> cập nhật đường dẫn ở bản active, thống nhất mark checklist trong mẫu; hướng dẫn đọc/chọn/bổ sung task/ghi nguồn và xử lý mâu thuẫn. BE/Data chỉ liệt kê nhóm nguồn cần bổ sung.</li>
+<li><strong>Còn lại:</strong> đồng bộ, kiểm tra bảo toàn và xuất bản ở vòng 6–10.</li>
+</ul>
+<h2 id="vong-6-ong-bo-va-uong-dan">Vòng 6 — Đồng bộ và đường dẫn</h2>
+<ul>
+<li><strong>Làm:</strong> render toàn bộ tài liệu hiện hành; kiểm local links và anchors; đối chiếu archive sau khi render.</li>
+<li><strong>Hole/gap:</strong> script cũ chỉ nhận một file và sẽ đi vào kho archive; đường dẫn cũ chưa theo cấu trúc mới.</li>
+<li><strong>Sửa:</strong> hỗ trợ nhiều đối số, bỏ qua <code>-old/.git/scripts/node_modules/.venv</code>; cập nhật source map và các đường dẫn mẫu ở bản active.</li>
+<li><strong>Bằng chứng:</strong> toàn bộ tài liệu hiện hành có HTML tương ứng; archive 49/49 checksum khớp; không có báo cáo vòng dự án giả.</li>
+<li><strong>Còn lại:</strong> review độc lập, HTML thực tế và readiness theo câu hỏi bổ sung.</li>
+</ul>
+<h2 id="vong-7-review-bao-toan-oc-lap">Vòng 7 — Review bảo toàn độc lập</h2>
+<ul>
+<li><strong>Làm:</strong> reviewer đọc main, README/cấu trúc/status, các guide và log; tự kiểm manifest/source map và HTML.</li>
+<li><strong>Hole/gap:</strong> không có finding còn mở về bảo toàn/cấu trúc; BA/BAData và checklist canonical đã rõ.</li>
+<li><strong>Sửa:</strong> giữ một checklist nhiệm vụ trong quy trình; guide từng Agent dẫn về đó, không sao chép bảng trạng thái riêng.</li>
+<li><strong>Bằng chứng:</strong> 49/49 SHA-256; 13 source-map paths tồn tại; 95 links/anchors trước khi thêm SaaS không lỗi; đủ mốc 5/5/2/2/2/10.</li>
+<li><strong>Còn lại:</strong> kiểm hiển thị và đánh giá production SaaS.</li>
+</ul>
+<h2 id="vong-8-kiem-tra-html-thuc-te">Vòng 8 — Kiểm tra HTML thực tế</h2>
+<ul>
+<li><strong>Làm:</strong> dùng Playwright với Edge có sẵn ở viewport 390/768/1440; xem ảnh checklist Agent và bảng trạng thái.</li>
+<li><strong>Hole/gap:</strong> locator QA đầu tiên dùng selector ID bắt đầu bằng số không hợp lệ; không phải lỗi HTML.</li>
+<li><strong>Sửa:</strong> dùng selector thuộc tính ID; chạy lại sau khi thêm readiness.</li>
+<li><strong>Bằng chứng:</strong> 15 lần kiểm 5 trang × 3 viewport, 0 lỗi runtime/tràn ngang; 34 HTML hiện hành, 105 local links/anchors, 0 lỗi. Bảng rộng cuộn riêng; glyph ☐/☑ hiển thị đúng.</li>
+<li><strong>Còn lại:</strong> chốt các cổng SaaS và kiểm tra bản sửa cuối.</li>
+</ul>
+<h2 id="vong-9-khoang-thieu-saas-va-phan-bien">Vòng 9 — Khoảng thiếu SaaS và phản biện</h2>
+<ul>
+<li><strong>Làm:</strong> đối chiếu nguồn official OpenAI/Anthropic và AWS/OWASP; nhận review độc lập của checklist SaaS.</li>
+<li><strong>Hole/gap:</strong> tenant/quyền/security sớm, dữ liệu/phục hồi, billing, release, vận hành và evals chưa thành cổng cụ thể; câu QC guide có thể khiến SaaS hoãn toàn bộ bảo mật.</li>
+<li><strong>Sửa:</strong> thêm một nguồn SaaS readiness chung với 11 TODO/3 cổng; 6 skills dẫn nguồn này. Giữ nội dung gốc nhưng ghi rõ SaaS không hoãn tenant/quyền/secret/dữ liệu; model hoặc số vòng không chứng nhận production.</li>
+<li><strong>Bằng chứng:</strong> Claude Opus 5.5 được xác minh tại trang model chính thức; checklist vẫn Not done và không gán %/chuẩn nội bộ hãng; reviewer chỉ ra câu QC, đã sửa và dẫn nguồn SaaS.</li>
+<li><strong>Còn lại:</strong> kiểm staged files và xuất bản GitHub.</li>
+</ul>
+<h2 id="vong-10-chot-va-chuan-bi-xuat-ban">Vòng 10 — Chốt và chuẩn bị xuất bản</h2>
+<ul>
+<li><strong>Làm:</strong> đọc lại phạm vi đầy đủ, kiểm cấu trúc/links/checksum; chuẩn bị repository <code>officialneaven/instructions</code>, nhánh <code>main</code>.</li>
+<li><strong>Hole/gap:</strong> repository chưa có refs từ <code>git ls-remote</code>; cần giữ nguyên byte archive khi Git chuẩn hóa dòng.</li>
+<li><strong>Sửa:</strong> khởi tạo repo local, dùng push thông thường; <code>.gitattributes</code> tắt chuyển đổi text trong <code>-old/</code>, <code>.gitignore</code> bỏ cache/QA tạm. Không lưu credential vào tài liệu.</li>
+<li><strong>Bằng chứng staging:</strong> 126 tệp được stage; 49/49 bản gốc khớp SHA-256 cả trong Git index; kiểm whitespace của tài liệu hiện hành PASS. Cache và ảnh QA tạm không được stage; ảnh QA lịch sử vẫn trong archive.</li>
+<li><strong>Còn lại:</strong> kết quả push; cập nhật bản ghi xuất bản sau khi remote nhận commit.</li>
+</ul>
+<h2 id="trang-thai-ban-giao-tai-lieu">Trạng thái bàn giao tài liệu</h2>
+<ul>
+<li>☑ Done — Checklist 6 Agent và định nghĩa trạng thái có bằng chứng.</li>
+<li>☑ Done — Thư mục công việc/skills, guide và nguồn tham chiếu hiện hành.</li>
+<li>☑ Done — Kho cũ có manifest/checksum và không bị render lại.</li>
+<li>☑ Done — Đánh giá SaaS, TODO/cổng production và nguồn official.</li>
+<li>☐ Not done — Xác nhận toàn bộ commit đã lên GitHub.</li>
+</ul>
+<p>Những mục Done này là kết quả cập nhật bộ instruction. Các checklist dự án/SaaS vẫn Not done, chưa có sản phẩm hoặc <code>green_bug_free</code> đã thực thi.</p>
+</div></body></html>

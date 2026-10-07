@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FE Skill — Full-Fill Constraint Layout System (FFCLS)</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
+<div class="meta">Tự động render từ <code>docs\execute\FEAgent\skills\FFCLS-LAYOUT-SYSTEM.md</code> · 2026-10-07 11:34 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="fe-skill-full-fill-constraint-layout-system-ffcls">FE Skill — Full-Fill Constraint Layout System (FFCLS)</h1>
+<blockquote>
+<p><strong>Purpose:</strong> Build frontend interfaces as a deterministic spatial constraint system rather than a collection of independently sized components.</p>
+<p><strong>Core principle:</strong> Every layer consumes the full available width and height of its parent after accounting for <code>padding</code>, <code>gap</code>, and explicit structural constraints. Loading states use the same geometry as the final UI.</p>
+</blockquote>
+<hr />
+<h2 id="1-design-philosophy">1. Design Philosophy</h2>
+<p>The UI is a <strong>recursive layout tree</strong>:</p>
+<pre><code class="language-text">Viewport
+└── Main Page Wrap
+    └── Structural Section
+        └── Flex/Grid Parent
+            └── Child Layout
+                └── Card
+                    └── Content
+</code></pre>
+<p>Every node follows the same rules.</p>
+<h3 id="primary-rules">Primary rules</h3>
+<ol>
+<li><strong>Full-fill by default</strong></li>
+<li><strong>Padding defines outer boundaries</strong></li>
+<li><strong>Gap defines sibling relationships</strong></li>
+<li><strong>Never use margin for layout spacing</strong></li>
+<li><strong>Flex/Grid defines structural sizing</strong></li>
+<li><strong>Use ratios instead of arbitrary dimensions</strong></li>
+<li><strong>Children stretch to available parent space</strong></li>
+<li><strong>Skeleton loads before real content</strong></li>
+<li><strong>Skeleton geometry must match final geometry</strong></li>
+<li><strong>Avoid layout shift</strong></li>
+<li><strong>Prefer one source of truth for dimensions/tokens</strong></li>
+<li><strong>Do not introduce unnecessary wrapper elements</strong></li>
+<li><strong>Do not hard-code major responsive dimensions</strong></li>
+<li><strong>Every layout decision must be explainable from its parent constraint</strong></li>
+</ol>
+<hr />
+<h1 id="2-layer-model">2. Layer Model</h1>
+<h2 id="l0-viewport">L0 — Viewport</h2>
+<p>The application starts from the viewport:</p>
+<pre><code class="language-css">width: 100dvw;
+height: 100dvh;
+</code></pre>
+<p>Prefer dynamic viewport units for application shells:</p>
+<pre><code class="language-css">100dvh
+100dvw
+</code></pre>
+<p>Avoid relying on:</p>
+<pre><code class="language-css">100vh
+100vw
+</code></pre>
+<p>when browser UI can affect viewport sizing.</p>
+<hr />
+<h2 id="l1-main-page-wrap">L1 — Main Page Wrap</h2>
+<p>The main page establishes the usable canvas.</p>
+<pre><code class="language-text">100dvw × 100dvh
+        ↓
+padding: 24–40px
+        ↓
+available content area
+</code></pre>
+<p>Example:</p>
+<pre><code class="language-css">.main-page {
+  width: 100%;
+  height: 100%;
+  padding: 32px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+</code></pre>
+<h3 id="rules">Rules</h3>
+<ul>
+<li>Must occupy the available viewport.</li>
+<li>Padding is allowed.</li>
+<li>Margin is prohibited.</li>
+<li>Children should normally consume the remaining available space.</li>
+<li>Do not create arbitrary empty space unless it is an intentional design token.</li>
+</ul>
+<hr />
+<h1 id="3-main-structural-blocks">3. Main Structural Blocks</h1>
+<p>Main page children are the <strong>structural skeleton</strong> of the interface.</p>
+<p>Think of them as the foundation of a building.</p>
+<p>Examples:</p>
+<pre><code class="language-text">Header
+Content
+Footer
+</code></pre>
+<p>or:</p>
+<pre><code class="language-text">Sidebar  | Main
+</code></pre>
+<p>or:</p>
+<pre><code class="language-text">Primary 70% | Secondary 30%
+</code></pre>
+<p>Use Flex/Grid.</p>
+<h3 id="preferred">Preferred</h3>
+<pre><code class="language-css">.main-content {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  gap: 24px;
+
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+</code></pre>
+<h3 id="avoid">Avoid</h3>
+<pre><code class="language-css">.left {
+  width: 70%;
+}
+
+.right {
+  width: 30%;
+}
+</code></pre>
+<p>The structural parent should own the relationship.</p>
+<hr />
+<h1 id="4-full-fill-constraint">4. Full-Fill Constraint</h1>
+<p>The fundamental rule:</p>
+<blockquote>
+<p>A child fills the available space provided by its parent unless the child is intentionally content-sized.</p>
+</blockquote>
+<p>For structural UI, prefer:</p>
+<pre><code class="language-css">width: 100%;
+height: 100%;
+min-width: 0;
+min-height: 0;
+</code></pre>
+<p>For Flex:</p>
+<pre><code class="language-css">.child {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+</code></pre>
+<p>For Grid:</p>
+<pre><code class="language-css">.parent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+</code></pre>
+<h3 id="important">Important</h3>
+<p><code>min-width: 0</code> and <code>min-height: 0</code> are part of the constraint system.</p>
+<p>They prevent content's intrinsic minimum size from unexpectedly breaking the parent's geometry.</p>
+<hr />
+<h1 id="5-width-height-must-both-be-considered">5. Width + Height Must Both Be Considered</h1>
+<p>Do not design only horizontally.</p>
+<p>A layout is correct only when both dimensions are constrained:</p>
+<pre><code class="language-text">WIDTH
+Parent available width
+        ↓
+padding
+        ↓
+gap
+        ↓
+child widths
+
+HEIGHT
+Parent available height
+        ↓
+padding
+        ↓
+gap
+        ↓
+child heights
+</code></pre>
+<p>Example:</p>
+<pre><code class="language-text">┌───────────────────────────────────────┐
+│ padding                               │
+│ ┌───────────────┐ gap ┌─────────────┐ │
+│ │               │     │             │ │
+│ │     7fr       │     │     3fr     │ │
+│ │               │     │             │ │
+│ │               │     │             │ │
+│ └───────────────┘     └─────────────┘ │
+│                               padding │
+└───────────────────────────────────────┘
+</code></pre>
+<p>Both columns consume the available height.</p>
+<hr />
+<h1 id="6-padding-system">6. Padding System</h1>
+<p>Use a small, predictable spacing scale.</p>
+<p>Recommended foundation:</p>
+<pre><code class="language-text">4
+8
+12
+16
+20
+24
+32
+40
+48
+</code></pre>
+<p>Primary usage:</p>
+<pre><code class="language-text">4px   micro adjustment
+8px   tight internal spacing
+12px  compact component spacing
+16px  standard component padding
+20px  medium component/section
+24px  section spacing
+32px  page spacing
+40px  large page spacing
+48px  exceptional large spacing
+</code></pre>
+<p>Do not randomly invent:</p>
+<pre><code class="language-text">13px
+17px
+19px
+23px
+27px
+31px
+37px
+</code></pre>
+<p>unless there is a documented visual reason.</p>
+<hr />
+<h1 id="7-gap-system">7. Gap System</h1>
+<p><code>gap</code> is the standard mechanism for sibling relationships.</p>
+<pre><code class="language-css">display: flex;
+gap: 16px;
+</code></pre>
+<p>or:</p>
+<pre><code class="language-css">display: grid;
+gap: 24px;
+</code></pre>
+<p>Prefer:</p>
+<pre><code class="language-text">parent
+├── child
+├── gap
+├── child
+└── gap
+    child
+</code></pre>
+<p>instead of:</p>
+<pre><code class="language-text">child
+margin-right: 16px
+</code></pre>
+<h3 id="directional-gaps">Directional gaps</h3>
+<p>Prefer:</p>
+<pre><code class="language-css">gap: 12px 16px;
+</code></pre>
+<p>over multiple margin declarations.</p>
+<hr />
+<h1 id="8-margin-policy">8. Margin Policy</h1>
+<h3 id="default-rule">Default rule</h3>
+<blockquote>
+<p><strong>No margin for layout.</strong></p>
+</blockquote>
+<p>Do not use:</p>
+<pre><code class="language-css">margin-top
+margin-right
+margin-bottom
+margin-left
+margin
+</code></pre>
+<p>to construct the UI layout.</p>
+<p>Use:</p>
+<ul>
+<li>parent <code>padding</code></li>
+<li>parent <code>gap</code></li>
+<li>Flex alignment</li>
+<li>Grid tracks</li>
+<li>explicit layout constraints</li>
+</ul>
+<h3 id="exceptions">Exceptions</h3>
+<p>Margin may be allowed only when it represents an external semantic behavior that cannot reasonably be expressed by the parent layout system.</p>
+<p>Examples should be rare.</p>
+<p>If margin appears repeatedly, the parent layout is probably wrong.</p>
+<hr />
+<h1 id="9-recursive-container-rule">9. Recursive Container Rule</h1>
+<p>Every layout container follows the same architecture.</p>
+<pre><code class="language-text">Page
+│
+├── Section
+│   │
+│   ├── Layout
+│   │   ├── Card
+│   │   └── Card
+│   │
+│   └── Layout
+│       ├── Card
+│       └── Card
+</code></pre>
+<p>Each node may define:</p>
+<pre><code class="language-text">width
+height
+padding
+gap
+display
+direction
+alignment
+grid ratio
+flex ratio
+</code></pre>
+<p>A child should not compensate for a badly configured parent.</p>
+<h3 id="bad">Bad</h3>
+<pre><code class="language-text">Parent is too small
+↓
+Child adds negative margin
+↓
+Another child uses magic width
+↓
+Responsive breakpoint patches the result
+</code></pre>
+<h3 id="good">Good</h3>
+<pre><code class="language-text">Parent defines available space
+↓
+Grid/Flex divides space
+↓
+Children fill their allocation
+↓
+Content adapts inside the child
+</code></pre>
+<hr />
+<h1 id="10-componentcard-rules">10. Component/Card Rules</h1>
+<p>Cards are containers, not arbitrary rectangles.</p>
+<p>Preferred:</p>
+<pre><code class="language-css">.card {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 16px;
+  gap: 12px;
+
+  box-sizing: border-box;
+}
+</code></pre>
+<p>The card's internal hierarchy should also use <code>gap</code>.</p>
+<pre><code class="language-text">Card
+├── Header
+│   ├── Title
+│   └── Action
+│
+├── Content
+│
+└── Footer
+</code></pre>
+<p>No margin chain.</p>
+<hr />
+<h1 id="11-content-sizing">11. Content Sizing</h1>
+<p>Not everything must literally stretch.</p>
+<p>Distinguish between:</p>
+<h3 id="structural-elements">Structural elements</h3>
+<p>Should fill:</p>
+<pre><code class="language-text">Page
+Section
+Grid
+Panel
+Card
+Content area
+Table
+Chart
+</code></pre>
+<h3 id="intrinsic-elements">Intrinsic elements</h3>
+<p>May remain content-sized:</p>
+<pre><code class="language-text">Icon
+Badge
+Button
+Short label
+Avatar
+Tag
+</code></pre>
+<p>The rule is:</p>
+<blockquote>
+<p><strong>Structural containers fill. Intrinsic controls size to their content unless the design explicitly requires otherwise.</strong></p>
+</blockquote>
+<hr />
+<h1 id="12-text-hierarchy">12. Text Hierarchy</h1>
+<p>Typography must follow the spatial hierarchy.</p>
+<p>Recommended starting scale:</p>
+<pre><code class="language-text">Display       32–40px
+Page Title    24px
+Section       20px
+Body          14–16px
+Small         12–13px
+Caption       11–12px
+</code></pre>
+<p>A standard page title:</p>
+<pre><code class="language-css">font-size: 24px;
+line-height: 1.2;
+</code></pre>
+<p>Do not make every text element large.</p>
+<p>Hierarchy must be visually obvious.</p>
+<hr />
+<h1 id="13-skeleton-first-rendering">13. Skeleton-First Rendering</h1>
+<p>Skeleton is a <strong>system-level rendering state</strong>, not an afterthought.</p>
+<p>Required flow:</p>
+<pre><code class="language-text">Route / View
+    ↓
+Layout mount
+    ↓
+Skeleton geometry
+    ↓
+Data request
+    ↓
+Data resolved
+    ↓
+Real content
+</code></pre>
+<p>Never wait for data before establishing the layout.</p>
+<hr />
+<h1 id="14-skeleton-geometry-must-equal-real-geometry">14. Skeleton Geometry Must Equal Real Geometry</h1>
+<p>The skeleton must preserve:</p>
+<ul>
+<li>width</li>
+<li>height</li>
+<li>padding</li>
+<li>gap</li>
+<li>grid ratio</li>
+<li>flex allocation</li>
+<li>text block height</li>
+<li>card dimensions</li>
+<li>chart/table region</li>
+<li>major alignment</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-text">REAL                         SKELETON
+
+┌───────────────────┐       ┌───────────────────┐
+│ Page title        │       │ █████████         │
+│                   │       │                   │
+│ ┌───────┐ ┌─────┐ │       │ ┌───────┐ ┌─────┐ │
+│ │ Chart │ │ KPI │ │       │ │ █████ │ │ ███ │ │
+│ │       │ │     │ │       │ │ █████ │ │ ███ │ │
+│ └───────┘ └─────┘ │       │ └───────┘ └─────┘ │
+└───────────────────┘       └───────────────────┘
+</code></pre>
+<p>Do not create:</p>
+<pre><code class="language-text">Skeleton = tiny placeholder
+Data = completely different layout
+</code></pre>
+<p>That causes layout shift.</p>
+<hr />
+<h1 id="15-skeleton-should-be-composed-from-real-layout-components">15. Skeleton Should Be Composed From Real Layout Components</h1>
+<p>Prefer:</p>
+<pre><code class="language-text">PageLayout
+├── Header
+├── ContentGrid
+│   ├── ChartPanel
+│   └── MetricsPanel
+└── Footer
+</code></pre>
+<p>with:</p>
+<pre><code class="language-text">PageLayout
+├── HeaderSkeleton
+├── ContentGridSkeleton
+│   ├── ChartSkeleton
+│   └── MetricsSkeleton
+└── FooterSkeleton
+</code></pre>
+<p>The skeleton should reuse the same structural constraints.</p>
+<p>Avoid creating a completely separate skeleton layout.</p>
+<hr />
+<h1 id="16-layout-stability">16. Layout Stability</h1>
+<p>The following are considered defects:</p>
+<pre><code class="language-text">Data loads
+↓
+card grows
+↓
+grid moves
+↓
+page jumps
+</code></pre>
+<p>or:</p>
+<pre><code class="language-text">Skeleton
+100px height
+
+Real component
+300px height
+</code></pre>
+<p>Prefer reserved geometry:</p>
+<pre><code class="language-text">Skeleton
+300px allocation
+
+Real component
+300px allocation
+</code></pre>
+<hr />
+<h1 id="17-flex-rules">17. Flex Rules</h1>
+<p>For major structural Flex layouts:</p>
+<pre><code class="language-css">.parent {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.child {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+</code></pre>
+<p>When direction changes:</p>
+<pre><code class="language-css">flex-direction: column;
+</code></pre>
+<p>Do not rely on intrinsic content to determine the structural dimensions.</p>
+<hr />
+<h1 id="18-grid-rules">18. Grid Rules</h1>
+<p>Use Grid when the relationship is two-dimensional.</p>
+<p>Preferred:</p>
+<pre><code class="language-css">grid-template-columns:
+  minmax(0, 7fr)
+  minmax(0, 3fr);
+</code></pre>
+<p>For equal regions:</p>
+<pre><code class="language-css">grid-template-columns:
+  repeat(2, minmax(0, 1fr));
+</code></pre>
+<p>For rows:</p>
+<pre><code class="language-css">grid-template-rows:
+  minmax(0, 1fr)
+  minmax(0, 2fr);
+</code></pre>
+<p>Avoid fixed pixel tracks for major responsive areas unless the dimension is intentionally fixed.</p>
+<hr />
+<h1 id="19-avoid-overflow-bugs">19. Avoid Overflow Bugs</h1>
+<p>Every nested flex/grid container should be evaluated for:</p>
+<pre><code class="language-css">min-width: 0;
+min-height: 0;
+</code></pre>
+<p>For scrollable regions:</p>
+<pre><code class="language-css">overflow: auto;
+</code></pre>
+<p>The scroll should occur at the correct structural layer.</p>
+<p>Do not allow a child to increase the entire page height accidentally.</p>
+<hr />
+<h1 id="20-responsive-behavior">20. Responsive Behavior</h1>
+<p>Responsive design must modify the constraint system rather than patch individual components.</p>
+<p>Desktop:</p>
+<pre><code class="language-text">7fr / 3fr
+</code></pre>
+<p>Tablet:</p>
+<pre><code class="language-text">1fr / 1fr
+</code></pre>
+<p>Mobile:</p>
+<pre><code class="language-text">1fr
+</code></pre>
+<p>Example:</p>
+<pre><code class="language-css">.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</code></pre>
+<p>Do not create dozens of component-specific breakpoint hacks.</p>
+<hr />
+<h1 id="21-responsive-padding">21. Responsive Padding</h1>
+<p>Page padding may scale by breakpoint.</p>
+<p>Example:</p>
+<pre><code class="language-text">Desktop  32–40px
+Tablet   24px
+Mobile   16px
+</code></pre>
+<p>Keep the spacing tokenized.</p>
+<p>Do not independently tune every component.</p>
+<hr />
+<h1 id="22-box-sizing">22. Box Sizing</h1>
+<p>Global foundation:</p>
+<pre><code class="language-css">*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+</code></pre>
+<p>This makes:</p>
+<pre><code class="language-text">width
++
+padding
++
+border
+</code></pre>
+<p>remain inside the declared box.</p>
+<hr />
+<h1 id="23-preferred-css-architecture">23. Preferred CSS Architecture</h1>
+<p>Use design tokens.</p>
+<pre><code class="language-css">:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+
+  --page-padding: 32px;
+  --section-gap: 24px;
+  --component-padding: 16px;
+  --component-gap: 12px;
+}
+</code></pre>
+<p>The exact values may change per product, but the relationship must remain centralized.</p>
+<hr />
+<h1 id="24-no-magic-numbers">24. No Magic Numbers</h1>
+<p>Bad:</p>
+<pre><code class="language-css">width: calc(100% - 37px);
+top: 19px;
+margin-left: 27px;
+height: 463px;
+</code></pre>
+<p>Good:</p>
+<pre><code class="language-css">width: 100%;
+padding: var(--component-padding);
+gap: var(--component-gap);
+</code></pre>
+<p>Or:</p>
+<pre><code class="language-css">grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+</code></pre>
+<p>If a number appears repeatedly, promote it to a token.</p>
+<hr />
+<h1 id="25-dom-wrapper-discipline">25. DOM Wrapper Discipline</h1>
+<p>Do not create wrappers only because a visual effect was convenient.</p>
+<p>Every wrapper should have a reason:</p>
+<pre><code class="language-text">layout
+semantic grouping
+interaction
+scroll boundary
+styling boundary
+accessibility
+</code></pre>
+<p>Avoid:</p>
+<pre><code class="language-text">div
+└── div
+    └── div
+        └── div
+            └── actual content
+</code></pre>
+<p>unless each layer has a structural responsibility.</p>
+<hr />
+<h1 id="26-layout-contract">26. Layout Contract</h1>
+<p>Every component should have a clear contract.</p>
+<p>Example:</p>
+<pre><code class="language-text">DashboardPanel
+
+INPUT
+- parent provides available width/height
+
+OWNS
+- internal padding
+- internal gap
+- header/content/footer arrangement
+
+DOES NOT OWN
+- external margin
+- page positioning
+- sibling spacing
+- global page padding
+</code></pre>
+<p>This prevents components from fighting their parents.</p>
+<hr />
+<h1 id="27-parent-owns-relationships">27. Parent Owns Relationships</h1>
+<p>A parent owns how its children relate.</p>
+<pre><code class="language-text">Parent
+├── child A
+├── gap
+└── child B
+</code></pre>
+<p>Child A should not decide:</p>
+<pre><code class="language-text">&quot;I need 24px margin because B is next to me.&quot;
+</code></pre>
+<p>The parent decides:</p>
+<pre><code class="language-css">gap: 24px;
+</code></pre>
+<p>This creates deterministic composition.</p>
+<hr />
+<h1 id="28-child-owns-internal-relationships">28. Child Owns Internal Relationships</h1>
+<p>Inside a card:</p>
+<pre><code class="language-text">Card
+├── Header
+├── gap
+├── Content
+└── Footer
+</code></pre>
+<p>The card owns:</p>
+<pre><code class="language-css">padding
+gap
+</code></pre>
+<p>The parent outside the card owns:</p>
+<pre><code class="language-css">gap
+</code></pre>
+<p>This creates clean separation of responsibility.</p>
+<hr />
+<h1 id="29-structural-ratio-rule">29. Structural Ratio Rule</h1>
+<p>When a parent distributes available space:</p>
+<pre><code class="language-text">7 : 3
+5 : 5
+2 : 3 : 5
+1 : 1 : 1
+</code></pre>
+<p>represent the relationship directly.</p>
+<p>Example:</p>
+<pre><code class="language-css">grid-template-columns:
+  minmax(0, 7fr)
+  minmax(0, 3fr);
+</code></pre>
+<p>Do not convert ratios into arbitrary pixel values.</p>
+<hr />
+<h1 id="30-height-strategy">30. Height Strategy</h1>
+<p>Avoid fixed heights for major responsive containers.</p>
+<p>Prefer:</p>
+<pre><code class="language-css">height: 100%;
+min-height: 0;
+flex: 1 1 auto;
+</code></pre>
+<p>or:</p>
+<pre><code class="language-css">grid-template-rows: minmax(0, 1fr);
+</code></pre>
+<p>Fixed heights are appropriate only when the design explicitly requires a fixed dimension.</p>
+<p>Examples:</p>
+<pre><code class="language-text">toolbar
+button
+input
+avatar
+icon
+</code></pre>
+<p>Major page sections should generally derive their height from the parent constraint.</p>
+<hr />
+<h1 id="31-scroll-boundary-rule">31. Scroll Boundary Rule</h1>
+<p>A scroll area must have a defined constrained height.</p>
+<p>Correct:</p>
+<pre><code class="language-text">Page
+└── Content Area
+    └── Scroll Container
+</code></pre>
+<p>Example:</p>
+<pre><code class="language-css">.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+</code></pre>
+<p>Do not accidentally make the entire document scroll when only an inner panel should scroll.</p>
+<hr />
+<h1 id="32-visual-density">32. Visual Density</h1>
+<p>The system should feel dense but not cramped.</p>
+<p>Typical starting values:</p>
+<pre><code class="language-text">Page padding       24–40
+Section gap        20–24
+Component padding  12–16
+Component gap      8–16
+Text gap            4–12
+</code></pre>
+<p>Adjust based on hierarchy, not randomly.</p>
+<hr />
+<h1 id="33-border-radius">33. Border Radius</h1>
+<p>Keep radius restrained unless the product visual language explicitly requires rounded surfaces.</p>
+<p>Default:</p>
+<pre><code class="language-text">0–4px
+</code></pre>
+<p>Do not turn every component into a pill or oversized rounded card.</p>
+<hr />
+<h1 id="34-implementation-order">34. Implementation Order</h1>
+<p>When implementing a new page:</p>
+<h3 id="step-1-establish-viewport">Step 1 — Establish viewport</h3>
+<pre><code class="language-text">100dvw × 100dvh
+</code></pre>
+<h3 id="step-2-establish-page-padding">Step 2 — Establish page padding</h3>
+<pre><code class="language-text">24–40px
+</code></pre>
+<h3 id="step-3-establish-structural-layout">Step 3 — Establish structural layout</h3>
+<pre><code class="language-text">Flex/Grid
+</code></pre>
+<h3 id="step-4-establish-ratios">Step 4 — Establish ratios</h3>
+<pre><code class="language-text">7fr / 3fr
+</code></pre>
+<h3 id="step-5-establish-structural-gaps">Step 5 — Establish structural gaps</h3>
+<pre><code class="language-text">20–24px
+</code></pre>
+<h3 id="step-6-establish-component-padding">Step 6 — Establish component padding</h3>
+<pre><code class="language-text">12–16px
+</code></pre>
+<h3 id="step-7-establish-child-gaps">Step 7 — Establish child gaps</h3>
+<pre><code class="language-text">8–16px
+</code></pre>
+<h3 id="step-8-establish-typography">Step 8 — Establish typography</h3>
+<pre><code class="language-text">Title ≈ 24px
+</code></pre>
+<h3 id="step-9-implement-skeleton">Step 9 — Implement skeleton</h3>
+<p>Same geometry as real UI.</p>
+<h3 id="step-10-implement-real-content">Step 10 — Implement real content</h3>
+<p>Do not alter structural geometry unnecessarily.</p>
+<hr />
+<h1 id="35-self-audit-checklist">35. Self-Audit Checklist</h1>
+<p>Before declaring a page complete, inspect it from outside → inside.</p>
+<h2 id="level-1-viewport">Level 1 — Viewport</h2>
+<ul>
+<li>☐ Not done - Uses <code>100dvw</code> / <code>100dvh</code> appropriately</li>
+<li>☐ Not done - No accidental document overflow</li>
+<li>☐ Not done - No viewport-dependent layout hacks</li>
+</ul>
+<h2 id="level-2-page">Level 2 — Page</h2>
+<ul>
+<li>☐ Not done - Page fills available space</li>
+<li>☐ Not done - Page padding is tokenized</li>
+<li>☐ Not done - No margin-based layout</li>
+</ul>
+<h2 id="level-3-structural-layout">Level 3 — Structural Layout</h2>
+<ul>
+<li>☐ Not done - Flex/Grid owns relationships</li>
+<li>☐ Not done - Ratios are explicit</li>
+<li>☐ Not done - Children fill allocated space</li>
+<li>☐ Not done - <code>min-width: 0</code></li>
+<li>☐ Not done - <code>min-height: 0</code></li>
+</ul>
+<h2 id="level-4-components">Level 4 — Components</h2>
+<ul>
+<li>☐ Not done - Component uses internal padding</li>
+<li>☐ Not done - Component uses gap</li>
+<li>☐ Not done - No sibling margin hacks</li>
+<li>☐ Not done - No arbitrary major dimensions</li>
+</ul>
+<h2 id="level-5-content">Level 5 — Content</h2>
+<ul>
+<li>☐ Not done - Text hierarchy is clear</li>
+<li>☐ Not done - Intrinsic elements remain content-sized where appropriate</li>
+<li>☐ Not done - Structural content fills its region</li>
+</ul>
+<h2 id="level-6-loading">Level 6 — Loading</h2>
+<ul>
+<li>☐ Not done - Skeleton appears first</li>
+<li>☐ Not done - Skeleton uses real layout geometry</li>
+<li>☐ Not done - No major layout shift</li>
+<li>☐ Not done - Loading state does not create a second layout architecture</li>
+</ul>
+<h2 id="level-7-responsive">Level 7 — Responsive</h2>
+<ul>
+<li>☐ Not done - Desktop constraint works</li>
+<li>☐ Not done - Tablet constraint works</li>
+<li>☐ Not done - Mobile constraint works</li>
+<li>☐ Not done - Breakpoints change structure rather than patch symptoms</li>
+</ul>
+<hr />
+<h1 id="36-anti-patterns">36. Anti-Patterns</h1>
+<p>Never casually introduce:</p>
+<pre><code class="language-css">margin-top: 13px;
+margin-left: 27px;
+width: 438px;
+height: 217px;
+top: 31px;
+left: 14px;
+</code></pre>
+<p>Do not solve layout problems by accumulating overrides:</p>
+<pre><code class="language-css">@media (...) {
+  ...
+}
+
+@media (...) {
+  ...
+}
+
+@media (...) {
+  ...
+}
+</code></pre>
+<p>If many patches are necessary, inspect the parent constraint first.</p>
+<hr />
+<h1 id="37-debugging-protocol">37. Debugging Protocol</h1>
+<p>When a layout is wrong, debug from the outside inward.</p>
+<pre><code class="language-text">1. Viewport
+2. Page wrapper
+3. Parent dimensions
+4. Parent padding
+5. Parent gap
+6. Flex/Grid tracks
+7. Child min-size
+8. Child padding
+9. Child gap
+10. Content
+</code></pre>
+<p>Never start by randomly changing the child.</p>
+<p>Ask:</p>
+<blockquote>
+<p><strong>Which parent constraint is wrong?</strong></p>
+</blockquote>
+<p>Most layout defects originate one or more levels above the visible defect.</p>
+<hr />
+<h1 id="38-golden-rule">38. Golden Rule</h1>
+<p>When deciding how to implement any new UI:</p>
+<pre><code class="language-text">Can the parent define this relationship?
+        ↓
+YES → put it in the parent
+NO
+ ↓
+Can Flex/Grid define it?
+        ↓
+YES → use Flex/Grid
+NO
+ ↓
+Can padding/gap define it?
+        ↓
+YES → use padding/gap
+NO
+ ↓
+Use the smallest explicit constraint necessary
+</code></pre>
+<p>Never begin with absolute positioning or arbitrary dimensions.</p>
+<hr />
+<h1 id="39-definition-of-done">39. Definition of Done</h1>
+<p>A frontend page is considered structurally complete when:</p>
+<pre><code class="language-text">Viewport
+  ↓
+Page
+  ↓
+Structural layout
+  ↓
+Component layout
+  ↓
+Card/content
+</code></pre>
+<p>forms a coherent constraint tree where:</p>
+<ul>
+<li>width is explainable</li>
+<li>height is explainable</li>
+<li>spacing is explainable</li>
+<li>ratios are explainable</li>
+<li>responsive behavior is explainable</li>
+<li>loading geometry is explainable</li>
+<li>no margin hacks are required</li>
+<li>no unexplained magic numbers remain</li>
+<li>skeleton and real content share the same geometry</li>
+</ul>
+<h2 id="final-principle">Final principle</h2>
+<blockquote>
+<p><strong>Do not position elements. Define the space, define the relationships, and let the elements fill the constraints.</strong></p>
+</blockquote>
+<p>The frontend should behave like a <strong>deterministic spatial system</strong>, not a pile of individually patched rectangles.</p>
+<hr />
+<h1 id="40-strict-token-system-maximum-56-values-per-category">40. Strict Token System — Maximum 5–6 Values Per Category</h1>
+<p>This system is intentionally <strong>strict</strong>.</p>
+<p>Do not allow every component to invent its own spacing, color, typography, animation, radius, or sizing values.</p>
+<p>Each token category has a <strong>small finite vocabulary</strong>, normally no more than <strong>5–6 tokens</strong>.</p>
+<p>The token definitions are the <strong>Single Source of Truth (SSOT)</strong>.</p>
+<h3 id="example">Example</h3>
+<pre><code class="language-css">:root {
+  /* Spatial */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Text */
+  --text-1: 12px;
+  --text-2: 14px;
+  --text-3: 16px;
+  --text-4: 20px;
+  --text-5: 24px;
+  --text-6: 32px;
+
+  /* Motion */
+  --motion-1: 120ms;
+  --motion-2: 180ms;
+  --motion-3: 240ms;
+  --motion-4: 350ms;
+  --motion-5: 500ms;
+
+  /* Radius */
+  --radius-1: 0px;
+  --radius-2: 2px;
+  --radius-3: 4px;
+  --radius-4: 8px;
+  --radius-5: 12px;
+
+  /* Color */
+  --color-1: ...;
+  --color-2: ...;
+  --color-3: ...;
+  --color-4: ...;
+  --color-5: ...;
+  --color-6: ...;
+}
+</code></pre>
+<p>The exact values are product decisions. The <strong>finite-token principle is mandatory</strong>.</p>
+<hr />
+<h1 id="41-zero-raw-pixel-values-in-component-css">41. Zero Raw Pixel Values in Component CSS</h1>
+<p>After the token layer has been defined, component and layout CSS must not contain arbitrary pixel values.</p>
+<h3 id="forbidden">Forbidden</h3>
+<pre><code class="language-css">.card {
+  padding: 17px;
+  gap: 13px;
+  font-size: 15px;
+  border-radius: 5px;
+  transition-duration: 280ms;
+}
+</code></pre>
+<h3 id="required">Required</h3>
+<pre><code class="language-css">.card {
+  padding: var(--space-4);
+  gap: var(--space-3);
+  font-size: var(--text-3);
+  border-radius: var(--radius-3);
+  transition-duration: var(--motion-3);
+}
+</code></pre>
+<h3 id="rule">Rule</h3>
+<blockquote>
+<p><strong>Raw <code>px</code> values may exist only inside the centralized token/foundation layer.</strong></p>
+</blockquote>
+<p>Component CSS references tokens only.</p>
+<p>This prevents token drift and makes global visual changes deterministic.</p>
+<hr />
+<h1 id="42-token-categories-are-closed-sets">42. Token Categories Are Closed Sets</h1>
+<p>Do not continuously add:</p>
+<pre><code class="language-text">--space-7
+--space-8
+--space-9
+--space-10
+...
+</code></pre>
+<p>because one component needs a special value.</p>
+<p>If a component cannot fit the existing token system, first ask:</p>
+<ol>
+<li>Is the component structurally wrong?</li>
+<li>Is the parent constraint wrong?</li>
+<li>Is an existing token appropriate?</li>
+<li>Can the component be resized through Flex/Grid?</li>
+<li>Is the requirement genuinely global enough to justify a new token?</li>
+</ol>
+<p>A new token should be a <strong>system-level decision</strong>, not a component-level convenience.</p>
+<hr />
+<h1 id="43-recommended-token-categories">43. Recommended Token Categories</h1>
+<p>Keep the design vocabulary deliberately small.</p>
+<pre><code class="language-text">SPACING        ≤ 6
+PADDING        ≤ 6
+GAP            ≤ 6
+TEXT SIZE      ≤ 6
+LINE HEIGHT    ≤ 6
+COLOR          ≤ 6 per semantic family
+RADIUS         ≤ 5–6
+MOTION         ≤ 5–6
+OPACITY        ≤ 5–6
+SHADOW         ≤ 5–6
+Z-INDEX        ≤ 5–6
+</code></pre>
+<p>Not every category needs six values.</p>
+<p>A category may intentionally contain fewer.</p>
+<h3 id="important_1">Important</h3>
+<p><code>padding</code> and <code>gap</code> may share the same spatial token scale.</p>
+<p>Do not create separate variables merely to rename identical values.</p>
+<p>For example:</p>
+<pre><code class="language-css">--space-1
+--space-2
+--space-3
+--space-4
+--space-5
+--space-6
+</code></pre>
+<p>can serve:</p>
+<pre><code class="language-css">padding
+gap
+inset
+offset
+</code></pre>
+<p>when semantically appropriate.</p>
+<hr />
+<h1 id="44-semantic-colors-not-component-colors">44. Semantic Colors, Not Component Colors</h1>
+<p>Colors should describe <strong>meaning</strong>, not components.</p>
+<p>Prefer:</p>
+<pre><code class="language-css">--color-bg
+--color-surface
+--color-text
+--color-muted
+--color-accent
+--color-danger
+</code></pre>
+<p>or an equivalent finite semantic system.</p>
+<p>Avoid:</p>
+<pre><code class="language-css">--card-blue
+--sidebar-blue
+--button-blue
+--header-blue
+</code></pre>
+<p>The same semantic color may be used by multiple components.</p>
+<p>This is one of the intentional exceptions to strict component isolation.</p>
+<hr />
+<h1 id="45-viewport-constraint-tokens">45. Viewport Constraint Tokens</h1>
+<p>The viewport itself may be treated as a first-class design constraint.</p>
+<p>The correct concept is not merely "screen size"; it is the <strong>application viewport constraint</strong> and, when required, its <strong>maximum design canvas</strong>.</p>
+<p>Example:</p>
+<pre><code class="language-css">:root {
+  --viewport-width: 100dvw;
+  --viewport-height: 100dvh;
+
+  --viewport-max-width: ...;
+  --viewport-max-height: ...;
+}
+</code></pre>
+<p>Then the application shell can define a maximum design canvas when the product requires one:</p>
+<pre><code class="language-css">.app-shell {
+  width: min(100dvw, var(--viewport-max-width));
+  height: min(100dvh, var(--viewport-max-height));
+}
+</code></pre>
+<h3 id="terminology">Terminology</h3>
+<p>Use these terms:</p>
+<ul>
+<li><strong>Viewport</strong> — the currently available browser viewport.</li>
+<li><strong>Viewport unit</strong> — <code>dvw</code>, <code>dvh</code>, etc.</li>
+<li><strong>Maximum application canvas</strong> — the largest layout area the design intentionally supports.</li>
+<li><strong>Content area</strong> — viewport/canvas after page padding.</li>
+<li><strong>Available space</strong> — the space remaining after parent constraints, padding and gaps.</li>
+</ul>
+<p>Do not confuse the maximum application canvas with the physical maximum screen resolution.</p>
+<hr />
+<h1 id="46-no-arbitrary-static-dimensions">46. No Arbitrary Static Dimensions</h1>
+<p>Outside the token/foundation layer, do not use arbitrary:</p>
+<pre><code class="language-css">width: 438px;
+height: 271px;
+top: 37px;
+left: 19px;
+padding: 13px;
+gap: 27px;
+</code></pre>
+<p>Major dimensions should come from:</p>
+<pre><code class="language-text">100dvw
+100dvh
+%
+fr
+flex
+minmax()
+clamp()
+token references
+intrinsic content
+</code></pre>
+<p>The goal is not "never use pixels anywhere".</p>
+<p>The goal is:</p>
+<blockquote>
+<p><strong>Never let an individual component invent a pixel value.</strong></p>
+</blockquote>
+<p>The foundation defines the finite system. Components consume it.</p>
+<hr />
+<h1 id="47-component-identity-no-accidental-style-coupling">47. Component Identity — No Accidental Style Coupling</h1>
+<p>Large structural blocks and small components must have <strong>explicit identity</strong>.</p>
+<p>Do not create generic classes that accidentally couple unrelated areas.</p>
+<h3 id="bad_1">Bad</h3>
+<pre><code class="language-html">&lt;div class=&quot;box&quot;&gt;
+  ...
+&lt;/div&gt;
+
+&lt;div class=&quot;box&quot;&gt;
+  ...
+&lt;/div&gt;
+</code></pre>
+<p>Then later:</p>
+<pre><code class="language-css">.box {
+  padding: var(--space-4);
+}
+</code></pre>
+<p>Changing one visual role unexpectedly changes another.</p>
+<h3 id="better">Better</h3>
+<pre><code class="language-html">&lt;div class=&quot;page-01__panel-a&quot;&gt;
+  ...
+&lt;/div&gt;
+
+&lt;div class=&quot;page-01__panel-b&quot;&gt;
+  ...
+&lt;/div&gt;
+</code></pre>
+<p>or use explicit component identities:</p>
+<pre><code class="language-text">page-dashboard-01
+section-dashboard-01
+panel-dashboard-01-a
+card-dashboard-01-a-01
+</code></pre>
+<p>The exact naming convention may differ, but it must be deterministic.</p>
+<hr />
+<h1 id="48-deterministic-naming-convention">48. Deterministic Naming Convention</h1>
+<p>Every structural node should have a predictable identifier.</p>
+<p>Recommended pattern:</p>
+<pre><code class="language-text">[scope]-[page]-[layer]-[sequence]-[role]
+</code></pre>
+<p>Example:</p>
+<pre><code class="language-text">app-dashboard-main
+page-dashboard-01
+section-dashboard-01
+layout-dashboard-01
+panel-dashboard-01-a
+card-dashboard-01-a-01
+card-dashboard-01-a-02
+</code></pre>
+<p>For nested elements:</p>
+<pre><code class="language-text">card-dashboard-01-a-01-header
+card-dashboard-01-a-01-title
+card-dashboard-01-a-01-content
+card-dashboard-01-a-01-action
+</code></pre>
+<p>The naming system should make the ownership hierarchy obvious.</p>
+<hr />
+<h1 id="49-do-not-reuse-large-structural-classes">49. Do Not Reuse Large Structural Classes</h1>
+<p>A major rule:</p>
+<blockquote>
+<p><strong>Do not reuse a class belonging to a specific large layout block for another unrelated block.</strong></p>
+</blockquote>
+<p>Bad:</p>
+<pre><code class="language-css">.dashboard-main { ... }
+</code></pre>
+<p>then reusing it for:</p>
+<pre><code class="language-text">settings-main
+analytics-main
+profile-main
+</code></pre>
+<p>because they happen to look similar today.</p>
+<p>That creates hidden coupling.</p>
+<p>Instead:</p>
+<pre><code class="language-text">dashboard-main
+settings-main
+analytics-main
+profile-main
+</code></pre>
+<p>Each structural region owns its own identity.</p>
+<hr />
+<h1 id="50-do-not-reuse-small-component-classes-accidentally">50. Do Not Reuse Small Component Classes Accidentally</h1>
+<p>Avoid:</p>
+<pre><code class="language-css">.small-card {}
+</code></pre>
+<p>being reused simply because two components currently have similar geometry.</p>
+<p>Prefer:</p>
+<pre><code class="language-text">dashboard-card-01
+analytics-card-03
+settings-card-02
+</code></pre>
+<p>if they are structurally independent.</p>
+<p>However, do not duplicate truly universal primitives.</p>
+<hr />
+<h1 id="51-explicit-common-primitives-exception">51. Explicit Common-Primitives Exception</h1>
+<p>Some things are intentionally reusable.</p>
+<p>These are <strong>system primitives</strong>, not page-specific layouts.</p>
+<p>Examples:</p>
+<pre><code class="language-text">Stack
+Inline
+Grid
+ScrollArea
+Icon
+Button
+Input
+Text
+Skeleton
+Divider
+FocusRing
+VisuallyHidden
+</code></pre>
+<p>These may be shared because their contract is explicitly generic and stable.</p>
+<p>The rule is:</p>
+<blockquote>
+<p><strong>Reuse primitives because their contract is common — not because their current appearance happens to match.</strong></p>
+</blockquote>
+<hr />
+<h1 id="52-structural-classes-vs-utility-classes">52. Structural Classes vs Utility Classes</h1>
+<p>Prefer a small set of stable system primitives over an enormous utility-class vocabulary.</p>
+<p>Do not create hundreds of classes such as:</p>
+<pre><code class="language-text">mt-13
+ml-17
+gap-19
+w-438
+h-271
+</code></pre>
+<p>This violates the constraint philosophy.</p>
+<p>Instead:</p>
+<pre><code class="language-text">component owns structure
+parent owns relationship
+tokens own values
+</code></pre>
+<hr />
+<h1 id="53-id-vs-class">53. ID vs Class</h1>
+<p>Use <code>id</code> or deterministic class names for <strong>identity</strong>, not as a mechanism for arbitrary styling specificity.</p>
+<p>Recommended:</p>
+<pre><code class="language-html">&lt;section
+  id=&quot;page-dashboard-section-01&quot;
+  class=&quot;page-dashboard-section-01&quot;&gt;
+&lt;/section&gt;
+</code></pre>
+<p>The exact implementation may use IDs, classes, data attributes, or component-scoped selectors.</p>
+<p>The critical requirement is:</p>
+<blockquote>
+<p><strong>Every structural region must have unambiguous ownership and naming.</strong></p>
+</blockquote>
+<p>Avoid relying on generic selectors such as:</p>
+<pre><code class="language-css">.card div {}
+section &gt; div {}
+.container .item {}
+</code></pre>
+<p>These create implicit coupling.</p>
+<hr />
+<h1 id="54-selector-scope">54. Selector Scope</h1>
+<p>Prefer:</p>
+<pre><code class="language-css">#page-dashboard-01 .card-dashboard-01-a-01 {}
+</code></pre>
+<p>or component-scoped equivalent.</p>
+<p>Avoid global styling such as:</p>
+<pre><code class="language-css">.card {}
+.header {}
+.content {}
+.item {}
+.title {}
+</code></pre>
+<p>unless the selector represents an intentionally global primitive.</p>
+<p>A page-specific change must not unexpectedly alter another page.</p>
+<hr />
+<h1 id="55-ssot-hierarchy">55. SSOT Hierarchy</h1>
+<p>The system should have a clear ownership chain:</p>
+<pre><code class="language-text">Design Tokens
+      ↓
+Foundation
+      ↓
+Global Primitives
+      ↓
+Page Structure
+      ↓
+Component Structure
+      ↓
+Content
+</code></pre>
+<p>Not:</p>
+<pre><code class="language-text">Page A overrides Page B
+Page B overrides Card
+Card overrides token
+Mobile overrides desktop
+!important fixes everything
+</code></pre>
+<p>The latter indicates architecture drift.</p>
+<hr />
+<h1 id="56-change-isolation-rule">56. Change Isolation Rule</h1>
+<p>Before changing a class/token, determine its blast radius.</p>
+<p>A useful classification:</p>
+<pre><code class="language-text">TOKEN
+↓
+May intentionally affect the entire system
+
+PRIMITIVE
+↓
+May affect all consumers of that primitive
+
+PAGE STRUCTURE
+↓
+Should affect only that page/feature
+
+COMPONENT INSTANCE
+↓
+Should affect only that instance
+</code></pre>
+<p>Do not modify a broad class to fix a local problem.</p>
+<p>If only one block is wrong, fix that block.</p>
+<hr />
+<h1 id="57-no-hidden-global-coupling">57. No Hidden Global Coupling</h1>
+<p>Avoid selectors such as:</p>
+<pre><code class="language-css">main &gt; div &gt; div {}
+</code></pre>
+<p>or:</p>
+<pre><code class="language-css">.page div {}
+</code></pre>
+<p>or:</p>
+<pre><code class="language-css">.card p {}
+</code></pre>
+<p>when the selector accidentally captures unrelated descendants.</p>
+<p>Every important style should have an explicit ownership boundary.</p>
+<hr />
+<h1 id="58-layout-id-map">58. Layout ID Map</h1>
+<p>For complex pages, maintain a structural map.</p>
+<p>Example:</p>
+<pre><code class="language-text">PAGE-DASHBOARD-01
+│
+├── HEADER-01
+│
+├── BODY-01
+│   ├── PANEL-A
+│   │   ├── CARD-A01
+│   │   └── CARD-A02
+│   │
+│   └── PANEL-B
+│       ├── CARD-B01
+│       └── CARD-B02
+│
+└── FOOTER-01
+</code></pre>
+<p>This makes visual debugging and automated auditing significantly easier.</p>
+<hr />
+<h1 id="59-naming-is-part-of-the-design-system">59. Naming Is Part of the Design System</h1>
+<p>Naming is not merely developer preference.</p>
+<p>A correct name communicates:</p>
+<pre><code class="language-text">who owns this node?
+what layer is it?
+what is its sequence?
+what is its role?
+</code></pre>
+<p>If a developer cannot determine where a block belongs from its name, the naming system is insufficient.</p>
+<hr />
+<h1 id="60-strict-fe-audit-token-compliance">60. Strict FE Audit — Token Compliance</h1>
+<p>Before completion, search the codebase for raw dimensions.</p>
+<p>Audit for:</p>
+<pre><code class="language-text">px
+rem
+em
+vh
+vw
+</code></pre>
+<p>Then classify each occurrence.</p>
+<h3 id="allowed">Allowed</h3>
+<pre><code class="language-text">Token definitions
+Viewport definitions
+Explicit third-party/API requirements
+Browser/platform constraints
+</code></pre>
+<h3 id="not-allowed">Not allowed</h3>
+<pre><code class="language-text">Component padding
+Component gap
+Component width
+Component height
+Typography
+Animation duration
+Border radius
+Arbitrary offsets
+Responsive patches
+</code></pre>
+<p>The objective is:</p>
+<blockquote>
+<p><strong>Zero unexplained hard-coded visual values outside the foundation/token layer.</strong></p>
+</blockquote>
+<hr />
+<h1 id="61-strict-fe-audit-naming-compliance">61. Strict FE Audit — Naming Compliance</h1>
+<p>For every structural node:</p>
+<ul>
+<li>☐ Not done - Has deterministic identity</li>
+<li>☐ Not done - Has clear ownership</li>
+<li>☐ Not done - Does not reuse an unrelated structural class</li>
+<li>☐ Not done - Does not depend on generic descendant selectors</li>
+<li>☐ Not done - Does not leak styles into unrelated pages</li>
+<li>☐ Not done - Common primitives are explicitly identified as reusable</li>
+<li>☐ Not done - Page-specific styling remains page-specific</li>
+</ul>
+<hr />
+<h1 id="62-strict-fe-audit-token-compliance">62. Strict FE Audit — Token Compliance</h1>
+<p>For every visual value:</p>
+<pre><code class="language-text">Spacing      → token
+Padding      → token
+Gap          → token
+Text size    → token
+Line height  → token
+Color        → semantic token
+Radius       → token
+Animation    → token
+Opacity      → token
+Shadow       → token
+</code></pre>
+<p>If a value cannot map to an existing token, do not immediately create a new one.</p>
+<p>First challenge the implementation.</p>
+<hr />
+<h1 id="63-final-architecture">63. Final Architecture</h1>
+<p>The complete system is therefore:</p>
+<pre><code class="language-text">FFCLS
+│
+├── Viewport Constraint
+│   ├── 100dvw
+│   ├── 100dvh
+│   └── optional max application canvas
+│
+├── Finite Token System
+│   ├── ≤ 5–6 spacing values
+│   ├── ≤ 5–6 text values
+│   ├── ≤ 5–6 motion values
+│   ├── ≤ 5–6 radius values
+│   ├── ≤ 5–6 semantic color values/family
+│   └── other categories remain finite
+│
+├── Full-Fill Layout
+│   ├── width
+│   ├── height
+│   ├── flex
+│   └── grid
+│
+├── Spatial Rules
+│   ├── padding only
+│   └── gap only
+│
+├── Proportional Sizing
+│   ├── fr
+│   ├── flex
+│   ├── minmax()
+│   └── intrinsic sizing
+│
+├── Skeleton First
+│   └── identical structural geometry
+│
+├── Naming / Identity System
+│   ├── deterministic IDs/classes
+│   ├── explicit ownership
+│   └── isolated page structures
+│
+└── Reuse Policy
+    ├── reuse stable primitives
+    └── do not reuse unrelated structural classes
+</code></pre>
+<hr />
+<h1 id="64-ultimate-rule">64. Ultimate Rule</h1>
+<p>The entire frontend should obey this equation:</p>
+<pre><code class="language-text">UI
+=
+Constraints
++
+Finite Tokens
++
+Explicit Ownership
++
+Deterministic Naming
++
+Full-Fill Layout
++
+Skeleton-First Rendering
+</code></pre>
+<p>Or more practically:</p>
+<blockquote>
+<p><strong>The parent defines the space.</strong></p>
+<p><strong>The parent defines the relationship.</strong></p>
+<p><strong>The token system defines the values.</strong></p>
+<p><strong>The child fills the space it is given.</strong></p>
+<p><strong>The component owns only its internal structure.</strong></p>
+<p><strong>The skeleton owns the same geometry as the final content.</strong></p>
+<p><strong>Every structural element has explicit identity.</strong></p>
+<p><strong>Common primitives are reusable; feature-specific structures are isolated.</strong></p>
+<p><strong>No component invents its own visual numbers.</strong></p>
+</blockquote>
+<p>This is the governing philosophy of the FFCLS frontend skill.</p>
+</div></body></html>

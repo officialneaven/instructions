@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHẦN B — 200 NỘI DUNG KÉM HƠN INSTRUCTION</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · audits</div>
+<div class="meta">Tự động render từ <code>audits/CHECKLIST-UI-KEM.md</code> · 2026-10-04 21:59 · .md là bản chuẩn</div>
+<h1 id="phan-b-200-noi-dung-kem-hon-instruction">PHẦN B — 200 NỘI DUNG KÉM HƠN INSTRUCTION</h1>
+<blockquote>
+<p><strong>TÀI LIỆU CHUẨN CHUNG</strong> — Danh sách anti-patterns áp dụng cho <strong>mọi dự án FE</strong>. Các ví dụ "HR29" bên dưới là minh họa trích từ đợt audit ngày 2026-10-01; khi áp dụng cho dự án khác, thay bằng tên file/dự án tương ứng.</p>
+</blockquote>
+<p><em>Nghĩa là: hạng mục UI hiện tại VI PHẠM hoặc THIẾU so với chuẩn FFCLS.</em>
+<em>Mỗi mục ghi: vị trí lỗi → vi phạm mục nào của instruction → cách sửa.</em></p>
+<hr />
+<h2 id="b1-viewport-frame-120-muc-critical">B1. Viewport &amp; Frame (1–20) — Mức: CRITICAL</h2>
+<ol>
+<li><strong><code>h-screen</code> thay vì <code>h-dvh</code></strong> (App.jsx:6342) — vi phạm §L0. Trên Windows Chrome, <code>100vh</code> &gt; vùng nhìn thật khi taskbar/zoom → footer bị cắt.</li>
+<li><strong><code>100dvw</code> không xuất hiện 0 lần</strong> — §L0 bắt buộc. Nên khai báo <code>--viewport-width: 100dvw</code>.</li>
+<li><strong>Không có token viewport constraint</strong> (App.jsx:6425) — §45 yêu cầu <code>--viewport-width/-height/-max-width</code>. Thiếu hoàn toàn.</li>
+<li><strong>Không có maximum application canvas</strong> — §45 nói shell nên <code>width: min(100dvw, var(--viewport-max-width))</code>. Ở 4K UI giãn vô hạn.</li>
+<li><strong><code>main</code> wrapper <code>overflow-hidden</code></strong> (App.jsx:6412) + view con tự <code>overflow-y-auto</code> → 2 lớp scroll. §31 yêu cầu 1 scroll boundary duy nhất.</li>
+<li><strong>Không có <code>min-h-0</code> trên <code>&lt;main&gt;</code></strong> (App.jsx:6412) — §17 bắt buộc mọi nested flex container. Chỉ 2 occurrence toàn file.</li>
+<li><strong>Sidebar không có <code>flex-shrink-0</code></strong> (App.jsx:1322) — khi bảng có <code>min-w-[900px]</code>, sidebar bị bóp.</li>
+<li><strong><code>&lt;header&gt;</code> dùng <code>h-14</code> cố định</strong> (App.jsx:6374) — §30 chỉ cho phép toolbar fixed height. Ở 2560px header 56px trông nhỏ lạc lõng.</li>
+<li><strong>Sidebar width <code>w-64</code> cố định</strong> (App.jsx:1322) — không token, không scale. Ở 2560px content 2304px → dải đọc quá dài.</li>
+<li><strong>Không có <code>max-width</code> cho cột đọc nội dung</strong> — §5 ví dụ 7fr/3fr chính là để tránh dòng quá dài.</li>
+<li><strong>9 modal không có body scroll lock</strong> — nền vẫn cuộn được khi modal mở.</li>
+<li><strong>Không có <code>overscroll-behavior</code></strong> — cuộn chuột lên trên dễ đóng backdrop nhầm.</li>
+<li><strong>FTUX modal <code>max-w-2xl</code></strong> (App.jsx:945) — ở 2560px modal 672px, tỷ lệ 1:3.8 trông lạc lõng.</li>
+<li><strong><code>EmployeeDetailModal</code> dùng <code>w-[900px]</code></strong> (App.jsx:5194) — §46 cấm component tự phát minh px. Không scale.</li>
+<li><strong>Modal dùng <code>max-h-[90vh]</code></strong> (App.jsx:5194) — nên <code>max-h-[90dvh]</code> + <code>min-h-0</code> để con co đúng.</li>
+<li><strong>9 modal đều không có <code>role="dialog"</code></strong> — vi phạm §25 accessibility wrapper.</li>
+<li><strong>9 modal không có <code>aria-modal</code>/<code>aria-labelledby</code></strong> — cùng lỗi.</li>
+<li><strong>Không có focus trap trong modal</strong> — §25 nêu accessibility là lý do hợp lệ để bọc wrapper, nhưng focus management chưa làm.</li>
+<li><strong>Không có Escape đóng modal chung</strong> — mỗi modal tự xử lý, không nhất quán.</li>
+<li><strong><code>fixed inset-0</code> × 9 không có scroll lock</strong> — 2 lớp scroll chồng nhau.</li>
+</ol>
+<h2 id="b2-margin-violations-2145-muc-critical">B2. Margin Violations (21–45) — Mức: CRITICAL</h2>
+<ol>
+<li><strong>146 lần Tailwind <code>m*</code></strong> — vi phạm §8 triệt để: <code>mb-3</code>, <code>mb-4</code>, <code>mt-3</code>, <code>m-0</code>.</li>
+<li><strong>86 lần <code>margin*</code> trong inline style</strong> — §8 + §41 cấm tuyệt đối.</li>
+<li><strong><code>marginBottom: '4px'</code> 27 lần</strong> (App.jsx:1858…) — phải dùng <code>gap</code>.</li>
+<li><strong><code>marginTop: '4px'</code> 19 lần</strong> — cùng lỗi.</li>
+<li><strong><code>marginBottom: '8px'</code> 17 lần</strong> — cùng lỗi.</li>
+<li><strong><code>marginBottom: '6px'</code> 5 lần</strong> — 6px không nằm trong thang 4/8/12 của §6.</li>
+<li><strong><code>marginBottom:'16px'</code> 3× + <code>marginTop:'8px'</code> 2×</strong> — lẽ ra phải là <code>gap</code> trong flex col.</li>
+<li><strong>KPI card dùng <code>marginBottom:4px</code> + <code>marginTop:4px</code></strong> (App.jsx:1858, 1862) — §28 nói card own <code>gap</code>, không margin chain.</li>
+<li><strong>Label form dùng <code>marginBottom</code></strong> 27 chỗ (App.jsx:5247…) — nên <code>flex flex-col gap-1.5</code>.</li>
+<li><strong><code>mb-4</code> trên page header 26 lần</strong> — page header nên do parent <code>gap</code> quản lý.</li>
+<li><strong><code>mb-3</code> 19 lần</strong> trong section con — cùng lỗi.</li>
+<li><strong><code>mt-3</code> 5 lần</strong> — cùng lỗi.</li>
+<li><strong><code>marginLeft:'4px'</code> trong tooltip</strong> (App.jsx:1378) — nên dùng <code>gap</code> hoặc padding.</li>
+<li><strong><code>marginRight:'4px'</code> 3 lần</strong> — cùng lỗi.</li>
+<li><strong><code>marginTop:'2px'</code> 2 lần</strong> — 2px không có trong thang token nào.</li>
+<li><strong>Sidebar dùng <code>mb-4</code> cho logo</strong> (App.jsx:1334) — nên là <code>gap</code> trong flex col.</li>
+<li><strong>Tooltip dùng <code>ml-2</code></strong> (App.jsx:1369, 1437) — nên dùng <code>left-full</code> + padding thay vì margin.</li>
+<li><strong><code>--space-*</code> token tồn tại (App.jsx:6458) nhưng 0 component nào dùng</strong> — token chết.</li>
+<li><strong><code>space-y-*</code> 36 lần chứng minh dev biết cách đúng nhưng không áp dụng đồng bộ.</strong></li>
+<li><strong><code>gap-0.5</code> trong chip</strong> (App.jsx:489) — 2px nằm ngoài thang.</li>
+<li><strong>Section dùng lẫn <code>mb-4</code> VÀ <code>gap-4</code></strong> trong cùng 1 view — không nhất quán.</li>
+<li><strong>Không có tài liệu giải thích exception nào</strong> — §8 yêu cầu exception phải hiếm và có lý do.</li>
+<li><strong>Nested margin collapse không kiểm soát</strong> — 146 margin trong cây đệ quy tạo hành vi không xác định khi đổi display.</li>
+<li><strong>Page header <code>mb-4</code> cộng dồn với <code>&lt;main&gt;</code> padding <code>lg:p-6</code></strong> — khoảng trắng kép không có chủ đích.</li>
+<li><strong>Chip dùng <code>gap-0.5</code> + <code>px-3 py-2</code></strong> (App.jsx:489) — tỷ lệ padding/gap lệch.</li>
+</ol>
+<h2 id="b3-token-violations-4670-muc-critical">B3. Token Violations (46–70) — Mức: CRITICAL</h2>
+<ol>
+<li><strong>Hai nguồn <code>:root</code> xung đột</strong> — index.css:5 (<code>--color-bg-primary: #0a0a0a</code>) vs App.jsx:6427 (<code>#0a0c10</code>). Vi phạm §55 SSOT.</li>
+<li><strong><code>--text-sm</code> khác nhau</strong> — index.css:32 = 14px, App.jsx:6474 = 13px. Component nào đọc giá trị nào?</li>
+<li><strong><code>--transition-base</code> khác nhau</strong> — index.css:39 = <code>all 0.2s ease</code>, App.jsx:6481 = <code>0.35s all ease-in-out</code>.</li>
+<li><strong><code>--transition-slow</code> chỉ có ở index.css</strong> — theme switch sẽ vỡ.</li>
+<li><strong>151 hex literal trong App.jsx</strong> — <code>#10b981</code> 23×, <code>#60a5fa</code> 19×, <code>#f59e0b</code> 19×. Vi phạm §41/§62.</li>
+<li><strong><code>--color-accent-red</code> chỉ có ở App.jsx</strong> — coupling ẩn với index.css.</li>
+<li><strong><code>--radius-*</code> chỉ tồn tại ở App.jsx:6466</strong> — nửa vời token.</li>
+<li><strong><code>--space-*</code> chỉ tồn tại ở App.jsx:6458</strong> — nửa vời token.</li>
+<li><strong><code>--shadow-*</code> chỉ tồn tại ở App.jsx:6485</strong> — nửa vời token.</li>
+<li><strong>100+ utility class CSS không được dùng</strong> — <code>.btn-primary</code>, <code>.badge-success</code>, <code>.gap-md</code>, <code>.p-md</code>, <code>.shadow-card</code>… Token layer chết gây hiểu nhầm SSOT.</li>
+<li><strong><code>tailwind.config.js</code> <code>extend: {}</code></strong> — mọi giá trị phải viết tay trong class. §23 chưa thực thi ở tầng toolchain.</li>
+<li><strong>Không có token <code>--text-3xs</code></strong> nhưng UI dùng 9/10/11px cầm tay — 67 chỗ vi phạm.</li>
+<li><strong>Không có token line-height</strong> — §62 yêu cầu. Chỉ <code>lineHeight: 1</code> rời 1 chỗ (App.jsx:1859).</li>
+<li><strong>Không có token opacity</strong> — hàng chục <code>rgba(…, 0.1/0.15/0.2/0.25/0.3/0.5/0.6/0.7/0.8/0.9)</code> viết tay.</li>
+<li><strong>Dùng Tailwind <code>shadow-lg</code> không token hóa</strong> (App.jsx:433).</li>
+<li><strong><code>--gradient-blue-orange</code> chỉ dùng 1 lần</strong> cho focus ring (App.jsx:6507) — token đơn lẻ.</li>
+<li><strong><code>@import</code> Google Fonts trong runtime <code>&lt;style&gt;</code></strong> (App.jsx:6423) — chặn render, gây FOIT.</li>
+<li><strong>Không có font fallback token</strong> — <code>font-family: 'Saira', sans-serif</code> trong <code>*</code> selector.</li>
+<li><strong><code>* { transition: var(--transition-base) }</code></strong> (App.jsx:6494) — transition cho MỌI phần tử. Anti-pattern hiệu năng.</li>
+<li><strong><code>letterSpacing:'1px'</code> không token</strong> (App.jsx:1837).</li>
+<li><strong>Không có audit trail cho token drift</strong> — không script nào verify §60.</li>
+<li><strong><code>#8b5cf6</code> hard-code 13 lần</strong> trong khi token là <code>#7c3aed</code> — 2 sắc tím cùng tồn tại.</li>
+<li><strong><code>#f59e0b</code> 19× khác <code>--color-accent-amber: #d97706</code></strong> — 2 màu amber cùng tồn tại.</li>
+<li><strong><code>#ef4444</code> 10× không có token tương ứng</strong> (<code>--color-accent-red: #dc2626</code>) — nhất quán danger bị phá.</li>
+<li><strong>Không dùng <code>@theme</code> trong Tailwind layer</strong> — nên dùng để có token type-safe.</li>
+</ol>
+<h2 id="b4-typography-violations-7190-muc-high">B4. Typography Violations (71–90) — Mức: HIGH</h2>
+<ol>
+<li><strong><code>fontSize:'10px'</code> 46 lần</strong> — §41 cấm, dưới ngưỡng đọc. §12 nói Small 12–13px.</li>
+<li><strong><code>fontSize:'9px'</code> 21 lần</strong> — dưới WCAG cho text phụ, không đọc được.</li>
+<li><strong><code>fontSize:'11px'</code> 6 lần</strong> — không thuộc token nào.</li>
+<li><strong><code>fontSize:'2rem'</code> rời</strong> (App.jsx:1859) — không token, không trong thang 6 bậc.</li>
+<li><strong><code>fontSize:'12px'</code> rời 2 lần</strong> (App.jsx:5894) — có <code>--text-xs</code> nhưng không dùng.</li>
+<li><strong>Hệ quả: 67 chỗ text dưới 12px</strong> — ở 2560px gần như vô hình.</li>
+<li><strong>Thiếu <code>--text-3xs:10px</code>, <code>--text-4xs:9px</code></strong> — dùng nhiều nhưng không token hóa, vi phạm §40.</li>
+<li><strong>H1 dùng <code>--text-xl</code> = 20px</strong> (App.jsx:1769) — §12 nói Page Title nên 24px. Cả 11 view đều vậy.</li>
+<li><strong>Không có cấp Display</strong> — §12 khuyến nghị 32–40px. Không phần tử nào đạt.</li>
+<li><strong>Hierarchy yếu</strong>: 20px → 13px → 12px → 10px → 9px. Tỷ lệ H1/H3 = 1.54, quá nhỏ.</li>
+<li><strong><code>opacity: 0.8/0.6</code> cho text phụ chip</strong> (App.jsx:491) — giảm contrast thay vì dùng semantic token.</li>
+<li><strong>Không có token font-weight</strong> — <code>fontWeight: 500/600/700</code> viết tay ~80 lần.</li>
+<li><strong>Không có line-height token</strong> — text 9–10px dùng line-height mặc định, dễ cắt descender.</li>
+<li><strong><code>text-transform:'capitalize'</code> cho breadcrumb</strong> (App.jsx:6393) — hack vì <code>activeMenu</code> là id.</li>
+<li><strong>Không <code>font-variant-numeric: tabular-nums</code></strong> cho cột số (lương, tổng) — số không căn dọc.</li>
+<li><strong><code>letterSpacing:'1px'</code> chỉ cho clock</strong> — không có tracking token cho chữ khác.</li>
+<li><strong>Không <code>text-wrap: balance</code> cho heading dài</strong> — ở desktop xuống dòng xấu.</li>
+<li><strong>Chỉ 7 <code>truncate</code> toàn file</strong> trong khi có hàng chục chỗ text dài không cắt.</li>
+<li><strong>Không <code>line-clamp</code></strong> (0 lần) — kanban card reason dài sẽ phình cao.</li>
+<li><strong>Font Saira có số "1" giống "l"</strong> — ở size 9–10px cực khó đọc.</li>
+</ol>
+<h2 id="b5-grid-ratio-violations-91115-muc-high">B5. Grid &amp; Ratio Violations (91–115) — Mức: HIGH</h2>
+<ol>
+<li><strong>0 lần dùng <code>fr</code></strong> toàn bộ file — §3, §29, §18 đều yêu cầu. Vi phạm nền tảng nhất.</li>
+<li><strong>0 lần <code>minmax()</code></strong> — §4/§18 bắt buộc.</li>
+<li><strong><code>grid-cols-4</code> cứng</strong> (App.jsx:1849) — ở 2560px mỗi KPI card 590px, nội dung chỉ 200px → 65% trống.</li>
+<li><strong><code>grid-cols-3</code> cho status panel</strong> (App.jsx:1959) — ở 4K mỗi panel 780px, chip 90px lơ lửng giữa.</li>
+<li><strong>Không có layout 2 cột chính</strong> — Dashboard thiếu cột phụ (§3 ví dụ Primary 70% | Secondary 30%).</li>
+<li><strong>Không có <code>2xl:</code> variant grid</strong> — <code>grid-cols-4</code> giữ nguyên từ 1280 đến 3840.</li>
+<li><strong>Form <code>grid-cols-4</code> trong modal 900px</strong> (App.jsx:5284) — mỗi field 200px, label dài wrap 3 dòng.</li>
+<li><strong>Form <code>grid-cols-3</code> trong modal</strong> (App.jsx:5245) — field giãn theo nhưng label không.</li>
+<li><strong><code>grid-cols-7</code> calendar thiếu <code>minmax(0,1fr)</code></strong> — ô có thể bị nội dung ép rộng hơn.</li>
+<li><strong>Kanban 5 cột <code>w-80</code> = 1664px + gap</strong> — ở 1280px luôn phải cuộn ngang.</li>
+<li><strong>Settings tab <code>grid-cols-3</code></strong> (App.jsx:4258) — 8 item trong lưới 3×3, ô cuối trống lệch.</li>
+<li><strong>Không có <code>grid-auto-flow: dense</code></strong> — không lỗi do grid đều đồng nhất, nhưng thiếu tối ưu.</li>
+<li><strong><code>grid-rows</code> chỉ 1 lần</strong> — calendar body mặc định content-driven, không fill chiều cao.</li>
+<li><strong>Calendar body thiếu <code>min-h-0</code></strong> (App.jsx:2460) — <code>flex-1 overflow-y-auto p-4</code> có thể phình.</li>
+<li><strong>Mọi <code>grid-cols-N</code> thiếu <code>min-width:0</code> trên item con</strong> — nội dung dài sẽ phá track.</li>
+<li><strong>Không có context panel phụ ở Dashboard</strong> — §3 ví dụ 2 cột là pattern chuẩn.</li>
+<li><strong>Layout 1 cột ở 2560px</strong> — dải đọc 2300px gây mỏi mắt.</li>
+<li><strong>KPI icon <code>w-16 h-16</code></strong> (App.jsx:1852) — ở card 590px, icon 64px lạc lõng.</li>
+<li><strong>3 status panel <code>minHeight:'120px'</code> hard-code</strong> (App.jsx:1966) — không theo constraint.</li>
+<li><strong>Bar chart <code>height:'120px'</code> hard-code</strong> (App.jsx:1925) — §46 cấm, không scale ở desktop.</li>
+<li><strong>Tooltip chart <code>fontSize:'11px'</code></strong> (App.jsx:1944) — dưới token.</li>
+<li><strong>Chart tick <code>fontSize: 9</code></strong> (App.jsx:1931, 1935) — không đọc được.</li>
+<li><strong>Chart <code>radius={[6,6,0,0]}</code></strong> — số 6 không token hóa.</li>
+<li><strong>Không debounce <code>ResponsiveContainer</code></strong> — resize liên tục gây render nặng.</li>
+<li><strong>Không có chart skeleton</strong> — §13–16 bắt buộc skeleton dùng chung geometry với chart thật.</li>
+</ol>
+<h2 id="b6-table-violations-116135-muc-high">B6. Table Violations (116–135) — Mức: HIGH</h2>
+<ol>
+<li><strong>Không có <code>&lt;caption&gt;</code></strong> trên 4 bảng — vi phạm accessibility §25.</li>
+<li><strong><code>&lt;thead&gt;</code> không có <code>scope="col"</code></strong> — screen reader không phân biệt cột.</li>
+<li><strong><code>&lt;td&gt;</code> không có <code>scope</code></strong> tương ứng cho header cell dữ liệu.</li>
+<li><strong><code>min-w-[900px]</code> trên table</strong> (App.jsx:2687) — §46 cấm arbitrary px cho structural.</li>
+<li><strong>9 cột trong bảng nhân sự</strong> — ở 1440px mỗi cột ~140px, Email bị truncate liên tục.</li>
+<li><strong>Không có column resize</strong> — người dùng không kiểm soát tỷ lệ cột.</li>
+<li><strong>Không có column visibility</strong> — không giải quyết mật độ thông tin ở màn hình hẹp.</li>
+<li><strong>Không có sort</strong> — bảng 9 cột phải đọc tuần tự.</li>
+<li><strong>Không có pagination</strong> — 500 nhân viên → 500 dòng DOM.</li>
+<li><strong>Không có zebra striping hay row divider token</strong> — chỉ <code>borderBottom</code> viết tay.</li>
+<li><strong>Border 2 tone cho cùng 1 hệ</strong> — row dùng <code>--border-secondary</code>, header dùng <code>--border-primary</code>.</li>
+<li><strong><code>hover-bright</code> + <code>hover:bg</code> trên cùng row</strong> (App.jsx:2710) — <code>filter: brightness</code> trên cả row gây nhấp nháy text.</li>
+<li><strong>Chỉ 4 bảng, không bảng nào dùng chung component</strong> — nhân bản markup.</li>
+<li><strong>Không <code>table-layout: fixed</code></strong> — cột co giãn theo nội dung, mỗi render có thể nhảy.</li>
+<li><strong>Không có virtualization</strong> cho bảng lớn.</li>
+<li><strong>Cell padding <code>px-4 py-3</code> viết tay ~60 lần</strong> — nên có <code>.cell</code> class.</li>
+<li><strong>Input edit không có <code>aria-label</code></strong> — screen reader không biết đang sửa lương của ai.</li>
+<li><strong>Không có empty state riêng cho bảng</strong> — 0 kết quả lọc → bảng trống trơn.</li>
+<li><strong>Không có loading row/skeleton row</strong> — §13.</li>
+<li><strong>Team chips <code>slice(0,2)</code> không có tooltip</strong> xem phần còn lại.</li>
+</ol>
+<h2 id="b7-chip-badge-violations-136155-muc-medium">B7. Chip &amp; Badge Violations (136–155) — Mức: MEDIUM</h2>
+<ol>
+<li><strong><code>maxWidth:'90px'</code> cắt tên trong chip</strong> (App.jsx:490) — tên Việt 2 từ thường &gt; 90px → "Nguyễn V…". Nên dùng tooltip.</li>
+<li><strong><code>maxWidth:'100px'</code> cho ngày</strong> (App.jsx:492) — chuỗi <code>01/01 → 05/01</code> bị cắt.</li>
+<li><strong>Ba tầng text 10px/9px trong một chip</strong> — mật độ thông tin quá cao.</li>
+<li><strong><code>opacity: 0.8</code> và <code>0.6</code></strong> cho text phụ chip — contrast xuống dưới 4.5:1.</li>
+<li><strong>Chip không có <code>aria-label</code> đầy đủ</strong> — screen reader đọc rối.</li>
+<li><strong>Nút X xoá skill 10px</strong> (App.jsx:5064) — dưới 24px touch target.</li>
+<li><strong>Skill chip không có border</strong> — chỉ bg tint, viền khó thấy.</li>
+<li><strong><code>rounded-full</code> 46 lần</strong> — §33 nói radius mặc định 0–4px.</li>
+<li><strong>5 bậc radius cùng tồn tại</strong> <code>rounded(4) lg(8) xl(12) 2xl(16) full</code> — chưa có luật chọn.</li>
+<li><strong><code>rounded-2xl</code> cho icon KPI</strong> (App.jsx:1852) trong khi chip khác <code>rounded-xl</code> — không nhất quán.</li>
+<li><strong>Badge count <code>fontSize:'10px'</code></strong> (App.jsx:1975) — số đếm khó đọc.</li>
+<li><strong>Badge "-25% lương" 9px</strong> (App.jsx:1984) — gần như không đọc được.</li>
+<li><strong>Chip không có hover state riêng</strong> phần lớn — chỉ <code>hover-bright</code> chung.</li>
+<li><strong>Chip không có focus state</strong> — chip không keyboard-accessible.</li>
+<li><strong>Filter chips <code>fontSize:'11px'</code></strong> (App.jsx:2117) — nhỏ hơn body 13px, nghịch hierarchy.</li>
+<li><strong>Chip project <code>rounded-lg</code></strong> (App.jsx:5423) khác pill — biến thể không có luật.</li>
+<li><strong>Không có overflow popover</strong> — <code>+N</code> chỉ là text, không click được.</li>
+<li><strong>Team chip <code>${color}20</code></strong> — nếu team color sáng thì contrast thấp.</li>
+<li><strong>Chip không có <code>max-width</code> responsive</strong> — ở mobile chip tự dài, đẩy layout.</li>
+<li><strong>Không có chip variant "readonly"</strong> phân biệt chip đã chọn với chip có thể xoá.</li>
+</ol>
+<h2 id="b8-div-wrapper-discipline-156175-muc-medium">B8. Div &amp; Wrapper Discipline (156–175) — Mức: MEDIUM</h2>
+<ol>
+<li><strong>726 inline <code>style={{}}</code></strong> — §41 "zero raw pixel in component" vi phạm ở quy mô lớn nhất.</li>
+<li><strong>Nested <code>&lt;div&gt;</code> không có class</strong> — hàng trăm <code>&lt;div&gt;</code> trần chỉ để bọc, vi phạm §25.</li>
+<li><strong><code>&lt;div className="flex flex-col min-w-0"&gt;</code> bọc thêm</strong> (App.jsx:1454) trong khi Sidebar parent đã flex.</li>
+<li><strong><code>&lt;div className="flex-1"&gt;</code> bọc quanh nội dung card</strong> (App.jsx:1857) khi card đã flex — thừa 1 tầng.</li>
+<li><strong>Card <code>rounded-xl</code> + child <code>rounded-lg</code> lồng nhau</strong> 2 tầng bo góc — visual noise.</li>
+<li><strong><code>&lt;span&gt;</code> chứa <code>&lt;div&gt;</code></strong> ở một số chỗ — sai ngữ nghĩa HTML.</li>
+<li><strong><code>&lt;p&gt;</code> liền <code>&lt;p&gt;</code> trong modal form</strong> (App.jsx:3672–3674) — không validate DOM.</li>
+<li><strong>Tooltip dùng <code>div</code> thay vì <code>role="tooltip"</code></strong> — 6 vị trí.</li>
+<li><strong>Icon button không có <code>aria-label</code></strong> — sidebar collapse, expand, bell, X…</li>
+<li><strong>Không có <code>&lt;ul&gt;/&lt;li&gt;</code> cho menu list</strong> — dùng <code>&lt;div className="space-y-1 px-2"&gt;</code>.</li>
+<li><strong>Không có <code>&lt;label for&gt;</code></strong> cho bất kỳ input nào — 60+ input không liên kết label.</li>
+<li><strong>Input search không có <code>&lt;label&gt;</code> ẩn</strong> — chỉ dựa vào placeholder.</li>
+<li><strong>Table row click không có <code>tabIndex</code>/<code>onKeyDown</code></strong> (App.jsx:2712) — không keyboard-accessible.</li>
+<li><strong>Status filter chips không có <code>aria-pressed</code></strong> — trạng thái toggle không được công bố.</li>
+<li><strong><code>key={idx}</code> 10 lần</strong> (App.jsx:1993, 2038…) — reorder/xoá sẽ nhảy state. Vi phạm §48.</li>
+<li><strong>Không có ErrorBoundary</strong> — 1 lỗi trong 1 view làm trắng cả app.</li>
+<li><strong>Không có Suspense boundary</strong> — thiếu ranh giới lỗi.</li>
+<li><strong><code>App.jsx</code> 6.541 dòng monolith</strong> — không có structure map §58.</li>
+<li><strong>Component định nghĩa bên trong component cha</strong> (<code>RequestCard</code> App.jsx:3642, <code>DetailedEmployeeChip</code> App.jsx:1730) — remount mỗi render.</li>
+<li><strong>Không có file component riêng</strong> — tất cả trong 1 file, không review được.</li>
+</ol>
+<h2 id="b9-skeleton-motion-responsiveness-176190-muc-high">B9. Skeleton, Motion &amp; Responsiveness (176–190) — Mức: HIGH</h2>
+<ol>
+<li><strong>0 skeleton component</strong> — §13 skeleton-first là bắt buộc.</li>
+<li><strong>Chỉ 1 <code>animate-pulse</code></strong> toàn file — skeleton gần như không tồn tại.</li>
+<li><strong><code>LoadingScreen</code> là full-screen spinner</strong> (App.jsx:543) — §14 nói skeleton phải giữ geometry.</li>
+<li><strong>Layout shift khi load</strong> — skeleton không có → nội dung nhảy từ 0 → full.</li>
+<li><strong><code>useMemo</code> 0 lần</strong> — <code>filteredEmployees</code> tính lại mỗi render (App.jsx:2606, 2194).</li>
+<li><strong>Clock <code>setInterval</code> 1000ms re-render toàn bộ tree</strong> (App.jsx:1666) — Dashboard render mỗi giây gồm chart và table.</li>
+<li><strong>Không có <code>React.memo</code></strong> — mọi component con render lại theo parent.</li>
+<li><strong><code>key</code> là index ở 10 chỗ</strong> — thêm/xoá chip làm React tái sử dụng sai node.</li>
+<li><strong><code>transition</code> trên <code>*</code> selector</strong> (App.jsx:6494) — hiệu năng kém, chuyển động không kiểm soát.</li>
+<li><strong>Không <code>prefers-reduced-motion</code></strong> — có 4 animation <code>animate-spin/bounce</code>, không escape hatch.</li>
+<li><strong>Không <code>focus-visible</code></strong> — không có focus ring chuẩn; chỉ có gradient focus cho input.</li>
+<li><strong>Focus input dùng <code>!important</code> × 4</strong> (App.jsx:6503–6508) — §55: "!important = architecture drift".</li>
+<li><strong>Chỉ 26 breakpoint usages / 6.541 dòng</strong> — responsive coverage rất mỏng.</li>
+<li><strong>Không có <code>xl:</code>/<code>2xl:</code> layout thay đổi</strong> — <code>2xl:</code> dùng 2 lần, thiếu thiết kế desktop rộng.</li>
+<li><strong>Không <code>prefers-contrast</code></strong> — không hỗ trợ high contrast mode.</li>
+</ol>
+<h2 id="b10-quality-semantics-maintainability-191200-muc-medium">B10. Quality, Semantics &amp; Maintainability (191–200) — Mức: MEDIUM</h2>
+<ol>
+<li><strong><code>App.css</code> template Vite còn sót</strong> (42 dòng: <code>.logo</code>, <code>@keyframes logo-spin</code>, <code>#root max-width:1280px</code>).</li>
+<li><strong><code>src/App.jsx.backup</code> 219KB</strong> trong thư mục src — file rác.</li>
+<li><strong><code>src/App.jsx.before-revert</code> 223KB</strong> — file rác.</li>
+<li><strong><code>code-vibe/hr29-full.jsx</code> 239KB</strong> trong repo root — file rác (đã revert nhưng chưa xoá).</li>
+<li><strong><code>src/data/sample-data.json</code> 20KB không được import</strong> — dead asset.</li>
+<li><strong><code>src/assets/react.svg</code> 4KB không dùng</strong> — dead asset.</li>
+<li><strong><code>public/vite.svg</code> làm favicon</strong> (index.html:6) — branding sai.</li>
+<li><strong>Không có ESLint rule cho design system</strong> — eslint.config.js không chặn px rời/margin.</li>
+<li><strong>Không có test nào</strong> — không có visual regression để bảo vệ layout.</li>
+<li><strong><code>index.html</code> không có <code>theme-color</code>, không preload font, không <code>color-scheme: dark</code></strong> — thiếu polish desktop.</li>
+</ol>
+<hr />
+<h2 id="phan-c-uu-tien-hanh-ong-desktop-first">PHẦN C — ƯU TIÊN HÀNH ĐỘNG (Desktop-first)</h2>
+<h3 id="p0-lam-ngay-impact-cao-effort-thap">P0 — Làm ngay (impact cao, effort thấp)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hành động</th>
+<th>Vị trí</th>
+<th>Lợi ích Desktop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>h-screen</code> → <code>h-dvh</code>, thêm <code>w-dvw</code></td>
+<td>App.jsx:6342</td>
+<td>Fix cắt viewport</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Gộp 2 <code>:root</code> thành 1 SSOT</td>
+<td>index.css:5 / App.jsx:6425</td>
+<td>Fix 8 token conflict</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Xoá 3 file backup + <code>App.css</code></td>
+<td>src/</td>
+<td>Giảm ~680KB rác</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Thêm <code>--text-3xs:10px</code>, <code>--text-4xs:9px</code> rồi thay 67 chỗ</td>
+<td>App.jsx:6473</td>
+<td>Literal → token</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>min-h-0</code> cho mọi scroll container</td>
+<td>19 chỗ <code>overflow-y-auto</code></td>
+<td>Fix overflow bug</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>flex-shrink-0</code> cho Sidebar</td>
+<td>App.jsx:1322</td>
+<td>Fix sidebar bị bóp</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Bỏ <code>transition</code> trên <code>*</code></td>
+<td>App.jsx:6494</td>
+<td>Hiệu năng</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Chuyển <code>@import</code> font ra <code>index.html</code> + <code>preconnect</code></td>
+<td>App.jsx:6423</td>
+<td>Fix FOIT</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p1-tai-cau-truc-grid-cho-desktop">P1 — Tái cấu trúc grid cho Desktop</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hành động</th>
+<th>Hiện tại</th>
+<th>Đề xuất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9</td>
+<td>Dashboard 2 cột</td>
+<td>1 cột full width</td>
+<td><code>grid-cols-[minmax(0,7fr)_minmax(0,3fr)]</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>KPI grid responsive</td>
+<td><code>grid-cols-4</code></td>
+<td><code>grid-cols-2 xl:grid-cols-4 2xl:grid-cols-6</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Sidebar scale</td>
+<td><code>w-64</code></td>
+<td><code>w-64 2xl:w-72</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Header scale</td>
+<td><code>h-14</code></td>
+<td><code>h-14 2xl:h-16</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Modal employee width</td>
+<td><code>w-[900px]</code></td>
+<td><code>w-[min(1200px,92vw)]</code></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Content max-width</td>
+<td>không có</td>
+<td><code>--content-max: 1920px</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Chart height</td>
+<td><code>120px</code> hard-code</td>
+<td><code>h-[clamp(120px,18vh,220px)]</code></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Kanban column</td>
+<td><code>w-80</code></td>
+<td><code>w-[clamp(280px,22vw,360px)]</code></td>
+</tr>
+<tr>
+<td>17</td>
+<td>Chiến lược breakpoint</td>
+<td>26 usages</td>
+<td>Ít breakpoint, nhiều <code>clamp()</code> hơn</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p2-token-hoan-chinh">P2 — Token hoàn chỉnh</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hành động</th>
+<th>Chi tiết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18</td>
+<td>Token spacing vào <code>tailwind.config.js</code></td>
+<td><code>spacing: { 'space-md': 'var(--space-md)' }</code></td>
+</tr>
+<tr>
+<td>19</td>
+<td>Token color vào Tailwind</td>
+<td><code>colors: { 'c-primary': 'var(--color-text-primary)' }</code></td>
+</tr>
+<tr>
+<td>20</td>
+<td>Xoá 100+ utility class chết</td>
+<td>index.css:436–657</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Thay 151 hex literal</td>
+<td>bằng <code>var(--color-*)</code></td>
+</tr>
+<tr>
+<td>22</td>
+<td>Thêm token opacity</td>
+<td><code>--opacity-10/20/25/30</code></td>
+</tr>
+<tr>
+<td>23</td>
+<td>Thêm token line-height</td>
+<td><code>--lh-tight:1.1 / --lh-base:1.5</code></td>
+</tr>
+<tr>
+<td>24</td>
+<td>Thêm token font-weight</td>
+<td><code>--fw-medium:500</code> etc.</td>
+</tr>
+<tr>
+<td>25</td>
+<td>ESLint rule</td>
+<td>chặn <code>style={{…px</code> và <code>m[trbl]-</code> trong JSX</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p3-component-primitives">P3 — Component primitives</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hành động</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>26</td>
+<td>Tạo <code>Table</code> component dùng chung cho 4 bảng</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Tạo <code>Chip</code> component với 4 variant</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Tạo <code>Skeleton</code> component theo geometry thật</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Tạo <code>Modal</code> component có focus trap + Escape + scroll lock</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Tạo <code>Field</code> component (label + input + error)</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Tách 6 file từ App.jsx monolith</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Thêm <code>ErrorBoundary</code></td>
+</tr>
+<tr>
+<td>33</td>
+<td>Thêm <code>useMemo</code> cho filtered lists</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Tách Clock thành component riêng + <code>React.memo</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="ket-luan">KẾT LUẬN</h2>
+<p><strong>Điểm mạnh cốt lõi:</strong> Cấu trúc frame 3 tầng đúng; 11/11 view root nhất quán <code>flex flex-col h-full</code>; token color thực sự được dùng (702 lần); table có sticky header + z-index và inline edit có keyboard flow; chip có 5 biến thể có chủ đích; scroll boundary có chủ đích ở table/kanban/chip row.</p>
+<p><strong>Điểm yếu cốt lõi:</strong>
+1. <strong>0 lần <code>fr</code>/<code>minmax()</code></strong> — toàn bộ tỷ lệ nằm trong <code>grid-cols-N</code> cứng → không mở rộng được ở desktop lớn.
+2. <strong>2 nguồn token xung đột</strong> — <code>:root</code> conflict ở 8+ giá trị.
+3. <strong>232 vi phạm margin</strong> (146 Tailwind + 86 inline) — trái §8.
+4. <strong>67 chỗ text 9–11px</strong> — dưới ngưỡng đọc, đặc biệt tệ ở màn hình lớn.
+5. <strong>0 skeleton</strong> — loading dùng spinner fullscreen, vi phạm §13–16.
+6. <strong>Chỉ 26 breakpoint usages / 6.541 dòng</strong> — thiếu thiết kế cho 1920–3840px.</p>
+<p><strong>Ước lượng tiến độ:</strong> P0 (8 việc) → layout ổn định mọi resolution. P0+P1+P2 (25 việc) → đạt ~80% FFCLS. Full compliance cần thêm P3 (9 việc).</p>
+<hr />
+<p><em>Báo cáo tạo bằng phân tích tĩnh 6.541 dòng JSX + 657 dòng CSS. Mọi số liệu đếm tự động từ mã nguồn.</em></p>
+</div></body></html>

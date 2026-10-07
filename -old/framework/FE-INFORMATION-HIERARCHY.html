@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BÀI TOÁN TRÌNH BÀY THÔNG TIN — Quyết định Layout như thế nào</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · framework</div>
+<div class="meta">Tự động render từ <code>framework/FE-INFORMATION-HIERARCHY.md</code> · 2026-10-04 21:59 · .md là bản chuẩn</div>
+<h1 id="bai-toan-trinh-bay-thong-tin-quyet-inh-layout-nhu-the-nao">BÀI TOÁN TRÌNH BÀY THÔNG TIN — Quyết định Layout như thế nào</h1>
+<blockquote>
+<p><strong>Bài toán gốc:</strong> Người dùng có 100 thông tin muốn biết. Màn hình chỉ chứa được 12.
+Đâu là 12 thông tin đó? Layout phải phục vụ <strong>câu hỏi của người dùng</strong> — không phục vụ cấu trúc dữ liệu.</p>
+</blockquote>
+<p><strong>Nguyên tắc dẫn dắt:</strong> <em>Càng dùng càng hiểu, càng hiểu càng nhanh, càng ít thao tác.</em></p>
+<hr />
+<h1 id="phan-1-nguyen-tac-goc">PHẦN 1 — NGUYÊN TẮC GỐC</h1>
+<h2 id="11-layout-la-mot-loi-oan-ve-thu-tu-uu-tien">1.1 Layout là một lời đoán về thứ tự ưu tiên</h2>
+<table>
+<thead>
+<tr>
+<th>Sai lầm phổ biến</th>
+<th>Đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đưa hết field vào table vì "đã có sẵn trong DB"</td>
+<td>Chỉ đưa field trả lời được câu hỏi #1–#5</td>
+</tr>
+<tr>
+<td>12 KPI card vì "mỗi cái đều quan trọng"</td>
+<td>4 KPI + 1 Hero, phần còn lại vào drill-down</td>
+</tr>
+<tr>
+<td>Detail modal dồn 30 field</td>
+<td>Chia 4 tab, mỗi tab 6–8 field</td>
+</tr>
+<tr>
+<td>Mọi thứ cùng một cấp</td>
+<td>Phân 4 tầng rõ ràng</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-bon-tang-thong-tin-moi-man-hinh-eu-phai-co-u-4-tang">1.2 Bốn tầng thông tin — mọi màn hình đều phải có đủ 4 tầng</h2>
+<pre><code class="language-text">TẦNG 0 — HERO      1 số, chiếm nổi bật     trả lời &quot;tình hình chung là gì?&quot;
+TẦNG 1 — KPI       3–4 số, so sánh được    trả lời &quot;có khoẻ không, đang xấu đi không?&quot;
+TẦNG 2 — DANH SÁCH  nhiều dòng              trả lời &quot;cụ thể cái gì đang xảy ra?&quot;
+TẦNG 3 — CHI TIẾT  1 đối tượng, đầy đủ     trả lời &quot;tại sao, lịch sử ra sao?&quot;
+</code></pre>
+<blockquote>
+<p><strong>Luật:</strong> Không tầng nào được nhảy lên tầng trên.
+Thông tin quá nhỏ để ở tổng quan <strong>luôn</strong> phải xuống tầng 3.</p>
+</blockquote>
+<h2 id="13-ba-cau-hoi-phan-loai-thong-tin">1.3 Ba câu hỏi phân loại thông tin</h2>
+<p>Mỗi thông tin phải trả lời được 3 câu:</p>
+<ol>
+<li><strong>Ai cần biết?</strong> → Không ai → không hiển thị</li>
+<li><strong>Bao lâu cần biết?</strong> → Hôm nay / tuần này / khi có việc → quyết định tầng</li>
+<li><strong>Cần chính xác bao nhiêu?</strong> → "có/không" hay "con số" → quyết định dạng</li>
+</ol>
+<pre><code class="language-text">Cần trong 1 giây + dạng số       → TẦNG 0/1 (Hero / KPI)
+Cần trong 1 lần cuộn mắt         → TẦNG 2 (List, 1 dòng)
+Cần khi điều tra                  → TẦNG 3 (Detail, tab)
+Cần khi kế toán cuối năm         → Export, không hiển thị
+</code></pre>
+<hr />
+<h1 id="phan-2-cong-thuc-cham-iem-quan-trong">PHẦN 2 — CÔNG THỨC CHẤM ĐIỂM QUAN TRỌNG</h1>
+<h2 id="21-thang-iem-cho-moi-thong-tin-010">2.1 Thang điểm cho mỗi thông tin (0–10)</h2>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>0 đ</th>
+<th>1 đ</th>
+<th>2 đ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tần suất hỏi</strong></td>
+<td>1 lần/năm</td>
+<td>1 lần/tuần</td>
+<td>1 lần/ngày</td>
+</tr>
+<tr>
+<td><strong>Hậu quả khi thiếu</strong></td>
+<td>không sao</td>
+<td>tiện, mất công</td>
+<td>mất tiền / vi phạm</td>
+</tr>
+<tr>
+<td><strong>Khả năng hành động</strong></td>
+<td>không dùng để làm gì</td>
+<td>để tìm thêm</td>
+<td>để ra quyết định</td>
+</tr>
+<tr>
+<td><strong>Số vai trò hỏi</strong></td>
+<td>1 vai trò</td>
+<td>2 vai trò</td>
+<td>mọi vai trò</td>
+</tr>
+<tr>
+<td><strong>Số người cần</strong></td>
+<td>1 người</td>
+<td>1 nhóm</td>
+<td>toàn công ty</td>
+</tr>
+</tbody>
+</table>
+<h2 id="22-nguong-xep-tang">2.2 Ngưỡng xếp tầng</h2>
+<table>
+<thead>
+<tr>
+<th>Điểm</th>
+<th>Đặt ở đâu</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>9–10</strong></td>
+<td>TẦNG 0 — Hero, đúng 1 số</td>
+<td>"Số dư tài khoản", "NV đang làm việc"</td>
+</tr>
+<tr>
+<td><strong>7–8</strong></td>
+<td>TẦNG 1 — KPI card, <strong>tối đa 4</strong></td>
+<td>"Đi muộn hôm nay", "Doanh thu tháng"</td>
+</tr>
+<tr>
+<td><strong>5–6</strong></td>
+<td>TẦNG 2 — cột của list</td>
+<td>"Phòng ban", "Ngày nhập kho"</td>
+</tr>
+<tr>
+<td><strong>3–4</strong></td>
+<td>TẦNG 3 — tab trong detail modal</td>
+<td>"Số BHXH", "Lịch sử sửa chữa"</td>
+</tr>
+<tr>
+<td><strong>0–2</strong></td>
+<td>Không hiển thị, chỉ export</td>
+<td>"Ghi chú nội bộ 2023"</td>
+</tr>
+</tbody>
+</table>
+<h2 id="23-quy-tac-gioi-han-cung-bat-buoc">2.3 Quy tắc giới hạn cứng (bắt buộc)</h2>
+<pre><code class="language-text">Hero card              : đúng 1
+KPI card trên 1 trang  : tối đa 4
+Cột trong list view    : tối đa 8, 4 cột đầu là 4 điểm cao nhất
+Tab trong detail modal : tối đa 4
+Field trong 1 tab      : tối đa 8
+Action button trên 1 card : tối đa 3 (chính + 2 phụ)
+</code></pre>
+<blockquote>
+<p>Vượt ngưỡng = người dùng phải <strong>đọc</strong>, không phải <strong>nhìn</strong>. Đọc = mất mục tiêu.</p>
+</blockquote>
+<hr />
+<h1 id="phan-3-mo-hinh-nhan-thuc-theo-thoi-gian">PHẦN 3 — MÔ HÌNH NHẬN THỨC THEO THỜI GIAN</h1>
+<blockquote>
+<p><strong>Định nghĩa:</strong> Một màn hình không tốt nếu người dùng <strong>không biết mình đang ở đâu</strong>.
+Mọi thiết kế phải trả lời được câu hỏi duy nhất trong <strong>5 giây đầu</strong>.</p>
+</blockquote>
+<h2 id="31-bon-moc-thoi-gian">3.1 Bốn mốc thời gian</h2>
+<table>
+<thead>
+<tr>
+<th>Mốc</th>
+<th>Người dùng đang làm gì</th>
+<th>Mục tiêu UI</th>
+<th>Hỏng ở đây thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0–5s</strong></td>
+<td>"Tôi đang ở đâu, có gì đáng lo?"</td>
+<td><strong>Định vị + 4 số quan trọng nhất</strong></td>
+<td>Rời khỏi app</td>
+</tr>
+<tr>
+<td><strong>5–30s</strong></td>
+<td>"Cái tôi cần nằm ở đâu?"</td>
+<td><strong>Lọc / tìm / danh sách</strong></td>
+<td>Bấm mù</td>
+</tr>
+<tr>
+<td><strong>30s–5p</strong></td>
+<td>"Tại sao vậy?"</td>
+<td><strong>Chi tiết + lịch sử</strong></td>
+<td>Hỏi lại đồng nghiệp</td>
+</tr>
+<tr>
+<td><strong>&gt; 5p</strong></td>
+<td>"Tôi muốn sửa gì?"</td>
+<td><strong>Form chỉnh sửa + quyền</strong></td>
+<td>Bỏ cuộc</td>
+</tr>
+</tbody>
+</table>
+<h2 id="32-5-giay-au-4-cau-hoi-bat-buoc">3.2 5 giây đầu — 4 câu hỏi bắt buộc</h2>
+<p>Khi vào bất kỳ màn hình nào, người dùng <strong>tự động</strong> hỏi 4 câu.
+<strong>UI phải trả lời được cả 4 mà không cần click.</strong></p>
+<pre><code class="language-text">C1. Tôi đang ở đâu?        → Breadcrumb + tiêu đề + filter đang active
+C2. Có bao nhiêu?           → 1 con số HERO
+C3. Có gì đang sai?        → 1 KPI bất thường, TÔ ĐẬM, KHÁC MÀU
+C4. Tôi phải làm gì?       → 1 nút hành động chính, nổi bật
+</code></pre>
+<blockquote>
+<p><strong>Nếu không trả lời được cả 4 trong 5s → màn hình đó đã hỏng.</strong></p>
+</blockquote>
+<pre><code class="language-css">/* Bố cục chuẩn cho 5 giây đầu — đọc từ trên xuống */
+.screen { display:flex; flex-direction:column; gap:var(--gap-3); }
+.screen__where  { /* C1 — breadcrumb, tiêu đề, filter active */ }
+.screen__howmany{ /* C2 — HERO số lớn nhất màn hình */ }
+.screen__wrong  { /* C3 — KPI cảnh báo, viền trái đậm */ }
+.screen__do     { /* C4 — 1 CTA duy nhất */ }
+</code></pre>
+<p><strong>Kiểm tra nhanh — màn hình có đạt không:</strong>
+- Có số lớn nhất nằm ở vị trí tự nhiên (trên-trái-trung)?
+- Có đúng 1 thứ báo đỏ/vàng không? Nếu có 3 thứ đỏ = không có thứ ưu tiên.
+- Có thấy ngay nút hành động chính không?
+- Breadcrumb có cho biết đang ở đâu không?</p>
+<h2 id="33-30-giay-cai-toi-can-nam-o-au">3.3 30 giây — "cái tôi cần nằm ở đâu"</h2>
+<p>Sau 5s, người dùng đã biết tổng quan và muốn <strong>tìm 1 thứ cụ thể</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Loại tìm kiếm</th>
+<th>Cơ chế bắt buộc</th>
+<th>Vị trí</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Theo tên / mã</strong></td>
+<td>Ô tìm kiếm toàn mục</td>
+<td>Toolbar, autofocus</td>
+</tr>
+<tr>
+<td><strong>Theo trạng thái</strong></td>
+<td>Chip filter (tối đa 4 chip)</td>
+<td>Toolbar, dưới tiêu đề</td>
+</tr>
+<tr>
+<td><strong>Theo nhóm</strong></td>
+<td>Select hoặc tab</td>
+<td>Toolbar, cạnh filter</td>
+</tr>
+<tr>
+<td><strong>Theo thời gian</strong></td>
+<td>Date range picker</td>
+<td>Toolbar, cuối hàng</td>
+</tr>
+<tr>
+<td><strong>Theo vị trí trong cây</strong></td>
+<td>Breadcrumb + nút "lên 1 cấp"</td>
+<td>Đầu màn hình</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Luật tìm kiếm:</strong> Tìm theo tên + filter phải hoạt động <strong>cùng lúc</strong> (AND),
+và kết quả cập nhật <strong>tức thì</strong> (≤ 100ms), không cần bấm nút "Tìm".</p>
+</blockquote>
+<p><strong>Thứ tự ưu tiên khi có quá nhiều bộ lọc:</strong></p>
+<pre><code class="language-text">1. Tìm nhanh (tên/mã)        ← luôn đầu tiên, luôn autofocus
+2. Chip trạng thái (≤4)      ← đếm được, chọn nhanh bằng 1 click
+3. Select nhóm               ← dài hơn chip, ít dùng hơn
+4. Khoảng thời gian           ← ít dùng nhất, đẩy vào &quot;Bộ lọc nâng cao&quot;
+5. Bộ lọc nâng cao (drawer)  ← 3+ điều kiện mới mở
+</code></pre>
+<h2 id="34-30s5-phut-tai-sao-vay">3.4 30s–5 phút — "tại sao vậy"</h2>
+<p>Người dùng đã lọc được 3–10 kết quả và giờ muốn <strong>hiểu chuyện gì đã xảy ra</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Độ dài chi tiết</th>
+<th>Nơi hiển thị</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ngắn (1–3 dòng)</strong></td>
+<td>Tooltip / popover khi hover</td>
+<td>Ngày nhập kho</td>
+</tr>
+<tr>
+<td><strong>Vừa (4–8 dòng)</strong></td>
+<td>Popover khi click</td>
+<td>Tóm tắt 1 nhân viên</td>
+</tr>
+<tr>
+<td><strong>Dài (9–30 dòng)</strong></td>
+<td><strong>Modal giữa trang</strong></td>
+<td>Hồ sơ đầy đủ</td>
+</tr>
+<tr>
+<td><strong>Rất dài (30+ dòng)</strong></td>
+<td><strong>Trang riêng</strong></td>
+<td>Lịch sử bảo trì tài sản</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Luật:</strong> Không bao giờ nhét 30 field vào 1 modal.
+Modal = 4 tab × ≤ 8 field. Vượt 30 field → phải có trang riêng.</p>
+</blockquote>
+<h2 id="35-5-phut-toi-muon-sua">3.5 &gt; 5 phút — "tôi muốn sửa"</h2>
+<pre><code class="language-text">Bước 1  Bấm Edit trên đúng object đang xem   (không bắt &quot;Tìm rồi Sửa&quot;)
+Bước 2  Form mở ĐÚNG TRONG modal đó          (không điều hướng sang trang khác)
+Bước 3  Chỉ sửa được field được phép          (field khác = disabled + tooltip lý do)
+Bước 4  Save | Cancel ở chân modal, cố định   (luôn nhìn thấy)
+Bước 5  Xác nhận bằng toast + Undo             (không mất dữ liệu vô lý)
+</code></pre>
+<blockquote>
+<p><strong>Nguyên tắc số 1:</strong> Sửa tại chỗ. Không bao giờ bắt người dùng nhớ ở đâu để sửa.</p>
+</blockquote>
+<hr />
+<h1 id="phan-4-triet-tieu-thao-tac">PHẦN 4 — TRIỆT TIÊU THAO TÁC</h1>
+<h2 id="41-nguyen-tac-thao-tac-toi-thieu">4.1 Nguyên tắc "thao tác tối thiểu"</h2>
+<blockquote>
+<p><strong>Mỗi lần người dùng phải bấm mà không nhận được thêm thông tin là một lỗi thiết kế.</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th style="text-align: right;">Click tối đa</th>
+<th>Cách đạt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xem tổng quan</td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td>Mở app đã thấy Hero + 4 KPI</td>
+</tr>
+<tr>
+<td>Tìm 1 nhân viên theo tên</td>
+<td style="text-align: right;"><strong>1</strong></td>
+<td>Gõ vào ô search đã autofocus</td>
+</tr>
+<tr>
+<td>Lọc "đi muộn hôm nay"</td>
+<td style="text-align: right;"><strong>1</strong></td>
+<td>Bấm chip filter</td>
+</tr>
+<tr>
+<td>Xem hồ sơ 1 nhân viên</td>
+<td style="text-align: right;"><strong>1</strong></td>
+<td>Bấm dòng trong list</td>
+</tr>
+<tr>
+<td>Sửa lương nhân viên</td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td>Bấm dòng → bấm Edit → gõ → Save</td>
+</tr>
+<tr>
+<td>Duyệt 1 đơn</td>
+<td style="text-align: right;"><strong>1</strong></td>
+<td>Bấm Duyệt ngay trên card</td>
+</tr>
+<tr>
+<td>Duyệt 20 đơn</td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td>Chọn tất cả → Duyệt hàng loạt</td>
+</tr>
+<tr>
+<td>Tạo mới 1 bản ghi</td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td>Bấn "+" → điền → Save</td>
+</tr>
+</tbody>
+</table>
+<h2 id="42-cau-hinh-chuan-cho-moi-man-hinh">4.2 Cấu hình chuẩn cho mỗi màn hình</h2>
+<pre><code class="language-text">BẤM 0 lần : đọc được tổng quan
+BẤM 1 lần : đọc được chi tiết 1 đối tượng
+BẤM 2 lần : sửa xong 1 thay đổi đơn lẻ
+BẤM 3 lần : thao tác hàng loạt / cấu hình
+KHÔNG BAO GIỜ &gt; 3 lần cho 1 kết quả mong muốn
+</code></pre>
+<h2 id="43-nhung-cach-cat-giam-click-bat-buoc">4.3 Những cách cắt giảm click bắt buộc</h2>
+<table>
+<thead>
+<tr>
+<th>Thay vì</th>
+<th>Hãy làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bấm "Xem thêm" để mở chi tiết</td>
+<td>Click vào <strong>chính dòng đó</strong></td>
+</tr>
+<tr>
+<td>Menu "Sửa" trong dropdown</td>
+<td>Nút Edit <strong>trực tiếp</strong> trên card</td>
+</tr>
+<tr>
+<td>Bấm "Duyệt" rồi "Xác nhận"</td>
+<td>1 nút, có Undo nếu sai</td>
+</tr>
+<tr>
+<td>Tab "Chi tiết" riêng biệt</td>
+<td>Modal mở <strong>tại chỗ</strong></td>
+</tr>
+<tr>
+<td>Gõ tìm rồi bấm Enter</td>
+<td>Lọc <strong>tức thì</strong> khi gõ</td>
+</tr>
+<tr>
+<td>Chọn từng dòng để xoá</td>
+<td>Chọn tất cả + xoá hàng loạt</td>
+</tr>
+<tr>
+<td>Quay lại Dashboard để lọc</td>
+<td>Filter <strong>dính sẵn</strong> theo điều hướng</td>
+</tr>
+<tr>
+<td>Bấm "×" đóng modal rồi mới thấy kết quả</td>
+<td><strong>Ung chống</strong> (Optimistic update) + Toast</td>
+</tr>
+</tbody>
+</table>
+<h2 id="44-ieu-huong-bang-tri-nho-khong-bang-click">4.4 Điều hướng bằng trí nhớ, không bằng click</h2>
+<pre><code class="language-text">Nếu người dùng phải nhớ 5 nơi để tìm 1 thứ → thiết kế sai.
+
+Sửa bằng:
+  1. Đặt thứ đó ở đường đi tự nhiên (breadcrumb)
+  2. Ghi nhớ lựa chọn gần nhất (last used filter)
+  3. Offer lựa chọn phổ biến ngay tại màn hình đó
+  4. Search toàn cục (Ctrl+K) — 1 phím tìm mọi thứ
+</code></pre>
+<blockquote>
+<p><strong>Ctrl+K / Cmd+K:</strong> bắt buộc có.
+Đây là công cụ giảm click mạnh nhất trong mọi sản phẩm chuyên nghiệp.</p>
+</blockquote>
+<h2 id="45-nguoi-dung-cang-dung-cang-hieu">4.5 Người dùng càng dùng càng hiểu</h2>
+<pre><code class="language-text">LẦN 1     : chưa biết sản phẩm → cần HƯỚNG DẪN
+             → Empty state có nút &quot;Tạo cái đầu tiên&quot; + giải thích 1 câu
+             → Không để trống trơn
+
+LẦN 2–3   : đang hình thành thói quen → cần PHẾ DUYỆT nhanh
+             → Gợi ý từ dữ liệu đã có (&quot;3 mục chưa có người phụ trách&quot;)
+             → Giữ nguyên vị trí nút để tạo thói quen
+
+LẦN 4+    : thành thạo → cần TỐC ĐỘ và MẬT ĐỘ
+             → Bỏ hướng dẫn
+             → Áp dụng filter đã dùng gần nhất
+             → Hiện nhiều dữ liệu hơn trong cùng không gian
+             → Bật phím tắt
+</code></pre>
+<blockquote>
+<p><strong>Luật:</strong> UI phải <strong>tự thích nghi</strong> theo mức độ thành thạo,
+chứ không bắt người dùng thích nghi với UI.</p>
+</blockquote>
+<h2 id="46-bon-nguyen-tac-vang">4.6 Bốn nguyên tắc vàng</h2>
+<pre><code class="language-text">1. Không click nào là vô nghĩa     — mỗi click phải đổi được trạng thái
+2. Không phải nhớ nào              — UI nhớ hộ lựa chọn gần nhất
+3. Không mất dữ liệu nào           — Undo có sẵn ở mọi hành động phá huỷ
+4. Không chờ nào                   — kết quả ≤ 100ms, có skeleton ngay
+</code></pre>
+<hr />
+<h1 id="phan-5-cay-phan-ra-ma-tran-layout">PHẦN 5 — CÂY PHÂN RÃ &amp; MA TRẬN LAYOUT</h1>
+<h2 id="51-cay-phan-ra-tong-quan-chi-tiet">5.1 Cây phân rã — tổng quan → chi tiết</h2>
+<p>Mỗi lần đi sâu 1 bước = <strong>thu hẹp danh sách + đổi câu hỏi</strong>.</p>
+<pre><code class="language-text">Toàn công ty
+  └─ Đơn vị / Phòng ban          ← &quot;bộ phận nào có vấn đề?&quot;
+      └─ Team                    ← &quot;team nào thiếu người?&quot;
+          └─ Cá nhân               ← &quot;người này thế nào?&quot;
+              └─ Hồ sơ / Lịch sử   ← &quot;tại sao, chuyện gì đã xảy ra?&quot;
+</code></pre>
+<p><strong>Mỗi bước giữ đúng 3 yếu tố:</strong> tiêu chí lọc · danh sách thu hẹp · hành động riêng.</p>
+<h2 id="52-bang-ieu-huong-cheo-moi-con-tro-phai-bam-uoc">5.2 Bảng điều hướng chéo — mọi con trỏ phải bấm được</h2>
+<p>Không có dữ liệu "mồ côi".</p>
+<table>
+<thead>
+<tr>
+<th>Từ đâu</th>
+<th>Bấm vào</th>
+<th>Đến đâu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KPI "12 NV đi muộn"</td>
+<td>số 12</td>
+<td>Danh sách 12 người đã lọc sẵn</td>
+</tr>
+<tr>
+<td>Chip nhân viên trên Dashboard</td>
+<td>avatar/tên</td>
+<td>Hồ sơ nhân viên</td>
+</tr>
+<tr>
+<td>Cột "Team" trong list</td>
+<td>tên team</td>
+<td>Danh sách thành viên team đó</td>
+</tr>
+<tr>
+<td>Cột "Phòng ban"</td>
+<td>tên phòng</td>
+<td>Dashboard lọc theo phòng đó</td>
+</tr>
+<tr>
+<td>Ô ngày trong lịch</td>
+<td>ô đó</td>
+<td>Panel chi tiết ngày đó</td>
+</tr>
+<tr>
+<td>Chart cột</td>
+<td>cột đó</td>
+<td>Danh sách chi tiết trong ngày</td>
+</tr>
+<tr>
+<td>Badge "chờ duyệt"</td>
+<td>số lượng</td>
+<td>Queue duyệt đã lọc</td>
+</tr>
+</tbody>
+</table>
+<h2 id="53-chi-phi-cua-1-lan-nhay">5.3 Chi phí của 1 lần nhảy</h2>
+<p>Mỗi lần nhảy tốn <strong>1 click + 1 lần tải + 1 lần thoát</strong>. Vì vậy:</p>
+<ul>
+<li><strong>Tối đa 3 nhảy</strong> từ Dashboard đến chi tiết một sự kiện.</li>
+<li>Nếu cần 4+ nhảy → thiếu một màn hình trung gian → phải bổ sung.</li>
+<li>Dữ liệu ở tầng 2 phải đủ để ra quyết định gần như chính xác.</li>
+</ul>
+<h2 id="54-chon-dang-trinh-bay-theo-cau-hoi-1">5.4 Chọn dạng trình bày theo câu hỏi #1</h2>
+<table>
+<thead>
+<tr>
+<th>Câu hỏi #1 của màn hình</th>
+<th>Dạng layout</th>
+<th>Tại sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Tình hình chung thế nào?"</td>
+<td><strong>Dashboard</strong>: Hero + 4 KPI + chart + list</td>
+<td>Nhìn tổng thể trong 3s</td>
+</tr>
+<tr>
+<td>"Có bao nhiêu cái, cái nào?"</td>
+<td><strong>List/Table</strong> + filter</td>
+<td>So sánh hàng loạt</td>
+</tr>
+<tr>
+<td>"Cái này chi tiết ra sao?"</td>
+<td><strong>Detail page</strong> hoặc <strong>Modal</strong></td>
+<td>Một đối tượng, đọc sâu</td>
+</tr>
+<tr>
+<td>"Nhóm nào có vấn đề?"</td>
+<td><strong>Grouped list / Kanban</strong></td>
+<td>So sánh trong nhóm</td>
+</tr>
+<tr>
+<td>"Khi nào xảy ra?"</td>
+<td><strong>Calendar / Timeline</strong></td>
+<td>Trục thời gian là chính</td>
+</tr>
+<tr>
+<td>"Phân bổ ra sao?"</td>
+<td><strong>Chart + bảng cạnh nhau</strong></td>
+<td>Vừa tỷ lệ vừa con số</td>
+</tr>
+<tr>
+<td>"Điều gì cần tôi làm?"</td>
+<td><strong>Queue / Approval list</strong></td>
+<td>Hành động là mục tiêu</td>
+</tr>
+</tbody>
+</table>
+<h2 id="55-grid-list-detail">5.5 Grid ↔ List ↔ Detail</h2>
+<pre><code class="language-text">GRID   đối tượng có HÌNH ẢNH (avatar, ảnh) → nhận diện bằng MẮT
+LIST   đối tượng có NHIỀU THUỘC TÍNH    → so sánh bằng CHỮ
+DETAIL đã chọn 1 đối tượng              → đọc 15–30 field
+</code></pre>
+<blockquote>
+<p>Luôn có cả 2 chế độ Grid và List, nhớ lựa chọn của người dùng.
+Mặc định: Grid khi ≤ 12 dòng, List khi &gt; 12 dòng.</p>
+</blockquote>
+<h2 id="56-thu-tu-uu-tien-4-cot-au-cua-list">5.6 Thứ tự ưu tiên 4 cột đầu của list</h2>
+<pre><code class="language-text">Cột 1  ĐỊNH DANH      Avatar + Tên / Mã     ← luôn luôn, không bao giờ đổi
+Cột 2  THUỘC TÍNH A   Nhóm / Phòng ban      ← để gom nhóm
+Cột 3  THUỘC TÍNH B   Chức vụ / Loại        ← để phân biệt trong nhóm
+Cột 4  TRẠNG THÁI     Ngày / Tình trạng    ← để quyết định hành động
+──────────────────────────────────────────────────────────────
+Cột 5+ Chỉ khi cần    Ẩn mặc định, mở bằng toggle cột
+</code></pre>
+<blockquote>
+<p><strong>Luật:</strong> 4 cột đầu phải đủ để <strong>quyết định hành động mà không cần mở chi tiết</strong>.
+Cột 5+ chỉ để "xem cho đủ", không phải để ra quyết định.</p>
+</blockquote>
+<h2 id="57-phan-bo-khong-gian-chieu-cao">5.7 Phân bổ không gian (% chiều cao)</h2>
+<table>
+<thead>
+<tr>
+<th>Vùng</th>
+<th style="text-align: right;">Dashboard</th>
+<th style="text-align: right;">List page</th>
+<th style="text-align: right;">Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hero / tiêu đề</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">5%</td>
+</tr>
+<tr>
+<td>KPI</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">5%</td>
+</tr>
+<tr>
+<td>Filter / toolbar</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Nội dung chính</td>
+<td style="text-align: right;">45%</td>
+<td style="text-align: right;">62%</td>
+<td style="text-align: right;">80%</td>
+</tr>
+<tr>
+<td>Action / footer</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">4%</td>
+<td style="text-align: right;">5%</td>
+</tr>
+<tr>
+<td>Lọc / side phụ</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">5%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Luật:</strong> Không vùng nào &gt; 60%.
+Vùng lớn nhất là nơi người dùng đến để <strong>làm việc</strong>.</p>
+<h2 id="58-so-cot-theo-so-dong">5.8 Số cột theo số dòng</h2>
+<table>
+<thead>
+<tr>
+<th>Số dòng</th>
+<th>Dạng</th>
+<th>Cột tối đa</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–5</td>
+<td>Card lớn / Form</td>
+<td>4</td>
+<td>Hiển thị đầy đủ</td>
+</tr>
+<tr>
+<td>6–20</td>
+<td>Grid card</td>
+<td>4 field/card</td>
+<td>Vẫn nhìn nổi</td>
+</tr>
+<tr>
+<td>21–100</td>
+<td><strong>List/Table</strong></td>
+<td>8</td>
+<td>Chuyển sang so sánh dọc</td>
+</tr>
+<tr>
+<td>101–1000</td>
+<td>Table + phân trang</td>
+<td>8 + filter mạnh</td>
+<td>Bắt buộc server-side</td>
+</tr>
+<tr>
+<td>1000+</td>
+<td>Table + <strong>virtual scroll</strong></td>
+<td>6</td>
+<td>Render hết sẽ treo</td>
+</tr>
+</tbody>
+</table>
+<h2 id="59-xu-ly-khi-danh-sach-qua-dai">5.9 Xử lý khi danh sách quá dài</h2>
+<table>
+<thead>
+<tr>
+<th>Số dòng</th>
+<th>Cơ chế</th>
+<th>Ưu điểm</th>
+<th>Nhược điểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≤ 100</td>
+<td>Render tất cả, scroll trang</td>
+<td>Đơn giản, tìm bằng ⌘F</td>
+<td>—</td>
+</tr>
+<tr>
+<td>100–1000</td>
+<td><strong>Phân trang</strong> (50/trang)</td>
+<td>Nhẹ, URL chia sẻ được</td>
+<td>Nhiều lần bấm</td>
+</tr>
+<tr>
+<td>1000+</td>
+<td><strong>Cuộn vô hạn</strong></td>
+<td>Mượt, không mất vị trí</td>
+<td>Không nhảy tới giữa trang</td>
+</tr>
+<tr>
+<td>1000+ + cần truy cập nhanh</td>
+<td><strong>Virtual scroll</strong></td>
+<td>Rất nhanh</td>
+<td>Không Ctrl+F được</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Chọn theo câu hỏi: người dùng cần <strong>duyệt</strong> hay cần <strong>tìm 1 mục giữa hàng nghìn</strong>?</p>
+</blockquote>
+<hr />
+<h1 id="phan-6-vi-du-quan-ly-nguon-luc-cong-ty">PHẦN 6 — VÍ DỤ: "QUẢN LÝ NGUỒN LỰC CÔNG TY"</h1>
+<h2 id="61-quy-tac-bam-nho-chung">6.1 Quy tắc băm nhỏ chung</h2>
+<pre><code class="language-text">NGUỒN LỰC = Nhân lực + Tài chính + Kho bãi + Tài sản + Doanh thu
+
+Mỗi nhóm → băm ra đúng 4 câu hỏi:
+  1. Tổng bao nhiêu?
+  2. Bao nhiêu đang vận hành / bình thường?
+  3. Bao nhiêu đang có vấn đề?
+  4. Vấn đề ở đâu, ai phụ trách?
+
+→ 4 câu = 4 KPI. Không hơn.
+→ Câu hỏi thứ 5 trở đi → xuống tầng chi tiết.
+</code></pre>
+<h2 id="62-bang-phan-tang-5-nhom">6.2 Bảng phân tầng 5 nhóm</h2>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>HERO (1)</th>
+<th>KPI (≤4)</th>
+<th>LIST (4 cột)</th>
+<th>DETAIL (4 tab)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nhân lực</strong></td>
+<td>NV đang làm việc</td>
+<td>Nghỉ phép · Công tác · Đi muộn · Thiếu chuyên viên</td>
+<td>Tên · Phòng ban · Chức vụ · Thâm niên</td>
+<td>Hồ sơ · Công việc · Lịch · Lương</td>
+</tr>
+<tr>
+<td><strong>Tài chính</strong></td>
+<td>Quỹ còn lại tháng</td>
+<td>Thu · Chi · % hạn mức · Dự kiến cuối tháng</td>
+<td>Khoản mục · Số tiền · Ngày · Loại</td>
+<td>Phiếu chi · Lịch sử duyệt</td>
+</tr>
+<tr>
+<td><strong>Kho bãi</strong></td>
+<td>Sức chứa đang dùng</td>
+<td>Tồn kho · Tồn thấp · Hết hạn · Nhập chờ</td>
+<td>Mã hàng · Tồn · Vị trí · Hạn dùng</td>
+<td>Nhập/xuất · Đơn vị tính</td>
+</tr>
+<tr>
+<td><strong>Tài sản</strong></td>
+<td>Tổng giá trị tài sản</td>
+<td>Đang dùng · Bảo trì · Hỏng · Trống</td>
+<td>Biển số · Loại · Người dùng · Tình trạng</td>
+<td>Xe · Lịch sử dùng · Bảo trì · Chi phí</td>
+</tr>
+<tr>
+<td><strong>Doanh thu</strong></td>
+<td>Doanh thu tháng</td>
+<td>Hôm nay · Tuần · Năm · vs kế hoạch</td>
+<td>KH · Giá trị · Ngày · NV</td>
+<td>Đơn hàng · Lịch sử</td>
+</tr>
+</tbody>
+</table>
+<h2 id="63-vi-du-chi-tiet-tai-san-xe-co">6.3 Ví dụ chi tiết — TÀI SẢN (xe cộ)</h2>
+<pre><code class="language-text">0–5s    HERO  : &quot;Tổng tài sản: 124 xe&quot;
+         KPI   : Đang vận hành 96 (77%) · Bảo trì 12 · Hỏng 5 · Không người dùng 11
+                 └ &quot;Hỏng 5&quot; viền đỏ = thứ cần xử lý hôm nay
+5–30s   LIST  : Biển số · Loại xe · Người đang dùng · Tình trạng
+                 └ Click 1 dòng → mở modal
+30s–5p  DETAIL: [Thông tin xe] [Lịch sử sử dụng] [Lịch sử bảo trì] [Chi phí]
+&gt;5p     EDIT  : Nút &quot;Sửa&quot; ngay trong modal, mở form tại chỗ
+</code></pre>
+<blockquote>
+<p>"Không người dùng" là câu hỏi tầng 2 → chỉ cần biết ở mức danh sách, không cần mở chi tiết.</p>
+</blockquote>
+<h2 id="64-vi-du-chi-tiet-nhan-luc">6.4 Ví dụ chi tiết — NHÂN LỰC</h2>
+<pre><code class="language-text">0–5s    HERO  : &quot;87 / 92 nhân viên đang làm việc&quot;
+         KPI   : Nghỉ phép 12 · Công tác 8 · Đi muộn 5 · Thiếu chuyên viên 3
+5–30s   LIST  : Họ tên · Phòng ban · Chức vụ · Thâm niên
+30s–5p  DETAIL: [Hồ sơ] [Công việc] [Lịch công tác] [Lương &amp; HĐ]
+</code></pre>
+<blockquote>
+<p><strong>"Có bao nhiêu tổ / bộ phận" KHÔNG đặt ở Dashboard.</strong>
+Đó là câu hỏi tầng 2 → nằm ở trang Nhân sự, dạng grouped list theo phòng ban.</p>
+</blockquote>
+<h2 id="65-vi-du-chi-tiet-lich">6.5 Ví dụ chi tiết — LỊCH</h2>
+<pre><code class="language-text">0–5s    HERO  : &quot;Hôm nay: 87 làm việc · 12 nghỉ · 8 công tác · 5 muộn&quot;
+         KPI   : 4 nhóm trạng thái, tô đậm nhóm đang bất thường
+5–30s   CAL   : Grid 7 cột, chip người bên trong ô ngày
+30s–5p  PANEL : Click 1 ô ngày → panel phải hiện danh sách chi tiết ngày đó
+&gt;5p     EDIT  : Tạo đơn / duyệt đơn ngay trong panel
+</code></pre>
+<h2 id="66-cay-phan-ra-cho-5-tinh-nang">6.6 Cây phân rã cho 5 tính năng</h2>
+<pre><code class="language-text">DASHBOARD ──── click KPI &quot;đi muộn 5&quot;
+                └─► DANH SÁCH NV (đã lọc sẵn status=late)
+                      └─ click 1 dòng ──► HỒ SƠ NV (4 tab)
+                                            └─ click &quot;Lịch công tác&quot; ──► LỊCH
+                                                                  └─ click ngày ──► CHI TIẾT NGÀY
+= 4 nhảy  ⚠️ VƯỢT NGƯỠNG 3
+</code></pre>
+<p><strong>Cách sửa đúng:</strong> bỏ bước "Danh sách NV" — click thẳng vào chip nhân viên trên Dashboard.</p>
+<pre><code class="language-text">DASHBOARD ── click chip &quot;Nguyễn Văn A · đi muộn&quot;
+              └─► HỒ SƠ NV (4 tab)
+                    └─ click &quot;Lịch công tác&quot; ──► LỊCH
+                                          └─ click ngày ──► CHI TIẾT NGÀY
+= 3 nhảy  ✅ ĐẠT
+</code></pre>
+<blockquote>
+<p><strong>Bài học:</strong> Khi 1 tầng chỉ có 1–5 phần tử, <strong>bỏ hẳn tầng đó</strong>, nhảy thẳng.</p>
+</blockquote>
+<hr />
+<h1 id="phan-7-bo-50-cau-hoi-cho-moi-man-hinh">PHẦN 7 — BỘ 50 CÂU HỎI CHO MỖI MÀN HÌNH</h1>
+<blockquote>
+<p><strong>Cách dùng:</strong> Trả lời 50 câu → layout tự suy ra.
+Đếm số câu thuộc mỗi nhóm để biết màn hình cần bao nhiêu phần.</p>
+</blockquote>
+<h2 id="71-dashboard-50-cau">7.1 DASHBOARD — 50 câu</h2>
+<p><strong>A — Định hướng (5)</strong>
+1. Tôi đang xét nguồn lực nào? 2. Hôm nay là ngày mấy? 3. Đang lọc khoảng nào?
+4. Ai đang xem? 5. Dữ liệu cập nhật lúc nào?</p>
+<p><strong>B — Nhận biết tổng quan (10)</strong>
+6. Tổng nhân sự? 7. Hôm nay bao nhiêu người làm việc?
+8. Quỹ lương tháng này? 9. Doanh thu hôm nay / tháng?
+10. Tổng tài sản? 11. Bao nhiêu xe đang vận hành?
+12. Kho dùng bao nhiêu %? 13. Có vấn đề gì không?</p>
+<p><strong>C — Phân rã nguồn lực (12)</strong>
+14. Nhân lực: nghỉ bao nhiêu? 15. Công tác bao nhiêu? 16. Đi muộn bao nhiêu?
+17. Tài chính: thu chi thế nào? 18. Còn bao nhiêu hạn mức?
+19. Kho: mã nào tồn thấp? 20. Mã nào hết hạn? 21. Kho nào đầy?
+22. Tài sản: bao nhiêu đang bảo trì? 23. Có xe nào hỏng?
+24. Doanh thu: đạt kế hoạch chưa? 25. So với tháng trước?</p>
+<p><strong>D — Cảnh báo (10)</strong>
+26. Có ai đi muộn? 27. Có thiếu chuyên viên?
+28. Kho nào quá tải? 29. HĐ sắp hết hạn?
+30. Tài sản hết bảo hành? 31. Doanh thu giảm?
+32. Có đơn chờ duyệt? 33. Chi phí bất thường?</p>
+<p><strong>E — Điều hướng (8)</strong>
+34. → chi tiết nhân sự? 35. → chi tiết tài sản?
+36. → chi tiết kho? 37. → chi tiết tài chính?
+38. Lọc theo phòng ban? 39. Lọc theo team?
+40. Đổi khoảng thời gian? 41. Xuất báo cáo?</p>
+<p><strong>F — Hành động (3)</strong>
+42. Duyệt đơn ngay? 43. Gán người phụ trách? 44. Đặt cảnh báo?</p>
+<p><strong>G — Cấu hình (2)</strong>
+45. Tùy biến cột? 46. Chọn nhóm nguồn lực quan tâm?</p>
+<blockquote>
+<p><strong>Ra layout:</strong> 1 Hero (Q6–9) · 4 KPI (Q14–17) · 3 chart (Q19, 24, 37) ·
+1 list cảnh báo (Q26–33) · filter (Q2, 38–40) · 1 CTA (Q42).
+<strong>Click:</strong> xem cảnh báo = 1 · xử lý 1 cái = 2.</p>
+</blockquote>
+<h2 id="72-quan-ly-nhan-vien-50-cau">7.2 QUẢN LÝ NHÂN VIÊN — 50 câu</h2>
+<p><strong>A — Định hướng (5)</strong>
+1. Xét phòng ban nào? 2. Lọc trạng thái nào?
+3. Đang tìm theo tiêu chí gì? 4. Đã sắp xếp chưa? 5. Có quyền sửa?</p>
+<p><strong>B — Nhận biết (12)</strong>
+6. Có bao nhiêu NV? 7. Đang làm việc? 8. Nghỉ phép? 9. Công tác?
+10. Bao nhiêu phòng ban? 11. Bao nhiêu team?
+12. Tỉ lệ PM/NV? 13. Thâm niên trung bình?
+14. HĐ sắp hết hạn? 15. NV mới?</p>
+<p><strong>C — Tìm kiếm (10)</strong>
+16. Theo tên? 17. Theo mã? 18. Theo email?
+19. Theo số ĐT? 20. Theo chức vụ?
+21. Lọc phòng ban? 22. Lọc team?
+23. Lọc hợp đồng? 24. Lọc khoảng lương?
+25. Lọc ngày vào làm?</p>
+<p><strong>D — Cột hiển thị (8)</strong>
+26. Cột nào quan trọng nhất? 27. Tên + avatar — bắt buộc.
+28. Phòng ban — cần. 29. Chức vụ — cần. 30. Thâm niên — cần.
+31. Số ĐT — có khi cần. 32. Lương — chỉ khi có quyền.
+33. Email — xuống detail.</p>
+<p><strong>E — Chi tiết (8)</strong>
+34. Xem hồ sơ? 35. Xem lịch công tác? 36. Xem lịch sử lương?
+37. Xem kỹ năng? 38. Xem hợp đồng? 39. Xem tài sản được cấp?
+40. Xem nhật ký? 41. Xem báo cáo cá nhân?</p>
+<p><strong>F — Hành động (4)</strong>
+42. Thêm NV? 43. Sửa thông tin? 44. Xóa / vô hiệu hoá? 45. Xuất danh sách?</p>
+<p><strong>G — Tổ chức (3)</strong>
+46. Tạo phòng ban? 47. Tạo team? 48. Gán người quản lý?</p>
+<blockquote>
+<p><strong>Ra layout:</strong> List/Table + toolbar filter (Q16–25) · 4 cột chính (Q27–30) ·
+Modal 4 tab (Q34–41) · nút Edit trực tiếp (Q43).
+<strong>Click:</strong> tìm 1 NV = 1 · xem hồ sơ = 1 · sửa = 2.</p>
+</blockquote>
+<h2 id="73-quan-ly-tai-san-50-cau">7.3 QUẢN LÝ TÀI SẢN — 50 câu</h2>
+<p><strong>A — Định hướng (5)</strong>
+1. Xét loại tài sản nào? 2. Lọc tình trạng?
+3. Lọc theo người dùng? 4. Lọc theo vị trí? 5. Có quyền sửa?</p>
+<p><strong>B — Nhận biết (12)</strong>
+6. Tổng bao nhiêu tài sản? 7. Tổng giá trị?
+8. Đang vận hành? 9. Đang bảo trì? 10. Hỏng cần xử lý?
+11. Không người dùng? 12. Sắp hết bảo hành?
+13. TB tuổi tài sản? 14. Chi phí bảo trì tháng?
+15. Bao nhiêu loại? 16. Loại nào nhiều nhất?</p>
+<p><strong>C — Tìm kiếm (10)</strong>
+17. Theo biển số? 18. Theo serial? 19. Theo tên?
+20. Lọc loại? 21. Lọc tình trạng? 22. Lọc phòng ban?
+23. Lọc năm SX? 24. Lọc hãng? 25. Lọc người giữ?
+26. Lọc bảo hành còn/hết?</p>
+<p><strong>D — Cột hiển thị (8)</strong>
+27. Mã/biển số — định danh. 28. Loại tài sản.
+29. Người đang dùng. 30. Tình trạng.
+31. Ngày nhập. 32. Ngày bảo trì gần nhất.
+33. Ngày hết bảo hành — xuống detail. 34. Giá trị — theo quyền.</p>
+<p><strong>E — Chi tiết (8)</strong>
+35. Xem thông số kỹ thuật? 36. Lịch sử sử dụng?
+37. Lịch sử bảo trì? 38. Chi phí theo năm?
+39. Hồ sơ bảo hành? 40. Lịch sử bàn giao?
+41. Phiếu thanh toán? 42. Tài liệu đính kèm?</p>
+<p><strong>F — Hành động (4)</strong>
+43. Thêm tài sản? 44. Bàn giao cho NV?
+45. Đưa vào bảo trì? 46. Xuất danh sách?</p>
+<p><strong>G — Tổ chức (2)</strong>
+47. Quản lý nhóm tài sản? 48. Lịch bảo trì định kỳ?</p>
+<blockquote>
+<p><strong>Ra layout:</strong> Grid/List tùy số lượng · 4 cột chính (Q27–30) ·
+Modal 4 tab (Q35–38) · 3 nút hành động (Q44–45).
+<strong>Click:</strong> tìm 1 tài sản = 1 · xem lịch sử = 1 · bàn giao = 2.</p>
+</blockquote>
+<h2 id="74-lich-50-cau">7.4 LỊCH — 50 câu</h2>
+<p><strong>A — Định hướng (5)</strong>
+1. Đang xem ngày nào? 2. Tháng nào?
+3. Lọc theo NV? 4. Lọc theo loại việc? 5. Tuần hay ngày?</p>
+<p><strong>B — Nhận biết (12)</strong>
+6. Hôm nay bao nhiêu người? 7. Ai đang làm việc?
+8. Ai nghỉ phép? 9. Ai công tác? 10. Ai đi muộn?
+11. Bao nhiêu cuộc họp? 12. Sự kiện quan trọng?
+13. Tuần này có gì? 14. Tháng này có gì?
+15. Ai làm quá giờ? 16. Có lịch trùng?</p>
+<p><strong>C — Tìm kiếm (10)</strong>
+17. Theo người? 18. Theo phòng ban? 19. Theo loại?
+20. Theo trạng thái duyệt? 21. Theo khoảng ngày?
+22. Theo địa điểm? 23. Theo ghi chú?</p>
+<p><strong>D — Cột hiển thị (8)</strong>
+24. Ngày giờ. 25. Người. 26. Loại việc. 27. Trạng thái.
+28. Địa điểm. 29. Ghi chú ngắn. 30. Thời lượng. 31. Nhắc nhở.</p>
+<p><strong>E — Chi tiết (8)</strong>
+32. Chi tiết ngày? 33. Lịch của 1 người? 34. Lịch tuần?
+35. Lịch tháng? 36. So sánh 2 người?
+37. Export lịch? 38. Đồng bộ lịch?
+39. Lịch sử thay đổi? 40. Ai đã đề xuất?</p>
+<p><strong>F — Hành động (5)</strong>
+41. Tạo đơn nghỉ? 42. Tạo đơn công tác?
+43. Duyệt đơn? 44. Sửa lịch? 45. Xóa?</p>
+<p><strong>G — Cấu hình (3)</strong>
+46. Ngày nghỉ lễ? 47. Giờ làm việc? 48. Cảnh báo trước giờ?</p>
+<blockquote>
+<p><strong>Ra layout:</strong> Calendar grid 7 cột là chính + panel phải chi tiết ngày ·
+chip người bên trong ô ngày (Q24–27) · click ô → panel (Q32).
+<strong>Click:</strong> xem chi tiết 1 ngày = 1 · duyệt 1 đơn = 1.</p>
+</blockquote>
+<h2 id="75-cai-at-50-cau">7.5 CÀI ĐẶT — 50 câu</h2>
+<p><strong>A — Định hướng (5)</strong>
+1. Đang sửa nhóm cấu hình nào? 2. Có thay đổi chưa lưu?
+3. Thay đổi có áp dụng ngay? 4. Ai quản lý? 5. Có nháp gì?</p>
+<p><strong>B — Nhận biết (12)</strong>
+6. Đang dùng theme nào? 7. Mật độ hiển thị?
+8. Có bật thông báo? 9. Có tự đồng bộ?
+10. Bao nhiêu ca làm việc? 11. Bao nhiêu ngày nghỉ lễ?
+12. Có quy tắc trừ phạt nào? 13. Ai được duyệt?
+14. Có phân quyền theo phòng ban? 15. Lịch sử thay đổi?</p>
+<p><strong>C — Tìm kiếm (6)</strong>
+16. Tìm 1 setting? 17. Có setting nào bị ẩn?
+18. Reset về mặc định? 19. So sánh 2 phiên bản?</p>
+<p><strong>D — Nhóm cấu hình (8)</strong>
+20. Lịch làm việc 21. Chấm công 22. Tùy biến UI
+23. Màu sắc 24. Phân quyền 25. Thông báo
+26. Sao lưu 27. Tích hợp</p>
+<p><strong>E — Chi tiết (8)</strong>
+28. Sửa 1 ca làm việc? 29. Thêm ca mới?
+30. Thêm ngày nghỉ lễ? 31. Sửa quy tắc trừ phạt?
+32. Đổi màu chủ đề? 33. Bật/tắt menu?
+34. Gán quyền? 35. Sao lưu dữ liệu?</p>
+<p><strong>F — Hành động (6)</strong>
+36. Lưu 37. Huỷ 38. Áp dụng ngay
+39. Export cấu hình 40. Import cấu hình 41. Reset</p>
+<p><strong>G — Xác thực (5)</strong>
+42. Mật khẩu cũ? 43. Xác nhận email?
+44. 2FA? 45. Cảnh báo khi đổi nhạy cảm? 46. Ai được đổi?</p>
+<blockquote>
+<p><strong>Ra layout:</strong> 3 cột — menu cấu hình | nội dung form | preview tác động ·
+Save/Cancel cố định chân trang · tab ≤ 7 nhóm (Q20–27).
+<strong>Click:</strong> đổi 1 setting và lưu = 2.</p>
+</blockquote>
+<hr />
+<h1 id="phan-8-checklist-o-luong">PHẦN 8 — CHECKLIST ĐO LƯỜNG</h1>
+<h2 id="81-checklist-5-giay-lam-truoc-moi-man-hinh">8.1 Checklist 5 giây (làm trước, mỗi màn hình)</h2>
+<ul>
+<li>[ ] C1 — Có breadcrumb + tiêu đề + filter đang active?</li>
+<li>[ ] C2 — Có đúng 1 con số lớn nhất, nằm ở vị trí tự nhiên?</li>
+<li>[ ] C3 — Có <strong>đúng 1</strong> thứ báo đỏ/vàng? (nếu 3 thứ = không có ưu tiên)</li>
+<li>[ ] C4 — Có thấy ngay 1 nút hành động chính?</li>
+<li>[ ] Không có scroll ngang ở viewport desktop</li>
+<li>[ ] Không có layout shift sau khi dữ liệu về</li>
+</ul>
+<h2 id="82-checklist-30-giay">8.2 Checklist 30 giây</h2>
+<ul>
+<li>[ ] Ô tìm kiếm có autofocus?</li>
+<li>[ ] Lọc tức thì khi gõ (≤ 100ms), không cần bấm Enter?</li>
+<li>[ ] Chip filter ≤ 4, đếm được số lượng ngay trên chip?</li>
+<li>[ ] Filter được ghi nhớ giữa các phiên?</li>
+<li>[ ] Có Ctrl+K tìm toàn cục?</li>
+<li>[ ] Có hiển thị "không có kết quả" kèm gợi ý bỏ bớt filter?</li>
+</ul>
+<h2 id="83-checklist-chi-tiet">8.3 Checklist chi tiết</h2>
+<ul>
+<li>[ ] Click 1 lần mở được chi tiết 1 đối tượng?</li>
+<li>[ ] Modal ≤ 4 tab, mỗi tab ≤ 8 field?</li>
+<li>[ ] Field &gt; 30 dòng → có trang riêng?</li>
+<li>[ ] Chip / badge có tooltip khi bị truncate?</li>
+<li>[ ] Cột 1 của list luôn là định danh (avatar + tên/mã)?</li>
+<li>[ ] Cột 5+ mặc định ẩn, mở bằng toggle cột?</li>
+</ul>
+<h2 id="84-checklist-thao-tac-toi-thieu">8.4 Checklist thao tác tối thiểu</h2>
+<ul>
+<li>[ ] Xem tổng quan = 0 click?</li>
+<li>[ ] Tìm 1 mục cụ thể = 1 click?</li>
+<li>[ ] Sửa 1 thứ = ≤ 2 click?</li>
+<li>[ ] Hành động hàng loạt = ≤ 2 click?</li>
+<li>[ ] Mọi hành động phá huỷ đều có Undo?</li>
+<li>[ ] Không có click nào "chết" (bấm xong không đổi gì)?</li>
+<li>[ ] Mọi thao tác hủy giữ nguyên dữ liệu đang nhập?</li>
+</ul>
+<h2 id="85-checklist-cang-dung-cang-hieu">8.5 Checklist "càng dùng càng hiểu"</h2>
+<ul>
+<li>[ ] Lần dùng đầu: empty state có hướng dẫn + 1 nút hành động?</li>
+<li>[ ] Có gợi ý dựa trên dữ liệu đã có?</li>
+<li>[ ] Vị trí nút không đổi giữa các phiên?</li>
+<li>[ ] Áp dụng lựa chọn gần nhất?</li>
+<li>[ ] Người dùng thành thạo có bật được phím tắt?</li>
+</ul>
+<h2 id="86-cong-thuc-tu-cham-nhanh">8.6 Công thức tự chấm nhanh</h2>
+<pre><code class="language-text">Điểm = (Số câu 0–2đ ở tầng 0/1 sai vị trí) × 10
+     + (Số câu bị thiếu khỏi UI)            × 5
+     + (Số click thừa so với chuẩn)         × 3
+     + (Số tầng thừa trong điều hướng)      × 3
+     + (Số vi phạm giới hạn cứng ở Phần 2.3) × 2
+
+Điểm = 0 → xuất sắc
+Điểm ≤ 20 → tốt
+Điểm 21–50 → cần sửa
+Điểm &gt; 50 → thiết kế lại màn hình
+</code></pre>
+<h2 id="87-ap-dung-nguoc-lai-vao-code-hien-co">8.7 Áp dụng ngược lại vào code hiện có</h2>
+<p>Khi cải thiện UI đang tồn tại, làm theo thứ tự:</p>
+<pre><code class="language-text">1. Đếm số KPI card đang có.        &gt; 4  → gộp / đẩy xuống drill-down
+2. Đếm số cột của bảng chính.      &gt; 8  → ẩn cột 5+ vào toggle
+3. Đếm số field trong modal detail. &gt; 8  → tách thành tab
+4. Đếm số màn hình để tới 1 dữ liệu. &gt; 3 → bỏ 1 tầng trung gian
+5. Kiểm tra: có thao tác nào cần &gt; 3 click? → rút xuống
+6. Kiểm tra: có dữ liệu nào không bấm được? → thêm đường dẫn chéo
+</code></pre>
+<hr />
+<h1 id="tom-tat-10-quy-tac-e-nho">TÓM TẮT — 10 QUY TẮC ĐỂ NHỚ</h1>
+<pre><code class="language-text">1.  Layout = lời đoán về thứ tự ưu tiên, không phải về cấu trúc dữ liệu
+2.  Mọi màn hình đều có đủ 4 tầng: Hero · KPI · List · Detail
+3.  Trong 5s phải trả lời được: Ở đâu · Bao nhiêu · Có gì sai · Làm gì tiếp
+4.  Giới hạn cứng: 1 Hero · 4 KPI · 8 cột · 4 tab · 8 field · 3 nút
+5.  Thông tin nhỏ → luôn xuống tầng 3, không được ở tổng quan
+6.  Grid khi có hình ảnh · List khi nhiều thuộc tính · Detail khi đã chọn 1
+7.  4 cột đầu phải đủ để ra quyết định, không cần mở chi tiết
+8.  Không quá 3 nhảy từ Dashboard đến 1 dữ liệu cụ thể
+9.  0 click để xem tổng quan · 1 click để xem chi tiết · 2 click để sửa
+10. UI tự thích nghi với người dùng, không bắt người dùng thích nghi với UI
+</code></pre>
+</div></body></html>

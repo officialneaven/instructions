@@ -1,0 +1,300 @@
+﻿{
+    "created_at":  "2026-10-07T11:27:11.9991225+07:00",
+    "purpose":  "Original documents preserved before reorganizing agent skills and checklists",
+    "files":  [
+                  {
+                      "original":  "audits/CHECKLIST-UI-KEM.html",
+                      "archived":  "-old/audits/CHECKLIST-UI-KEM.html",
+                      "action":  "move",
+                      "sha256":  "4c6d57023f7ac3f6ad612b10fef9d740951e325864bec803350d6dc91a692fad"
+                  },
+                  {
+                      "original":  "audits/CHECKLIST-UI-KEM.md",
+                      "archived":  "-old/audits/CHECKLIST-UI-KEM.md",
+                      "action":  "move",
+                      "sha256":  "927d6809f95208a633596bb874a5cd2d67fe0f04da84cc34af7a74938b604337"
+                  },
+                  {
+                      "original":  "audits/CHECKLIST-UI-TOT.html",
+                      "archived":  "-old/audits/CHECKLIST-UI-TOT.html",
+                      "action":  "move",
+                      "sha256":  "267b3c301e64b275549cdf0256252985264a4d113bd8b6fe280104ca04aa8be6"
+                  },
+                  {
+                      "original":  "audits/CHECKLIST-UI-TOT.md",
+                      "archived":  "-old/audits/CHECKLIST-UI-TOT.md",
+                      "action":  "move",
+                      "sha256":  "5d37adf949fe3668b575c95e429634bc10416b84170e3dffd6f2293ac7af1f8f"
+                  },
+                  {
+                      "original":  "audits/VISUAL-QA-FAANG.html",
+                      "archived":  "-old/audits/VISUAL-QA-FAANG.html",
+                      "action":  "move",
+                      "sha256":  "0becddd88a159c4f16434af65d8ced6b75a8cf439f73b52db748d34ec1dba352"
+                  },
+                  {
+                      "original":  "audits/VISUAL-QA-FAANG.md",
+                      "archived":  "-old/audits/VISUAL-QA-FAANG.md",
+                      "action":  "move",
+                      "sha256":  "75b4631a6fb48fb2c8719430a0bcc45ab9b0a5bb97a36e4275df9e9414ca20f4"
+                  },
+                  {
+                      "original":  "templates/MAU-AUDIT-VONG.html",
+                      "archived":  "-old/templates/MAU-AUDIT-VONG.html",
+                      "action":  "move",
+                      "sha256":  "607f3cf384faaaa9fbaaec9509412532cad5c044e2422ddf47cf527943f0979f"
+                  },
+                  {
+                      "original":  "templates/MAU-AUDIT-VONG.md",
+                      "archived":  "-old/templates/MAU-AUDIT-VONG.md",
+                      "action":  "move",
+                      "sha256":  "c94064132a7330fe53b75f7df165bc4bf0271e65398273dbadfb3850762bcd79"
+                  },
+                  {
+                      "original":  "templates/MAU-FIX-REPORT.html",
+                      "archived":  "-old/templates/MAU-FIX-REPORT.html",
+                      "action":  "move",
+                      "sha256":  "3896d6c857fd3ca1bf9524c13dbd02de7d1130c9828bb16b4709ac3e54b7fb36"
+                  },
+                  {
+                      "original":  "templates/MAU-FIX-REPORT.md",
+                      "archived":  "-old/templates/MAU-FIX-REPORT.md",
+                      "action":  "move",
+                      "sha256":  "ae98eeb24911b2fc22a83b5c7ff484f14233f73881029037146db8ae6219b1fb"
+                  },
+                  {
+                      "original":  "templates/MAU-LAP-10X.html",
+                      "archived":  "-old/templates/MAU-LAP-10X.html",
+                      "action":  "move",
+                      "sha256":  "09dd9be2674123a6c6ad27083466330ef7cd3696754f6a43bbe43c2b4a71f2a7"
+                  },
+                  {
+                      "original":  "templates/MAU-LAP-10X.md",
+                      "archived":  "-old/templates/MAU-LAP-10X.md",
+                      "action":  "move",
+                      "sha256":  "860f4fe684cf600c779f0dee3336afc746ba50c021c1ca91a13a8c026e0c5440"
+                  },
+                  {
+                      "original":  "templates/MAU-TRA-LOI-ONE-SHOT.html",
+                      "archived":  "-old/templates/MAU-TRA-LOI-ONE-SHOT.html",
+                      "action":  "move",
+                      "sha256":  "e7b681f22212ed7fd38f247db6279f9da13984438810deb28d2c6fd5976c22c5"
+                  },
+                  {
+                      "original":  "templates/MAU-TRA-LOI-ONE-SHOT.md",
+                      "archived":  "-old/templates/MAU-TRA-LOI-ONE-SHOT.md",
+                      "action":  "move",
+                      "sha256":  "cc484629504f38b96a3300508b09fe0edc434459533dfdb22a706551da2d39e2"
+                  },
+                  {
+                      "original":  "templates/QA-LAB-TEMPLATE.html",
+                      "archived":  "-old/templates/QA-LAB-TEMPLATE.html",
+                      "action":  "move",
+                      "sha256":  "1b8871d5881453a08318e31180ac5fd8b7914d29f5615d5889064295e41260de"
+                  },
+                  {
+                      "original":  "vi-du/HR29-README-GOC.html",
+                      "archived":  "-old/vi-du/HR29-README-GOC.html",
+                      "action":  "move",
+                      "sha256":  "f260574deedfba64700ac663502cd719638ea9f5c1b40e66d30fc1e50d89b29c"
+                  },
+                  {
+                      "original":  "vi-du/HR29-README-GOC.md",
+                      "archived":  "-old/vi-du/HR29-README-GOC.md",
+                      "action":  "move",
+                      "sha256":  "f7b09b407db54f595855037a0f04a4ee222c004583d1f3486b6b85dbf5a90930"
+                  },
+                  {
+                      "original":  "vi-du/README.md",
+                      "archived":  "-old/vi-du/README.md",
+                      "action":  "move",
+                      "sha256":  "f7b09b407db54f595855037a0f04a4ee222c004583d1f3486b6b85dbf5a90930"
+                  },
+                  {
+                      "original":  "vi-du/FE/FE-INFORMATION-HIERARCHY.md",
+                      "archived":  "-old/vi-du/FE/FE-INFORMATION-HIERARCHY.md",
+                      "action":  "move",
+                      "sha256":  "8da3d05d8f8715aef02fbf58741b4e98b3f5540eeb609960f75911dfd2b28940"
+                  },
+                  {
+                      "original":  "vi-du/FE/FE-ONE-SHOT-FRAMEWORK.md",
+                      "archived":  "-old/vi-du/FE/FE-ONE-SHOT-FRAMEWORK.md",
+                      "action":  "move",
+                      "sha256":  "98b9d4c0ee7126cf01084ce7c2694446979a0741aca8f96c24063ced775c3440"
+                  },
+                  {
+                      "original":  "vi-du/FE/FE_Full_Fill_Constraint_Layout_System.md",
+                      "archived":  "-old/vi-du/FE/FE_Full_Fill_Constraint_Layout_System.md",
+                      "action":  "move",
+                      "sha256":  "45fa5fcba0336ec58543a21c654df414f7ff8f10e8bac12379e974d4f0d1abba"
+                  },
+                  {
+                      "original":  "vi-du/FE/UI-AUDIT-2026-10-01-A.md",
+                      "archived":  "-old/vi-du/FE/UI-AUDIT-2026-10-01-A.md",
+                      "action":  "move",
+                      "sha256":  "7cc707f63ecc50ef47d0ea53c5196a7b3d6ab1375b3697922a6028b58a1545e5"
+                  },
+                  {
+                      "original":  "vi-du/FE/UI-AUDIT-2026-10-01-B.md",
+                      "archived":  "-old/vi-du/FE/UI-AUDIT-2026-10-01-B.md",
+                      "action":  "move",
+                      "sha256":  "0ab4c07a65e9efa6b965864fabd1446ba687968d3a95a9fd6816f19e68c0da09"
+                  },
+                  {
+                      "original":  "framework/FE-INFORMATION-HIERARCHY.html",
+                      "archived":  "-old/framework/FE-INFORMATION-HIERARCHY.html",
+                      "action":  "move",
+                      "sha256":  "7b667e468744753d28830eb13b67123f1c28c0d5dae61bebb6779c4482efc1fd"
+                  },
+                  {
+                      "original":  "framework/FE-INFORMATION-HIERARCHY.md",
+                      "archived":  "-old/framework/FE-INFORMATION-HIERARCHY.md",
+                      "action":  "move",
+                      "sha256":  "8da3d05d8f8715aef02fbf58741b4e98b3f5540eeb609960f75911dfd2b28940"
+                  },
+                  {
+                      "original":  "framework/FE-ONE-SHOT-FRAMEWORK.html",
+                      "archived":  "-old/framework/FE-ONE-SHOT-FRAMEWORK.html",
+                      "action":  "move",
+                      "sha256":  "5c1ccc69d0b556820fcee1ee6ae33a71b5bcdd52a35de247558c20e815fd1070"
+                  },
+                  {
+                      "original":  "framework/FE-ONE-SHOT-FRAMEWORK.md",
+                      "archived":  "-old/framework/FE-ONE-SHOT-FRAMEWORK.md",
+                      "action":  "move",
+                      "sha256":  "98b9d4c0ee7126cf01084ce7c2694446979a0741aca8f96c24063ced775c3440"
+                  },
+                  {
+                      "original":  "framework/FFCLS-LAYOUT-SYSTEM.html",
+                      "archived":  "-old/framework/FFCLS-LAYOUT-SYSTEM.html",
+                      "action":  "move",
+                      "sha256":  "c229bd62cf146c8ffaf22b13ad58dbd16ad0f1731ef6760a618a28092f0400e2"
+                  },
+                  {
+                      "original":  "framework/FFCLS-LAYOUT-SYSTEM.md",
+                      "archived":  "-old/framework/FFCLS-LAYOUT-SYSTEM.md",
+                      "action":  "move",
+                      "sha256":  "45fa5fcba0336ec58543a21c654df414f7ff8f10e8bac12379e974d4f0d1abba"
+                  },
+                  {
+                      "original":  "framework/QUY-TRINH-AUDIT-THEO-VONG.html",
+                      "archived":  "-old/framework/QUY-TRINH-AUDIT-THEO-VONG.html",
+                      "action":  "move",
+                      "sha256":  "29089475deeead96016d2d26da180dc05ec547f24ffb64e27f6ddc644b477119"
+                  },
+                  {
+                      "original":  "framework/QUY-TRINH-AUDIT-THEO-VONG.md",
+                      "archived":  "-old/framework/QUY-TRINH-AUDIT-THEO-VONG.md",
+                      "action":  "move",
+                      "sha256":  "b70edeef727b5fac212aa36f46321243977eabb430ead085589e40d4aca31df3"
+                  },
+                  {
+                      "original":  "framework/QUY-TRINH-LAP-10X.html",
+                      "archived":  "-old/framework/QUY-TRINH-LAP-10X.html",
+                      "action":  "move",
+                      "sha256":  "967b310fde68fd33ce886c90bb14fcd6de7595612cc3728579f5b083eedb88c4"
+                  },
+                  {
+                      "original":  "framework/QUY-TRINH-LAP-10X.md",
+                      "archived":  "-old/framework/QUY-TRINH-LAP-10X.md",
+                      "action":  "move",
+                      "sha256":  "3fdf905e12dd5f12313e5b46af19fa8611d88e2a83431a73a635f12e39f67201"
+                  },
+                  {
+                      "original":  "framework/QUY-TRINH-MULTI-AGENT-LAP-10X.html",
+                      "archived":  "-old/framework/QUY-TRINH-MULTI-AGENT-LAP-10X.html",
+                      "action":  "move",
+                      "sha256":  "1a8ac32a3c7868b7c667ab357844e4eea5b44104dcc814a764df4f02b8d1bc31"
+                  },
+                  {
+                      "original":  "framework/QUY-TRINH-MULTI-AGENT-LAP-10X.md",
+                      "archived":  "-old/framework/QUY-TRINH-MULTI-AGENT-LAP-10X.md",
+                      "action":  "move",
+                      "sha256":  "50c090c34eea1a49927cca5435472f6d40165399b635613c4ac5ebb80fabfa2f"
+                  },
+                  {
+                      "original":  "framework/QUY-TRINH-MULTI-AGENT.html",
+                      "archived":  "-old/framework/QUY-TRINH-MULTI-AGENT.html",
+                      "action":  "snapshot",
+                      "sha256":  "d00de5c26a61def0c66385b47a253e155ffac4adae25be1a8f6ba360fe29f959"
+                  },
+                  {
+                      "original":  "framework/QUY-TRINH-MULTI-AGENT.md",
+                      "archived":  "-old/framework/QUY-TRINH-MULTI-AGENT.md",
+                      "action":  "snapshot",
+                      "sha256":  "c9c6b04af9e0c93a6b8b2c7436e814a1da22c9b6a2186df2859266d51fc44310"
+                  },
+                  {
+                      "original":  "framework/UNIVERSAL-BUILD-OS.html",
+                      "archived":  "-old/framework/UNIVERSAL-BUILD-OS.html",
+                      "action":  "move",
+                      "sha256":  "9223f71390ce914e9bc487a043fcdd24aa027eaac907ac4ede9d032753f030c0"
+                  },
+                  {
+                      "original":  "framework/UNIVERSAL-BUILD-OS.md",
+                      "archived":  "-old/framework/UNIVERSAL-BUILD-OS.md",
+                      "action":  "move",
+                      "sha256":  "9255a57a2d8b9ac8aa7404862cc2d7fbdb9761442426d5f32b2ee85a4071462a"
+                  },
+                  {
+                      "original":  "README.md",
+                      "archived":  "-old/README.md",
+                      "action":  "move",
+                      "sha256":  "5933e13977536a10c4a66ca978c7b2b31ea7a4cddd88a3756a022966285ee880"
+                  },
+                  {
+                      "original":  "README.html",
+                      "archived":  "-old/README.html",
+                      "action":  "move",
+                      "sha256":  "4bbc3c288bc048519a0644677a0cde0b05ccdae759cd54e0b49bb5330e2b2e10"
+                  },
+                  {
+                      "original":  "00-QUY-TRINH-DONG-BO-MD-HTML.md",
+                      "archived":  "-old/00-QUY-TRINH-DONG-BO-MD-HTML.md",
+                      "action":  "snapshot",
+                      "sha256":  "24ea02c7b04029a55f6684154627dd6b9d2b6579d500209007cbe383468ac533"
+                  },
+                  {
+                      "original":  "00-QUY-TRINH-DONG-BO-MD-HTML.html",
+                      "archived":  "-old/00-QUY-TRINH-DONG-BO-MD-HTML.html",
+                      "action":  "snapshot",
+                      "sha256":  "30ef6993093665d28e6c64f2a586ae634bf9577fcbc2a1b3637d92d88c44d78b"
+                  },
+                  {
+                      "original":  "scripts/sync-md-html.py",
+                      "archived":  "-old/scripts/sync-md-html.py",
+                      "action":  "snapshot",
+                      "sha256":  "d4bf7cd59994f686454e6a472fb9f95e419451cf5435879ff0a73eb294fe0c00"
+                  },
+                  {
+                      "original":  "scripts/.qa-multi-agent/desktop-top.png",
+                      "archived":  "-old/scripts/.qa-multi-agent/desktop-top.png",
+                      "action":  "move",
+                      "sha256":  "b289ff9a1269d3175b88caeac258729a465ad866bcce2771b45768a98af13bfe"
+                  },
+                  {
+                      "original":  "scripts/.qa-multi-agent/handoff-final.png",
+                      "archived":  "-old/scripts/.qa-multi-agent/handoff-final.png",
+                      "action":  "move",
+                      "sha256":  "95a239379824440fa6598e5e675d83ca6a4a4a2a1c113bebb1f4786476649cc0"
+                  },
+                  {
+                      "original":  "scripts/.qa-multi-agent/mobile-final.png",
+                      "archived":  "-old/scripts/.qa-multi-agent/mobile-final.png",
+                      "action":  "move",
+                      "sha256":  "e9daef6a32ba3b32f7eb528c674e5917575dea34a02f9475bbaab9d7110f5ff4"
+                  },
+                  {
+                      "original":  "scripts/.qa-multi-agent/mobile-table.png",
+                      "archived":  "-old/scripts/.qa-multi-agent/mobile-table.png",
+                      "action":  "move",
+                      "sha256":  "81936fa2234a2d3c231561b33a8c33e5e703a775d623c6e75d953966a8730df7"
+                  },
+                  {
+                      "original":  "scripts/.qa-multi-agent/qc-table.png",
+                      "archived":  "-old/scripts/.qa-multi-agent/qc-table.png",
+                      "action":  "move",
+                      "sha256":  "d3b259bf7ef55c81b0e38249c60484afdbb815cf12408b77200f151f44bab08b"
+                  }
+              ]
+}

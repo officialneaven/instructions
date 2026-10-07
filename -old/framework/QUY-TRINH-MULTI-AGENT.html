@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quy trình phối hợp 6 Agent — từ yêu cầu đến nghiệm thu</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · framework</div>
+<div class="meta">Tự động render từ <code>framework\QUY-TRINH-MULTI-AGENT.md</code> · 2026-10-07 11:19 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="quy-trinh-phoi-hop-6-agent-tu-yeu-cau-en-nghiem-thu">Quy trình phối hợp 6 Agent — từ yêu cầu đến nghiệm thu</h1>
+<blockquote>
+<p>Đọc hiểu toàn bộ đầu vào; cải thiện bằng cách tổ chức lại, hợp nhất phần trùng và bổ sung phần thiếu, không làm mất yêu cầu. Tập trung hoàn thành từng tính năng đến khi có tín hiệu <code>green_bug_free</code> trong phạm vi đã kiểm chứng.</p>
+</blockquote>
+<h2 id="1-quy-tac-chung">1. Quy tắc chung</h2>
+<ol>
+<li><strong>Bảo toàn và truy vết:</strong> mỗi yêu cầu có mã, nội dung, Agent phụ trách và tiêu chí đạt. Khi hợp nhất các ý trùng, giữ đầy đủ chi tiết khác biệt và nguồn tham chiếu; khi điều chỉnh, ghi lý do và liên kết bản thay thế, giữ lịch sử.</li>
+<li><strong>Một nơi định nghĩa:</strong> yêu cầu, quy tắc dữ liệu và hợp đồng API/socket được định nghĩa tại kế hoạch BAData đã chốt. Các Agent dẫn chiếu mã và phiên bản, chỉ ghi bổ sung, thay đổi hoặc kết quả thực thi; không chép lại toàn bộ kế hoạch.</li>
+<li><strong>Cập nhật liên tục:</strong> nội dung mới bổ sung cuối báo cáo đang mở. <code>XX</code> là số vòng tăng dần trong từng thư mục (<code>01</code>, <code>02</code>…); kết thúc vòng thì giữ nguyên bản cũ và tạo vòng mới. Mọi Agent đọc cập nhật liên quan trước khi tiếp tục.</li>
+<li><strong>Một tính năng tại một thời điểm:</strong> Architect dồn toàn bộ nhân lực vào cùng một tính năng; các Agent phối hợp hoặc làm song song theo phụ thuộc. Chuyển sang tính năng tiếp theo sau tín hiệu <code>green_bug_free</code>.</li>
+<li><strong>Vòng có giá trị:</strong> mỗi vòng phải đối chiếu toàn bộ phạm vi với đầu vào, tìm thiếu/sai/trùng, ghi kết quả và xử lý phát hiện. Không tạo đủ số file rồi coi là đủ vòng; vòng chưa đạt không được tính là PASS.</li>
+<li><strong>Báo cáo thống nhất:</strong> ghi tính năng/yêu cầu, phiên bản đầu vào và code, việc đã làm, nội dung mới/thay đổi, kiểm tra kèm bằng chứng, lỗi còn mở và bên nhận bàn giao. Thay đổi yêu cầu đi qua Architect và BAData trước khi cập nhật các phần phụ thuộc.</li>
+</ol>
+<h2 id="2-luong-ban-giao-va-noi-luu">2. Luồng bàn giao và nơi lưu</h2>
+<p><strong>Người dùng → Architect → BA + Data Engineers → Data / BE / FE → QC → Architect chốt trạng thái.</strong> QC trả lỗi cho Agent phụ trách; sửa xong phải kiểm tra lại.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Vai trò / giai đoạn</th>
+<th>Số vòng yêu cầu</th>
+<th>Tài liệu / báo cáo</th>
+<th>Bàn giao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architect</td>
+<td>5 vòng bổ sung, rà soát</td>
+<td><code>docs/plan/architect/roundXX.md</code>; bản chốt <code>docs/plan/architect/arch_final_roundXX.md</code></td>
+<td>BA và Data Engineers; gửi kế hoạch vòng cuối kèm bản chốt</td>
+</tr>
+<tr>
+<td>BA + Data Engineers</td>
+<td>5 vòng bổ sung, rà soát</td>
+<td><code>docs/plan/BAData/roundXX.md</code></td>
+<td>Data, BE, FE; QC dùng làm chuẩn đối chiếu</td>
+</tr>
+<tr>
+<td>Data Agent</td>
+<td>2 vòng thực thi và recheck gating đạt</td>
+<td><code>docs/execute/DataAgent/roundXX.md</code></td>
+<td>QC; cung cấp schema/hợp đồng dữ liệu cho BE, FE</td>
+</tr>
+<tr>
+<td>BE Dev</td>
+<td>2 vòng thực thi và recheck gating đạt</td>
+<td><code>docs/execute/BEAgent/roundXX.md</code></td>
+<td>QC; cung cấp API/socket cho FE</td>
+</tr>
+<tr>
+<td>FE Dev</td>
+<td>2 vòng thực thi và recheck gating đạt</td>
+<td><code>docs/execute/FEAgent/roundXX.md</code></td>
+<td>QC</td>
+</tr>
+<tr>
+<td>QC Agent</td>
+<td>10 vòng xác nhận không lỗi</td>
+<td><code>docs/execute/QCAgent/roundXX.md</code>; ảnh tại <code>docs/execute/QCAgent/roundXX/feat_XX.png</code></td>
+<td>Phát <code>green_bug_free</code> gắn với vòng nghiệm thu và báo Architect</td>
+</tr>
+</tbody>
+</table></div>
+<p>Không dùng vòng của Agent này thay cho Agent khác. Chuẩn <a href="QUY-TRINH-LAP-10X.html">Lặp 10X</a> là quy tắc rà soát tác vụ riêng của bộ instruction, không thay đổi các mốc hay điều kiện bàn giao trong bảng; chỉ dùng chung vòng khi đã đáp ứng cả hai phạm vi kiểm tra.</p>
+<h2 id="3-architect-agent-ieu-phoi-va-giu-toan-canh">3. Architect Agent — điều phối và giữ toàn cảnh</h2>
+<ul>
+<li>Nhận đề bài, xác định mục tiêu/phạm vi, nhiệm vụ và phụ thuộc; lập lịch, giao việc, tổng hợp khái quát hệ thống và xử lý vướng mắc.</li>
+<li>Bổ sung kế hoạch qua các vòng không trùng lặp, đối chiếu yêu cầu để tránh bỏ sót; tiếp nhận thông tin từ mọi Agent và cập nhật xuyên suốt quá trình thực thi.</li>
+<li>Sau 5 vòng, tạo <code>arch_final_roundXX.md</code> trong thư mục đã quy định và bàn giao BA/Data Engineers. Bản chốt tổng hợp nội dung hiện hành, dẫn chiếu các vòng nguồn và giữ nguyên lịch sử.</li>
+<li>Xây dựng <strong>1 file HTML theo dõi dự án</strong>, nhận báo cáo từ các Agent và cập nhật liên tục. Hiển thị tính năng đang làm, phân công, tiến độ, phụ thuộc, số vòng, lỗi, bằng chứng, lịch sử và tín hiệu nghiệm thu; lưu toàn bộ key và nội dung dự án cần lưu, liên kết về tài liệu nguồn.</li>
+</ul>
+<h2 id="4-ba-agent-data-engineers-chot-ac-ta-thuc-thi">4. BA Agent + Data Engineers — chốt đặc tả thực thi</h2>
+<p>BA chủ trì đặc tả nghiệp vụ; Data Engineers phối hợp nghiên cứu và thiết kế dữ liệu. Data Agent ở giai đoạn sau chịu trách nhiệm triển khai phần dữ liệu đã chốt.</p>
+<ul>
+<li>Nghiên cứu đề bài, thông tin/đầu vào người dùng; thực hiện <strong>deep web và repo searching</strong>, ghi nguồn, kết luận và điểm chưa xác minh. Chọn công nghệ, danh sách cần cài và môi trường lập trình đầy đủ cho Code Agent.</li>
+<li>Xây dựng nền tảng cơ sở dữ liệu, API endpoint, đầu nối, nguồn và luồng dữ liệu vào/ra để các Agent thực thi hoàn thiện. Chuẩn bị và thực hiện <strong>git, repos, deploy, compile, export, import</strong>, kèm cách kiểm tra.</li>
+<li>Bóc tách tính năng từ tổng quan đến chi tiết. Một tính năng phải gắn với thông tin người dùng xem được hoặc thao tác được; chỉ rõ màn hình/luồng, dữ liệu, kết quả mong đợi và tiêu chí nghiệm thu.</li>
+<li>Định nghĩa logic và validation cho mọi đầu vào: kiểu/định dạng, bắt buộc, phạm vi, tính duy nhất, quan hệ và thông báo lỗi. Giữ các ví dụ gốc: “ngày không thể là số âm”, “password không có ký tự đặc biệt”, “không trùng lắp”, “không trống ô”. BAData chốt cách hiểu và trường áp dụng cho từng ví dụ trước khi code.</li>
+<li>Bổ sung phần thiếu và hòa giải mâu thuẫn qua các vòng; mỗi yêu cầu có đặc tả, Agent phụ trách và cách kiểm chứng. Bàn giao kế hoạch vòng cuối; phần còn chưa chốt phải ghi rõ, Agent chỉ triển khai phần độc lập và chờ xác nhận đối với phần phụ thuộc.</li>
+</ul>
+<h2 id="5-cac-agent-thuc-thi">5. Các Agent thực thi</h2>
+<p>Data, BE và FE bám phiên bản BAData được bàn giao; thực thi/recheck gating và báo cáo theo mục 1–2. Mỗi vòng đối chiếu yêu cầu, xử lý phần thiếu/sai và lưu bằng chứng; thay đổi đầu vào phải được rà soát tác động.</p>
+<h3 id="data-agent">Data Agent</h3>
+<ul>
+<li>Xây dựng toàn bộ hệ thống database, key, cấu trúc, quan hệ và ràng buộc theo đặc tả; thống nhất schema và hợp đồng dữ liệu với BE/FE.</li>
+<li>Kiểm tra tính đầy đủ, đúng chuẩn, toàn vẹn và các luồng dữ liệu liên quan; bàn giao kết quả triển khai và báo cáo để QC đối chiếu.</li>
+</ul>
+<h3 id="be-dev">BE Dev</h3>
+<ul>
+<li>Xây dựng toàn bộ chức năng Backend: tính toán, xử lý, API, socket và tích hợp dữ liệu theo đặc tả.</li>
+<li>Triển khai các cơ chế <strong>continue, zombie, reopen/update</strong>, phát hiện và cập nhật dữ liệu bỏ sót. BAData phải định nghĩa trạng thái, điều kiện kích hoạt, cách tiếp tục/phục hồi và kết quả mong đợi của từng cơ chế để BE và QC có cùng chuẩn kiểm tra.</li>
+<li>Lưu mọi xử lý và output trực tiếp vào DB; sau khi lưu, cung cấp dữ liệu đã xử lý qua API/socket để FE tải và cập nhật liên tục.</li>
+</ul>
+<h3 id="fe-dev">FE Dev</h3>
+<ul>
+<li>Xây dựng toàn bộ giao diện, design system, keyframe, animation và UI/UX; phối hợp BA về bài toán trình bày và Data Agent về ý nghĩa/cấu trúc thông tin.</li>
+<li>Chỉ tải dữ liệu đã xử lý từ DB thông qua API/socket của BE; cập nhật liên tục và thể hiện đúng các trạng thái của luồng người dùng.</li>
+</ul>
+<h2 id="6-qc-agent-audit-lien-tuc-va-kiem-tra-lai">6. QC Agent — audit liên tục và kiểm tra lại</h2>
+<p><strong>Đầu vào:</strong> kế hoạch BAData hiện hành, toàn bộ file trong <code>docs/execute/</code> và toàn bộ tài liệu lưu của Architect. Đối chiếu yêu cầu, bằng chứng thực thi và sản phẩm thật trong từng vòng.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Nhóm audit</th>
+<th>Nội dung và bằng chứng cần có</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Audit_A — Visual</strong></td>
+<td>Dùng Chromium + Playwright; tương tác với giao diện và IDE. Chụp screenshot liên tục theo đường dẫn ở mục 2, tăng số ảnh để giữ bằng chứng. Phân tích bố cục, mật độ phân bố, UI/UX và mức đáp ứng yêu cầu; chỉ PASS khi đạt.</td>
+</tr>
+<tr>
+<td><strong>Audit_B — Console</strong></td>
+<td>Mở Developer Tools/console; thực hiện các luồng kiểm thử và kiểm tra lỗi/log để xác nhận trạng thái không lỗi trong phạm vi đã chạy.</td>
+</tr>
+<tr>
+<td><strong>Audit_C — Data Presentation</strong></td>
+<td>Kiểm tra thông tin nội bộ hoặc người dùng không cần/không nên thấy trên giao diện; thứ bậc chính/phụ; phân loại, nhóm, khả năng so sánh và cách trình bày nhất quán của các nội dung cùng loại.</td>
+</tr>
+<tr>
+<td><strong>Audit_D — Validation</strong></td>
+<td>Kiểm tra mọi đầu vào, tình huống thiếu/sai/trùng/rỗng, misses, holes, gaps và phản hồi lỗi; đối chiếu logic của BAData.</td>
+</tr>
+<tr>
+<td><strong>Audit_E và các nhóm bổ sung</strong></td>
+<td>Kiểm thử nội dung/thông tin, chức năng, performance, DB/API/socket, đồng bộ và phục hồi theo yêu cầu. Bổ sung nhóm kiểm tra tương tự khi phạm vi dự án có thêm tiêu chí.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Security là bước kiểm thử cuối của quy trình phát triển.</strong> Tạm thời bỏ qua kiểm thử Security trong giai đoạn phát triển theo bản gốc, ghi trạng thái <code>DEFERRED</code>. Khi đến bước cuối, thực hiện kiểm thử Security và lưu kết quả; hạng mục chưa chạy không được ghi PASS hoặc dùng để chứng nhận đã kiểm tra toàn bộ.</p>
+<p>Mỗi vòng QC phải chạy đủ A, B, C, D, E và các nhóm bổ sung áp dụng cho phạm vi hiện tại, ghi rõ trạng thái Security. Khi có lỗi: tạo finding gắn yêu cầu, bằng chứng và Agent phụ trách; nhận báo cáo sửa, kiểm chứng lại và kiểm tra hồi quy. Tiếp tục lưu báo cáo theo vòng, không ghi đè lịch sử.</p>
+<h2 id="7-ieu-kien-phat-green_bug_free">7. Điều kiện phát <code>green_bug_free</code></h2>
+<ul>
+<li>QC hoàn thành <strong>10 vòng không lỗi</strong>, không còn finding mở trong phạm vi nghiệm thu; mọi kiểm tra bắt buộc của phạm vi đó đã chạy và PASS. Vòng FAIL hoặc chưa chạy không được tính vào 10 vòng.</li>
+<li>Các vòng xác nhận phải còn hiệu lực đối với phiên bản yêu cầu, code và dữ liệu/schema đang nghiệm thu. Khi có thay đổi, đánh giá tác động và kiểm thử lại phần bị ảnh hưởng; không tính bằng chứng đã hết hiệu lực vào 10 vòng đạt.</li>
+<li>Phát <code>green_bug_free</code> cho tính năng và <code>roundXX</code> cụ thể; lưu báo cáo nghiệm thu tại <code>docs/execute/QCAgent/roundXX.md</code>, ghi phạm vi, phiên bản, 10 vòng bằng chứng, kết quả từng nhóm audit và giới hạn chưa kiểm chứng.</li>
+<li>Trong giai đoạn tạm hoãn Security, tín hiệu phải kèm <code>security_status: DEFERRED</code>, chỉ xác nhận phạm vi đã kiểm thử và cho phép chuyển tính năng. Nghiệm thu cuối toàn bộ quy trình cần Security PASS cùng các kiểm tra còn lại; Architect cập nhật HTML theo từng cổng.</li>
+</ul>
+<p><code>green_bug_free</code> xác nhận không còn lỗi đã biết trong phạm vi có bằng chứng; không dùng số vòng hoặc tín hiệu này để khẳng định những phần chưa được kiểm thử.</p>
+</div></body></html>

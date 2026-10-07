@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quy trình Lặp 10X — check holes/gaps với ref</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · framework</div>
+<div class="meta">Tự động render từ <code>framework/QUY-TRINH-LAP-10X.md</code> · 2026-10-06 18:45 · .md là bản chuẩn</div>
+<h1 id="quy-trinh-lap-10x-check-holesgaps-voi-ref">Quy trình Lặp 10X — check holes/gaps với ref</h1>
+<blockquote>
+<p>Chuẩn của Danny (2026-10-06): <strong>mọi tác vụ làm lặp lại 10 lần</strong>. Mỗi lần đối chiếu với ref để bắt holes/gaps, ghi <code>.md</code> rồi sửa cải thiện liên tục. Không có chuyện "xong ngay lần đầu".</p>
+</blockquote>
+<h2 id="1-inh-nghia">1. Định nghĩa</h2>
+<ul>
+<li><strong>Tác vụ</strong>: mọi deliverable — tính năng, tài liệu, bản build, ảnh chụp, báo cáo, nội dung... Không áp cho thao tác vặt nội bộ (đọc file, chạy lệnh kiểm tra nhanh).</li>
+<li><strong>ref</strong> (tham chiếu): chuẩn dùng để đối chiếu — yêu cầu, checklist audit, mẫu chuẩn, ảnh/mẫu tham chiếu, spec, bảng QA Lab. <strong>Mỗi tác vụ phải chốt ref trước vòng 1. Không có ref = không bắt đầu vòng lặp.</strong></li>
+<li><strong>hole</strong>: thứ ref yêu cầu mà kết quả chưa có (thiếu).</li>
+<li><strong>gap</strong>: thứ đã có nhưng lệch khỏi ref (sai / chưa đạt).</li>
+</ul>
+<h2 id="2-vong-lap-10x">2. Vòng lặp 10X</h2>
+<pre><code class="language-text">Vòng 1:    làm (hoặc rà soát) → đối chiếu ref → liệt kê holes/gaps
+           → sửa → ghi .md (vòng N: phát hiện gì, sửa gì, còn gì)
+Vòng 2–9:  lặp lại y hệt
+Vòng 10:   xác nhận 0 hole/gap mở → chốt
+</code></pre>
+<h3 id="nhip-goi-y-cho-10-vong-10-vong-la-bat-buoc-nhip-chi-la-goi-y">Nhịp gợi ý cho 10 vòng (10 vòng là bắt buộc, nhịp chỉ là gợi ý)</h3>
+<table>
+<thead>
+<tr>
+<th>Vòng</th>
+<th>Trọng tâm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td>Dựng bản đầu, đối chiếu ref lần đầu — bắt holes lớn</td>
+</tr>
+<tr>
+<td>3–6</td>
+<td>Sửa từng nhóm holes/gaps, mỗi vòng xử lý một nhóm</td>
+</tr>
+<tr>
+<td>7–8</td>
+<td>Đổi góc nhìn: người dùng cuối, reviewer độc lập, edge cases</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Vòng "ác ý": cố tình tìm cách phá kết quả của mình</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Chốt: kiểm kê 0 hole/gap mở, đóng file log</td>
+</tr>
+</tbody>
+</table>
+<h3 id="quy-tac-bat-buoc">Quy tắc bắt buộc</h3>
+<ol>
+<li><strong>Đủ 10 vòng.</strong> Không rút ngắn vì "thấy ổn rồi" — vòng 7–10 là nơi bắt lỗi tinh vi mà vòng đầu không thấy.</li>
+<li><strong>Mỗi vòng đều ghi .md.</strong> Dùng mẫu <code>templates/MAU-LAP-10X.md</code>. Vòng nào không ghi = vòng đó không tính.</li>
+<li><strong>Holes/gaps phải viết cụ thể</strong> theo dạng: "ref yêu cầu X — hiện tại Y — thiếu/lệch Z". Không viết chung chung kiểu "chưa tốt".</li>
+<li><strong>Mỗi hole/gap có chủ và hẹn vòng sửa.</strong> Không để hole "treo" quá 2 vòng mà không có lý do ghi rõ.</li>
+<li><strong>Vòng 10 phải trả lời được</strong>: còn hole/gap mở nào không? Nếu còn → chạy tiếp vòng 11, 12... đến khi sạch. Không chốt ẩu.</li>
+</ol>
+<h2 id="3-cach-trien-khai-gan-vao-workflow-hien-co">3. Cách triển khai (gắn vào workflow hiện có)</h2>
+<ol>
+<li><strong>Bắt đầu tác vụ</strong> → chốt ref (ghi vào đầu file log) → chạy 10 vòng.</li>
+<li><strong>Kết hợp QA Lab</strong>: mỗi hole/gap là một dòng trong bảng Lý thuyết vs Bằng chứng — lý thuyết = ref yêu cầu, bằng chứng = kết quả quan sát ở vòng đó, đánh dấu Đúng/Sai/Lẫn lộn.</li>
+<li><strong>Kết hợp các cổng hiện có</strong>: ref của tác vụ build bao gồm CONSOLE_CLEAN, screenshot gate, checklist audit, static APK kit... Vòng lặp 10X không thay thế các cổng này — nó là cách đi qua chúng 10 lần thay vì 1 lần.</li>
+<li><strong>File log đặt cạnh deliverable</strong>: <code>&lt;ten-task&gt;/LAP-10X.md</code> hoặc trong thư mục dự án. Khi giao hàng, nộp kèm file log — không có log 10 vòng = chưa xong.</li>
+<li><strong>Reviewer</strong> (người hoặc AI khác) đọc file log 10 vòng, không chỉ đọc kết quả cuối.</li>
+<li><strong>Từ 2026-10-06</strong>, mọi tác vụ Muse làm cho Danny mặc định chạy theo quy trình này.</li>
+</ol>
+<h2 id="4-khi-nao-uoc-keo-dai-khong-uoc-rut-ngan">4. Khi nào được kéo dài (không được rút ngắn)</h2>
+<ul>
+<li><strong>Không dừng sớm</strong> dù vòng 3 đã "thấy ổn".</li>
+<li><strong>Kéo dài</strong> khi vòng 10 vẫn còn hole/gap mở: chạy tiếp vòng 11+ đến khi sạch mới chốt.</li>
+<li><strong>Tác vụ nhỏ</strong> (sửa chính tả, đổi tên file...): vẫn đủ 10 vòng, nhưng mỗi vòng có thể chỉ là một dòng check nhanh — làm nhanh, không được bỏ.</li>
+</ul>
+<h2 id="5-mau-file-log">5. Mẫu file log</h2>
+<p>Dùng <code>templates/MAU-LAP-10X.md</code> — copy ra cạnh deliverable, điền 10 vòng.</p>
+</div></body></html>

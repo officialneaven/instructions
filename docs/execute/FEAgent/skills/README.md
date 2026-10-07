@@ -1,0 +1,22 @@
+# Skills — FE Agent
+
+Tài liệu tại đây bổ sung cách thiết kế và triển khai giao diện; không thay thế [quy trình phối hợp](../../../../framework/QUY-TRINH-MULTI-AGENT.html), yêu cầu dự án hoặc đặc tả hiện hành tại `docs/plan/BAData/roundXX.md`.
+
+## Tài liệu tham chiếu
+
+- [FE-ONE-SHOT-FRAMEWORK.md](FE-ONE-SHOT-FRAMEWORK.md): phối hợp BA → UI → UX → Code, trạng thái giao diện và kiểm tra bàn giao.
+- [FE-INFORMATION-HIERARCHY.md](FE-INFORMATION-HIERARCHY.md): chọn, phân tầng và trình bày thông tin theo nhu cầu người dùng.
+- [FFCLS-LAYOUT-SYSTEM.md](FFCLS-LAYOUT-SYSTEM.md): tổ chức frame, layout, spacing và token nhất quán.
+
+## Cách áp dụng
+
+1. Đọc tài liệu trong `skills/` trước khi thiết kế/code và đọc phần mới mỗi khi thư mục được bổ sung. Chọn phần phù hợp màn hình, luồng người dùng, design system, keyframe/animation và dữ liệu từ API/socket.
+2. Chuyển phần áp dụng thành việc có mã trong TODO/báo cáo FE; ghi nguồn, phiên bản, yêu cầu liên quan, tiêu chí đạt và bằng chứng giao diện/thao tác. Dẫn chiếu quy tắc thay vì chép lặp; phối hợp BA về ý nghĩa thông tin và Data/BE về hợp đồng dữ liệu.
+3. Giữ `☐ Not done` khi chưa triển khai, chưa kiểm chứng hoặc chưa đủ cổng; chỉ ghi `☑ Done` khi có bằng chứng đạt. Không bỏ yêu cầu dự án hoặc thay dữ liệu thật bằng giả định để đánh dấu hoàn thành.
+4. Nếu nguồn mâu thuẫn với đặc tả hoặc các giới hạn giao diện, báo Architect và BAData để chốt cách áp dụng và cập nhật các phần phụ thuộc.
+
+Mỗi nguồn mới cần ghi xuất xứ, phiên bản và phạm vi áp dụng; ví dụ riêng của dự án khác chỉ dùng khi đã đối chiếu với nhu cầu hiện tại.
+
+## SaaS production
+
+[Checklist SaaS](../../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html) là nguồn chung bổ sung tenant/quyền, bảo mật, dữ liệu, release/vận hành và evals. Đọc phần thuộc vai trò, chọn mục áp dụng và đưa vào báo cáo có mã/nguồn/bằng chứng; không sao chép checklist thành nguồn đặc tả khác.

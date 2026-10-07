@@ -1,0 +1,23 @@
+# Skills — QC Agent
+
+Tài liệu tại đây bổ sung phương pháp audit và cách lưu bằng chứng; không thay thế [quy trình phối hợp](../../../../framework/QUY-TRINH-MULTI-AGENT.html), đặc tả BAData hoặc các cổng nghiệm thu của dự án.
+
+## Tài liệu tham chiếu
+
+- [QUY-TRINH-AUDIT-THEO-VONG.md](QUY-TRINH-AUDIT-THEO-VONG.md), [MAU-AUDIT-VONG.md](MAU-AUDIT-VONG.md), [MAU-FIX-REPORT.md](MAU-FIX-REPORT.md): audit, ghi findings, bàn giao sửa và kiểm chứng lại theo vòng.
+- [VISUAL-QA-FAANG.md](VISUAL-QA-FAANG.md): hướng dẫn kiểm tra giao diện và bằng chứng trực quan.
+- [CHECKLIST-UI-TOT.md](CHECKLIST-UI-TOT.md), [CHECKLIST-UI-KEM.md](CHECKLIST-UI-KEM.md): đối chiếu điểm tốt và anti-patterns theo phạm vi áp dụng.
+- [QA-LAB-TEMPLATE.html](QA-LAB-TEMPLATE.html): theo dõi giả định và bằng chứng thực tế; xuất/lưu kết quả kèm báo cáo vòng, không chỉ giữ trong trình duyệt.
+
+## Cách áp dụng
+
+1. Đọc tài liệu trong `skills/` trước khi lập/chạy audit và đọc phần mới mỗi khi thư mục được bổ sung. Chọn tiêu chí áp dụng rồi đối chiếu thêm toàn bộ đầu vào của QC; checklist tham chiếu không giới hạn phạm vi yêu cầu dự án.
+2. Chuyển phần áp dụng thành việc có mã trong TODO/báo cáo QC; ghi nguồn, phiên bản, nhóm audit, tiêu chí đạt và bằng chứng. Finding cần yêu cầu liên quan, Agent phụ trách và kết quả kiểm chứng sửa/hồi quy.
+3. Giữ `☐ Not done` cho kiểm tra chưa chạy, FAIL, chưa đủ cổng hoặc đang tạm hoãn; chỉ ghi `☑ Done` khi có bằng chứng đạt. Security `DEFERRED` không phải PASS; chỉ phát `green_bug_free` theo phạm vi, phiên bản và điều kiện trong quy trình chính.
+4. Khi nguồn hoặc tiêu chí mâu thuẫn, báo Architect và BAData để chốt; cập nhật phạm vi kiểm thử và các bên liên quan. Không bỏ yêu cầu hoặc tính bằng chứng đã hết hiệu lực vào các vòng đạt.
+
+Mỗi nguồn mới cần ghi xuất xứ, phiên bản và phạm vi áp dụng; ví dụ audit dự án khác không thay thế quan sát sản phẩm hiện tại.
+
+## SaaS production
+
+[Checklist SaaS](../../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html) là nguồn chung bổ sung tenant/quyền, bảo mật, dữ liệu, release/vận hành và evals. Đọc phần thuộc vai trò, chọn mục áp dụng và đưa vào báo cáo có mã/nguồn/bằng chứng; không sao chép checklist thành nguồn đặc tả khác.

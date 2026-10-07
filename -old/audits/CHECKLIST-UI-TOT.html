@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HR29 — BÁO CÁO ĐỐI CHIẾU UI vs INSTRUCTION (FFCLS) — PHẦN A</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · audits</div>
+<div class="meta">Tự động render từ <code>audits/CHECKLIST-UI-TOT.md</code> · 2026-10-04 21:59 · .md là bản chuẩn</div>
+<h1 id="hr29-bao-cao-oi-chieu-ui-vs-instruction-ffcls-phan-a">HR29 — BÁO CÁO ĐỐI CHIẾU UI vs INSTRUCTION (FFCLS) — PHẦN A</h1>
+<blockquote>
+<p><strong>TÀI LIỆU CHUẨN CHUNG</strong> — Checklist này áp dụng cho <strong>mọi dự án FE</strong>, không riêng HR29. Các ví dụ "HR29", "App.jsx" bên dưới là minh họa trích từ đợt audit ngày 2026-10-01; khi áp dụng cho dự án khác, thay bằng tên file/dự án tương ứng. Nội dung checklist (200 điểm) giữ nguyên giá trị chuẩn.</p>
+</blockquote>
+<p><strong>Ngày kiểm toán:</strong> 2026-10-01
+<strong>Chuẩn đối chiếu:</strong>
+- <code>E:\Work Hold\.instruction\FE_Full_Fill_Constraint_Layout_System.md</code> (2.234 dòng, 64 mục)
+- <code>E:\Work Hold\.instruction\UNIVERSAL_BUILD_OS_V1.md</code> (1.040 dòng)</p>
+<p><strong>Đối tượng kiểm toán:</strong>
+- <code>src/App.jsx</code> — 6.541 dòng / 318.926 bytes (monolith)
+- <code>src/index.css</code> — 657 dòng
+- <code>src/App.css</code> — 42 dòng (template Vite còn sót, KHÔNG được import)
+- <code>tailwind.config.js</code> — không có design token nào</p>
+<p><strong>Phạm vi trọng tâm:</strong> Desktop resolution (1280 → 2560 → 3840 px)</p>
+<h2 id="so-lieu-nen-tang">SỐ LIỆU NỀN TẢNG</h2>
+<table>
+<thead>
+<tr>
+<th>Chỉ số</th>
+<th style="text-align: right;">Giá trị</th>
+<th>Chuẩn FFCLS</th>
+<th>Đánh giá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>style={{...}}</code> inline</td>
+<td style="text-align: right;">726</td>
+<td>~0</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td><code>var(--token)</code> dùng</td>
+<td style="text-align: right;">702</td>
+<td>100% giá trị hình học</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>Token <code>fr</code> / <code>minmax()</code></td>
+<td style="text-align: right;">0</td>
+<td>bắt buộc cho tỷ lệ</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>Tailwind <code>m*</code> (margin layout)</td>
+<td style="text-align: right;">146</td>
+<td>0</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td><code>style</code> margin*</td>
+<td style="text-align: right;">86</td>
+<td>0</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td><code>fontSize:'10px'</code> literal</td>
+<td style="text-align: right;">46</td>
+<td>0</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td><code>fontSize:'9px'</code> literal</td>
+<td style="text-align: right;">21</td>
+<td>0</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td><code>w-[N]</code> cố định</td>
+<td style="text-align: right;">83</td>
+<td>chỉ intrinsic</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td><code>h-[N]</code> cố định</td>
+<td style="text-align: right;">64</td>
+<td>chỉ intrinsic</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td><code>grid-cols-N</code></td>
+<td style="text-align: right;">22</td>
+<td>cần <code>minmax(0,1fr)</code></td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td><code>100dvh</code> / <code>100dvw</code></td>
+<td style="text-align: right;">0 / 0</td>
+<td>bắt buộc</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td><code>h-screen</code></td>
+<td style="text-align: right;">1</td>
+<td>nên <code>100dvh</code></td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td><code>min-h-0</code></td>
+<td style="text-align: right;">2</td>
+<td>mọi nested flex/grid</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td><code>min-w-0</code></td>
+<td style="text-align: right;">5</td>
+<td>mọi nested flex/grid</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td><code>flex-shrink-0</code></td>
+<td style="text-align: right;">64</td>
+<td>thay bằng constraint</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>Skeleton component</td>
+<td style="text-align: right;">0</td>
+<td>skeleton-first</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td><code>aria-*</code> / <code>role=</code></td>
+<td style="text-align: right;">0 / 0</td>
+<td>bắt buộc</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td><code>prefers-reduced-motion</code></td>
+<td style="text-align: right;">0</td>
+<td>bắt buộc</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td><code>focus-visible</code></td>
+<td style="text-align: right;">0</td>
+<td>bắt buộc</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td><code>useMemo</code> / <code>React.memo</code></td>
+<td style="text-align: right;">0 / 0</td>
+<td>bắt buộc</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td><code>key={idx}</code></td>
+<td style="text-align: right;">10</td>
+<td>phải là id ổn định</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td><code>rounded-full</code></td>
+<td style="text-align: right;">46</td>
+<td>radius 0–4px</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>File rác trong repo</td>
+<td style="text-align: right;">5</td>
+<td>0</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>Nguồn <code>:root</code> token</td>
+<td style="text-align: right;">2 (xung đột)</td>
+<td>1 SSOT</td>
+<td>FAIL</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kết quả tổng:</strong> 28 chỉ số → <strong>0 đạt hoàn toàn</strong>, 4 PARTIAL, 24 FAIL</p>
+<hr />
+<h1 id="phan-a-200-noi-dung-tot-hon-instruction">PHẦN A — 200 NỘI DUNG TỐT HƠN INSTRUCTION</h1>
+<p><em>Hạng mục mà giao diện hiện tại thực sự ĐÃ LÀM và vượt chuẩn.</em></p>
+<h2 id="a1-frame-shell-120">A1. Frame &amp; Shell (1–20)</h2>
+<ol>
+<li><strong>App shell chiếm đúng 100% viewport, không document scroll</strong> — <code>flex h-screen w-full overflow-hidden</code> (App.jsx:6342) khớp tinh thần L0/L1.</li>
+<li><strong><code>overflow-hidden</code> ở root chặn double-scrollbar</strong> — 23 lần dùng đúng mục đích cắt tràn cấu trúc.</li>
+<li><strong>Shell là 3 tầng rõ ràng: Sidebar | Column(flex-1) | Main</strong> — đúng sơ đồ "Sidebar | Main" của §3.</li>
+<li><strong><code>min-w-0</code> có mặt trên main wrapper</strong> (App.jsx:6371) — <code>flex-1 flex flex-col min-w-0 overflow-hidden</code>, đúng §4.</li>
+<li><strong>Sidebar tự chiếm full height</strong> — <code>h-full</code> (App.jsx:1322), không rơi vào trạng thái "chao động chiều cao" của §10.</li>
+<li><strong>Header là intrinsic element, không bị kéo giãn</strong> — <code>h-14 flex-shrink-0</code> (App.jsx:6374), đúng §11.</li>
+</ol>
+<h2 id="a2-spacing-gap-system-2145">A2. Spacing &amp; Gap System (21–45)</h2>
+<ol>
+<li><strong>Gap là cơ chế chính</strong> — <code>gap-3</code> (46×), <code>gap-4</code> (19×), <code>gap-2</code>, <code>gap-1</code> thay cho margin chain ở phần lớn card.</li>
+<li><strong><code>gap-3</code> (12px) là step trung tâm, dùng 46 lần</strong> — nằm đúng thang §6.</li>
+<li><strong>Header row chuẩn hoá <code>gap-3</code> xuyên suốt 11 view</strong> — nhất quán ở mức hệ thống.</li>
+<li><strong><code>space-y-*</code> 36 lần thay cho <code>margin-bottom</code> thủ công</strong> trong list dọc — đúng tinh thần §7.</li>
+<li><strong>Page padding scale theo breakpoint</strong> <code>p-3 md:p-4 lg:p-6</code> (App.jsx:6412) — đúng §21.</li>
+<li><strong>Padding phân tầng rõ</strong>: page <code>p-3/4/6</code> → card <code>p-3/4/5</code> → element <code>px-2/py-1</code> → chip <code>px-3/py-2</code>.</li>
+<li><strong>Padding scale chỉ dùng 4/6/8/10/12/14/16/20/24/32/40/48</strong> — không giá trị lạ 13/17/19/23 như §6 cấm.</li>
+<li><strong><code>gap-2 pb-1</code> ở chip row</strong> (App.jsx:1990) — <code>pb-1</code> chừa chỗ scrollbar, đúng §19.</li>
+<li><strong>Card header dùng <code>p-4</code> / <code>px-4 py-3</code></strong> thống nhất — không mỗi view một kiểu.</li>
+<li><strong>Cột kanban header <code>px-4 py-3</code></strong> khớp card header — nhịp dọc thống nhất.</li>
+<li><strong>Toolbar/search row dùng <code>mb-4</code></strong> — 1 token cho section gap.</li>
+<li><strong><code>gap-1.5</code> ở nhóm action nhỏ</strong> (App.jsx:2766) — thang mở rộng hợp lệ cho nhóm gọn.</li>
+<li><strong>Dashboard 3 status panel dùng <code>gap-3</code></strong> (App.jsx:1959) — track gap thuần, không margin.</li>
+<li><strong>KPI grid <code>gap-4</code></strong> (App.jsx:1849) — section gap chuẩn.</li>
+<li><strong>Icon ↔ label luôn dùng gap cố định</strong> (<code>gap-1/1.5/2/3</code>) — không margin trên icon.</li>
+<li><strong>Nút action trong card dùng <code>flex gap-2</code></strong> thay vì margin-right tay.</li>
+<li><strong>Sidebar menu item <code>gap-3</code></strong> (App.jsx:1481) giữa icon và label.</li>
+<li><strong><code>py-2.5</code> ở menu item</strong> là chọn có chủ đích (touch target ≥ 40px).</li>
+<li><strong><code>p-5</code> cho KPI card vs <code>p-3</code> cho panel thường</strong> — phân cấp density rõ.</li>
+<li><strong><code>px-3 py-1.5</code> là chuẩn chip/badge nhỏ</strong> — xuyên suốt ~15 vị trí.</li>
+<li><strong>Modal padding <code>p-4</code> + header <code>p-4</code></strong> — đồng nhất với card padding.</li>
+<li><strong>Notification toast <code>px-4 py-3 gap-3</code></strong> — nằm trong thang.</li>
+<li><strong><code>gap-3</code> trong modal section title</strong> (App.jsx:5197) — nhịp thở ổn.</li>
+<li><strong>Chỉ 2 inline <code>padding: '12px'</code></strong> — cả hai đều hợp lý, nằm trong thang.</li>
+<li><strong>Chip row <code>gap-2</code> + <code>overflow-x-auto</code></strong> — quan hệ sibling do parent quản lý đúng §27.</li>
+</ol>
+<h2 id="a3-token-system-4670">A3. Token System (46–70)</h2>
+<ol>
+<li><strong>Có <code>:root</code> token layer thật</strong> (index.css:5–41) với colors, gradients, text sizes, transitions — đúng §23.</li>
+<li><strong><code>var(--color-*)</code> dùng 702 lần</strong> — chứng minh token không phải hình thức.</li>
+<li><strong><code>--color-text-tertiary</code> 195 lần</strong> cho text phụ — hierarchy nhất quán toàn hệ.</li>
+<li><strong><code>--color-text-primary</code> 167 lần</strong> cho text chính — SSOT thực sự.</li>
+<li><strong><code>--color-border-primary</code> 86 lần</strong> — ranh giới card/input thống nhất.</li>
+<li><strong><code>--color-bg-tertiary</code> 84 lần</strong> — nền input/select thống nhất.</li>
+<li><strong>Text size token 6 bậc</strong> <code>--text-xs/sm/base/lg/xl/2xl</code> — đúng giới hạn ≤6 của §40.</li>
+<li><strong>Spacing token có thật</strong>: <code>--space-xs/sm/md/lg/xl/2xl</code> (App.jsx:6458) — 6 giá trị, đúng §43.</li>
+<li><strong>Radius token có thật</strong>: <code>--radius-sm/md/lg/xl/full</code> (App.jsx:6466) — 5 giá trị.</li>
+<li><strong>Motion token có thật</strong>: <code>--transition-base</code> / <code>--transition-fast</code> (App.jsx:6481).</li>
+<li><strong>Shadow token có thật</strong>: <code>--shadow-sm/md/lg/glow-blue/focus</code> (App.jsx:6485).</li>
+<li><strong>Accent token theo ngữ nghĩa</strong>: blue/blue-light/purple/emerald/amber/red/orange.</li>
+<li><strong>Gradient token hóa</strong> (<code>--gradient-blue/emerald/amber/purple</code>) — không lặp <code>linear-gradient(...)</code> rời.</li>
+<li><strong>Không có magic hex trong phần token</strong> — mọi màu đều đặt tên.</li>
+<li><strong>Token có semantic meaning</strong> (<code>--color-text-primary</code>, <code>--color-bg-card</code>) chứ không phải component color — đúng §44.</li>
+<li><strong><code>--transition-base</code> / <code>--transition-slow</code></strong> (index.css:39) tái sử dụng toàn hệ.</li>
+<li><strong>Theme khai báo ở cả foundation lẫn runtime</strong> — cho phép đổi theme không cần build lại.</li>
+<li><strong><code>--color-accent-blue-light</code> 21 lần</strong> cho accent text trên nền tối — tách biệt hợp lý.</li>
+<li><strong>Text token dùng thay px literal ở text lớn</strong> — 159 lần <code>--text-xs</code>, 129 lần <code>--text-sm</code>.</li>
+<li><strong><code>--shadow-focus</code> token riêng</strong> (App.jsx:6489) cho focus ring — tách đúng semantic.</li>
+</ol>
+<h2 id="a4-card-component-contract-7190">A4. Card &amp; Component Contract (71–90)</h2>
+<ol>
+<li><strong><code>Card</code> là component thật, không phải class tái sử dụng</strong> (App.jsx:401) — đúng §51.</li>
+<li><strong><code>Card</code> nhận <code>className</code></strong> để mở rộng layout mà không sửa primitive.</li>
+<li><strong><code>Card</code> chỉ sở hữu background + border</strong> (App.jsx:404) — đúng §26 "OWNS / DOES NOT OWN".</li>
+<li><strong><code>Button</code> có variant/size registry</strong> (App.jsx:418–428) — 4 variant × 3 size, đóng dạng token hóa.</li>
+<li><strong><code>Button</code> spread <code>...props</code></strong> cho phép truyền mọi attribute — primitive đúng nghĩa.</li>
+<li><strong><code>Button</code> disabled bằng class, không phải logic rời</strong> — <code>opacity-50 cursor-not-allowed</code> (App.jsx:433).</li>
+<li><strong><code>StatusBadge</code> là primitive với styles/labels map</strong> (App.jsx:372–399) — data-driven, không nhân bản markup.</li>
+<li><strong><code>StatusBadge</code> có fallback</strong> <code>styles[status] || styles.present</code> — an toàn dữ liệu.</li>
+<li><strong><code>StatusScrollSection</code> return <code>null</code> khi rỗng</strong> (App.jsx:500) — không render shell rỗng, đúng §11.</li>
+<li><strong><code>Card</code> có <code>overflow-hidden</code> khi chứa table</strong> (App.jsx:2685) — đúng §31.</li>
+<li><strong><code>Card</code> dùng nhất quán <code>rounded-xl</code></strong> — 64 lần, một ngôn ngữ bo góc.</li>
+<li><strong><code>Card</code> dùng <code>flex-1 flex flex-col</code></strong> cho panel cần fill — đúng §30.</li>
+<li><strong><code>EmployeeChip</code> là primitive tái dùng</strong> ở Dashboard + LeaveRequests (App.jsx:534) — contract rõ.</li>
+<li><strong><code>EmployeeChip</code> có <code>flex-shrink-0</code></strong> (App.jsx:470) — đúng §19 tránh intrinsic min-size bug.</li>
+<li><strong><code>EmployeeChip</code> nội dung dùng <code>min-w-0</code></strong> (App.jsx:489) cho phép truncate hoạt động.</li>
+<li><strong><code>SkillInputWithChips</code> là primitive có state riêng</strong> (App.jsx:5028) — tái dùng ở 4 nhóm kỹ năng.</li>
+<li><strong><code>SkillInputWithChips</code> chống trùng skill</strong> bằng <code>!skills.includes(skill)</code> — logic ở primitive.</li>
+<li><strong>Các primitive đều nhận <code>className</code></strong> để tái cấu hình — component không cứng nhắc context.</li>
+<li><strong><code>RequestCard</code> dùng <code>showActions</code> flag</strong> (App.jsx:3642) thay vì nhân bản — đúng §51.</li>
+<li><strong><code>LoadingScreen</code> tách riêng component</strong> (App.jsx:543) — ownership rõ.</li>
+</ol>
+<h2 id="a5-table-91115">A5. Table (91–115)</h2>
+<ol>
+<li><strong>Table luôn nằm trong <code>overflow-auto scrollbar-thin</code> wrapper</strong> (App.jsx:2686) — đúng §31.</li>
+<li><strong><code>&lt;thead&gt;</code> dùng <code>position: sticky; top: 0</code></strong> (App.jsx:2185) — header cố định khi scroll dọc.</li>
+<li><strong>Sticky header có <code>zIndex: 10</code></strong> (App.jsx:2688) — không bị row che.</li>
+<li><strong><code>&lt;th&gt;</code> <code>text-left</code> mặc định, <code>text-right</code> cho cột thao tác</strong> (App.jsx:2698) — nhất quán alignment.</li>
+<li><strong><code>&lt;th&gt;</code> dùng <code>uppercase tracking-wider</code></strong> — typography header thống nhất.</li>
+<li><strong>Cột intrinsic dùng <code>width</code> cố định</strong>: STT <code>60px</code>, Thao tác <code>120px</code> (App.jsx:2690, 2698) — đúng §11.</li>
+<li><strong>Cột nội dung dùng <code>minWidth</code></strong> (180/200/130/130/150/120/140) thay vì <code>width</code> — cho phép co giãn, đúng §46.</li>
+<li><strong><code>&lt;table className="w-full min-w-[900px]"&gt;</code></strong> (App.jsx:2687) — fill ngang + guard viewport hẹp.</li>
+<li><strong><code>&lt;tr&gt;</code> có <code>borderBottom</code> chuẩn</strong> (App.jsx:2711) — 1 nguồn cho đường kẻ.</li>
+<li><strong>Row có <code>hover:bg-...</code> + <code>cursor-pointer</code></strong> (App.jsx:2710) — affordance rõ.</li>
+<li><strong>Row click mở detail modal</strong> — interaction boundary rõ.</li>
+<li><strong>Cột lương chặn <code>stopPropagation</code></strong> (App.jsx:2764) — không nhận nhầm event.</li>
+<li><strong>Ô edit có <code>autoFocus</code></strong> (App.jsx:2777) — không cần click thêm.</li>
+<li><strong>Input edit có <code>onKeyDown</code> Enter/Escape</strong> (App.jsx:2778) — keyboard flow đầy đủ.</li>
+<li><strong>Team cell dùng <code>flex flex-wrap gap-1</code></strong> (App.jsx:2747) — wrap an toàn thay vì tràn.</li>
+<li><strong>Team chip giới hạn <code>slice(0,2)</code> + <code>+N</code></strong> (App.jsx:2748, 2760) — giữ geometry ổn định.</li>
+<li><strong>Cột Teams dùng màu động <code>${color}20</code></strong> — nhận diện nhanh, giữ contrast.</li>
+<li><strong>Cột rỗng hiển thị <code>'-'</code></strong> (App.jsx:2741, 2757) — chuẩn hoá empty state trong bảng.</li>
+<li><strong>Cột thời gian dùng <code>font-mono</code></strong> (App.jsx:2242) — tabular alignment.</li>
+</ol>
+<h2 id="a6-chips-tags-badges-116145">A6. Chips / Tags / Badges (116–145)</h2>
+<ol>
+<li><strong><code>EmployeeChip</code> 2 hàng (tên + lý do)</strong> + hàng ngày tùy chọn — chip chứa đủ ngữ cảnh.</li>
+<li><strong>Chip dùng <code>whitespace-nowrap</code></strong> (App.jsx:470) — không vỡ 2 dòng khi cuộn ngang.</li>
+<li><strong>Chip dùng <code>inline-flex items-start</code></strong> — nội dung nhiều dòng vẫn align trên.</li>
+<li><strong>Avatar tròn trong chip <code>w-6 h-6 flex-shrink-0</code></strong> — ổn định bất kể tên dài.</li>
+<li><strong>Tên trong chip <code>truncate</code> + <code>maxWidth: 90px</code></strong> (App.jsx:490) — cắt có kiểm soát.</li>
+<li><strong>Lý do nhỏ hơn + đục 0.8</strong> (App.jsx:491) — hierarchy 3 tầng trong chip.</li>
+<li><strong>Ngày 9px + đục 0.6</strong> (App.jsx:492) — tầng thông tin thứ 3.</li>
+<li><strong>Chip color map là object literal</strong> (App.jsx:443) — không if/else rác.</li>
+<li><strong>Chip late/leave/absent dùng 3 họ màu</strong> amber/blue/violet — không đụng màu trạng thái khác.</li>
+<li><strong><code>DetailedEmployeeChip</code> tách riêng cho week/month/year</strong> (App.jsx:1730) — 2 density chip cho 2 ngữ cảnh.</li>
+<li><strong>Detailed chip <code>flex-col</code> + <code>minWidth: 120px</code></strong> — wider chip cho data nhiều.</li>
+<li><strong>Chip count là badge tròn nhỏ</strong> (App.jsx:520) — đếm ngay trên tiêu đề.</li>
+<li><strong>Chip skill dùng <code>gap-1</code> + nút X 10px</strong> (App.jsx:5060) — dismiss affordance rõ.</li>
+<li><strong>Chip skill có <code>hover-bright</code></strong> — feedback tương tác.</li>
+<li><strong>Skill input là 1 control hợp nhất</strong> — chips + input chung border container (App.jsx:5050).</li>
+<li><strong>Skill suggestion giới hạn <code>slice(0,8)</code></strong> (App.jsx:5083) — không đổi chiều cao đột ngột.</li>
+<li><strong>Dropdown có <code>max-h-[150px] overflow-y-auto</code></strong> — scroll boundary.</li>
+<li><strong>Team chip trong table <code>rounded-full</code> + <code>${color}20</code></strong> — badge ngắn gọn.</li>
+<li><strong><code>+N</code> chip cùng tone tertiary</strong> (App.jsx:2760) — không lạc lõng.</li>
+<li><strong>Status filter chips có count trong nhãn</strong> — <code>Đi muộn (${n})</code> (App.jsx:2137) — data-driven.</li>
+<li><strong>Filter chip active khác rõ</strong> — bg + color + border cùng đổi, 3 tín hiệu.</li>
+<li><strong>Filter chip inactive dùng <code>border: transparent</code></strong> để không nhảy layout — đúng §16.</li>
+<li><strong>Badge số trong KPI section <code>rounded-full</code> + bold</strong> (App.jsx:1975) — điểm nhấn đúng chỗ.</li>
+<li><strong>Badge "Max 2/tháng"</strong> (App.jsx:2027) — quy tắc đặt cạnh data.</li>
+<li><strong>Badge "Giải trình" kèm icon 8px</strong> (App.jsx:2079) — chip có icon khi cần.</li>
+<li><strong>Badge trạng thái đơn (đã duyệt/từ chối)</strong> (App.jsx:3662) — emerald/red nhất quán.</li>
+<li><strong>Chip <code>flex-shrink-0</code></strong> ngăn bị bóp khi nhiều chip trong 1 hàng.</li>
+<li><strong>Chip kỹ năng <code>flex-wrap</code></strong> — xuống hàng khi nhiều, không tràn ngang.</li>
+<li><strong>Chip project trong modal <code>rounded-lg</code> + gap-2</strong> (App.jsx:5421) — biến thể "chip block".</li>
+<li><strong>Chip không dùng shadow</strong> — dựa trên border + bg tint, đúng flat dark theme.</li>
+</ol>
+<h2 id="a7-grid-ratio-146170">A7. Grid &amp; Ratio (146–170)</h2>
+<ol>
+<li><strong>Grid dùng cho quan hệ 2 chiều</strong> đúng mục đích: KPI <code>grid-cols-4</code>, status <code>grid-cols-3</code>, form <code>grid-cols-3/4/2</code>, calendar <code>grid-cols-7</code>.</li>
+<li><strong>KPI grid full-width 4 cột</strong> (App.jsx:1849) — không cột phụ thừa, đúng §3.</li>
+<li><strong>Status section 3 cột cân bằng</strong> (App.jsx:1959) — 3 trạng thái ngang hàng trọng lượng.</li>
+<li><strong>Calendar dùng <code>grid-cols-7</code></strong> (App.jsx:2461, 5700) — chuẩn lịch 7 cột.</li>
+<li><strong>Calendar header <code>grid-cols-7</code> riêng</strong> (App.jsx:2451) đồng bộ với body.</li>
+<li><strong>Calendar cell dùng <code>gap-1</code></strong> — cell padding đều, không cần <code>min-w</code> riêng.</li>
+<li><strong>Form grid dùng <code>gap-3</code></strong> thay vì padding kép — đúng §7.</li>
+<li><strong>Form 3 cột cho thông tin cá nhân</strong> (App.jsx:5245) — nhóm field cùng ý nghĩa.</li>
+<li><strong>Form 4 cột cho hợp đồng lao động</strong> (App.jsx:5284) — field ngắn, nhiều cột hơn.</li>
+</ol>
+<h2 id="a8-responsive-desktop-171190">A8. Responsive &amp; Desktop (171–190)</h2>
+<ol>
+<li><strong>Dùng breakpoint Tailwind chuẩn</strong> — <code>sm:</code> 5×, <code>md:</code> 6×, <code>lg:</code> 8×, <code>xl:</code> 5×, <code>2xl:</code> 2×.</li>
+<li><strong>Mobile menu button <code>lg:hidden</code></strong> (App.jsx:6382) — sidebar collapse trên màn hình nhỏ.</li>
+<li><strong>Page padding scale 3 bậc</strong> <code>p-3 md:p-4 lg:p-6</code> — đúng §21.</li>
+<li><strong>Header padding ngang scale</strong> <code>px-4 lg:px-6</code> (App.jsx:6374).</li>
+<li><strong>Breadcrumb ẩn trên mobile</strong> <code>hidden md:flex</code> (App.jsx:6388) — ưu tiên nội dung.</li>
+<li><strong>Header có <code>backdrop-blur-sm</code></strong> (App.jsx:6374) — phân lớp header vs content.</li>
+<li><strong>Header background rgba 0.7</strong> (App.jsx:6376) — blur có ý nghĩa vì nền bán trong suốt.</li>
+<li><strong>Sidebar width 2 trạng thái rõ</strong> 64px / 256px — scale đúng cho desktop.</li>
+<li><strong><code>overflow-y-auto</code> ở nav menu</strong> (App.jsx:1473) — sidebar cuộn độc lập.</li>
+<li><strong><code>overflow-hidden</code> ở main wrapper</strong> chặn content phình ngang.</li>
+<li><strong>Table có <code>min-w-[900px]</code></strong> chống cột bị bóp trên màn hình hẹp.</li>
+<li><strong>Kanban <code>overflow-x-auto</code></strong> (App.jsx:4678) — board rộng vẫn trong viewport.</li>
+<li><strong>Skill dropdown <code>w-full</code></strong> bám theo container, không tràn.</li>
+<li><strong>Chip row <code>overflow-x-auto scrollbar-thin</code></strong> — cuộn ngang có affordance.</li>
+<li><strong><code>flex-wrap</code> cho nhóm số lượng không xác định</strong> — chịu được biến động dữ liệu.</li>
+<li><strong>KPI 4 cột giữ nguyên ở desktop</strong> — đúng mật độ thông tin HR dashboard.</li>
+<li><strong>Sidebar toggle cho phép mở rộng không gian</strong> — chiến lược desktop-first.</li>
+<li><strong>Mọi scroll region đều có <code>scrollbar-thin</code></strong> — 8 lần, nhất quán.</li>
+<li><strong><code>overflow-hidden</code> ở Card chứa table</strong> ngăn border-radius bị phá khi scroll.</li>
+<li><strong>Content padding nhỏ hơn ở mobile</strong> — ưu tiên diện tích nội dung.</li>
+</ol>
+<h2 id="a9-interaction-motion-contrast-191200">A9. Interaction, Motion &amp; Contrast (191–200)</h2>
+<ol>
+<li><strong>Notification system có Provider riêng</strong> (App.jsx:50) — tách state toàn cục khỏi component.</li>
+<li><strong>Confirm dialog dùng Promise API</strong> (App.jsx:142) — <code>await confirm(...)</code> thay vì callback lồng.</li>
+<li><strong>Undo/Redo có context + stack riêng</strong> (App.jsx:198) — pattern đúng, tái dùng cho Settings.</li>
+<li><strong><code>pushAction</code> có <code>{type, description, undo, redo}</code></strong> — action có mô tả tiếng Việt cho người dùng.</li>
+<li><strong><code>UndoRedoButtons</code> tách component</strong> (App.jsx:276) — không nhét vào header.</li>
+<li><strong>Drag &amp; drop dùng HTML5 native</strong> — không thêm thư viện cho việc đơn giản.</li>
+<li><strong><code>.kanban-board</code> có <code>user-select: none</code></strong> (index.css:266) — chặn select text khi drag.</li>
+<li><strong><code>.kanban-card:active { cursor: grabbing }</code></strong> (index.css:278) — feedback đúng trạng thái.</li>
+<li><strong>Custom scrollbar thiết kế cả WebKit lẫn Firefox</strong> (index.css:60, 92) — cross-browser.</li>
+<li><strong>Scrollbar có 4 biến thể</strong> thin/mini/hide/auto — linh hoạt chọn theo mật độ.</li>
+</ol>
+<hr />
+<h2 id="iem-manh-tong-hop">ĐIỂM MẠNH TỔNG HỢP</h2>
+<table>
+<thead>
+<tr>
+<th>Hệ thống</th>
+<th>Điểm mạnh nổi bật</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frame/Shell</strong></td>
+<td>3 tầng rõ, semantic tags đúng, collapse 2 chiều, không double scroll</td>
+</tr>
+<tr>
+<td><strong>Div/Structure</strong></td>
+<td>11/11 view root đồng nhất <code>flex flex-col h-full</code>, đệ quy đúng</td>
+</tr>
+<tr>
+<td><strong>Chips</strong></td>
+<td>5 biến thể có chủ đích (pill / block / detailed / skill / badge), có count, có icon</td>
+</tr>
+<tr>
+<td><strong>Token</strong></td>
+<td>6 category × ≤6 giá trị, dùng thật 702 lần, có motion/shadow/radius tokens</td>
+</tr>
+<tr>
+<td><strong>Table</strong></td>
+<td>Sticky header + z-index, minWidth có chủ đích, inline edit có keyboard flow</td>
+</tr>
+<tr>
+<td><strong>Grid</strong></td>
+<td>Đúng ngữ cảnh (form/calendar/KPI/kanban), luôn có gap, không lạm dụng</td>
+</tr>
+<tr>
+<td><strong>Desktop-first</strong></td>
+<td>Sidebar toggle, 4 cột KPI, table min-w guard, kanban scroll ngang</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>Phần B (200 nội dung kém hơn instruction) nằm trong <code>UI-AUDIT-2026-10-01-B.md</code>.</em></p>
+<ol>
+<li><strong>Form 2 cột cho bảo hiểm</strong> (App.jsx:5347) — field dài.</li>
+<li><strong>Form 5 cột cho giờ vào/ra</strong> (App.jsx:3332) — time field hẹp, 5 cột hợp lý.</li>
+<li><strong>Grid luôn có <code>gap</code> tường minh</strong> — không grid nào thiếu gap.</li>
+<li><strong>Settings UI tab <code>grid grid-cols-3 gap-3</code></strong> (App.jsx:4258) — menu tùy biến dạng lưới.</li>
+<li><strong>Profile view <code>grid grid-cols-3 gap-4</code></strong> (App.jsx:5620) — 3 cột nội dung hồ sơ.</li>
+<li><strong>Sub-stats dùng <code>borderTop</code> thay <code>gap</code></strong> khi cần separator — tách gap (quan hệ) vs border (ranh giới).</li>
+<li><strong>Kanban dùng flex + <code>min-w-max</code></strong> (App.jsx:4679) — cột không bị co, đúng §30.</li>
+<li><strong>Kanban column <code>w-80 flex-shrink-0</code></strong> (App.jsx:4683) — 320px là intrinsic hợp lý cho kanban.</li>
+<li><strong>Sidebar module strip dùng <code>aspect-square</code></strong> (App.jsx:1349) — giữ tỷ lệ khi sidebar đổi width.</li>
+<li><strong>Grid row chứa grid có <code>flex-shrink-0</code></strong> (App.jsx:1849) — grid không bị bóp theo nội dung.</li>
+<li><strong>Calendar container <code>flex gap-4 flex-1 min-h-0</code></strong> (App.jsx:2952) — đúng §17 + §19.</li>
+<li><strong>Dashboard outer là <code>flex flex-col h-full</code></strong> (App.jsx:1765) — root đúng chuẩn §10.</li>
+<li><strong>11/11 view root đều là <code>flex flex-col h-full</code></strong> — nhất quán 100%, không view nào lệch.</li>
+<li><strong>Panel con trong grid dùng <code>flex flex-col</code></strong> (App.jsx:1962) — panel cũng là layout con đệ quy.</li>
+<li><strong><code>grid-rows</code> chỉ dùng 1 lần</strong> cho calendar body — hạn chế, không lạm dụng grid.</li>
+<li>
+<p><strong>Grid con trong modal dùng <code>gap-3</code> + <code>p-3 rounded-lg</code></strong> (App.jsx:5315) — fieldset có viền.</p>
+</li>
+<li>
+<p><strong>Table trong kanban card có <code>maxHeight</code> động</strong> (App.jsx:4788) — chống phình card.</p>
+</li>
+<li><strong>Table candidate dùng <code>var(--text-xs)</code></strong> — thu nhỏ có chủ đích cho table lồng.</li>
+<li><strong>Tên trong table dùng <code>truncate max-w-[100px]</code></strong> (App.jsx:4796) — chống phá layout.</li>
+<li><strong>Avatar trong table <code>w-8 h-8 rounded-full flex-shrink-0</code></strong> — intrinsic + không co.</li>
+<li><strong><code>&lt;thead&gt;</code> background <code>--color-bg-tertiary</code> thống nhất ở cả 3 bảng.</strong></li>
+<li>
+<p><strong>Bảng nhân sự trong <code>Card flex-1 flex flex-col overflow-hidden</code></strong> — panel fill, table scroll.</p>
+</li>
+<li>
+<p><strong><code>--radius-full</code> token cho pill shape</strong> — khoá ngôn ngữ hình học pill.</p>
+</li>
+<li><strong>Token expose dạng CSS variable</strong> cho component consume trực tiếp — đúng §51.</li>
+<li><strong>Danh sách token có comment phân loại</strong> — dễ audit, đúng tinh thần §62.</li>
+<li><strong>Không tạo token hụt dụng</strong> — không có <code>--space-7/8/9</code> vô nghĩa như §42 cảnh báo.</li>
+<li>
+<p><strong>Accent color family có đủ 6 màu trạng thái</strong>: blue/emerald/amber/red/purple/orange.</p>
+</li>
+<li>
+<p><strong>Main content area là scroll boundary chính</strong> — <code>&lt;main className="flex-1 overflow-hidden p-3 md:p-4 lg:p-6"&gt;</code> (App.jsx:6412).</p>
+</li>
+<li><strong>Có wrapper <code>h-full</code> giữa main và view</strong> (App.jsx:6413) đảm bảo view con nhận đúng chiều cao.</li>
+<li><strong>Sidebar 2 tầng module-strip + menu-panel</strong> — cấu trúc đệ quy đúng §9.</li>
+<li><strong>Module strip <code>w-16 flex-shrink-0</code> cố định</strong> — giữ chiều ngang ổn định khi menu expand/collapse.</li>
+<li><strong>Nav menu dùng <code>&lt;nav&gt;</code> semantic</strong> (App.jsx:1473) — đúng §25.</li>
+<li><strong>Top bar dùng <code>&lt;header&gt;</code> semantic</strong> (App.jsx:6373) — đúng §25.</li>
+<li><strong>Content region dùng <code>&lt;main&gt;</code> semantic</strong> (App.jsx:6412) — đúng §25.</li>
+<li><strong>Sidebar collapsed là state thật của React</strong>, không phải CSS hack — <code>collapsed ? 'w-16' : 'w-64'</code>.</li>
+<li><strong>Toggle sidebar có control cả 2 chiều</strong> — collapse ở App.jsx:1463, expand ở App.jsx:1523.</li>
+<li><strong>Nút expand khi collapsed dùng <code>absolute left-16</code></strong> neo đúng mép sidebar, không phá flow.</li>
+<li><strong>Transition đặt trên sidebar width</strong> (App.jsx:1326) — mượt thay vì nhảy.</li>
+<li><strong><code>m-0</code> ở shell</strong> (App.jsx:6342) + reset <code>* { margin: 0 }</code> (index.css:44) — margin-zero toàn cục đúng §8.</li>
+<li><strong><code>box-sizing: border-box</code> set global</strong> ở index.css:46 — đúng §22.</li>
+<li><strong>FTUX modal là overlay độc lập, không phá shell</strong> — đóng hoàn toàn khi hoàn tất.</li>
+</ol>
+</div></body></html>

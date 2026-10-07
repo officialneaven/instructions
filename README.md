@@ -1,0 +1,47 @@
+# Instructions — Quy trình phối hợp 6 Agent
+
+Bộ instruction hiện hành cho Architect, BA, Data, BE, FE và QC. Đọc yêu cầu dự án, dùng checklist có bằng chứng và hoàn thành từng tính năng theo cổng 5/2/10 vòng.
+
+## Bắt đầu
+
+1. Đọc [quy trình phối hợp và checklist từng Agent](framework/QUY-TRINH-MULTI-AGENT.html) — [bản Markdown](framework/QUY-TRINH-MULTI-AGENT.md).
+2. Đọc [cấu trúc công việc](docs/README.html) và `skills/README.md` của vai trò được giao; dùng phần phù hợp để bổ sung kế hoạch, thực thi hoặc audit.
+3. Architect khởi tạo tính năng và phiên bản trong [bảng trạng thái dự án](docs/PROJECT-STATUS.html), BA/Data chốt đặc tả tại `docs/plan/BAData/`.
+4. Cập nhật báo cáo `roundXX.md` theo quy trình; đồng bộ Markdown sang HTML sau khi sửa. Các checklist khởi tạo không phải báo cáo đã hoàn thành.
+5. Với SaaS, đọc [khoảng thiếu và cổng sẵn sàng vận hành](docs/plan/architect/skills/SAAS-PRODUCTION-READINESS.html); chốt các mục áp dụng trong BAData trước khi triển khai phụ thuộc.
+
+## Tài liệu theo vai trò
+
+| Agent | Nơi lưu công việc | Tài liệu bổ sung |
+|---|---|---|
+| Architect | `docs/plan/architect/` | [Skills và Lặp 10X](docs/plan/architect/skills/README.html) |
+| BA + Data Engineers | `docs/plan/BAData/`; hướng dẫn BA tại `docs/execute/BA/` | [BA skills](docs/execute/BA/skills/README.html) |
+| Data | `docs/execute/DataAgent/` | [Data skills](docs/execute/DataAgent/skills/README.html) |
+| BE | `docs/execute/BEAgent/` | [BE skills](docs/execute/BEAgent/skills/README.html) |
+| FE | `docs/execute/FEAgent/` | [FE skills](docs/execute/FEAgent/skills/README.html) |
+| QC | `docs/execute/QCAgent/` | [QC skills](docs/execute/QCAgent/skills/README.html) |
+
+## Trạng thái và lưu lịch sử
+
+- **☐ Not done:** chưa làm, đang làm, bị chặn, tạm hoãn hoặc chưa đủ bằng chứng/cổng.
+- **☑ Done:** đã hoàn thành và được kiểm chứng; gắn tính năng, phiên bản, vòng và bằng chứng.
+- Yêu cầu/bằng chứng thay đổi: rà soát tác động và đưa việc không còn đạt về `☐ Not done`, giữ lý do và lịch sử.
+- Đặc tả chung chỉ có một nguồn tại BAData; skills dùng làm tham chiếu, không tạo thêm bản yêu cầu cạnh tranh.
+- Mọi tác vụ deliverable áp dụng [Lặp 10X](docs/plan/architect/skills/QUY-TRINH-LAP-10X.html); giữ nguyên các mốc bàn giao của quy trình 6 Agent.
+- [Kho bản cũ](-old/ARCHIVE.md) lưu nguyên bản và checksum; các bản tham chiếu còn áp dụng được đặt trong skills với đường dẫn hiện hành. Không dùng kho cũ làm chuẩn mặc định.
+
+## Đồng bộ HTML
+
+Markdown là bản chuẩn; HTML là bản trình bày. [Quy trình đồng bộ](00-QUY-TRINH-DONG-BO-MD-HTML.html) áp dụng cho tài liệu hiện hành; script tự bỏ qua `-old/`.
+
+```powershell
+python -m pip install -r requirements.txt
+python scripts/sync-md-html.py
+python scripts/sync-md-html.py --watch
+```
+
+Có thể render riêng nhiều file bằng `python scripts/sync-md-html.py <file1.md> <file2.md>`. `QA-LAB-TEMPLATE.html` trong QC skills là ứng dụng viết tay, không sinh từ Markdown.
+
+## Repository
+
+[officialneaven/instructions](https://github.com/officialneaven/instructions) chứa toàn bộ instruction hiện hành, skills, mẫu công việc và kho lịch sử. Đây là bộ tài liệu/quy trình; chưa có sản phẩm phần mềm cụ thể được xây dựng hoặc chứng nhận `green_bug_free`.

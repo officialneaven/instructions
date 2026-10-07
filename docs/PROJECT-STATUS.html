@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bảng trạng thái dự án — mẫu khởi tạo</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · docs</div>
+<div class="meta">Tự động render từ <code>docs\PROJECT-STATUS.md</code> · 2026-10-07 11:34 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="bang-trang-thai-du-an-mau-khoi-tao">Bảng trạng thái dự án — mẫu khởi tạo</h1>
+<p><strong>Dự án / tính năng / phiên bản:</strong> chưa khởi tạo. Architect cập nhật file này từ báo cáo có bằng chứng của các Agent rồi render lại HTML.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Trạng thái</th>
+<th>Vòng hoàn thành</th>
+<th>Nguồn báo cáo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architect</td>
+<td>☐ Not done</td>
+<td>0 / 5</td>
+<td><code>docs/plan/architect/roundXX.md</code></td>
+</tr>
+<tr>
+<td>BA + Data Engineers</td>
+<td>☐ Not done</td>
+<td>0 / 5</td>
+<td><code>docs/plan/BAData/roundXX.md</code></td>
+</tr>
+<tr>
+<td>Data</td>
+<td>☐ Not done</td>
+<td>0 / 2</td>
+<td><code>docs/execute/DataAgent/roundXX.md</code></td>
+</tr>
+<tr>
+<td>BE</td>
+<td>☐ Not done</td>
+<td>0 / 2</td>
+<td><code>docs/execute/BEAgent/roundXX.md</code></td>
+</tr>
+<tr>
+<td>FE</td>
+<td>☐ Not done</td>
+<td>0 / 2</td>
+<td><code>docs/execute/FEAgent/roundXX.md</code></td>
+</tr>
+<tr>
+<td>QC</td>
+<td>☐ Not done</td>
+<td>0 / 10</td>
+<td><code>docs/execute/QCAgent/roundXX.md</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="thong-tin-can-cap-nhat">Thông tin cần cập nhật</h2>
+<ul>
+<li>Tính năng hiện tại, các mã yêu cầu, Agent phụ trách, lịch và phụ thuộc: chưa khởi tạo.</li>
+<li>Key/định danh và nội dung dự án cần lưu: chưa có dữ liệu; bổ sung đầy đủ và dẫn nguồn khi dự án bắt đầu.</li>
+<li>Công việc đã làm, TODO và bằng chứng: chưa có báo cáo thực thi.</li>
+<li>Lỗi mở, bên sửa và kết quả kiểm tra lại: chưa kiểm thử.</li>
+<li><code>green_bug_free</code>: chưa phát.</li>
+<li>Security: chưa kiểm thử; ghi <code>DEFERRED</code> trong giai đoạn được tạm hoãn, chỉ PASS sau bước kiểm thử cuối.</li>
+<li>Với SaaS: các cổng trong <a href="plan/architect/skills/SAAS-PRODUCTION-READINESS.html">SaaS readiness</a> chưa có bằng chứng; không hoãn kiểm soát quyền/tenant/secret, chưa cho phép phát hành production.</li>
+</ul>
+<p><code>☑ Done</code> chỉ dùng khi đủ kết quả và bằng chứng cho phạm vi tương ứng. Bảng này phản ánh một phiên bản/tính năng hiện hành; chuyển tính năng phải giữ snapshot và liên kết lịch sử trong báo cáo Architect.</p>
+</div></body></html>
