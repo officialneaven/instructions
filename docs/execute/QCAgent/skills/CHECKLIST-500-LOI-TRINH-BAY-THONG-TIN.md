@@ -21,6 +21,16 @@
 
 ---
 
+## Vị trí trong pipeline thông tin (cập nhật theo repo 2026-10-09)
+
+Checklist này là khâu **kiểm chứng (QC)** trong pipeline 3 chặng về thông tin trên giao diện:
+
+1. **BA lập kế hoạch** — [Mẫu kế hoạch thông tin](../../BA/skills/MAU-KE-HOACH-THONG-TIN.md): xác định NEED-ID/INFO-ID, mức cần (bắt buộc/có điều kiện/hữu ích), độ chắc (có căn cứ/suy luận/giả thuyết) trước G1.
+2. **FE quyết định layout** — [Bài toán trình bày thông tin](../../FEAgent/skills/FE-INFORMATION-HIERARCHY.md): 100 thông tin muốn biết, màn hình chỉ chứa 12 — chọn theo câu hỏi/tác vụ của user, 4 tầng Hero/KPI/List/Detail.
+3. **QC đối chiếu lỗi** — chính bộ checklist này: 500 anti-patterns cụ thể để bắt lỗi trình bày & ngữ nghĩa tại G2.
+
+Khi audit phát hiện thiếu thông tin (Phần 3) hoặc mục vô nghĩa (Phần 4), truy ngược về INFO-ID/NEED-ID trong kế hoạch BA để xác định: thông tin đó đã được chốt chưa, hay bị rơi trong quá trình thiết kế.
+
 ## Cách dùng trong audit
 
 1. QC đối chiếu từng màn hình với 5 phần checklist, ghi mã lỗi dạng `Pn-XXX` (VD: `P1-061` = lỗi tour không ảnh ở Phần 1).
