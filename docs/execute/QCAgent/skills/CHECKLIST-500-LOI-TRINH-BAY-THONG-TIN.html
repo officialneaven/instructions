@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / QCAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs/execute/QCAgent/skills/CHECKLIST-500-LOI-TRINH-BAY-THONG-TIN.md</code> · 2026-10-09 17:32 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs/execute/QCAgent/skills/CHECKLIST-500-LOI-TRINH-BAY-THONG-TIN.md</code> · 2026-10-09 18:38 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="checklist-500-loi-trinh-bay-ngu-nghia-thong-tin-muc-luc">CHECKLIST 500 LỖI TRÌNH BÀY &amp; NGỮ NGHĨA THÔNG TIN — MỤC LỤC</h1>
 <blockquote>
 <p><strong>TÀI LIỆU CHUẨN CHUNG</strong> — Bộ checklist anti-patterns về trình bày và ngữ nghĩa thông tin, áp dụng cho <strong>mọi dự án FE</strong>.
@@ -80,6 +80,14 @@ Ví dụ dẫn đường: <em>"bảo người dùng chọn lịch trình đi ch�
 </tbody>
 </table></div>
 <hr />
+<h2 id="vi-tri-trong-pipeline-thong-tin-cap-nhat-theo-repo-2026-10-09">Vị trí trong pipeline thông tin (cập nhật theo repo 2026-10-09)</h2>
+<p>Checklist này là khâu <strong>kiểm chứng (QC)</strong> trong pipeline 3 chặng về thông tin trên giao diện:</p>
+<ol>
+<li><strong>BA lập kế hoạch</strong> — <a href="../../BA/skills/MAU-KE-HOACH-THONG-TIN.md">Mẫu kế hoạch thông tin</a>: xác định NEED-ID/INFO-ID, mức cần (bắt buộc/có điều kiện/hữu ích), độ chắc (có căn cứ/suy luận/giả thuyết) trước G1.</li>
+<li><strong>FE quyết định layout</strong> — <a href="../../FEAgent/skills/FE-INFORMATION-HIERARCHY.md">Bài toán trình bày thông tin</a>: 100 thông tin muốn biết, màn hình chỉ chứa 12 — chọn theo câu hỏi/tác vụ của user, 4 tầng Hero/KPI/List/Detail.</li>
+<li><strong>QC đối chiếu lỗi</strong> — chính bộ checklist này: 500 anti-patterns cụ thể để bắt lỗi trình bày &amp; ngữ nghĩa tại G2.</li>
+</ol>
+<p>Khi audit phát hiện thiếu thông tin (Phần 3) hoặc mục vô nghĩa (Phần 4), truy ngược về INFO-ID/NEED-ID trong kế hoạch BA để xác định: thông tin đó đã được chốt chưa, hay bị rơi trong quá trình thiết kế.</p>
 <h2 id="cach-dung-trong-audit">Cách dùng trong audit</h2>
 <ol>
 <li>QC đối chiếu từng màn hình với 5 phần checklist, ghi mã lỗi dạng <code>Pn-XXX</code> (VD: <code>P1-061</code> = lỗi tour không ảnh ở Phần 1).</li>
