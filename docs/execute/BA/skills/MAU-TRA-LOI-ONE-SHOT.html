@@ -25,97 +25,57 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / BA / skills</div>
-<div class="meta">Tự động render từ <code>docs\execute\BA\skills\MAU-TRA-LOI-ONE-SHOT.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs\execute\BA\skills\MAU-TRA-LOI-ONE-SHOT.md</code> · 2026-10-09 18:20 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="template-mau-tra-loi-one-shot-ien-truoc-khi-code">TEMPLATE — Mẫu trả lời One-Shot (điền trước khi code)</h1>
 <blockquote>
-<p>Tách từ Phụ lục của <code>FE-ONE-SHOT-FRAMEWORK.md</code>. Áp dụng cho <strong>mọi dự án</strong>: nhận input tính năng → điền mẫu này → mới được code.</p>
+<p>Mẫu bàn giao đề xuất giao diện cho phần có UI: input → nhu cầu/tác vụ → kế hoạch thông tin đã chốt → component/layout/tương tác → acceptance. <a href="MAU-KE-HOACH-THONG-TIN.html#bang-ke-hoach-thong-tin">Kế hoạch thông tin</a> được điền tại BAData; mẫu này dẫn chiếu cùng bản, không lập nguồn yêu cầu thứ hai.</p>
 </blockquote>
 <h2 id="cach-dung">Cách dùng</h2>
 <ol>
-<li>Nhận danh sách tính năng từ người yêu cầu (khuyến nghị 5 tính năng/lần giao).</li>
-<li>Với mỗi tính năng: xác định Entity (Item/Record/Relation/Aggregate/Config/Request), Component (theo bảng tra cứu ở framework), Frame chiếm, Hành động + Quyền, Non-goal.</li>
-<li>Điền bảng dưới, gửi người yêu cầu duyệt <strong>trước khi code</strong>.</li>
+<li>Dẫn chiếu input/nguồn và phiên bản BAData; xác định vai trò, bối cảnh, tác vụ, mục tiêu/quyết định và NEED-ID liên quan.</li>
+<li>Dùng kế hoạch thông tin để khảo sát nhánh và thông tin có thể cần, ghi INFO-ID, giá trị, mức cần/độ chắc, lý do giữ/loại/hoãn và acceptance. Thiếu thông tin thiết yếu chặn phần phụ thuộc; tiếp tục phần độc lập.</li>
+<li>Với thông tin đã chốt, đề xuất Entity (Item/Record/Relation/Aggregate/Config/Request khi phù hợp), component/token SSOT, thứ bậc/frame, hành động và quyền. Component/layout được chọn theo tác vụ; bảng tra cứu là gợi ý, không quyết định thay nhu cầu.</li>
+<li>Ghi đề xuất và quyết định vào BAData, để BA/FE/Data/QC xác nhận phần áp dụng theo G1. Tiếp tục trong phạm vi đã được giao; chỉ hỏi người yêu cầu khi còn quyết định ngoài thẩm quyền hoặc input thiết yếu chưa thể xác minh, không yêu cầu duyệt lại mặc định.</li>
 </ol>
 <hr />
 <h2 id="phan-tich-tinh-nang">Phân tích tính năng</h2>
+<p><strong>Tham chiếu:</strong> phiên bản BAData, NEED-ID/REQ-ID/INFO-ID, quyết định còn mở, owner và acceptance tại kế hoạch thông tin. Thêm dòng theo phạm vi thực tế.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>#</th>
-<th>Feature</th>
+<th>Feature / ID liên quan</th>
 <th>Entity</th>
-<th>Component</th>
-<th>Frame chiếm</th>
-<th>Hành động</th>
-<th>Quyền</th>
-<th>Non-goal</th>
+<th>Component / SSOT</th>
+<th>Vị trí / thứ bậc / Frame</th>
+<th>Hành động và quyền</th>
+<th>Non-goal có lý do</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td><em>(tên tính năng)</em></td>
-<td><em>(1 trong 6 entity)</em></td>
-<td><em>(theo bảng tra cứu)</em></td>
-<td><em>(tỉ lệ frame)</em></td>
-<td><em>(xem/tạo/sửa/xóa/duyệt)</em></td>
-<td><em>(view/create/edit/delete/approve)</em></td>
-<td><em>(tối đa 3)</em></td>
-</tr>
-<tr>
-<td>2</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>3</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>4</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>5</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
+<td><em>(tính năng; NEED/REQ/INFO-ID hoặc link)</em></td>
+<td><em>(entity phù hợp)</em></td>
+<td><em>(reuse hoặc đề xuất có lý do)</em></td>
+<td><em>(theo tác vụ và mật độ thông tin)</em></td>
+<td><em>(xem/tạo/sửa/xóa/duyệt; ai được làm)</em></td>
+<td><em>(ngoài phạm vi đã chốt; không dùng để giấu phần chưa rõ)</em></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="layout-ti-le">Layout tỉ lệ</h2>
+<p>Chọn tỉ lệ từ thông tin ưu tiên, độ dài nội dung và tác vụ trên viewport thực tế. Ví dụ dưới đây chỉ minh họa CSS, không phải layout mặc định.</p>
 <ul>
 <li><em>(Màn hình 1)</em>: <code>minmax(0,7fr) minmax(0,3fr)</code> <em>(ví dụ)</em></li>
 <li><em>(Màn hình 2)</em>: <code>minmax(0,4fr) minmax(0,1fr)</code> <em>(ví dụ)</em></li>
 </ul>
-<h2 id="chuoi-tuong-tac-chung">Chuỗi tương tác chung</h2>
-<p>Click bất kỳ ô/chip/row → Modal giữa → Edit từng mục (nếu có quyền) → Save/Cancel</p>
-<h2 id="checklist-truoc-khi-gui-mau-nay">Checklist trước khi gửi mẫu này</h2>
+<h2 id="chuoi-tuong-tac-theo-tac-vu">Chuỗi tương tác theo tác vụ</h2>
+<p>Ghi entry point → thông tin cần đọc → quyết định/thao tác → kết quả và phản hồi, gồm nhánh lỗi/điều kiện liên quan. Ví dụ: chọn một lịch → xem chi tiết → phân công khi có quyền → lưu/hủy → kiểm tra kết quả. Modal, inline edit hay trang chi tiết là lựa chọn theo tác vụ và SSOT; không mặc định mọi ô/chip/row đều mở modal.</p>
+<h2 id="checklist-truoc-khi-ban-giao">Checklist trước khi bàn giao</h2>
 <ul>
-<li>☐ Not done - Mỗi feature đã trả lời đủ 6 câu BA (thực thể, dữ liệu, quan hệ, hành động, ai dùng, không làm gì)</li>
-<li>☐ Not done - Mỗi hành động đã gắn quyền (không quyền = không render nút)</li>
-<li>☐ Not done - Mỗi feature có tối đa 3 non-goal</li>
-<li>☐ Not done - Layout tuân thủ giới hạn cứng: 1 Hero · 4 KPI · 8 cột · 4 tab · 8 field · 3 nút</li>
+<li>☐ Not done — Nhu cầu/tác vụ và kế hoạch thông tin có phiên bản, ID, nguồn/cách xác minh và quyết định; acceptance kiểm tra được giá trị sử dụng.</li>
+<li>☐ Not done — Mỗi feature nối về NEED/REQ/INFO-ID; đã chỉ rõ dữ liệu, quan hệ, hành động, ai dùng và phần ngoài phạm vi có lý do.</li>
+<li>☐ Not done — Mỗi hành động gắn quyền và phản hồi; chỉ rõ điều kiện ẩn/khóa/thông báo theo contract.</li>
+<li>☐ Not done — Component/token được reuse hoặc có lý do bổ sung; thứ bậc/layout và nhánh tương tác được FE/QC kiểm chứng theo tác vụ.</li>
+<li>☐ Not done — Giới hạn mật độ có căn cứ từ nội dung/viewport. Mốc 1 Hero · 4 KPI · 8 cột · 4 tab · 8 field · 3 nút chỉ tham khảo; không ép đủ số hay bỏ thông tin thiết yếu để khớp quota.</li>
 </ul>
 </div></body></html>

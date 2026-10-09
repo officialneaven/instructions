@@ -5,7 +5,7 @@
 ## 1. Quy tắc chung
 
 1. **Bảo toàn và truy vết:** mỗi yêu cầu có mã, nội dung, Agent phụ trách và tiêu chí đạt. Khi hợp nhất các ý trùng, giữ đầy đủ chi tiết khác biệt và nguồn tham chiếu; khi điều chỉnh, ghi lý do và liên kết bản thay thế, giữ lịch sử.
-2. **Một nơi định nghĩa:** yêu cầu, quy tắc dữ liệu và hợp đồng API/socket được định nghĩa tại kế hoạch BAData đã chốt. Các Agent dẫn chiếu mã và phiên bản, chỉ ghi bổ sung, thay đổi hoặc kết quả thực thi; không chép lại toàn bộ kế hoạch.
+2. **Một nơi định nghĩa:** nhu cầu, kế hoạch thông tin, yêu cầu, quy tắc dữ liệu và hợp đồng API/socket được định nghĩa tại kế hoạch BAData đã chốt. Các Agent dẫn chiếu mã và phiên bản, chỉ ghi bổ sung, thay đổi hoặc kết quả thực thi; không chép lại toàn bộ kế hoạch.
 3. **Cập nhật liên tục:** nội dung mới bổ sung cuối báo cáo đang mở. `XX` là số vòng tăng dần trong từng thư mục (`01`, `02`…); kết thúc vòng thì giữ nguyên bản cũ và tạo vòng mới. Mọi Agent đọc cập nhật liên quan trước khi tiếp tục.
 4. **Một tính năng tại một thời điểm:** Architect dồn toàn bộ nhân lực vào cùng một tính năng; các Agent phối hợp hoặc làm song song theo phụ thuộc. Chuyển sang tính năng tiếp theo sau tín hiệu `green_bug_free`.
 5. **Vòng có giá trị:** mỗi vòng phải đối chiếu toàn bộ phạm vi với đầu vào, tìm thiếu/sai/trùng, ghi kết quả và xử lý phát hiện. Không tạo đủ số file rồi coi là đủ vòng; vòng chưa đạt không được tính là PASS.
@@ -47,10 +47,11 @@ BA chủ trì đặc tả nghiệp vụ; Data Engineers phối hợp nghiên c�
 
 - ☐ Not done — **BA-01:** Nghiên cứu đề bài, thông tin/đầu vào người dùng; thực hiện **deep web và repo searching**, ghi nguồn, kết luận và điểm chưa xác minh. Đề xuất công nghệ và danh sách cần cài; Architect chốt lựa chọn kỹ thuật, Platform chuẩn bị môi trường lập trình đầy đủ cho Code Agent.
 - ☐ Not done — **BA-02:** Đặc tả nền tảng cơ sở dữ liệu, API endpoint, đầu nối, nguồn và luồng dữ liệu vào/ra để các Agent thực thi hoàn thiện. Giữ đủ công việc **git, repos, deploy, compile, export, import** và cách kiểm tra: Platform sở hữu git/repo/môi trường/build/deploy; Data sở hữu schema, migration, export/import và tính đúng dữ liệu; BE sở hữu endpoint/đầu nối/xử lý; BA chốt nhu cầu, acceptance và phụ thuộc trong BAData.
-- ☐ Not done — **BA-03:** Bóc tách tính năng từ tổng quan đến chi tiết. Một tính năng phải gắn với thông tin người dùng xem được hoặc thao tác được; chỉ rõ màn hình/luồng, dữ liệu, kết quả mong đợi và tiêu chí nghiệm thu.
+- ☐ Not done — **BA-03:** Từ input làm rõ vai trò, bối cảnh, mục tiêu và tác vụ/quyết định trước khi bóc tách tính năng. Với phần có giao diện hoặc thay đổi thông tin người dùng thấy, chỉ rõ câu hỏi cần trả lời, các nhánh thông tin chính/ngoại lệ/có điều kiện, màn hình/luồng, dữ liệu, kết quả và acceptance. Phần thuần kỹ thuật ghi tác động, contract và phép kiểm tương ứng, không tự thêm giao diện.
 - ☐ Not done — **BA-04:** Định nghĩa logic và validation cho mọi đầu vào: kiểu/định dạng, bắt buộc, phạm vi, tính duy nhất, quan hệ và thông báo lỗi. Giữ các ví dụ gốc: “ngày không thể là số âm”, “password không có ký tự đặc biệt”, “không trùng lắp”, “không trống ô”. BAData chốt cách hiểu và trường áp dụng cho từng ví dụ trước khi code.
 - ☐ Not done — **BA-05:** Bổ sung phần thiếu và hòa giải mâu thuẫn qua các vòng; mỗi yêu cầu có đặc tả, Agent phụ trách và cách kiểm chứng. Bàn giao kế hoạch vòng cuối; phần còn chưa chốt phải ghi rõ, Agent chỉ triển khai phần độc lập và chờ xác nhận đối với phần phụ thuộc.
 - ☐ Not done — **BA-06:** Mỗi chu trình chốt người dùng/tenant/quyền, luồng chính và lỗi, phạm vi dữ liệu/billing/AI khi áp dụng; phối hợp QC thiết kế phép thử, Security đánh giá rủi ro, Platform xác định yêu cầu vận hành. Xác nhận kết quả người dùng và phản hồi sau phát hành bằng cùng mã yêu cầu.
+- ☐ Not done — **BA-07:** Với phần có giao diện hoặc thay đổi thông tin người dùng thấy, điền [kế hoạch thông tin](../docs/execute/BA/skills/MAU-KE-HOACH-THONG-TIN.html#bang-ke-hoach-thong-tin) trong BAData: truy vết nguồn → NEED-ID/INFO-ID, giá trị và hậu quả khi thiếu, mức cần thiết độc lập độ chắc chắn, căn cứ giữ/loại/hoãn và cách xác minh phần còn thiếu. FE chốt vị trí/media/component theo tác vụ và Design System; Data xác nhận ý nghĩa/khả dụng dữ liệu; QC chốt cách kiểm chứng. Khóa phần đủ điều kiện tại G1, giữ blocker cho phần phụ thuộc chưa chốt; thay đổi thuần kỹ thuật ghi lý do không áp dụng.
 
 ## 5. Các Agent thực thi
 
@@ -71,7 +72,7 @@ Data, BE và FE bám phiên bản BAData được bàn giao; thực thi/recheck 
 
 ### FE Dev
 
-- ☐ Not done — **FE-01:** Xây dựng toàn bộ giao diện, design system, keyframe, animation và UI/UX; phối hợp BA về bài toán trình bày và Data Agent về ý nghĩa/cấu trúc thông tin.
+- ☐ Not done — **FE-01:** Xây dựng giao diện, design system, keyframe, animation và UI/UX theo phạm vi; từ NEED-ID/INFO-ID trong kế hoạch BAData phối hợp BA chọn thứ bậc/vị trí/hình thức trình bày và Data xác nhận ý nghĩa/cấu trúc thông tin. Dùng tokens/components/patterns chung; giải thích lựa chọn và ngoại lệ theo tác vụ, không áp KPI hay bố cục mẫu khi chưa có nhu cầu tương ứng.
 - ☐ Not done — **FE-02:** Chỉ tải dữ liệu đã xử lý từ DB thông qua API/socket của BE; cập nhật liên tục và thể hiện đúng các trạng thái của luồng người dùng.
 - ☐ Not done — **FE-03:** Tích hợp hành trình thật từ sớm, kiểm tra loading/empty/error/permission/reconnect và accessibility theo acceptance. Phối hợp Security tránh lộ thông tin, QC kiểm chứng E2E/visual và Platform kiểm tra bản build/deploy thực tế; thay đổi API hoặc schema phải được đồng bộ trước khi nghiệm thu.
 
@@ -96,7 +97,7 @@ Data, BE và FE bám phiên bản BAData được bàn giao; thực thi/recheck 
 |---|---|---|
 | ☐ Not done | **QC-A — Audit_A: Visual** | Dùng Chromium + Playwright; tương tác với giao diện và IDE. Chụp screenshot liên tục theo đường dẫn ở mục 2, tăng số ảnh để giữ bằng chứng. Phân tích bố cục, mật độ phân bố, UI/UX và mức đáp ứng yêu cầu; chỉ PASS khi đạt. |
 | ☐ Not done | **QC-B — Audit_B: Console** | Mở Developer Tools/console; thực hiện các luồng kiểm thử và kiểm tra lỗi/log để xác nhận trạng thái không lỗi trong phạm vi đã chạy. |
-| ☐ Not done | **QC-C — Audit_C: Data Presentation** | Kiểm tra thông tin nội bộ hoặc người dùng không cần/không nên thấy trên giao diện; thứ bậc chính/phụ; phân loại, nhóm, khả năng so sánh và cách trình bày nhất quán của các nội dung cùng loại. |
+| ☐ Not done | **QC-C — Audit_C: Data Presentation** | Đối chiếu NEED-ID/INFO-ID trong kế hoạch BAData: đủ thông tin cho tác vụ/quyết định, không lộ nội dung không nên thấy, căn cứ giữ/loại/hoãn, thứ bậc/vị trí/media và khả năng hiểu/hành động. Kiểm định nghĩa/kỳ/đơn vị/phạm vi/cập nhật của chỉ số, trạng thái chưa có dữ liệu, SSOT Design System và khả năng truy cập theo phần áp dụng. Ghi riêng quan sát đã xác nhận, tác động suy luận và giả thuyết cần kiểm thử; PASS có phạm vi/bằng chứng, không lấy hết tràn ngang hay click hoạt động để chứng nhận giá trị thông tin. |
 | ☐ Not done | **QC-D — Audit_D: Validation** | Kiểm tra mọi đầu vào, tình huống thiếu/sai/trùng/rỗng, misses, holes, gaps và phản hồi lỗi; đối chiếu logic của BAData. |
 | ☐ Not done | **QC-E — Audit_E và các nhóm bổ sung** | Kiểm thử nội dung/thông tin, chức năng, performance, DB/API/socket, đồng bộ và phục hồi theo yêu cầu. Bổ sung nhóm kiểm tra tương tự khi phạm vi dự án có thêm tiêu chí. |
 

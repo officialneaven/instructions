@@ -25,12 +25,14 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../README.html">instruction</a> · docs / plan / BAData</div>
-<div class="meta">Tự động render từ <code>docs\plan\BAData\README.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs\plan\BAData\README.md</code> · 2026-10-09 18:21 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="badata-nguon-ac-ta-chung">BAData — nguồn đặc tả chung</h1>
 <p>BA chủ trì nghiệp vụ và tiêu chí nghiệm thu, Data Engineers phối hợp nghiên cứu/thiết kế dữ liệu; Architect điều phối kỹ thuật. Đọc <a href="../../../framework/QUY-TRINH-MULTI-AGENT.html">quy trình</a>, <a href="../../../framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng chung</a> và <a href="../../execute/BA/skills/README.html">BA skills</a>.</p>
 <ul>
 <li>Lưu 5 vòng đặc tả theo <code>roundXX.md</code>; vòng cuối là nguồn bàn giao cho Data/BE/FE và chuẩn đối chiếu QC.</li>
 <li>Ghi mã yêu cầu, tính năng, validation, schema, hợp đồng API/socket, phụ thuộc, Agent, tiêu chí đạt, nguồn và phiên bản.</li>
+<li>Với phần có giao diện hoặc thay đổi thông tin người dùng thấy, BA điền <a href="../../execute/BA/skills/MAU-KE-HOACH-THONG-TIN.html#bang-ke-hoach-thong-tin">kế hoạch thông tin</a> trong đặc tả/vòng hiện hành trước khi khóa thiết kế G1. Truy vết nguồn input → vai trò/bối cảnh/tác vụ → câu hỏi/quyết định → NEED-ID/INFO-ID → dữ liệu và cách trình bày → acceptance/evidence; FE, Data và QC xác nhận phần liên quan theo cùng phiên bản.</li>
+<li>Tách mức cần thiết khỏi độ chắc chắn; ghi các nhánh chính, ngoại lệ, điều kiện và nội dung có thể hữu ích cùng căn cứ giữ/loại/hoãn. Giả thuyết cần owner và cách kiểm chứng, không tự thành yêu cầu đã xác nhận. Phần thiếu thiết yếu chặn phần phụ thuộc; tiếp tục phần độc lập. Thay đổi chỉ kỹ thuật không tác động thông tin/tác vụ người dùng ghi lý do không áp dụng bảng, giữ contract và kiểm chứng kỹ thuật.</li>
 <li>Mỗi chu trình có đầu vào QC về test design/automation, Security về kiểm soát theo phạm vi/rủi ro và Platform về môi trường/build/release/vận hành. Chốt các phần áp dụng một lần tại đây; Data chịu trách nhiệm kỹ thuật schema/migration/tính đúng đắn, Platform thực thi môi trường/git/build/deploy/backup-restore, BA kiểm tra kết quả đáp ứng nhu cầu nghiệp vụ.</li>
 <li>Phân biệt tiêu chí đạt tính năng, cổng phê duyệt release và bằng chứng sau deploy. Product Design/AI Evals chỉ bổ sung khi bài toán hoặc thành phần sản phẩm yêu cầu, ghi rõ điều kiện áp dụng.</li>
 <li>Nội dung mới bổ sung cuối vòng đang mở; vòng đã chốt giữ nguyên. Mâu thuẫn hoặc thay đổi phải được cập nhật tại đây và báo các Agent phụ thuộc.</li>

@@ -25,14 +25,14 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="README.html">instruction</a> · gốc</div>
-<div class="meta">Tự động render từ <code>README.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>README.md</code> · 2026-10-09 18:21 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="instructions-quy-trinh-phoi-hop-8-agent">Instructions — Quy trình phối hợp 8 Agent</h1>
 <p>Bộ instruction hiện hành cho Architect, BA, Data, BE, FE, QC, Security và Platform. Mỗi chu trình xây dựng có phân tích, triển khai, QA/QC Automation, kiểm tra bảo mật và chuẩn bị vận hành theo phạm vi/rủi ro; kết quả được chốt bằng bằng chứng và cổng tương ứng.</p>
 <h2 id="bat-au">Bắt đầu</h2>
 <ol>
 <li>Đọc <a href="framework/QUY-TRINH-MULTI-AGENT.html">quy trình phối hợp và checklist từng Agent</a> — <a href="framework/QUY-TRINH-MULTI-AGENT.md">bản Markdown</a>, rồi dùng <a href="framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng chung</a> cho mọi lần build/thay đổi.</li>
 <li>Đọc <a href="docs/README.html">cấu trúc công việc</a> và <code>skills/README.md</code> của vai trò được giao; dùng phần phù hợp để bổ sung kế hoạch, thực thi hoặc audit.</li>
-<li>Architect điều phối kỹ thuật, khởi tạo tính năng và phiên bản trong <a href="docs/PROJECT-STATUS.html">bảng trạng thái dự án</a>; BA chủ trì nghiệp vụ/nghiệm thu, Data và các Agent chuyên môn phối hợp chốt đặc tả tại <code>docs/plan/BAData/</code>.</li>
+<li>Architect điều phối kỹ thuật, khởi tạo tính năng và phiên bản trong <a href="docs/PROJECT-STATUS.html">bảng trạng thái dự án</a>; BA chủ trì nghiệp vụ/nghiệm thu, Data và các Agent chuyên môn phối hợp chốt đặc tả tại <code>docs/plan/BAData/</code>. Với phần có giao diện hoặc thay đổi thông tin người dùng thấy, BA lập <a href="docs/execute/BA/skills/MAU-KE-HOACH-THONG-TIN.html#bang-ke-hoach-thong-tin">kế hoạch thông tin từ nhu cầu người dùng</a> trước khi khóa thiết kế G1; FE, Data và QC review phần liên quan.</li>
 <li>Cập nhật báo cáo <code>roundXX.md</code> theo quy trình; đồng bộ Markdown sang HTML sau khi sửa. Các checklist khởi tạo không phải báo cáo đã hoàn thành.</li>
 <li>QC thiết kế kiểm thử từ đặc tả và phối hợp Platform đưa kiểm tra tự động vào CI; dev tự kiểm tra, QC kiểm chứng độc lập/hồi quy, Security xác minh phần bắt buộc theo phạm vi/rủi ro trong từng chu trình.</li>
 <li>Với SaaS, đọc <a href="docs/plan/architect/skills/SAAS-PRODUCTION-READINESS.html">khoảng thiếu và cổng sẵn sàng vận hành</a>; chốt các mục áp dụng trong BAData trước khi triển khai phụ thuộc. Product Design chỉ áp dụng khi phạm vi cần thiết kế sản phẩm; AI Evals chỉ áp dụng khi sản phẩm có AI/Agent hoặc thay đổi liên quan.</li>

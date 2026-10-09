@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAP-10X — Kế hoạch thông tin do BA chủ trì</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../README.html">instruction</a> · docs / maintenance</div>
+<div class="meta">Tự động render từ <code>docs\maintenance\2026-10-09-BA-KE-HOACH-THONG-TIN-LAP-10X.md</code> · 2026-10-09 18:31 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="lap-10x-ke-hoach-thong-tin-do-ba-chu-tri">LAP-10X — Kế hoạch thông tin do BA chủ trì</h1>
+<ul>
+<li><strong>Yêu cầu/ref:</strong> người dùng yêu cầu áp dụng bảng BA từ input → nhu cầu/tác vụ → nhánh thông tin cần/có thể cần → kế hoạch giao diện; đối chiếu AGENTS, chu trình xây dựng, contract BA, hướng dẫn authoring <code>skill-creator</code> và quy trình đồng bộ Markdown/HTML.</li>
+<li><strong>Ngày:</strong> 2026-10-09, Asia/Saigon.</li>
+<li><strong>Hợp đồng:</strong> <code>CYCLE-BA-INFO-20261009</code> / <code>TASK-BA-INFO-01</code>; cập nhật instruction, không chỉnh sản phẩm NhatrangTour. BA giữ mẫu; đặc tả dự án được điền ở BAData. Root tích hợp nguồn chung, <code>ux_context</code> sửa BA, <code>ux_framework</code> sửa FE, <code>instruction_review</code> review độc lập chỉ đọc.</li>
+<li><strong>File owner:</strong> root giữ README gốc, framework, BAData README, BA README và QC; agent BA giữ mẫu/contract/README skills BA; agent FE giữ hai framework/README skills FE. HTML là bản sinh từ Markdown của cùng owner. Không sửa archive, không commit/push hay phát hành ứng dụng.</li>
+<li><strong>Acceptance:</strong> kế hoạch thông tin truy vết nguồn/NEED-ID/INFO-ID; tách mức cần thiết và độ chắc chắn; BA sở hữu, FE/Data/QC xác nhận phần liên quan tại G1; xử lý phần thiếu theo phụ thuộc; lựa chọn media/SSOT/kiểm chứng theo tác vụ; caller cũ không bỏ bước hay áp quota cho mọi màn. Render/liên kết/checksum đạt và kiểm HTML trực quan.</li>
+<li><strong>Giới hạn:</strong> chỉ kiểm chứng tài liệu và cách áp dụng hướng dẫn; G3/smoke production không áp dụng vì không phát hành ứng dụng. Không tạo dữ liệu nghiên cứu người dùng, kết quả sản phẩm hoặc tín hiệu <code>green_bug_free</code>.</li>
+</ul>
+<h2 id="vong-1-oi-chieu-instruction-hien-hanh">Vòng 1 — Đối chiếu instruction hiện hành</h2>
+<ul>
+<li><strong>Làm/bằng chứng:</strong> đọc AGENTS, framework, contract/mẫu BA và hai nguồn FE; Git ban đầu sạch. Chạy <code>python scripts/check-docs.py</code>: 52 cặp Markdown/HTML, 240 liên kết, 8 skills entries, 59 archive hashes; PASS 0 lỗi.</li>
+<li><strong>Holes/gaps:</strong> chưa có bảng truy vết nhu cầu/thông tin bắt buộc tại G1; mẫu One-Shot đi thẳng feature → entity/component; FE quy không rõ thành non-goal và dùng quota bố cục toàn cục.</li>
+<li><strong>Xử lý:</strong> chốt ref/phạm vi và file owner. BA/FE xử lý caller trong vòng 4–6; root nối bảng vào chu trình ở vòng 3.</li>
+<li><strong>Còn lại:</strong> canonical mẫu BA và tích hợp nguồn chung; hẹn vòng 3–6.</li>
+</ul>
+<h2 id="vong-2-thiet-ke-hop-ong-va-pham-vi-ap-dung">Vòng 2 — Thiết kế hợp đồng và phạm vi áp dụng</h2>
+<ul>
+<li><strong>Làm:</strong> phân công BA/FE độc lập, yêu cầu reviewer rà soát callers. Chọn mẫu tại <code>docs/execute/BA/skills/MAU-KE-HOACH-THONG-TIN.md</code>, bản điền nằm trong đặc tả/vòng BAData hiện hành.</li>
+<li><strong>Holes/gaps:</strong> bảng quá nhiều cột sẽ khó đọc; áp cho mọi thay đổi sẽ kéo migration-only vào thiết kế UI; gửi user duyệt mặc định có thể hỏi lại khi đã được giao quyền.</li>
+<li><strong>Xử lý:</strong> nối các bảng bằng NEED-ID/INFO-ID; chỉ áp phần có UI hoặc thay đổi thông tin người dùng thấy; xác nhận giữa các owner theo thẩm quyền sẵn có, không tạo cổng hỏi user mặc định.</li>
+<li><strong>Còn lại:</strong> kiểm mẫu BA và caller FE sau triển khai; hẹn vòng 4–6.</li>
+</ul>
+<h2 id="vong-3-tich-hop-quy-trinh-chung">Vòng 3 — Tích hợp quy trình chung</h2>
+<ul>
+<li><strong>Làm:</strong> bổ sung BA-07, làm rõ BA-03 và FE-01, mở rộng QC-C; nối kế hoạch vào README/BAData, truy vết CYCLE-01 và G1/G2; QC có BT-QC-06 dẫn cùng mẫu.</li>
+<li><strong>Holes/gaps:</strong> QC trước đó có thể PASS Data Presentation từ visual/click; G1 chưa yêu cầu lý do thông tin/media; nguồn chung chưa ghi phần thuần kỹ thuật không áp dụng.</li>
+<li><strong>Sửa:</strong> bắt review theo tác vụ và NEED-ID/INFO-ID, phân biệt quan sát/suy luận/giả thuyết, giữ kiểm chứng dữ liệu/SSOT/a11y; phần thiết yếu chưa chốt chỉ chặn phần phụ thuộc.</li>
+<li><strong>Còn lại:</strong> render sau khi mẫu/caller hoàn thành, review độc lập và kiểm trực quan; hẹn vòng 4–10.</li>
+</ul>
+<h2 id="vong-4-kiem-mau-ba-va-ngu-nghia-truy-vet">Vòng 4 — Kiểm mẫu BA và ngữ nghĩa truy vết</h2>
+<ul>
+<li><strong>Làm:</strong> root đọc toàn bộ mẫu BA, One-Shot và diff contract; review ba bảng A/B/C, mức cần/độ chắc, quy tắc dữ liệu/KPI và ví dụ giả định. Render các nguồn root/BA đã sửa.</li>
+<li><strong>Gaps:</strong> BT-BA-01 còn mô tả mọi đầu ra phải nhìn thấy/thao tác được, dễ kéo index/migration thuần kỹ thuật vào UI; BT-BA-05 chưa ghi rõ thay đổi thông tin người dùng thấy khi UI không đổi.</li>
+<li><strong>Sửa:</strong> kết quả BA có thể là nghiệp vụ/kỹ thuật kiểm chứng được, UI chỉ khi có; đồng nhất scope và lý do không áp dụng với BA-07/G1. HTML contract được render lại.</li>
+<li><strong>Còn lại:</strong> caller FE đang hoàn thiện; hẹn vòng 6.</li>
+</ul>
+<h2 id="vong-5-forward-test-oc-lap-tren-yeu-cau-gia-lap">Vòng 5 — Forward-test độc lập trên yêu cầu giả lập</h2>
+<ul>
+<li><strong>Làm/bằng chứng:</strong> agent mới <code>ba_forward_test</code>, không nhận lịch sử kết luận/sửa, đọc instruction và áp dụng hai yêu cầu: dashboard điều hành với bookings/assignments/quotes nhưng thiếu payment/analytics/quy tắc đủ nguồn lực; thêm index không đổi API/UI. Reviewer <code>instruction_review</code> kiểm thêm trang dịch vụ khách hàng.</li>
+<li><strong>Kết quả:</strong> dashboard tạo INFO-ID có căn cứ/mức cần riêng; hoãn cảnh báo phụ thuộc quy tắc, không suy doanh thu/analytics hoặc lấy 24 giờ từ ví dụ làm requirement; đề xuất bảng lịch theo tác vụ và phép kiểm dự kiến. Index ghi bảng UI không áp dụng, giữ migration/hiệu năng/tính tương đương và quyền đã giao. Trang dịch vụ xét câu hỏi chọn dịch vụ, media/fallback và SSOT thay vì tự thêm KPI.</li>
+<li><strong>Holes/gaps trong phạm vi:</strong> chưa có finding chặn mới. Deep web bắt buộc và quota vòng là quy định có sẵn, ngoài phạm vi thay đổi bảng BA; không sửa chúng hoặc coi thử tình huống là kiểm thử sản phẩm/nghiên cứu người dùng.</li>
+<li><strong>Còn lại:</strong> kiểm toàn đường gọi FE và HTML cuối; hẹn vòng 6–10.</li>
+</ul>
+<h2 id="vong-6-ong-nhat-caller-fe">Vòng 6 — Đồng nhất caller FE</h2>
+<ul>
+<li><strong>Làm:</strong> đọc diff, README và phần đầu/cuối/checklist/phụ lục của hai framework FE; rà các câu quota, component bắt buộc, uncertainty và thứ tự UI/UX.</li>
+<li><strong>Gaps:</strong> caller cũ có thể ép mọi màn vào bốn tầng, chọn component từ entity, không rõ thành non-goal, body không scroll hoặc modal chung; công thức điểm còn có thể phạt thông tin hiếm nhưng thiết yếu.</li>
+<li><strong>Sửa:</strong> FE dẫn NEED-ID/INFO-ID và BAData; quota/điểm/tỉ lệ thành gợi ý theo tác vụ; giữ thông tin hiếm/rủi ro cao; chọn scroll/modal theo loại màn; dùng SSOT và accessibility. Công thức cuối xét sai thời điểm/ngữ cảnh đã kiểm chứng. One-Shot lên phiên bản 1.1.</li>
+<li><strong>Còn lại:</strong> kiểm render và review cuối; hẹn vòng 7–10.</li>
+</ul>
+<h2 id="vong-7-mo-html-va-kiem-hien-thi">Vòng 7 — Mở HTML và kiểm hiển thị</h2>
+<ul>
+<li><strong>Làm/bằng chứng:</strong> mở các HTML đã sửa bằng Codex IAB tại localhost, viewport thực tế 1280×720. Kiểm DOM các trang BA/root/QC/FE, screenshot bảng BA, bảng G1 và FE mở đầu: không tràn ngang toàn trang; các bảng có wrapper scroll; không có ID trùng sau sửa.</li>
+<li><strong>Gaps:</strong> raw anchor mẫu BA trùng slug tiêu đề do Markdown tự sinh; nguồn FE One-Shot đã có BOM ở HEAD làm title/heading hiện ký tự <code>#</code>.</li>
+<li><strong>Sửa:</strong> bỏ anchor thừa, giữ slug chuẩn mà các link đang dùng; bỏ BOM của file FE đã chỉnh và render lại. Kiểm lại title/heading đúng <code>FE ONE-SHOT FRAMEWORK</code>, không tràn ngang. Đây là kiểm HTML tài liệu, không phải visual QA sản phẩm.</li>
+<li><strong>Giới hạn công cụ:</strong> plugin Playwright không khởi động vì Chrome tại path cấu hình không có; dùng IAB hiện có để hoàn tất kiểm hiển thị, không cài trình duyệt.</li>
+<li><strong>Còn lại:</strong> chốt review độc lập và kiểm toàn repo; hẹn vòng 8–10.</li>
+</ul>
+<h2 id="vong-8-review-oc-lap-sau-tich-hop">Vòng 8 — Review độc lập sau tích hợp</h2>
+<ul>
+<li><strong>Làm/bằng chứng:</strong> <code>instruction_review</code> đọc bản cuối BA/root/FE và kiểm đường gọi README → BAData/BA → G1 → FE → QC; trace ba tình huống dashboard, trang dịch vụ và migration-only.</li>
+<li><strong>Kết quả:</strong> không còn finding chặn trong phần thay đổi. Scope/ownership/uncertainty/thẩm quyền đồng nhất; dữ liệu thiếu không thành 0, không tự thêm KPI/media hoặc lần duyệt user; contract/SSOT/a11y giữ theo phần áp dụng.</li>
+<li><strong>Giới hạn:</strong> review tài liệu và tình huống giả lập, không kiểm sản phẩm hoặc nghiên cứu người dùng.</li>
+<li><strong>Còn lại:</strong> đối chiếu trường hợp phá và kiểm tài liệu cuối; hẹn vòng 9–10.</li>
+</ul>
+<h2 id="vong-9-oi-chieu-truong-hop-pha">Vòng 9 — Đối chiếu trường hợp phá</h2>
+<ul>
+<li><strong>Làm:</strong> rà nguồn cho thông tin rất cần nhưng độ chắc thấp, cảnh báo hiếm/rủi ro cao, sửa UI nhỏ, thay đổi dữ liệu làm đổi ý nghĩa hiển thị, và đầu vào thiếu chỉ ở một nhánh.</li>
+<li><strong>Kết quả:</strong> hai trục không nhập làm một; phần thiếu có owner/phương pháp và không tự bị loại; điểm/quota không loại thông tin thiết yếu; thay đổi nhỏ dùng delta của kế hoạch còn hiệu lực; thay đổi thông tin người dùng thấy vẫn áp bảng dù không thêm màn; blocker chỉ chặn phụ thuộc. Giả thuyết giữ để khảo sát không tự cho phép triển khai; thử nghiệm trong thẩm quyền phải ghi giả định/cách đánh giá.</li>
+<li><strong>Rà caller:</strong> không còn các quy tắc cũ <code>không rõ = non-goal</code>, mọi màn đủ bốn tầng, component bắt buộc theo entity, bốn câu ép bốn KPI hoặc gửi người yêu cầu duyệt mặc định trong các nguồn BA/FE/framework đã sửa.</li>
+<li><strong>Còn lại:</strong> kiểm tài liệu cuối và bàn giao; hẹn vòng 10.</li>
+</ul>
+<h2 id="vong-10-chot-kiem-chung-tai-lieu">Vòng 10 — Chốt kiểm chứng tài liệu</h2>
+<ul>
+<li><strong>Làm/bằng chứng:</strong> đã chạy checker sau tích hợp: 54 cặp Markdown/HTML, 259 liên kết local, 8 skills entries, 59 archive hashes, 13 original mappings, 25 adaptation mappings; PASS 0 lỗi. Diff whitespace sạch; archive không có diff. Sau cập nhật log/phiên bản cuối, render lại và kiểm đồng bộ lần cuối trước bàn giao.</li>
+<li><strong>Holes/gaps còn mở trong phạm vi:</strong> không có; deep web/quota vòng có sẵn nằm ngoài phạm vi bảng BA được ghi rõ ở vòng 5.</li>
+<li><strong>Artifact:</strong> <a href="../execute/BA/skills/MAU-KE-HOACH-THONG-TIN.html#bang-ke-hoach-thong-tin">mẫu BA chuẩn</a>, <a href="../../framework/CHU-TRINH-XAY-DUNG.html">G1/G2 và truy vết</a>, các caller BA/FE/QC đã dẫn cùng nguồn.</li>
+</ul>
+<h2 id="chot-va-checkpoint">Chốt và checkpoint</h2>
+<ul>
+<li>☑ Done — Mẫu kế hoạch thông tin BA, tích hợp G1/BAData/FE/QC và review trong phạm vi cập nhật instruction.</li>
+<li>☑ Done — Render/liên kết/checksum và kiểm hiển thị HTML của tài liệu; kết quả không chứng nhận chất lượng hay readiness của sản phẩm.</li>
+<li><strong>Git:</strong> thay đổi local chưa commit/push; không sửa archive hoặc sản phẩm NhatrangTour. Không phát hành ứng dụng, G3/smoke production không áp dụng.</li>
+<li><strong>Bàn giao:</strong> BA dùng mẫu để điền kế hoạch trong đặc tả/vòng BAData của dự án; FE/Data/QC xác nhận phần liên quan và tiếp tục theo cùng phiên bản/cổng.</li>
+</ul>
+</div></body></html>

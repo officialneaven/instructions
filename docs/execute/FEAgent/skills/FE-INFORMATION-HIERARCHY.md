@@ -5,6 +5,10 @@
 
 **Nguyên tắc dẫn dắt:** *Càng dùng càng hiểu, càng hiểu càng nhanh, càng ít thao tác.*
 
+**Áp dụng từ nhu cầu:** Dùng [kế hoạch thông tin lấy người dùng làm trung tâm](../../BA/skills/MAU-KE-HOACH-THONG-TIN.html), điền trong `docs/plan/BAData/roundXX.md`. Mỗi lựa chọn FE phải dẫn `NEED-ID`/`INFO-ID`, tác vụ, điều kiện và acceptance của cùng phiên bản BAData. Chốt ai cần biết/làm gì trước khi chọn thông tin, vị trí, media hoặc component; không suy nhu cầu chỉ từ field có sẵn.
+
+**Phạm vi các mẫu:** Bốn tầng, số Hero/KPI/cột/tab, tỉ lệ, mốc thời gian và số click dưới đây là gợi ý cho các màn hình nghiệp vụ trong ví dụ. Chọn phần phù hợp, có thể thay bằng layout/giới hạn khác với lý do và acceptance; không dùng quota hoặc điểm để ghi đè thông tin bắt buộc/điều kiện thiết yếu đã chốt tại BAData. Trang nội dung/dịch vụ, form hoặc queue không phải thêm dashboard. Quyền, hợp đồng dữ liệu, nội dung truy cập được và accessibility vẫn phải đạt yêu cầu áp dụng.
+
 ---
 
 # PHẦN 1 — NGUYÊN TẮC GỐC
@@ -14,11 +18,13 @@
 | Sai lầm phổ biến | Đúng |
 |---|---|
 | Đưa hết field vào table vì "đã có sẵn trong DB" | Chỉ đưa field trả lời được câu hỏi #1–#5 |
-| 12 KPI card vì "mỗi cái đều quan trọng" | 4 KPI + 1 Hero, phần còn lại vào drill-down |
+| 12 KPI card vì "mỗi cái đều quan trọng" | Ưu tiên chỉ số phục vụ câu hỏi/tác vụ; chi tiết có đường truy cập phù hợp |
 | Detail modal dồn 30 field | Chia 4 tab, mỗi tab 6–8 field |
-| Mọi thứ cùng một cấp | Phân 4 tầng rõ ràng |
+| Mọi thứ cùng một cấp | Phân cấp theo nhu cầu và quyết định, không ép số tầng |
 
-## 1.2 Bốn tầng thông tin — mọi màn hình đều phải có đủ 4 tầng
+## 1.2 Bốn tầng thông tin — mẫu có thể chọn cho dashboard nghiệp vụ
+
+Chọn tầng thực sự phục vụ tác vụ; một màn hình có thể chỉ cần nội dung, danh sách, form hoặc chi tiết. Số lượng dưới đây là gợi ý để thử với dữ liệu thật, không phải thông tin chắc chắn cần có.
 
 ```text
 TẦNG 0 — HERO      1 số, chiếm nổi bật     trả lời "tình hình chung là gì?"
@@ -27,14 +33,13 @@ TẦNG 2 — DANH SÁCH  nhiều dòng              trả lời "cụ thể cái
 TẦNG 3 — CHI TIẾT  1 đối tượng, đầy đủ     trả lời "tại sao, lịch sử ra sao?"
 ```
 
-> **Luật:** Không tầng nào được nhảy lên tầng trên.
-> Thông tin quá nhỏ để ở tổng quan **luôn** phải xuống tầng 3.
+> Đặt thông tin ở thời điểm và vị trí người dùng cần. Thông tin hiếm nhưng thiết yếu/rủi ro cao có thể cần xuất hiện ngay trước hành động; không tự đẩy xuống chi tiết chỉ vì ngắn, ít người hỏi hoặc điểm thấp.
 
 ## 1.3 Ba câu hỏi phân loại thông tin
 
 Mỗi thông tin phải trả lời được 3 câu:
 
-1. **Ai cần biết?** → Không ai → không hiển thị
+1. **Ai cần biết, để làm gì?** → Chưa rõ nhu cầu → `UNKNOWN`, owner và cách xác minh; chỉ bỏ khi có quyết định phạm vi đã chốt
 2. **Bao lâu cần biết?** → Hôm nay / tuần này / khi có việc → quyết định tầng
 3. **Cần chính xác bao nhiêu?** → "có/không" hay "con số" → quyết định dạng
 
@@ -42,7 +47,7 @@ Mỗi thông tin phải trả lời được 3 câu:
 Cần trong 1 giây + dạng số       → TẦNG 0/1 (Hero / KPI)
 Cần trong 1 lần cuộn mắt         → TẦNG 2 (List, 1 dòng)
 Cần khi điều tra                  → TẦNG 3 (Detail, tab)
-Cần khi kế toán cuối năm         → Export, không hiển thị
+Cần khi kế toán cuối năm         → báo cáo/export/giao diện theo tác vụ đã chốt, không tự loại khỏi UI
 ```
 
 ---
@@ -51,36 +56,38 @@ Cần khi kế toán cuối năm         → Export, không hiển thị
 
 ## 2.1 Thang điểm cho mỗi thông tin (0–10)
 
+Điểm chỉ hỗ trợ ưu tiên trình bày các thông tin đã nhận diện, không quyết định một mình tính cần thiết. Thông tin bắt buộc, điều kiện quyết định, quyền hoặc rủi ro cao vẫn phải có đúng thời điểm dù hiếm dùng; số người/vai trò ít không làm nhu cầu cá nhân kém giá trị. Phân loại bắt buộc/có điều kiện/có thể hữu ích, mức chắc chắn và lý do giữ/bỏ nằm tại kế hoạch BAData.
+
 | Tiêu chí | 0 đ | 1 đ | 2 đ |
 |---|---|---|---|
 | **Tần suất hỏi** | 1 lần/năm | 1 lần/tuần | 1 lần/ngày |
 | **Hậu quả khi thiếu** | không sao | tiện, mất công | mất tiền / vi phạm |
 | **Khả năng hành động** | không dùng để làm gì | để tìm thêm | để ra quyết định |
-| **Số vai trò hỏi** | 1 vai trò | 2 vai trò | mọi vai trò |
-| **Số người cần** | 1 người | 1 nhóm | toàn công ty |
+| **Thời hạn tác vụ** | không có hạn | có hạn nhưng linh hoạt | cần xử lý trong thời hạn ngắn |
+| **Khó lấy lại trong ngữ cảnh** | có sẵn cùng ngữ cảnh | phải tra cứu thêm | khó khôi phục hoặc dễ hiểu sai khi thiếu |
 
-## 2.2 Ngưỡng xếp tầng
+## 2.2 Ngưỡng tham khảo để thử cách xếp tầng
 
 | Điểm | Đặt ở đâu | Ví dụ |
 |---|---|---|
-| **9–10** | TẦNG 0 — Hero, đúng 1 số | "Số dư tài khoản", "NV đang làm việc" |
-| **7–8** | TẦNG 1 — KPI card, **tối đa 4** | "Đi muộn hôm nay", "Doanh thu tháng" |
+| **9–10** | TẦNG 0 — thông tin tổng quan nổi bật nếu tác vụ cần | "Số dư tài khoản", "NV đang làm việc" |
+| **7–8** | TẦNG 1 — KPI card nếu chỉ số giúp nhận biết/quyết định | "Đi muộn hôm nay", "Doanh thu tháng" |
 | **5–6** | TẦNG 2 — cột của list | "Phòng ban", "Ngày nhập kho" |
 | **3–4** | TẦNG 3 — tab trong detail modal | "Số BHXH", "Lịch sử sửa chữa" |
-| **0–2** | Không hiển thị, chỉ export | "Ghi chú nội bộ 2023" |
+| **0–2** | Cân nhắc chi tiết/export hoặc bỏ theo quyết định BAData; không áp dụng để loại thông tin thiết yếu | "Ghi chú nội bộ 2023" |
 
-## 2.3 Quy tắc giới hạn cứng (bắt buộc)
+## 2.3 Giới hạn thử ban đầu cho mẫu màn hình nghiệp vụ
 
 ```text
-Hero card              : đúng 1
-KPI card trên 1 trang  : tối đa 4
-Cột trong list view    : tối đa 8, 4 cột đầu là 4 điểm cao nhất
-Tab trong detail modal : tối đa 4
-Field trong 1 tab      : tối đa 8
-Action button trên 1 card : tối đa 3 (chính + 2 phụ)
+Hero card              : 0–1 nếu cần tổng quan bằng một số
+KPI card trên 1 trang  : thử tối đa 4 chỉ số phục vụ tác vụ
+Cột trong list view    : thử tối đa 8; cột ưu tiên theo quyết định/tác vụ
+Tab trong detail modal : thử tối đa 4 nhóm phù hợp
+Field trong 1 tab      : thử tối đa 8, không chia nhóm liên quan chỉ để đạt quota
+Action button trên 1 card : thử 1 chính + 2 phụ nếu thực sự có hành động
 ```
 
-> Vượt ngưỡng = người dùng phải **đọc**, không phải **nhìn**. Đọc = mất mục tiêu.
+> Vượt mốc là tín hiệu xem lại mật độ và tác vụ, không tự là FAIL. Nội dung cần đọc sâu có thể là mục tiêu; kiểm chứng khả năng tìm/hiểu/hành động và ghi lý do, acceptance khi chọn giới hạn khác.
 
 
 ---
@@ -88,7 +95,7 @@ Action button trên 1 card : tối đa 3 (chính + 2 phụ)
 # PHẦN 3 — MÔ HÌNH NHẬN THỨC THEO THỜI GIAN
 
 > **Định nghĩa:** Một màn hình không tốt nếu người dùng **không biết mình đang ở đâu**.
-> Mọi thiết kế phải trả lời được câu hỏi duy nhất trong **5 giây đầu**.
+> Mốc **5 giây** là giả thuyết kiểm thử định hướng nhanh cho mẫu dashboard; chọn thời gian/tình huống phù hợp tác vụ trong BAData, không coi là ngưỡng chung đã được kiểm chứng.
 
 ## 3.1 Bốn mốc thời gian
 
@@ -99,19 +106,18 @@ Action button trên 1 card : tối đa 3 (chính + 2 phụ)
 | **30s–5p** | "Tại sao vậy?" | **Chi tiết + lịch sử** | Hỏi lại đồng nghiệp |
 | **> 5p** | "Tôi muốn sửa gì?" | **Form chỉnh sửa + quyền** | Bỏ cuộc |
 
-## 3.2 5 giây đầu — 4 câu hỏi bắt buộc
+## 3.2 Định hướng nhanh — 4 câu hỏi ứng viên cho dashboard
 
-Khi vào bất kỳ màn hình nào, người dùng **tự động** hỏi 4 câu.
-**UI phải trả lời được cả 4 mà không cần click.**
+Với dashboard nghiệp vụ, cân nhắc bốn câu dưới đây theo vai trò/tác vụ. Chỉ yêu cầu câu phù hợp và không ép thông tin tổng quan/cảnh báo/CTA vào trang không cần chúng.
 
 ```text
 C1. Tôi đang ở đâu?        → Breadcrumb + tiêu đề + filter đang active
 C2. Có bao nhiêu?           → 1 con số HERO
-C3. Có gì đang sai?        → 1 KPI bất thường, TÔ ĐẬM, KHÁC MÀU
+C3. Có gì đang sai?        → cảnh báo ưu tiên, có nhãn/mức độ, không chỉ dùng màu
 C4. Tôi phải làm gì?       → 1 nút hành động chính, nổi bật
 ```
 
-> **Nếu không trả lời được cả 4 trong 5s → màn hình đó đã hỏng.**
+> Đối chiếu câu hỏi áp dụng và mục tiêu thời gian đã chốt; không kết luận màn hình hỏng chỉ vì thiếu Hero/KPI hoặc một trong bốn khối mẫu.
 
 ```css
 /* Bố cục chuẩn cho 5 giây đầu — đọc từ trên xuống */
@@ -123,30 +129,29 @@ C4. Tôi phải làm gì?       → 1 nút hành động chính, nổi bật
 ```
 
 **Kiểm tra nhanh — màn hình có đạt không:**
-- Có số lớn nhất nằm ở vị trí tự nhiên (trên-trái-trung)?
-- Có đúng 1 thứ báo đỏ/vàng không? Nếu có 3 thứ đỏ = không có thứ ưu tiên.
-- Có thấy ngay nút hành động chính không?
+- Nếu tác vụ cần một số tổng quan: có đọc đúng ý nghĩa/kỳ đo và tìm nhanh được không?
+- Nếu có cảnh báo: ưu tiên/mức độ và việc cần xử lý có rõ không? Không giấu cảnh báo thiết yếu chỉ để còn một màu nổi bật.
+- Nếu có hành động chính: có thấy đúng lúc cần không?
 - Breadcrumb có cho biết đang ở đâu không?
 
 ## 3.3 30 giây — "cái tôi cần nằm ở đâu"
 
 Sau 5s, người dùng đã biết tổng quan và muốn **tìm 1 thứ cụ thể**.
 
-| Loại tìm kiếm | Cơ chế bắt buộc | Vị trí |
+| Loại tìm kiếm | Cơ chế có thể phù hợp | Vị trí gợi ý |
 |---|---|---|
-| **Theo tên / mã** | Ô tìm kiếm toàn mục | Toolbar, autofocus |
+| **Theo tên / mã** | Ô tìm kiếm toàn mục | Toolbar; autofocus khi tác vụ cần, không giành focus ngoài ý muốn |
 | **Theo trạng thái** | Chip filter (tối đa 4 chip) | Toolbar, dưới tiêu đề |
 | **Theo nhóm** | Select hoặc tab | Toolbar, cạnh filter |
 | **Theo thời gian** | Date range picker | Toolbar, cuối hàng |
 | **Theo vị trí trong cây** | Breadcrumb + nút "lên 1 cấp" | Đầu màn hình |
 
-> **Luật tìm kiếm:** Tìm theo tên + filter phải hoạt động **cùng lúc** (AND),
-> và kết quả cập nhật **tức thì** (≤ 100ms), không cần bấm nút "Tìm".
+> Chốt quan hệ tìm kiếm/filter theo tác vụ và hợp đồng dữ liệu; với mẫu này, tên + filter kết hợp AND. Ngưỡng phản hồi và cách kích hoạt (khi gõ hoặc submit) phải được đo/chốt theo dữ liệu, độ trễ và chi phí; không tự hứa ≤100ms với API thật chưa kiểm chứng.
 
 **Thứ tự ưu tiên khi có quá nhiều bộ lọc:**
 
 ```text
-1. Tìm nhanh (tên/mã)        ← luôn đầu tiên, luôn autofocus
+1. Tìm nhanh (tên/mã)        ← nếu là tác vụ chính; focus theo ngữ cảnh
 2. Chip trạng thái (≤4)      ← đếm được, chọn nhanh bằng 1 click
 3. Select nhóm               ← dài hơn chip, ít dùng hơn
 4. Khoảng thời gian           ← ít dùng nhất, đẩy vào "Bộ lọc nâng cao"
@@ -164,8 +169,7 @@ Người dùng đã lọc được 3–10 kết quả và giờ muốn **hiểu 
 | **Dài (9–30 dòng)** | **Modal giữa trang** | Hồ sơ đầy đủ |
 | **Rất dài (30+ dòng)** | **Trang riêng** | Lịch sử bảo trì tài sản |
 
-> **Luật:** Không bao giờ nhét 30 field vào 1 modal.
-> Modal = 4 tab × ≤ 8 field. Vượt 30 field → phải có trang riêng.
+> Cân nhắc độ dài, nhóm nội dung liên quan và hành động: mẫu modal ngắn thử khoảng 4 tab × 8 field; chi tiết dài/chia sẻ URL có thể cần trang riêng. Không dùng số field đơn thuần để chia tab hoặc quyết định modal; kiểm chứng khả năng tìm/hiểu và accessibility.
 
 ## 3.5 > 5 phút — "tôi muốn sửa"
 
@@ -186,11 +190,11 @@ Bước 5  Xác nhận bằng toast + Undo             (không mất dữ liệu
 
 ## 4.1 Nguyên tắc "thao tác tối thiểu"
 
-> **Mỗi lần người dùng phải bấm mà không nhận được thêm thông tin là một lỗi thiết kế.**
+> Xem lại thao tác không phục vụ tác vụ; các bước xác nhận, quyền hoặc tránh sai sót có thể cần thiết dù không cung cấp thêm thông tin.
 
-| Tình huống | Click tối đa | Cách đạt |
+| Tình huống trong ví dụ | Mục tiêu click để thử | Cách có thể đạt |
 |---|---:|---|
-| Xem tổng quan | **0** | Mở app đã thấy Hero + 4 KPI |
+| Xem tổng quan | **0** | Mở view đã thấy thông tin ưu tiên khi tác vụ cần |
 | Tìm 1 nhân viên theo tên | **1** | Gõ vào ô search đã autofocus |
 | Lọc "đi muộn hôm nay" | **1** | Bấm chip filter |
 | Xem hồ sơ 1 nhân viên | **1** | Bấm dòng trong list |
@@ -206,16 +210,16 @@ BẤM 0 lần : đọc được tổng quan
 BẤM 1 lần : đọc được chi tiết 1 đối tượng
 BẤM 2 lần : sửa xong 1 thay đổi đơn lẻ
 BẤM 3 lần : thao tác hàng loạt / cấu hình
-KHÔNG BAO GIỜ > 3 lần cho 1 kết quả mong muốn
+Nếu > 3 lần: xem lại thao tác thừa; giữ các bước thiết yếu/quyền/xác nhận theo tác vụ
 ```
 
-## 4.3 Những cách cắt giảm click bắt buộc
+## 4.3 Những cách cắt giảm click để cân nhắc theo tác vụ
 
 | Thay vì | Hãy làm |
 |---|---|
 | Bấm "Xem thêm" để mở chi tiết | Click vào **chính dòng đó** |
 | Menu "Sửa" trong dropdown | Nút Edit **trực tiếp** trên card |
-| Bấm "Duyệt" rồi "Xác nhận" | 1 nút, có Undo nếu sai |
+| Bấm "Duyệt" rồi "Xác nhận" | Cân nhắc 1 bước khi rủi ro cho phép, có recovery phù hợp; giữ xác nhận cần thiết |
 | Tab "Chi tiết" riêng biệt | Modal mở **tại chỗ** |
 | Gõ tìm rồi bấm Enter | Lọc **tức thì** khi gõ |
 | Chọn từng dòng để xoá | Chọn tất cả + xoá hàng loạt |
@@ -234,8 +238,7 @@ Sửa bằng:
   4. Search toàn cục (Ctrl+K) — 1 phím tìm mọi thứ
 ```
 
-> **Ctrl+K / Cmd+K:** bắt buộc có.
-> Đây là công cụ giảm click mạnh nhất trong mọi sản phẩm chuyên nghiệp.
+> **Ctrl+K / Cmd+K:** cân nhắc khi tìm toàn cục là nhu cầu đã chốt, có đường thao tác không dùng phím tắt. Không bắt thêm tìm kiếm toàn cục cho trang không cần.
 
 ## 4.5 Người dùng càng dùng càng hiểu
 
@@ -261,10 +264,10 @@ LẦN 4+    : thành thạo → cần TỐC ĐỘ và MẬT ĐỘ
 ## 4.6 Bốn nguyên tắc vàng
 
 ```text
-1. Không click nào là vô nghĩa     — mỗi click phải đổi được trạng thái
+1. Thao tác phục vụ tác vụ         — giữ bước xác nhận/quyền cần thiết
 2. Không phải nhớ nào              — UI nhớ hộ lựa chọn gần nhất
-3. Không mất dữ liệu nào           — Undo có sẵn ở mọi hành động phá huỷ
-4. Không chờ nào                   — kết quả ≤ 100ms, có skeleton ngay
+3. Không mất dữ liệu vô lý         — xác nhận/recovery theo rủi ro đã chốt, không giả định mọi thao tác Undo được
+4. Phản hồi rõ khi chờ             — đo/chốt ngưỡng và trạng thái loading theo hợp đồng
 ```
 
 
@@ -286,9 +289,9 @@ Toàn công ty
 
 **Mỗi bước giữ đúng 3 yếu tố:** tiêu chí lọc · danh sách thu hẹp · hành động riêng.
 
-## 5.2 Bảng điều hướng chéo — mọi con trỏ phải bấm được
+## 5.2 Bảng điều hướng chéo — có đường tới thông tin liên quan khi tác vụ cần
 
-Không có dữ liệu "mồ côi".
+Đích và quyền điều hướng phải có trong kế hoạch; không bắt dữ liệu chỉ đọc thành clickable khi không có tác vụ/đích phù hợp.
 
 | Từ đâu | Bấm vào | Đến đâu |
 |---|---|---|
@@ -304,15 +307,15 @@ Không có dữ liệu "mồ côi".
 
 Mỗi lần nhảy tốn **1 click + 1 lần tải + 1 lần thoát**. Vì vậy:
 
-- **Tối đa 3 nhảy** từ Dashboard đến chi tiết một sự kiện.
-- Nếu cần 4+ nhảy → thiếu một màn hình trung gian → phải bổ sung.
+- **Thử mục tiêu 3 nhảy** từ Dashboard đến chi tiết một sự kiện trong ví dụ.
+- Nếu cần 4+ nhảy → xem lại đường đi theo tác vụ; không tự thêm/bỏ màn hình để đạt số nhảy.
 - Dữ liệu ở tầng 2 phải đủ để ra quyết định gần như chính xác.
 
 ## 5.4 Chọn dạng trình bày theo câu hỏi #1
 
 | Câu hỏi #1 của màn hình | Dạng layout | Tại sao |
 |---|---|---|
-| "Tình hình chung thế nào?" | **Dashboard**: Hero + 4 KPI + chart + list | Nhìn tổng thể trong 3s |
+| "Tình hình chung thế nào?" | **Dashboard**: chỉ số/chart/list phù hợp câu hỏi | Nhận biết tổng quan; không mặc định phải có Hero hoặc đủ 4 KPI |
 | "Có bao nhiêu cái, cái nào?" | **List/Table** + filter | So sánh hàng loạt |
 | "Cái này chi tiết ra sao?" | **Detail page** hoặc **Modal** | Một đối tượng, đọc sâu |
 | "Nhóm nào có vấn đề?" | **Grouped list / Kanban** | So sánh trong nhóm |
@@ -328,22 +331,20 @@ LIST   đối tượng có NHIỀU THUỘC TÍNH    → so sánh bằng CHỮ
 DETAIL đã chọn 1 đối tượng              → đọc 15–30 field
 ```
 
-> Luôn có cả 2 chế độ Grid và List, nhớ lựa chọn của người dùng.
-> Mặc định: Grid khi ≤ 12 dòng, List khi > 12 dòng.
+> Chỉ thêm chuyển Grid/List khi hai chế độ phục vụ nhu cầu khác nhau đã chốt; ghi nhớ lựa chọn khi phù hợp. Số dòng là một yếu tố cùng tác vụ nhận diện/so sánh, không tự quyết định chế độ mặc định.
 
-## 5.6 Thứ tự ưu tiên 4 cột đầu của list
+## 5.6 Ví dụ ưu tiên cột của list
 
 ```text
-Cột 1  ĐỊNH DANH      Avatar + Tên / Mã     ← luôn luôn, không bao giờ đổi
+Cột 1  ĐỊNH DANH      Tên / Mã             ← giúp xác định đúng đối tượng; avatar chỉ khi có giá trị
 Cột 2  THUỘC TÍNH A   Nhóm / Phòng ban      ← để gom nhóm
 Cột 3  THUỘC TÍNH B   Chức vụ / Loại        ← để phân biệt trong nhóm
 Cột 4  TRẠNG THÁI     Ngày / Tình trạng    ← để quyết định hành động
 ──────────────────────────────────────────────────────────────
-Cột 5+ Chỉ khi cần    Ẩn mặc định, mở bằng toggle cột
+Cột tiếp theo        theo nhu cầu/quyền; cân nhắc toggle cho nội dung phụ
 ```
 
-> **Luật:** 4 cột đầu phải đủ để **quyết định hành động mà không cần mở chi tiết**.
-> Cột 5+ chỉ để "xem cho đủ", không phải để ra quyết định.
+> Các cột ưu tiên phải hỗ trợ nhận diện và tác vụ chính. Nếu quyết định cần thông tin khác hoặc đọc chi tiết, cung cấp đúng thời điểm; không ẩn thông tin thiết yếu chỉ vì nằm sau cột thứ tư.
 
 ## 5.7 Phân bổ không gian (% chiều cao)
 
@@ -356,18 +357,17 @@ Cột 5+ Chỉ khi cần    Ẩn mặc định, mở bằng toggle cột
 | Action / footer | 5% | 4% | 5% |
 | Lọc / side phụ | 20% | 8% | 5% |
 
-**Luật:** Không vùng nào > 60%.
-Vùng lớn nhất là nơi người dùng đến để **làm việc**.
+**Gợi ý:** Dành không gian cho nơi người dùng làm việc; các phần trăm minh họa không là quota. Chi tiết/nội dung chính có thể chiếm phần lớn màn hình nếu tác vụ cần.
 
 ## 5.8 Số cột theo số dòng
 
-| Số dòng | Dạng | Cột tối đa | Lý do |
+| Số dòng trong ví dụ | Dạng có thể phù hợp | Mật độ tham khảo | Lý do để kiểm chứng |
 |---|---|---|---|
 | 1–5 | Card lớn / Form | 4 | Hiển thị đầy đủ |
 | 6–20 | Grid card | 4 field/card | Vẫn nhìn nổi |
 | 21–100 | **List/Table** | 8 | Chuyển sang so sánh dọc |
-| 101–1000 | Table + phân trang | 8 + filter mạnh | Bắt buộc server-side |
-| 1000+ | Table + **virtual scroll** | 6 | Render hết sẽ treo |
+| 101–1000 | Table + phân trang | 8 + filter mạnh | Chọn server-side theo contract và chi phí/độ trễ thật |
+| 1000+ | Table + **virtual scroll** | 6 | Đo hiệu năng và khả năng tìm/truy cập trước khi chọn |
 
 ## 5.9 Xử lý khi danh sách quá dài
 
@@ -387,22 +387,24 @@ Vùng lớn nhất là nơi người dùng đến để **làm việc**.
 
 ## 6.1 Quy tắc băm nhỏ chung
 
+Đây là bộ câu hỏi ứng viên cho ví dụ quản lý nguồn lực; xác minh với vai trò/tác vụ hiện tại. Không mặc định cả năm nhóm hoặc bốn KPI đều cần có.
+
 ```text
 NGUỒN LỰC = Nhân lực + Tài chính + Kho bãi + Tài sản + Doanh thu
 
-Mỗi nhóm → băm ra đúng 4 câu hỏi:
+Mỗi nhóm → cân nhắc các câu hỏi:
   1. Tổng bao nhiêu?
   2. Bao nhiêu đang vận hành / bình thường?
   3. Bao nhiêu đang có vấn đề?
   4. Vấn đề ở đâu, ai phụ trách?
 
-→ 4 câu = 4 KPI. Không hơn.
-→ Câu hỏi thứ 5 trở đi → xuống tầng chi tiết.
+→ Một câu có thể cần KPI, danh sách, chart hoặc text theo tác vụ.
+→ Câu hỏi khác vẫn có thể thiết yếu; xếp vị trí theo kế hoạch, không theo thứ tự đếm.
 ```
 
 ## 6.2 Bảng phân tầng 5 nhóm
 
-| Nhóm | HERO (1) | KPI (≤4) | LIST (4 cột) | DETAIL (4 tab) |
+| Nhóm trong ví dụ | Tổng quan gợi ý | KPI ứng viên | List ứng viên | Nhóm chi tiết ứng viên |
 |---|---|---|---|---|
 | **Nhân lực** | NV đang làm việc | Nghỉ phép · Công tác · Đi muộn · Thiếu chuyên viên | Tên · Phòng ban · Chức vụ · Thâm niên | Hồ sơ · Công việc · Lịch · Lương |
 | **Tài chính** | Quỹ còn lại tháng | Thu · Chi · % hạn mức · Dự kiến cuối tháng | Khoản mục · Số tiền · Ngày · Loại | Phiếu chi · Lịch sử duyệt |
@@ -433,8 +435,7 @@ Mỗi nhóm → băm ra đúng 4 câu hỏi:
 30s–5p  DETAIL: [Hồ sơ] [Công việc] [Lịch công tác] [Lương & HĐ]
 ```
 
-> **"Có bao nhiêu tổ / bộ phận" KHÔNG đặt ở Dashboard.**
-> Đó là câu hỏi tầng 2 → nằm ở trang Nhân sự, dạng grouped list theo phòng ban.
+> Trong ví dụ này, số tổ/bộ phận đặt ở trang Nhân sự để đọc nhóm. Nếu vai trò khác cần con số đó để quyết định tại Dashboard, chốt lại vị trí trong kế hoạch BAData.
 
 ## 6.5 Ví dụ chi tiết — LỊCH
 
@@ -472,10 +473,9 @@ DASHBOARD ── click chip "Nguyễn Văn A · đi muộn"
 
 ---
 
-# PHẦN 7 — BỘ 50 CÂU HỎI CHO MỖI MÀN HÌNH
+# PHẦN 7 — NGÂN HÀNG CÂU HỎI THAM KHẢO THEO MÀN HÌNH
 
-> **Cách dùng:** Trả lời 50 câu → layout tự suy ra.
-> Đếm số câu thuộc mỗi nhóm để biết màn hình cần bao nhiêu phần.
+> **Cách dùng:** Chọn câu phù hợp, bổ sung câu còn thiếu và dẫn `NEED-ID`/`INFO-ID` trong kế hoạch BAData. Đây là ví dụ nghiệp vụ, không phải danh sách người dùng hiện tại chắc chắn cần; số câu không tự suy ra số KPI/chart/phần giao diện.
 
 ## 7.1 DASHBOARD — 50 câu
 
@@ -514,7 +514,7 @@ DASHBOARD ── click chip "Nguyễn Văn A · đi muộn"
 **G — Cấu hình (2)**
 45. Tùy biến cột? 46. Chọn nhóm nguồn lực quan tâm?
 
-> **Ra layout:** 1 Hero (Q6–9) · 4 KPI (Q14–17) · 3 chart (Q19, 24, 37) ·
+> **Ví dụ layout khi nhu cầu tương ứng đã chốt:** 1 Hero (Q6–9) · 4 KPI (Q14–17) · 3 chart (Q19, 24, 37) ·
 > 1 list cảnh báo (Q26–33) · filter (Q2, 38–40) · 1 CTA (Q42).
 > **Click:** xem cảnh báo = 1 · xử lý 1 cái = 2.
 
@@ -538,8 +538,8 @@ DASHBOARD ── click chip "Nguyễn Văn A · đi muộn"
 25. Lọc ngày vào làm?
 
 **D — Cột hiển thị (8)**
-26. Cột nào quan trọng nhất? 27. Tên + avatar — bắt buộc.
-28. Phòng ban — cần. 29. Chức vụ — cần. 30. Thâm niên — cần.
+26. Cột nào quan trọng nhất? 27. Định danh nào đủ nhận diện; avatar có giá trị gì?
+28. Phòng ban phục vụ tác vụ nào? 29. Có cần chức vụ? 30. Có cần thâm niên?
 31. Số ĐT — có khi cần. 32. Lương — chỉ khi có quyền.
 33. Email — xuống detail.
 
@@ -685,40 +685,46 @@ DASHBOARD ── click chip "Nguyễn Văn A · đi muộn"
 
 # PHẦN 8 — CHECKLIST ĐO LƯỜNG
 
-## 8.1 Checklist 5 giây (làm trước, mỗi màn hình)
+Trước khi áp dụng checklist, dẫn ba bảng nhu cầu/thông tin/cách trình bày trong [kế hoạch BA](../../BA/skills/MAU-KE-HOACH-THONG-TIN.html) tại BAData. Mỗi mục áp dụng có `NEED-ID`/`INFO-ID`, tình huống, acceptance và evidence; mục không phù hợp ghi lý do/phạm vi. Không nghiệm thu bằng cách đếm đủ khối mẫu.
 
-- ☐ Not done - C1 — Có breadcrumb + tiêu đề + filter đang active?
-- ☐ Not done - C2 — Có đúng 1 con số lớn nhất, nằm ở vị trí tự nhiên?
-- ☐ Not done - C3 — Có **đúng 1** thứ báo đỏ/vàng? (nếu 3 thứ = không có ưu tiên)
-- ☐ Not done - C4 — Có thấy ngay 1 nút hành động chính?
+- ☐ Not done - Thông tin bắt buộc/có điều kiện có đúng thời điểm và hiểu được trước quyết định/hành động liên quan
+- ☐ Not done - Thông tin hữu ích/UNKNOWN có mức chắc chắn, owner và cách kiểm chứng; không bị tự nâng thành nhu cầu chắc chắn hoặc loại thành non-goal
+- ☐ Not done - Vị trí/media/component và số chỉ số/chart/Top-N có lý do theo tác vụ, dữ liệu thật và component/pattern/token SSOT
+
+## 8.1 Checklist định hướng nhanh (mốc 5 giây khi đã chốt cho dashboard)
+
+- ☐ Not done - C1 — Người dùng xác định được ngữ cảnh; tiêu đề/breadcrumb/filter phù hợp màn hình?
+- ☐ Not done - C2 — Nếu cần số tổng quan: tìm và đọc đúng ý nghĩa/kỳ đo trong ngưỡng đã chốt?
+- ☐ Not done - C3 — Nếu có cảnh báo: ưu tiên/mức độ và việc cần xử lý rõ, không giấu cảnh báo thiết yếu hoặc chỉ dùng màu?
+- ☐ Not done - C4 — Nếu có hành động chính: tìm được đúng lúc cần?
 - ☐ Not done - Không có scroll ngang ở viewport desktop
 - ☐ Not done - Không có layout shift sau khi dữ liệu về
 
 ## 8.2 Checklist 30 giây
 
-- ☐ Not done - Ô tìm kiếm có autofocus?
-- ☐ Not done - Lọc tức thì khi gõ (≤ 100ms), không cần bấm Enter?
-- ☐ Not done - Chip filter ≤ 4, đếm được số lượng ngay trên chip?
+- ☐ Not done - Khi cần search: dễ tìm, focus theo ngữ cảnh, không giành focus ngoài ý muốn?
+- ☐ Not done - Search/filter phản hồi đúng quan hệ, cơ chế kích hoạt và ngưỡng đã chốt/đo với dữ liệu thật?
+- ☐ Not done - Bộ lọc ưu tiên đủ cho tác vụ, số lượng/cách nhóm phù hợp; count đúng nếu hiển thị?
 - ☐ Not done - Filter được ghi nhớ giữa các phiên?
-- ☐ Not done - Có Ctrl+K tìm toàn cục?
+- ☐ Not done - Nếu cần tìm toàn cục: có đường truy cập bàn phím và đường thao tác thông thường?
 - ☐ Not done - Có hiển thị "không có kết quả" kèm gợi ý bỏ bớt filter?
 
 ## 8.3 Checklist chi tiết
 
 - ☐ Not done - Click 1 lần mở được chi tiết 1 đối tượng?
-- ☐ Not done - Modal ≤ 4 tab, mỗi tab ≤ 8 field?
-- ☐ Not done - Field > 30 dòng → có trang riêng?
+- ☐ Not done - Đích modal/panel/trang và nhóm nội dung phù hợp đọc/tra cứu/hành động; không chia chỉ để đạt quota?
+- ☐ Not done - Chi tiết dài hoặc cần URL chia sẻ truy cập được theo kế hoạch?
 - ☐ Not done - Chip / badge có tooltip khi bị truncate?
-- ☐ Not done - Cột 1 của list luôn là định danh (avatar + tên/mã)?
-- ☐ Not done - Cột 5+ mặc định ẩn, mở bằng toggle cột?
+- ☐ Not done - Có định danh đủ nhận diện đúng đối tượng; avatar chỉ khi hỗ trợ tác vụ?
+- ☐ Not done - Cột thiết yếu có thể xem trước quyết định; toggle chỉ dùng cho nội dung phù hợp?
 
 ## 8.4 Checklist thao tác tối thiểu
 
-- ☐ Not done - Xem tổng quan = 0 click?
-- ☐ Not done - Tìm 1 mục cụ thể = 1 click?
-- ☐ Not done - Sửa 1 thứ = ≤ 2 click?
-- ☐ Not done - Hành động hàng loạt = ≤ 2 click?
-- ☐ Not done - Mọi hành động phá huỷ đều có Undo?
+- ☐ Not done - Xem tổng quan đủ thông tin mà không phải đi ghép từ nhiều nơi, khi tác vụ cần?
+- ☐ Not done - Tìm 1 mục cụ thể đạt tình huống/thời gian đã chốt?
+- ☐ Not done - Sửa 1 thứ không có thao tác thừa; giữ bước quyền/xác nhận cần thiết?
+- ☐ Not done - Hành động hàng loạt đúng phạm vi/quyền và phản hồi đã chốt?
+- ☐ Not done - Hành động phá huỷ có xác nhận/recovery theo rủi ro; không giả định Undo luôn khả thi?
 - ☐ Not done - Không có click nào "chết" (bấm xong không đổi gì)?
 - ☐ Not done - Mọi thao tác hủy giữ nguyên dữ liệu đang nhập?
 
@@ -732,17 +738,17 @@ DASHBOARD ── click chip "Nguyễn Văn A · đi muộn"
 
 ## 8.6 Công thức tự chấm nhanh
 
-```text
-Điểm = (Số câu 0–2đ ở tầng 0/1 sai vị trí) × 10
-     + (Số câu bị thiếu khỏi UI)            × 5
-     + (Số click thừa so với chuẩn)         × 3
-     + (Số tầng thừa trong điều hướng)      × 3
-     + (Số vi phạm giới hạn cứng ở Phần 2.3) × 2
+Chỉ dùng để gợi ý nơi cần điều tra sau khi đã chốt các câu hỏi áp dụng. Không cộng lỗi vì thiếu một câu trong ngân hàng tham khảo hoặc vượt quota mẫu; thang điểm không thay nghiệm thu tác vụ và không chứng nhận UX tốt khi chưa có evidence.
 
-Điểm = 0 → xuất sắc
-Điểm ≤ 20 → tốt
-Điểm 21–50 → cần sửa
-Điểm > 50 → thiết kế lại màn hình
+```text
+Điểm = (Số thông tin sai thời điểm/ngữ cảnh đã kiểm chứng) × 10
+     + (Số thông tin thiếu so với kế hoạch) × 5
+     + (Số thao tác thừa so với tác vụ)     × 3
+     + (Số tầng thừa trong điều hướng)      × 3
+     + (Số vấn đề mật độ đã kiểm chứng)     × 2
+
+Điểm cao → xem lại evidence và ưu tiên finding theo tác động/rủi ro
+PASS/FAIL → theo acceptance BAData, không theo ngưỡng điểm mẫu
 ```
 
 ## 8.7 Áp dụng ngược lại vào code hiện có
@@ -750,12 +756,12 @@ DASHBOARD ── click chip "Nguyễn Văn A · đi muộn"
 Khi cải thiện UI đang tồn tại, làm theo thứ tự:
 
 ```text
-1. Đếm số KPI card đang có.        > 4  → gộp / đẩy xuống drill-down
-2. Đếm số cột của bảng chính.      > 8  → ẩn cột 5+ vào toggle
-3. Đếm số field trong modal detail. > 8  → tách thành tab
-4. Đếm số màn hình để tới 1 dữ liệu. > 3 → bỏ 1 tầng trung gian
-5. Kiểm tra: có thao tác nào cần > 3 click? → rút xuống
-6. Kiểm tra: có dữ liệu nào không bấm được? → thêm đường dẫn chéo
+1. Đối chiếu NEED-ID/INFO-ID và tác vụ/điều kiện của phiên bản BAData hiện hành.
+2. Kiểm tra thông tin thiếu/thừa hoặc sai thời điểm; giữ thông tin thiết yếu dù ít dùng.
+3. Đánh giá KPI/chart/Top-N/cột/field theo khả năng hiểu/so sánh/hành động, không chỉ đếm.
+4. Chọn media/component/nhóm/đích chi tiết theo tác vụ; reuse SSOT đúng ý nghĩa/hành vi.
+5. Kiểm chứng đường đi và thao tác thừa; giữ bước quyền/xác nhận cần thiết.
+6. Ghi finding, thay đổi, acceptance và evidence; không PASS khi chỉ đủ số khối mẫu.
 ```
 
 ---
@@ -764,13 +770,13 @@ Khi cải thiện UI đang tồn tại, làm theo thứ tự:
 
 ```text
 1.  Layout = lời đoán về thứ tự ưu tiên, không phải về cấu trúc dữ liệu
-2.  Mọi màn hình đều có đủ 4 tầng: Hero · KPI · List · Detail
-3.  Trong 5s phải trả lời được: Ở đâu · Bao nhiêu · Có gì sai · Làm gì tiếp
-4.  Giới hạn cứng: 1 Hero · 4 KPI · 8 cột · 4 tab · 8 field · 3 nút
-5.  Thông tin nhỏ → luôn xuống tầng 3, không được ở tổng quan
+2.  Chọn tầng theo NEED-ID/INFO-ID; không ép Hero · KPI · List · Detail vào mọi màn
+3.  Định hướng và tìm/hiểu/hành động đạt tình huống, ngưỡng đã chốt theo tác vụ
+4.  Số Hero/KPI/cột/tab/field/nút là gợi ý thử, không ghi đè kế hoạch BAData
+5.  Thông tin hiếm nhưng thiết yếu/rủi ro cao vẫn phải có đúng thời điểm
 6.  Grid khi có hình ảnh · List khi nhiều thuộc tính · Detail khi đã chọn 1
-7.  4 cột đầu phải đủ để ra quyết định, không cần mở chi tiết
-8.  Không quá 3 nhảy từ Dashboard đến 1 dữ liệu cụ thể
-9.  0 click để xem tổng quan · 1 click để xem chi tiết · 2 click để sửa
-10. UI tự thích nghi với người dùng, không bắt người dùng thích nghi với UI
+7.  Ưu tiên cột theo nhận diện và quyết định; không tự ẩn nội dung thiết yếu sau cột 4
+8.  Điều hướng tới thông tin liên quan khi tác vụ cần, không tự thêm/bỏ tầng theo quota
+9.  Giảm thao tác thừa, giữ quyền/xác nhận/recovery cần thiết; kiểm chứng hành trình thật
+10. UNKNOWN/giả thuyết có owner và cách xác minh; UI bám nhu cầu/dữ liệu đã chốt
 ```

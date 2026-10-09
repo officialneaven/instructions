@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../README.html">instruction</a> · framework</div>
-<div class="meta">Tự động render từ <code>framework\CHU-TRINH-XAY-DUNG.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>framework\CHU-TRINH-XAY-DUNG.md</code> · 2026-10-09 18:21 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="chu-trinh-xay-dung-8-vai-tro-6-giai-oan">Chu trình xây dựng — 8 vai trò, 6 giai đoạn</h1>
 <p>Áp dụng cho tính năng mới, sửa lỗi, refactor và thay đổi dữ liệu, cấu hình, hạ tầng hoặc bảo mật. Mỗi chu trình có một phạm vi, phiên bản đầu vào, chủ sở hữu và bằng chứng; bao gồm Architect, BA, Data, BE, FE, QC Automation, Security và Platform. Agent tham gia phần việc liên quan; không cần chạy cả tám đồng thời.</p>
 <p>Đây là nguồn chung về chu trình, bàn giao và cổng kiểm chứng. <a href="QUY-TRINH-MULTI-AGENT.html">Quy trình Agent</a> giữ checklist vai trò và mốc vòng; <a href="../docs/plan/architect/skills/SAAS-PRODUCTION-READINESS.html">checklist SaaS</a> bổ sung yêu cầu vận hành. Không sao chép chúng thành đặc tả khác.</p>
@@ -46,8 +46,8 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </tr>
 <tr>
 <td>BA + Data Engineers</td>
-<td>Yêu cầu, luồng người dùng, acceptance và đặc tả BAData</td>
-<td>Data Engineers hỗ trợ thiết kế dữ liệu; BA không sở hữu pipeline/deploy.</td>
+<td>Nhu cầu, kế hoạch thông tin, yêu cầu, luồng người dùng, acceptance và đặc tả BAData</td>
+<td>BA chủ trì; FE/Data/QC review trình bày, ý nghĩa dữ liệu và kiểm chứng theo phần áp dụng. BA không sở hữu pipeline/deploy.</td>
 </tr>
 <tr>
 <td>Data Agent</td>
@@ -126,7 +126,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </tbody>
 </table></div>
 <ul>
-<li>☐ Not done — <strong>CYCLE-01:</strong> Lập hợp đồng và ma trận <code>REQ-ID → TASK-ID → implementation (file/commit) → TEST-ID → evidence → gate</code>; mỗi yêu cầu áp dụng có owner và cách kiểm chứng. Architect giữ ma trận trong báo cáo/kế hoạch hiện hành, các Agent dẫn chiếu cùng bản.</li>
+<li>☐ Not done — <strong>CYCLE-01:</strong> Lập hợp đồng và ma trận <code>REQ-ID → TASK-ID → implementation (file/commit) → TEST-ID → evidence → gate</code>; với phần có giao diện hoặc thay đổi thông tin người dùng thấy, nối thêm <code>nguồn input → NEED-ID → INFO-ID → REQ-ID</code> từ <a href="../docs/execute/BA/skills/MAU-KE-HOACH-THONG-TIN.html#bang-ke-hoach-thong-tin">kế hoạch thông tin BAData</a>. Mỗi phần áp dụng có owner và cách kiểm chứng. Architect giữ bản đồ trong báo cáo/kế hoạch hiện hành, các Agent dẫn chiếu cùng bản.</li>
 <li>☐ Not done — <strong>CYCLE-02:</strong> QC, Security và Platform xác định kiểm tra thuộc phạm vi, rủi ro và ngưỡng trước khi triển khai. Mục không áp dụng ghi lý do, phạm vi và người xác nhận; không tự đánh dấu Done/PASS.</li>
 <li>☐ Not done — <strong>CYCLE-03:</strong> Chỉ chuyển task sang <code>☑ Done</code> khi output và bằng chứng đạt cổng của task. Nếu đầu vào thay đổi hoặc test thất bại, đưa phần bị ảnh hưởng về <code>☐ Not done</code>, ghi lý do và giữ lịch sử.</li>
 </ul>
@@ -144,15 +144,15 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <tbody>
 <tr>
 <td><strong>1. Yêu cầu và đánh giá tác động</strong></td>
-<td>Architect/BA chốt mục tiêu, phạm vi và acceptance; Data/BE/FE xác định ảnh hưởng.</td>
+<td>Architect/BA làm rõ vai trò/bối cảnh, mục tiêu/tác vụ, phạm vi và acceptance; BA mở các nhánh thông tin cần/có thể cần, ghi căn cứ và phần chưa xác minh; Data/BE/FE xác định ảnh hưởng.</td>
 <td>QC lập tình huống; Security xác định threat/tenant/quyền; Platform xác định môi trường, deploy và vận hành bị tác động.</td>
-<td>Hợp đồng có owner, phụ thuộc, rủi ro, mục áp dụng và các ngưỡng nghiệm thu (CYCLE-01).</td>
+<td>Hợp đồng có owner, phụ thuộc, rủi ro, mục áp dụng và các ngưỡng nghiệm thu (CYCLE-01); kế hoạch thông tin cho phần giao diện theo BA-07.</td>
 </tr>
 <tr>
 <td><strong>2. Thiết kế và khóa hợp đồng — G1</strong></td>
-<td>Architect chốt kiến trúc; BA chốt luồng; Data chốt schema/migration; BE/FE chốt API/socket và trạng thái UI.</td>
-<td>QC, Security, Platform review thiết kế trước khi khóa.</td>
-<td><strong>G1 — Đặc tả sẵn sàng:</strong> acceptance/test rõ, contract có phiên bản, kiểm soát bảo mật từ đầu, kế hoạch phát hành/khôi phục phù hợp. Chưa chốt phần phụ thuộc thì chưa triển khai phần đó.</td>
+<td>Architect chốt kiến trúc; BA chốt nhu cầu/luồng và kế hoạch thông tin; FE chốt trình bày/tương tác/SSOT; Data chốt ý nghĩa dữ liệu/schema/migration; BE/FE chốt API/socket và trạng thái UI.</td>
+<td>BA/FE/Data/QC xác nhận phần áp dụng của kế hoạch thông tin cùng phiên bản; QC, Security, Platform review thiết kế theo phạm vi.</td>
+<td><strong>G1 — Đặc tả sẵn sàng:</strong> acceptance/test rõ, contract có phiên bản, kiểm soát bảo mật và kế hoạch phát hành/khôi phục phù hợp. Với phần có giao diện hoặc thay đổi thông tin người dùng thấy, có truy vết NEED-ID/INFO-ID, mức cần/độ chắc, căn cứ lựa chọn thông tin/media/SSOT và phép kiểm; phần thiết yếu chưa chốt chặn phần phụ thuộc. Giả thuyết có owner/cách xác minh, không tự thành yêu cầu đã xác nhận. Phần thuần kỹ thuật ghi lý do không áp dụng kế hoạch thông tin.</td>
 </tr>
 <tr>
 <td><strong>3. Triển khai một luồng FE–BE–DB thật</strong></td>
@@ -163,8 +163,8 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <tr>
 <td><strong>4. Staging và kiểm chứng độc lập — G2</strong></td>
 <td>Data/BE/FE sửa finding do QC/Security/Platform trả; tự kiểm tra phần mình triển khai.</td>
-<td>QC chạy acceptance, regression và kiểm tra lỗi; Security kiểm chứng kiểm soát/finding; Platform chạy pipeline, smoke, hiệu năng/phục hồi theo rủi ro; Data xác minh migration và dữ liệu.</td>
-<td><strong>G2 — Tính năng/staging đạt:</strong> các kiểm tra bắt buộc PASS, không còn finding chắn; đủ vòng hiện hành và evidence còn hiệu lực. QC phát <code>green_bug_free</code> có phạm vi.</td>
+<td>QC chạy acceptance, regression và kiểm tra lỗi; với UI đối chiếu kế hoạch thông tin trên bản render, khả năng tìm/hiểu/hành động và trạng thái dữ liệu; Security kiểm chứng kiểm soát/finding; Platform chạy pipeline, smoke, hiệu năng/phục hồi theo rủi ro; Data xác minh migration và dữ liệu.</td>
+<td><strong>G2 — Tính năng/staging đạt:</strong> các kiểm tra bắt buộc PASS, không còn finding chắn; đủ vòng hiện hành và evidence còn hiệu lực. QC ghi phạm vi kiểm chứng và phần chưa nghiên cứu với người dùng, không lấy build/click/visual đạt thay bằng chứng nhu cầu. QC phát <code>green_bug_free</code> có phạm vi.</td>
 </tr>
 <tr>
 <td><strong>5. Phát hành — G3</strong></td>
