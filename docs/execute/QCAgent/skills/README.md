@@ -5,10 +5,12 @@ Tài liệu tại đây bổ sung phương pháp audit và cách lưu bằng ch�
 ## Tài liệu tham chiếu
 
 - [KY-NANG-KIEM-THU-TICH-HOP-VISUAL.md](KY-NANG-KIEM-THU-TICH-HOP-VISUAL.md): kiểm tra sớm build/runtime/contract, responsive/console/network và regression; chắt lọc từ QC/Integration/Vision Btalk.
+- [Kế hoạch thông tin do BA chủ trì](../../BA/skills/MAU-KE-HOACH-THONG-TIN.html#bang-ke-hoach-thong-tin): nguồn cho QC review giá trị/cần thiết thông tin tại G1 và kiểm khả năng tìm/hiểu/hành động trên giao diện tại G2; bản điền dẫn từ BAData, không sao chép đặc tả.
 - [Nền tảng kỹ thuật chung](../../../plan/architect/skills/ENGINEERING-BASELINE.html): chuẩn dùng chung, không chép lại theo từng Agent.
 - [QUY-TRINH-AUDIT-THEO-VONG.md](QUY-TRINH-AUDIT-THEO-VONG.md), [MAU-AUDIT-VONG.md](MAU-AUDIT-VONG.md), [MAU-FIX-REPORT.md](MAU-FIX-REPORT.md): audit, ghi findings, bàn giao sửa và kiểm chứng lại theo vòng.
 - [VISUAL-QA-FAANG.md](VISUAL-QA-FAANG.md): hướng dẫn kiểm tra giao diện và bằng chứng trực quan.
 - [CHECKLIST-UI-TOT.md](CHECKLIST-UI-TOT.md), [CHECKLIST-UI-KEM.md](CHECKLIST-UI-KEM.md): đối chiếu điểm tốt và anti-patterns theo phạm vi áp dụng.
+- [CHECKLIST-500-LOI-TRINH-BAY-THONG-TIN.md](CHECKLIST-500-LOI-TRINH-BAY-THONG-TIN.md): mục lục bộ 500 lỗi trình bày & ngữ nghĩa thông tin — 5 phần (P1 trình bày 120, P2 ngữ nghĩa 100, P3 thông tin quyết định 120, P4 ý nghĩa mục 80, P5 điều kiện trình bày 80); ghi finding theo mã `Pn-XXX`.
 - [QA-LAB-TEMPLATE.html](QA-LAB-TEMPLATE.html): theo dõi giả định và bằng chứng thực tế; xuất/lưu kết quả kèm báo cáo vòng, không chỉ giữ trong trình duyệt.
 
 ## Cách áp dụng
