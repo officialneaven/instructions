@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHECKLIST 500 LỖI TRÌNH BÀY & NGỮ NGHĨA THÔNG TIN — MỤC LỤC</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / QCAgent / skills</div>
+<div class="meta">Tự động render từ <code>docs/execute/QCAgent/skills/CHECKLIST-500-LOI-TRINH-BAY-THONG-TIN.md</code> · 2026-10-09 17:32 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="checklist-500-loi-trinh-bay-ngu-nghia-thong-tin-muc-luc">CHECKLIST 500 LỖI TRÌNH BÀY &amp; NGỮ NGHĨA THÔNG TIN — MỤC LỤC</h1>
+<blockquote>
+<p><strong>TÀI LIỆU CHUẨN CHUNG</strong> — Bộ checklist anti-patterns về trình bày và ngữ nghĩa thông tin, áp dụng cho <strong>mọi dự án FE</strong>.
+Lệnh của Danny (2026-10-09): tìm ra 500 lỗi, không giảm bớt — bao phủ: cách trình bày, ngữ nghĩa thông tin,
+thông tin user cần để ra quyết định, ý nghĩa của từng mục với user, và điều kiện để trình bày tốt hơn.
+Ví dụ dẫn đường: <em>"bảo người dùng chọn lịch trình đi chơi mà không cho cái ảnh thì sao mà chọn? Chọn đại à"</em></p>
+<p><em>Mỗi mục ghi: tên lỗi → vì sao sai + tác hại cho user → ví dụ cụ thể → "Cần:" điều phải có để đúng.</em>
+<em>QC dùng checklist này trong vòng audit Visual / Data Presentation: mỗi lỗi tìm thấy ghi mã phần + số mục (VD: P3-047).</em></p>
+</blockquote>
+<hr />
+<h2 id="cau-truc-5-phan-tong-500-loi">Cấu trúc 5 phần (tổng 500 lỗi)</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Phần</th>
+<th>File</th>
+<th>Số lỗi</th>
+<th>Phạm vi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="CHECKLIST-500-P1-TRINH-BAY.md">CHECKLIST-500-P1-TRINH-BAY.md</a></td>
+<td>120</td>
+<td>Lỗi trình bày thuần túy: thứ bậc thị giác, bố cục, typography, màu sắc, ảnh &amp; media, khoảng trắng, responsive, motion</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="CHECKLIST-500-P2-NGU-NGHIA-THONG-TIN.md">CHECKLIST-500-P2-NGU-NGHIA-THONG-TIN.md</a></td>
+<td>100</td>
+<td>Ngữ nghĩa từ ngữ: nhãn nút, tiêu đề, thuật ngữ, nhóm/gộp, đơn vị/định dạng, trạng thái, ngôn ngữ, placeholder/i18n, thông báo lỗi</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="CHECKLIST-500-P3-THONG-TIN-QUYET-DINH.md">CHECKLIST-500-P3-THONG-TIN-QUYET-DINH.md</a></td>
+<td>120</td>
+<td>Thiếu thông tin tại điểm user ra quyết định — nguyên tắc vàng: mọi quyết định đều phải có ĐỦ thông tin để quyết</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="CHECKLIST-500-P4-Y-NGHIA-MUC.md">CHECKLIST-500-P4-Y-NGHIA-MUC.md</a></td>
+<td>80</td>
+<td>Mục/section không có ý nghĩa rõ ràng với user: thừa, thiếu, sai chỗ, sai đối tượng, không dẫn đến hành động</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="CHECKLIST-500-P5-DIEU-KIEN-TRINH-BAY.md">CHECKLIST-500-P5-DIEU-KIEN-TRINH-BAY.md</a></td>
+<td>80</td>
+<td>Thiếu điều kiện để trình bày tốt: progressive disclosure, empty/error/loading states, sort/filter, breadcrumb, trợ giúp ngữ cảnh, phản hồi hành động, ghi nhớ lựa chọn</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="cach-dung-trong-audit">Cách dùng trong audit</h2>
+<ol>
+<li>QC đối chiếu từng màn hình với 5 phần checklist, ghi mã lỗi dạng <code>Pn-XXX</code> (VD: <code>P1-061</code> = lỗi tour không ảnh ở Phần 1).</li>
+<li>Mỗi finding trong <code>audit_N.md</code> trích dẫn mã checklist tương ứng.</li>
+<li><code>fixReport_N.md</code> phải nêu rõ đã bổ sung "Cần:" của từng mã lỗi.</li>
+<li>Checklist này sống cùng repo — phát hiện lỗi mới trong dự án thì bổ sung vào phần tương ứng (giữ nguyên tắc: không giảm bớt, mỗi lỗi cụ thể + ví dụ + "Cần:").</li>
+</ol>
+</div></body></html>
