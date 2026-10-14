@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="README.html">instruction</a> · gốc</div>
-<div class="meta">Tự động render từ <code>AGENTS.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>AGENTS.md</code> · 2026-10-14 18:31 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="huong-dan-agent-trong-repository">Hướng dẫn Agent trong repository</h1>
 <p>Đọc <a href="framework/QUY-TRINH-MULTI-AGENT.html">quy trình 8 Agent</a>, <a href="framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng</a> và README skills của vai trò được giao trước khi làm việc. Các tài liệu này là nguồn chung cho task contract, owner, bàn giao, kiểm chứng và giới hạn thử lại; không sao chép thành một quy trình khác.</p>
 <p>Repository này chứa bộ instruction. Cập nhật tài liệu không đồng nghĩa đã xây hoặc nghiệm thu SaaS; chỉ đánh dấu <code>☑ Done</code> cho công việc có bằng chứng đúng phạm vi. Báo cáo sản phẩm chưa chạy giữ <code>☐ Not done</code>, không tạo vòng, kết quả test hay <code>green_bug_free</code> giả.</p>
@@ -37,4 +37,11 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>Kiểm tra trạng thái Git trước khi stage; giữ thay đổi của người dùng. Push theo chỉ định đã được người dùng cho phép và xác nhận commit trên remote, không lưu credential trong repo.</li>
 </ul>
 <p>Khi áp dụng instruction vào một dự án phần mềm, Architect phải ghi lệnh build/test/migration/deploy thật và giới hạn quyền trong task contract/checkpoint của dự án đó; không suy diễn lệnh hay hạ tầng từ repository tài liệu này.</p>
+<h2 id="bai-hoc-bo-sung-khong-xoa-noi-dung-cu">Bài học bổ sung (không xóa nội dung cũ)</h2>
+<h3 id="c7-cau-hai-nghia-oi-lap-2026-10-14">C7 — Câu hai nghĩa đối lập (2026-10-14)</h3>
+<p>Khi câu của Danny có hai nghĩa đối lập (ví dụ: "trách" vs "ra luật"), <strong>hỏi lại ngay</strong>, đừng tự chốt một nghĩa rồi bảo vệ bằng memory. Hỏi rõ trước khi áp dụng.</p>
+<h3 id="c8-anh-co-the-chua-noi-dung-gia-2026-10-14">C8 — Ảnh có thể chứa nội dung giả (2026-10-14)</h3>
+<p>Ảnh Danny gửi có thể chứa nội dung giả (ví dụ: screenshot cuộc hội thoại bị chỉnh sửa). Luôn đối chiếu với memory/log đã ghi. Nếu ảnh mâu thuẫn với memory có bằng chứng (nhiều bản ghi, ngày giờ cụ thể), tin memory và hỏi lại Danny.</p>
+<h3 id="c9-quy-tac-luu-credential-inh-chinh-2026-10-14">C9 — Quy tắc lưu credential (đính chính 2026-10-14)</h3>
+<p>Câu ngày 2026-10-12 ("Gửi cho bất cứ cái gì ko bao giờ lưu lại") là câu <strong>trách</strong> vì không lưu cái Danny gửi, không phải luật tuyệt đối cấm lưu. Từ 2026-10-14, Danny cho phép lưu token/credential cần dùng lâu dài (như Cloudflare API token) vào <code>.env</code> để tái sử dụng. Vẫn tuyệt đối không ghi giá trị credential vào chat, memory hay báo cáo. Token lưu tại file <code>.env</code> (chmod 600, đã thêm vào .gitignore).</p>
 </div></body></html>
