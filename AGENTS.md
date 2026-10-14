@@ -11,3 +11,14 @@ Repository này chứa bộ instruction. Cập nhật tài liệu không đồng
 - Kiểm tra trạng thái Git trước khi stage; giữ thay đổi của người dùng. Push theo chỉ định đã được người dùng cho phép và xác nhận commit trên remote, không lưu credential trong repo.
 
 Khi áp dụng instruction vào một dự án phần mềm, Architect phải ghi lệnh build/test/migration/deploy thật và giới hạn quyền trong task contract/checkpoint của dự án đó; không suy diễn lệnh hay hạ tầng từ repository tài liệu này.
+
+## Bài học bổ sung (không xóa nội dung cũ)
+
+### C7 — Câu hai nghĩa đối lập (2026-10-14)
+Khi câu của Danny có hai nghĩa đối lập (ví dụ: "trách" vs "ra luật"), **hỏi lại ngay**, đừng tự chốt một nghĩa rồi bảo vệ bằng memory. Hỏi rõ trước khi áp dụng.
+
+### C8 — Ảnh có thể chứa nội dung giả (2026-10-14)
+Ảnh Danny gửi có thể chứa nội dung giả (ví dụ: screenshot cuộc hội thoại bị chỉnh sửa). Luôn đối chiếu với memory/log đã ghi. Nếu ảnh mâu thuẫn với memory có bằng chứng (nhiều bản ghi, ngày giờ cụ thể), tin memory và hỏi lại Danny.
+
+### C9 — Quy tắc lưu credential (đính chính 2026-10-14)
+Câu ngày 2026-10-12 ("Gửi cho bất cứ cái gì ko bao giờ lưu lại") là câu **trách** vì không lưu cái Danny gửi, không phải luật tuyệt đối cấm lưu. Từ 2026-10-14, Danny cho phép lưu token/credential cần dùng lâu dài (như Cloudflare API token) vào `.env` để tái sử dụng. Vẫn tuyệt đối không ghi giá trị credential vào chat, memory hay báo cáo. Token lưu tại file `.env` (chmod 600, đã thêm vào .gitignore).
