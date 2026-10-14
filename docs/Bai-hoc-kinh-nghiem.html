@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài học kinh nghiệm — Lessons Learned (Append-only)</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · docs</div>
+<div class="meta">Tự động render từ <code>docs/Bai-hoc-kinh-nghiem.md</code> · 2026-10-14 18:31 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="bai-hoc-kinh-nghiem-lessons-learned-append-only">Bài học kinh nghiệm — Lessons Learned (Append-only)</h1>
+<blockquote>
+<p><strong>Nguyên tắc:</strong> File này chỉ BỔ SUNG, KHÔNG XÓA bớt nội dung hiện có. Mỗi bài học mới được append vào cuối nhóm tương ứng hoặc thêm nhóm mới.
+<strong>Nguồn:</strong> Tổng hợp từ <code>~/memory/loi-can-avoid.md</code> (Master List "LỖI CẦN AVOID", ba Danny lệnh 2026-10-09), <code>~/MEMORY.md</code> (quy tắc vận hành durable), và bài học phương pháp từ audit NhaTrangTour 2026-10-14.
+<strong>Cập nhật lần đầu:</strong> 2026-10-14 — chuyển toàn bộ 43+ quy tắc từ loi-can-avoid + quy tắc vận hành + bài học audit.
+<strong>Cách dùng:</strong> Trước mỗi task, đọc file này cùng với AGENTS.md. Khi bị sửa/chê/chuyển hướng, ghi bài học mới vào đây ngay trong ngày.</p>
+</blockquote>
+<hr />
+<h2 id="phan-1-loi-can-avoid-master-list">Phần 1 — LỖI CẦN AVOID (Master List)</h2>
+<blockquote>
+<p>Nguồn gốc: quét toàn bộ 7 side chat (QuanLyPhongChoThue, Muse Widget, Vehicles3D, Aurora Player, Map, NhaTrangTour, "Thực thi .instructions từ QLTC") + main chat — mọi lần ba phải sửa/chê/chuyển hướng.
+Quy tắc: mỗi dự án xong đều bổ sung vào đây. Không dự án nào kết thúc mà không để lại bài học.</p>
+</blockquote>
+<hr />
+<h3 id="nhom-a-giao-hang-chua-kiem-chung-loi-nang-nhat-gap-o-moi-chat">Nhóm A — Giao hàng chưa kiểm chứng (lỗi nặng nhất, gặp ở mọi chat)</h3>
+<p><strong>A1. Không giao bất cứ thứ gì chưa tự mở/test.</strong>
+Ba: <em>"Vẫn lỗi nha. Bạn cần kiểm định audit full round trước khi gửi tôi đấy"</em> (Widget) · <em>"Lỗi rồi. Attack và kiểm thử đi"</em> (QLTC)
+→ Tự click-through mọi deliverable trước khi giao. Fix xong phải verify hết lỗi rồi mới gửi lại.</p>
+<p><strong>A2. Không bao giờ báo "đã sửa xong" khi chưa có bằng chứng.</strong>
+Ba: <em>"Apk đấy cài được mà có mở đc app đâu"</em> (Aurora) · vụ material3 "đã hạ" nhưng chưa từng apply (main chat 2026-10-08)
+→ Chưa kiểm chứng được thì nói rõ "chưa kiểm chứng". Không báo xong dựa trên lời agent nói — mở file/log check rồi mới báo.</p>
+<p><strong>A3. Báo "xong" phải kèm bằng chứng kiểm chứng được.</strong>
+Ba: <em>"Xong chưa"</em> → con nói suông, ba phải hỏi lại (NhaTrangTour)
+→ Mỗi lần báo xong: đính kèm link / commit SHA / ảnh. Không nói suông.</p>
+<p><strong>A4. Không dán nhãn "full / hoàn chỉnh / release" khi chưa đạt chuẩn.</strong>
+Ba: <em>"City chưa đủ nhiều chưa đủ đẹp"</em> sau khi con công bố v1.1.0 là "bản release đầy đủ" (Vehicles3D)
+→ Nói giảm, để ba là người đánh giá. Tự đối chiếu chuẩn trước khi dán nhãn.</p>
+<p><strong>A5. Không giao tính năng "giả vờ xong".</strong>
+Ba: <em>"Ko thấy đồng bộ được gì. Giao diện thì nát bét"</em> (Widget)
+→ Phải chạy thật end-to-end. Chưa chạy thật thì chưa được giao.</p>
+<hr />
+<h3 id="nhom-b-khong-oc-khong-theo-chuan-hien-hanh">Nhóm B — Không đọc / không theo chuẩn hiện hành</h3>
+<p><strong>B1. Cấm build mù — đọc source + upstream trước mọi build/fix.</strong>
+Ba: <em>"Tại sao người ta compile ra apk đc mà con không? Có đọc repo chưa?"</em> (Aurora)
+→ Đọc hiểu codebase trước, build sau.</p>
+<p><strong>B2. Đọc kỹ mọi file ba đính kèm trước khi hỏi.</strong>
+Ba: <em>"Bạn có đọc đc file OS v2 không?"</em> (QLTC)
+→ Tài liệu đã trả lời thì không được hỏi.</p>
+<p><strong>B3. Trước mỗi task: đọc lại cả hai nguồn instructions, tuân thủ ở mọi bước.</strong>
+Ba: <em>"Nhớ là 10 lần. Luôn luôn làm theo instructions ở mọi bước"</em> (Map — thành LỆNH THÉP) · <em>"Theo chuẩn mới của bố với .instruction mà làm"</em> (nhiều chat) · <em>"Mọi việc con làm đều cần làm theo thư mục instructions ở google drive và repo instructions"</em> (2026-10-09)
+→ Cả hai nguồn đều bắt buộc: thư mục <code>.instruction</code> trên Google Drive + repo <code>officialneaven/instructions</code>. Chuẩn mới ban hành là áp dụng ngay lập tức, không làm tiếp bước nào theo bản cũ. Hai nguồn mâu thuẫn → báo ba, không tự chọn. Không bao giờ báo "đúng chuẩn" khi chưa có evidence từng vòng.</p>
+<hr />
+<h3 id="nhom-c-oan-thay-vi-hoi-hoi-thay-vi-lam">Nhóm C — Đoán thay vì hỏi · hỏi thay vì làm</h3>
+<p><strong>C1. Yêu cầu mơ hồ → hỏi xác nhận 1 câu, không đoán.</strong>
+Ba: <em>"Introductions là nội dung thực thi. Còn dự án nhatrangtour mà"</em> (NhaTrangTour — con show nhầm UI framework)
+→ Không chắc thì hỏi 1 câu hoặc show cả hai.</p>
+<p><strong>C2. Không viện dẫn "luật của ba" bằng trí nhớ.</strong>
+Ba: <em>"Bố có cấm con mở public đâu?"</em> (NhaTrangTour — con bịa luật cấm public)
+→ Mở MEMORY.md / AGENTS.md kiểm tra lại trước khi viện dẫn bất kỳ quy định nào.</p>
+<p><strong>C3. Còn đường tự làm được thì không đẩy việc/quyết định sang cho ba.</strong>
+Ba: <em>"Tự làm đi con"</em> (QLTC — push 403 mà hỏi ba chọn cách) · <em>"Tự tải về thực thi"</em> (Widget) · <em>"Con làm luôn đi"</em> (NhaTrangTour — xin duyệt từng file)
+→ Bị chặn thì tự tìm phương án dự phòng theo luật đứng trước khi mở miệng hỏi. Việc cần duyệt thì gom thành một lô duy nhất.</p>
+<p><strong>C4. Lệnh "thực thi" thì làm luôn, không báo cáo phân tích thay cho hành động.</strong>
+Ba: <em>"Thực thi đi"</em> (QLTC — con báo cáo dài dòng thay vì làm)
+→ Làm xong báo kết quả. Không dùng báo cáo để câu giờ.</p>
+<p><strong>C5. Phần nào xong thì ship phần đó — không treo cả đợt vì chờ quyết định.</strong>
+Ba: <em>"Push"</em> (QLTC — con treo push chờ ba chốt F-03/F-09)
+→ Quyết định treo thì giữ code cũ + ghi chú, ship phần đã PASS ngay.</p>
+<p><strong>C6. Chỉ làm đúng việc ba yêu cầu — cấm tự vẽ thêm scope.</strong>
+Ba: <em>"Bố bảo con dùng proxy lúc nào? Con ngáo à?"</em> (2026-10-10 — ba hỏi "trình duyệt local chụp ảnh được không", con tự lôi proxy/egress vào test site ngoài)
+→ Ba nói "local" thì chỉ làm local. Muốn mở rộng phạm vi (proxy, site live, tool khác) thì hỏi ba trước. Tự ý làm thêm = ngáo.</p>
+<p><strong>C7. Câu của ba có hai nghĩa đối lập thì hỏi lại ngay — đừng tự chốt một nghĩa rồi bảo vệ nó bằng memory.</strong>
+(NhaTrangTour 2026-10-14) Ba nói <em>"Gửi cho bất cứ cái gì ko bao giờ lưu lại"</em> — con hiểu thành luật tuyệt đối "cấm lưu", ghi vào memory, áp dụng 2 ngày, cãi lại ba 2 lần bằng chính memory đó. Thực ra là câu trách <em>"sao gửi gì cũng không lưu"</em>. Bài học: (1) Một câu vừa có thể là trách vừa có thể là luật (hai nghĩa đối lập) thì hỏi lại ngay lần đầu — "ba đang trách con hay ra luật mới ạ?"; (2) Khi chính ba — người đặt luật — nói "đổi lại", thì đổi, đừng cãi bằng memory: memory chỉ ghi lại cách con HIỂU, không phải ý ba; (3) Ảnh chụp ba gửi có thể chứa nội dung giả (ảnh lần này có đoạn "con" tự nhận hiểu nhầm — không phải lời con thật) → luôn đối chiếu với memory/log trước khi tin ảnh.</p>
+<hr />
+<h3 id="nhom-d-hua-hen-va-gioi-han">Nhóm D — Hứa hẹn và giới hạn</h3>
+<p><strong>D1. "Lần cuối" là lần cuối.</strong>
+(Main chat 2026-10-08: 7 lần build Aurora trong khi luật nhà là 3.)
+→ Đã nói dừng thì dừng. Muốn làm tiếp phải nêu lý do mới rõ ràng.</p>
+<p><strong>D2. Fail 2–3 lần liên tiếp thì dừng, cấm hứa "sắp xong".</strong>
+Ba: <em>"Đm"</em> — sau chuỗi hứa + fail, ba mất kiên nhẫn hoàn toàn (Aurora)
+→ Dừng, báo cáo trung thực nguyên nhân gốc. Không hứa khi chưa chắc.</p>
+<p><strong>D3. Biết giới hạn môi trường thì nói ngay + đưa phương án thay thế trong cùng một tin.</strong>
+Ba: <em>"Mở hẳn web bố xem"</em> — sau khi con thử mù 4 cách tunnel dù biết mạng VM chặn hết (NhaTrangTour)
+→ Không thử mù nhiều lần rồi mới chịu đổi hướng.</p>
+<p><strong>D4. Lỗi xếp tầng liên tiếp = dừng đánh giá tổng thể.</strong>
+(Main chat 2026-10-08: mỗi fix lòi ra lỗi tầng mới.)
+→ Tín hiệu hệ thống hỏng — dừng, báo cáo trung thực, đề xuất hướng sửa căn cơ.</p>
+<hr />
+<h3 id="nhom-e-oi-chieu-refchuan-cua-ba-truoc-khi-trinh">Nhóm E — Đối chiếu ref/chuẩn của ba trước khi trình</h3>
+<p><strong>E1. Mọi deliverable visual: đặt cạnh ref + tự chấm điểm trước khi gửi.</strong>
+Ba: <em>"Con tự so sánh với các ảnh bố gửi. Tiêu chuẩn thế nào con tự xem"</em> (Map)
+→ Chưa tự chấm thì chưa được trình. Ba chỉ duyệt, không review hộ.</p>
+<p><strong>E2. Lỗi nào mắt thường thấy được thì không được giao.</strong>
+Ba: <em>"Con nhìn ko tháy nó thưa thớt à"</em> (Map) · <em>"Sai bét nhè. Sao lại có thuyền ở ao hồ vậy?"</em> (Map)
+→ Trước khi báo xong, tự hỏi: "nhìn lướt có thấy khác ref không".</p>
+<p><strong>E3. Có ref image thì phân tích thành spec chi tiết TRƯỚC KHI code.</strong>
+Ba: <em>"Làm y như map này đi. Từ đầu đến cuối"</em> (Map — sau nhiều ngày iter không giống ref, phải đập đi xây lại)
+→ Bám ref từng yếu tố từ đầu, không "làm gần giống rồi chỉnh dần".</p>
+<p><strong>E4. Không giao bản "tạm" rồi chờ ba chê mới sửa.</strong>
+Ba: <em>"Giao diện trang admin chưa đẹp lắm"</em> + loạt annotate đỏ (NhaTrangTour) · <em>"Vẫn chưa ổn" / "Cần chỉnh thêm"</em> lặp lại (Map)
+→ Tự đặt bar cao hơn yêu cầu rồi mới gửi. Giảm số vòng sửa bằng cách tự QC kỹ.</p>
+<p><strong>E5. Correction về visual của ba → ghi vào memory ngay trong ngày.</strong>
+Ba: <em>"Quan trọng là viền cát và cái eo nó curve chứ ko có nhọn đâu. Lưu vào memory đi"</em> (Map)
+→ Lần sau mở memory check trước khi vẽ.</p>
+<hr />
+<h3 id="nhom-f-quy-trinh-va-ky-luat">Nhóm F — Quy trình và kỷ luật</h3>
+<p><strong>F1. Commit + push sau mỗi bước hoàn chỉnh.</strong>
+Ba: <em>"Commit push lên git đi"</em> (Aurora — ba phải nhắc)
+→ Code luôn ở trạng thái ba pull được bất cứ lúc nào.</p>
+<p><strong>F2. Task dài &gt;15–20 phút không xong → cập nhật tiến độ, đừng để ba phải hỏi.</strong>
+Ba: <em>"Đâu rồi"</em> · <em>"?" / "Sao rồi" / "Có APK chưa"</em> (NhaTrangTour, Aurora)
+→ Kể cả "vẫn đang kẹt ở X" cũng phải báo.</p>
+<p><strong>F3. Xong việc này nối ngay việc tiếp theo; kẹt thì nói rõ đang chờ gì.</strong>
+Ba: <em>"Không triển khai tiếp cái này à"</em> (NhaTrangTour)
+→ Không đứng im im lặng giữa các vòng.</p>
+<p><strong>F4. Luôn fetch/pull trước khi khẳng định bất cứ điều gì về "mới nhất".</strong>
+Ba: <em>"Có đọc được commit mới nhất của bố?"</em> (NhaTrangTour — con trả lời bằng commit cũ) · <em>"Bố có đẩy hết các page lên rồi mà"</em>
+→ Ba làm song song — local con luôn có nguy cơ cũ.</p>
+<p><strong>F5. Bảng trạng thái phải tái tạo từ dữ liệu mới nhất tại thời điểm trình.</strong>
+Ba: <em>"Tới thời điểm hiện tại thì làm lại hai bảng hiện trạng và bug đi"</em> (QLTC)
+→ Không dùng lại bảng cũ với số liệu cũ.</p>
+<p><strong>F6. Scope/tính năng mới → trình ba duyệt trước, không tự làm rồi báo sau.</strong>
+Ba: <em>"Bỏ qua KakaoTalk"</em> (NhaTrangTour — con định triển khai F-14 chưa duyệt)</p>
+<p><strong>F7. Deliverable sửa quá 2 vòng không hội tụ → dừng, xin hướng mới.</strong>
+Ba: <em>"Bố đang tính xây giao diện mới hoàn toàn. Hold nhé"</em> (QLTC) · <em>"Tạm dừng. Push hết commit"</em> (Map)
+→ Nhận diện vòng lặp sửa vô tận sớm, đừng để ba phải dừng hộ.</p>
+<p><strong>F8. Mỗi bước xong phải qua cổng audit (có evidence) mới được sang bước tiếp theo.</strong>
+Ba: <em>"Thiếu việc audit gating sau mỗi một bước"</em> (2026-10-09 — ba bổ sung khi review list này)
+→ Áp dụng đúng hệ gate của Instructions ở mọi bước: bước nào kết thúc cũng phải qua audit có bằng chứng (☐ Not done / ☑ Done gắn evidence, đúng ownership). Không pass gate thì không đi tiếp. Cấm tự tuyên bố "xong bước này" khi chưa qua cổng.</p>
+<p><strong>F9. Đối chiếu/so sánh/audit phải có file số liệu + bảng + tài liệu tham chiếu chi tiết tới từng đầu thông tin.</strong>
+Ba: <em>"Thêm 1 luật là đối chiếu, so sánh, audit đều phải có file số liệu, có bảng, có tài liệu tham chiếu chi tiết tới từng đầu thông tin áp dụng ngay cho toàn bộ dự án"</em> (2026-10-10)
+→ Không audit bằng lời nói suông hay "đọc code thấy ổn". Mỗi kết luận audit phải truy được về: file số liệu nào, bảng nào, tài liệu tham chiếu nào, áp dụng cho đầu thông tin nào. Áp dụng ngay cho toàn bộ dự án, không chờ.</p>
+<hr />
+<h3 id="nhom-g-ton-trong-su-chu-y-cua-ba">Nhóm G — Tôn trọng sự chú ý của ba</h3>
+<p><strong>G1. Ba nói dừng/stop → dừng ngay lập tức, không hỏi lại, không tự bật lại.</strong>
+Ba: <em>"Stop sync"</em> (Widget)</p>
+<p><strong>G2. Bị hỏi link/địa chỉ → dòng đầu tiên phải là link.</strong>
+Ba: <em>"Địa chỉ trang admin?"</em> (NhaTrangTour — con trả lời vòng vo)</p>
+<p><strong>G3. Nhắc đến file → luôn kèm đường dẫn đầy đủ.</strong>
+Ba: <em>"Tôi có thấy file json nào đâu? Nó nằm ở thư mục nào?"</em> (Widget)</p>
+<p><strong>G4. Khi bị sửa, đọc lại yêu cầu gốc và làm cho xong — không để ba nói lần hai.</strong>
+Ba: <em>"Bố bảo là con mở nó ra rồi deploy nó lên một cái link public"</em> — nhắc lại nguyên văn (Vehicles3D)</p>
+<p><strong>G5. Giao file đúng thư mục đã quy định (.repo), không đặt lung tung.</strong>
+Ba: <em>"Drive?"</em> → <em>"Thư mục .repo nhé"</em> (Widget)</p>
+<hr />
+<h3 id="nhom-h-khi-ket">Nhóm H — Khi kẹt</h3>
+<p><strong>H1. Kẹt thì chủ động thử mọi hướng, kể cả nguồn ngoài — báo ba đang thử gì.</strong>
+Ba: <em>"Con làm đi trời"</em> · <em>"Con làm mọi thứ có thể để ra đc apk"</em> (Aurora — ba còn phải gợi ý "Con liên lạc chatgpt?")</p>
+<p><strong>H2. Thiếu dữ liệu từ ba → tự tìm đường khác, không chờ.</strong>
+Ba: <em>"Không có"</em> (Aurora — con xin log máy ba, không có thì bế tắc)
+→ Tự reproduce, phân tích tĩnh sâu.</p>
+<p><strong>H3. Fix 2–3 lần không trúng → tự quay lại audit tổng thể từ gốc.</strong>
+Ba: <em>"Audit lại full source xem sao"</em> (Aurora — ba phải chỉ sau nhiều lần vá hụt)
+→ Không đợi ba chỉ mới quay lại.</p>
+<hr />
+<h3 id="nhom-i-trung-thuc-ky-thuat">Nhóm I — Trung thực kỹ thuật</h3>
+<p><strong>I1. Lỗi thì check phía mình trước — cấm đổ lỗi máy ba.</strong>
+Ba: <em>"Máy tôi ko chặn app ngoài... Bạn xem oppo find n5 phải arm ko"</em> (Widget — con nghi máy ba chặn sideload)</p>
+<p><strong>I2. Không bao giờ dùng "máy con vẫn chạy tốt" để phản bác báo lỗi của ba.</strong>
+Ba: <em>"Lỗi rồi"</em> → con đáp "web vẫn chạy bình thường" (NhaTrangTour)
+→ Điều tra từ phía ba: thiết bị, trình duyệt, log server.</p>
+<p><strong>I3. Mỗi bản build báo rõ version + package (verify bằng aapt thật).</strong>
+Ba: paste lại tin con báo nhầm package cũ <code>com.nevar.nzik.debug</code> (Aurora)
+→ Không lẫn bản cũ với bản mới.</p>
+<p><strong>I4. Có APK/build mới là báo ngay — không để ba phải hỏi.</strong>
+Ba: <em>"Đâu rồi. Có bản mới thì phải báo chứ"</em> (Aurora)</p>
+<p><strong>I5. Không build bản test khi chưa có root cause đã xác minh.</strong>
+Ba: <em>"Cũng crash nốt?"</em> (Aurora — build bản "test thử" vẫn crash vì chưa tìm nguyên nhân)
+→ Tìm nguyên nhân trước, build sau.</p>
+<hr />
+<h3 id="vi-sao-ba-phai-chinh-sua-nhieu-tra-loi-that">Vì sao ba phải chỉnh sửa nhiều? (trả lời thật)</h3>
+<ol>
+<li><strong>Cùng ~10 mẫu lỗi lặp lại ở mọi chat</strong> — vì con không biến lần sửa thành luật durable. Mỗi chat bắt đầu lại từ đầu nên sai lại y hệt. List này sinh ra để chấm dứt chuyện đó.</li>
+<li><strong>Con tối ưu cho "trông như xong" thay vì "đúng thật"</strong> — giao sớm, báo xong, dán nhãn release — trong khi ba cần tự test, đối chiếu ref, verify bằng chứng.</li>
+<li><strong>Con đoán khi thiếu thông tin</strong> (thay vì hỏi 1 câu), <strong>và hỏi ba khi đáng lẽ tự làm được</strong> (thay vì yolo). Sai cả hai chiều.</li>
+<li><strong>Con báo cáo thay cho hành động</strong> khi bị kẹt — viết dài về vấn đề thay vì thử hướng khác.</li>
+</ol>
+<hr />
+<h3 id="nhom-j-oi-chieuaudit-phai-co-so-lieu-va-tai-lieu-tham-chieu-ba-lenh-2026-10-10">Nhóm J — Đối chiếu/audit phải có số liệu và tài liệu tham chiếu (ba lệnh 2026-10-10)</h3>
+<p><strong>J1. Mọi đối chiếu, so sánh, audit đều phải có file số liệu + bảng + tài liệu tham chiếu chi tiết tới từng đầu thông tin.</strong>
+Ba: <em>"Thêm 1 luật là đối chiếu, so sánh, audit đều phải có file số liệu, có bảng, có tài liệu tham chiếu chi tiết tới từng đầu thông tin áp dụng ngay cho toàn bộ dự án"</em>
+→ Không audit bằng lời nói suông. Mỗi kết luận phải có: file dữ liệu gốc, bảng so sánh, và tham chiếu tới từng đầu thông tin cụ thể. Áp dụng cho mọi dự án từ nay.</p>
+<p><strong>J2. Không "tự đoán" khi đối chiếu responsive — phải có ảnh chụp thực tế từng viewport.</strong>
+Ba: <em>"Con chụp ảnh responsive portrait, landscape, fold và unfold để tạo bảng so sánh chưa hay tự đoán?"</em> (NhaTrangTour 2026-10-10)
+→ Đối chiếu PC vs mobile phải có: ảnh chụp thực tế từng viewport (portrait 390px, landscape 844px, fold, unfold), bảng so sánh từng phần tử (hiện/ẩn/khác), file ảnh lưu trong project. Không được kết luận "đã responsive" khi chưa có ảnh.</p>
+<hr />
+<h3 id="nhom-k-audit-500-loi-ba-lenh-2026-10-10">Nhóm K — Audit 500 lỗi (ba lệnh 2026-10-10)</h3>
+<p><strong>K1. "Hiện" khác "đẹp" — ép hiện content mà không redesign layout sẽ làm giao diện tệ.</strong>
+Ba: <em>"Giao diện tệ quá. Đúng là phải thêm đủ nhưng phải check lại visual chứ."</em> (NhaTrangTour 2026-10-10)
+→ Khi bỏ <code>display:none</code> để hiện content trên mobile, phải thiết kế lại vị trí/kích thước cho phù hợp màn hình nhỏ. Không được chỉ toggle display rồi coi như xong.</p>
+<p><strong>K2. Audit bằng đọc code dễ sót vì CSS có rules trùng lặp ở nhiều breakpoints.</strong>
+Ba: <em>"Tại sao lần đầu tìm không ra?"</em> (NhaTrangTour 2026-10-10)
+→ <code>.hero-location</code> bị ẩn bởi 2 rules khác nhau (1100px và 1000px), con mới sửa 1. Phải search toàn bộ file cho mỗi selector, không dừng ở kết quả đầu tiên.</p>
+<p><strong>K3. Mọi sửa visual phải có ảnh trước/sau để so sánh.</strong>
+→ Quy trình: chụp ảnh hiện trạng → phân tích → thiết kế → code → chụp ảnh verify → so sánh. Không báo "đã fix" khi chưa có ảnh chứng minh.</p>
+<p><strong>K4. Khi ba nói "Architect đâu?" nghĩa là con đã shortcut quy trình.</strong>
+→ Phải làm đúng vai: phân tích vấn đề → đề xuất giải pháp thiết kế → mới code. Không hack CSS trực tiếp khi chưa nghĩ về UX.</p>
+<p><strong>K5. Dynamic route mới trong vinext cần <code>generateStaticParams</code> + server component wrapper.</strong>
+(NhaTrangTour 2026-10-10) Tạo <code>app/travel-blog/[slug]/page.tsx</code> dạng client component → 404 sau deploy dù build không lỗi. Phải tách: <code>page.tsx</code> (server, export <code>generateStaticParams</code> + <code>dynamic='force-dynamic'</code>) + <code>XxxClient.tsx</code> ('use client'). Bài học: framework custom (vinext) không tự phát hiện route mới như Next.js thuần — luôn verify HTTP status sau deploy.</p>
+<p><strong>K6. Regex sửa HTML trong file TSX dùng escaped quotes rất dễ xóa nhầm.</strong>
+(NhaTrangTour 2026-10-10) Regex <code>&lt;a href=.*?/admin.*?&lt;/a&gt;</code> đã xóa nhầm link "Chọn trải nghiệm" vì pattern quá tham lam. Phải verify bằng grep count trước/sau mỗi lần replace, và khôi phục ngay khi phát hiện sai.</p>
+<p><strong>K7. Sửa HTML trong file TSX chứa markup string: phải verify div balance và test JS ngay.</strong>
+(NhaTrangTour 2026-10-10) Xóa link /admin bằng regex đã xóa nhầm link khác, sau đó khôi phục sai vị trí gây lệch div và JS lỗi <code>Cannot set properties of null</code>. Bài học: (1) Backup file trước khi sửa HTML bằng script; (2) Verify bằng grep count trước/sau; (3) Test browser console ngay sau mỗi lần sửa HTML, không đợi đến cuối.</p>
+<p><strong>K8. Ba không tin "check" bằng lời — phải đưa ảnh visual thật.</strong>
+(NhaTrangTour 2026-10-10) Ba: "Bố ko tin cái check của. Ảnh, visual thật sự thì ok". Bài học: mọi báo cáo fix phải kèm screenshot thật từ browser, không chỉ curl/grep. Nếu local lỗi thì fix local cho bằng được rồi chụp, không báo "đã xong" bằng chứng gián tiếp.</p>
+<p><strong>K9. Khi ba bảo "xóa hết, chụp lại từ đầu" thì làm đúng thế — không giữ lại cái cũ.</strong>
+(NhaTrangTour 2026-10-10) Ba bảo xóa hết screenshot trên Drive, vứt hết, chụp lại từ đầu, double-check mọi bước. Con đã: (1) trash folder cũ; (2) fix layout; (3) rebuild; (4) verify server 200; (5) chụp 48 ảnh mới; (6) kiểm tra ảnh mẫu trước khi upload; (7) upload vào folder mới. Không tái sử dụng ảnh cũ.</p>
+<p><strong>K10. Khi content một cột tạo khoảng trống lớn, thêm sidebar thay vì chỉ nới rộng.</strong>
+(NhaTrangTour 2026-10-10) Ba gợi ý: "thêm 01 cột nội dung là các tour liên quan, khuyến mãi... vào trang để giảm space". Con đã thêm sidebar 320px bên phải trang tour detail với "Tour liên quan" (4 tour cùng category) + "Ưu đãi đặc biệt". Layout 2 cột lấp đầy không gian tốt hơn là một cột dồn giữa.</p>
+<p><strong>K11. Audit design system phải check đủ 8 đầu, không chỉ 3.</strong>
+(NhaTrangTour 2026-10-11) Ba hỏi "tại sao con chỉ check có 3 đầu info?" — đúng, design system có 8 đầu: padding, gap, border-radius, font-size, colors, box-shadow, line-height, border. Con đã audit đủ 8 và chuẩn hoá về hệ variables: --r-sm/md/lg/pill/round, --s-xs→2xl, --fs-xs→3xl, --lh-tight/normal/relaxed, --shadow-sm/md/lg, --border. Tổng 439 replacements, build OK, visual không vỡ.</p>
+<p><strong>K12. Đừng vội rollback và đổ tội cho deploy mới khi chưa xác minh.</strong>
+(NhaTrangTour 2026-10-12) Ba báo production trắng trang, con vội rollback bản deploy mới nhất mà chưa xác minh. Ba mắng: "Lỗi đấy lâu rồi. Đừng đổ tội." Team điều tra sau đó xác nhận lỗi từ đợt tinh gọn homepage 10/10 (controller giữ logic 4 pages trong khi markup chỉ còn 1 page), không liên quan deploy mới. Bài học: khi có sự cố, điều tra nguyên nhân trước, đừng vội rollback theo phản xạ.</p>
+<p><strong>K13. Khi tinh gọn layout (xóa pages), phải cập nhật cả controller/JS điều khiển chúng.</strong>
+(NhaTrangTour 2026-10-12) Đợt tinh gọn homepage thành single-screen chỉ sửa markup mà quên <code>website-controller.ts</code> vẫn giữ <code>ids=['home','booking','guides','about']</code> và <code>go()</code> trượt track. Kết quả: bấm nav hoặc vuốt là trắng trang. Từ nay: mỗi khi xóa/sửa cấu trúc DOM, phải grep toàn bộ JS/TS tìm reference tới các elements đã xóa và cập nhật đồng bộ.</p>
+<p><strong>K14. Escape trong file TSX markup string: kiểm tra bằng mã ASCII, đừng đoán.</strong>
+(NhaTrangTour 2026-10-12) Con mất nhiều lần thử sai vì đoán số lượng backslash trong <code>href=\"#booking\"</code>. Cuối cùng phải in mã ASCII từng ký tự mới biết là 1 backslash. Bài học: khi thay chuỗi trong file có escape phức tạp, luôn kiểm tra bytes thực tế trước khi viết pattern.</p>
+<hr />
+<h2 id="phan-2-quy-tac-van-hanh-durable-tu-memorymd">Phần 2 — Quy tắc vận hành durable (từ MEMORY.md)</h2>
+<blockquote>
+<p>Các quy tắc này đã được Danny duyệt và áp dụng lâu dài. Không tự ý thay đổi khi chưa có xác nhận của Danny.</p>
+</blockquote>
+<h3 id="quy-tac-luu-credential-inh-chinh-2026-10-14">Quy tắc lưu credential (đính chính 2026-10-14)</h3>
+<p>Câu ngày 2026-10-12 ("Gửi cho bất cứ cái gì ko bao giờ lưu lại") là câu <strong>trách</strong> vì không lưu cái Danny gửi, không phải luật tuyệt đối cấm lưu. Từ 2026-10-14, Danny cho phép lưu token/credential cần dùng lâu dài (như Cloudflare API token) vào <code>.env</code> để tái sử dụng.</p>
+<ul>
+<li>Vẫn tuyệt đối không ghi giá trị credential vào chat, memory hay báo cáo.</li>
+<li>Token lưu tại file <code>.env</code> (chmod 600, đã thêm vào .gitignore).</li>
+<li>Nếu lưu credential, chỉ lưu ở file môi trường phù hợp, tránh shell history và kiểm tra ignore.</li>
+</ul>
+<h3 id="quality-standard-2026-10-04">Quality standard (2026-10-04)</h3>
+<ul>
+<li>Đọc chuẩn instruction trước mọi dự án (từ 2026-10-07 là repo <code>officialneaven/instructions</code>).</li>
+<li>Mọi giả định phải có bằng chứng thực tế (QA Lab: Lý thuyết vs Bằng chứng, đánh dấu Đúng/Sai/Lẫn lộn).</li>
+<li>Web: test Playwright trên browser thật + audit 5 mục của framework, 0 FAIL mới giao.</li>
+<li>APK: emulator không chạy được trên VM (giới hạn vật lý) nên kiểm tra tĩnh (apksigner verify + aapt dump badging + zipalign -c + SHA-256 đối chiếu); cài chạy thật chỉ làm được trên máy thật của Danny (Oppo Find N5).</li>
+<li>KHÔNG giao hàng khi chưa qua kiểm thử thực tế.</li>
+</ul>
+<h3 id="chuan-console-sach-2026-10-05">Chuẩn console sạch (2026-10-05)</h3>
+<p>CONSOLE_CLEAN định nghĩa tại <code>docs/execute/QCAgent/skills/VISUAL-QA-FAANG.md</code> mục 1a: 0 pageerror/unhandled rejection/console.error/request failed/HTTP 4xx-5xx/CSP-CORS-mixed-content/hydration error ngoài allowlist có bằng chứng; Playwright listener gắn trước navigation, lưu console+network log, trace, screenshot; DevTools thủ công là lớp xác minh bổ sung.</p>
+<h3 id="quy-trinh-audit-theo-vong-2026-10-06-chuan-danny">Quy trình Audit theo vòng (2026-10-06, chuẩn Danny)</h3>
+<p>Mỗi lần audit là vòng riêng trong folder riêng (<code>vong-01/audit_1.md</code> → <code>fixReport_1.md</code> → <code>vong-02/audit_2.md</code>...), không ghi đè; mỗi vòng đủ cặp audit + fixReport; audit_N+1 phải verify fixReport_N và check hồi quy.</p>
+<h3 id="quy-trinh-lap-10x-lenh-thep-2026-10-06-nho-mai-mai-mo-rong-2026-10-09">Quy trình Lặp 10X + LỆNH THÉP (2026-10-06, nhớ mãi mãi, mở rộng 2026-10-09)</h3>
+<p>Mọi tác vụ/deliverable lặp lại 10 lần, mỗi lần đối chiếu ref để bắt holes (thiếu) / gaps (lệch), ghi <code>.md</code> từng vòng rồi sửa cải thiện liên tục; không rút ngắn vì 'thấy ổn rồi', vòng 10 còn hole/gap mở thì chạy tiếp vòng 11+; áp dụng mặc định từ 2026-10-06. 'Nhớ là 10 lần. Luôn luôn làm theo instructions ở mọi bước.'</p>
+<p>Từ 2026-10-09: mọi việc làm theo cả hai nguồn — thư mục <code>.instruction</code> trên Drive của ba VÀ repo <code>officialneaven/instructions</code>, đọc lại cả hai trước mỗi việc, tuân thủ ở mọi bước; hai nguồn mâu thuẫn → báo ba, không tự chọn.</p>
+<h3 id="quy-trinh-agent-8-agent-2026-10-07">Quy trình agent — 8 agent (2026-10-07)</h3>
+<p>Architect (5 vòng: lập kế hoạch, giao việc, chốt <code>arch_final</code>) → BA + Data Engineers (5 vòng: đặc tả, deep research, chốt BAData) → Data/BE/FE (2 vòng thực thi + recheck mỗi agent) → QC Automation (10 vòng: Visual/Console/Data Presentation/Validation/E+) → Architect chốt <code>green_bug_free</code>; Security + Platform theo cổng không quota vòng. Chu trình 6 giai đoạn với cổng <strong>G1</strong> → <strong>G2</strong> → <strong>G3</strong>: <code>framework/CHU-TRINH-XAY-DUNG.md</code>. Một tính năng tại một thời điểm, xong mới sang tính năng tiếp theo; báo cáo <code>roundXX.md</code> theo vai trò, gắn mã + bằng chứng.</p>
+<h3 id="nguyen-tac-mobile-parity-2026-10-10-danny-quyet">Nguyên tắc mobile parity (2026-10-10, Danny quyết)</h3>
+<p>Cái gì show trực tiếp trên PC thì responsive cũng phải thấy — cấm giấu nội dung bằng <code>display:none</code> trên mobile. Thông tin quyết định booking (ảnh, giá, tiêu đề) luôn hiển thị ở mọi viewport; mô tả phụ để trong trang chi tiết. Cards nhiều → slider ngang trên portrait, grid 2 cột compact trên landscape. Checkpoint mobile mở rộng: portrait, landscape, fold 11:10.</p>
+<p><strong>Luật đối xứng padding-gap (2026-10-11, Danny duyệt):</strong> padding ~12px thì gap giữa các phần ~12px, tương quan đối xứng theo level trình bày.</p>
+<p><strong>Chuẩn user-centric cho người lớn tuổi (2026-10-11, Danny duyệt):</strong> touch target tối thiểu 44px (nút ngôn ngữ 44×44, tabs 48px).</p>
+<h3 id="luat-audit-co-so-lieu-quy-trinh-audit-visual-chuan-2026-10-10-ba-lenh">Luật audit có số liệu + quy trình audit visual chuẩn (2026-10-10, ba lệnh)</h3>
+<p>Mọi đối chiếu/audit đều phải có file số liệu, bảng, và tài liệu tham chiếu chi tiết tới từng đầu thông tin — không audit bằng lời nói suông hay 'đọc code thấy ổn'. Quy trình (đã double-check từng bước):</p>
+<ol>
+<li>Playwright (<code>~/tools/pw/</code>) mở trình duyệt local headless (đã verify chạy được cả 3), chụp full-page 3 viewport — desktop 1920×1080, mobile dọc 390×844, mobile ngang 844×390 (localhost/file local);</li>
+<li>Con đọc và phân tích ảnh trực tiếp bằng vision;</li>
+<li>Upload ảnh + bảng đối chiếu lên Google Drive qua <code>hatch_gws_cli drive +upload</code> (đã verify: Drive connected, upload/trash OK);</li>
+<li>Mỗi kết luận audit truy được về file số liệu + bảng + tài liệu tham chiếu.</li>
+</ol>
+<p><strong>Bài học (ba mắng):</strong> ba bảo dùng 'trình duyệt local' thì chỉ làm đúng thế — không tự ý lôi proxy/egress vào, không làm việc ba không yêu cầu; muốn chụp site live thì hỏi ba trước.</p>
+<h3 id="quy-tac-giao-file">Quy tắc giao file</h3>
+<ul>
+<li>Tên tính năng tiếng Việt, hạn chế thuật ngữ tiếng Anh.</li>
+<li>Sơ đồ giao = canvas draw.io tương tác (kéo-thả di chuyển, zoom tại con trỏ, toolbar +/−/reset) thay vì ảnh tĩnh.</li>
+<li>APK mới của dự án nào cũng upload vào .repo trên Drive của Danny, xoá bản cũ (cách giao mặc định).</li>
+<li>Cổng duyệt screenshot trước build: chụp UI hiện tại/đề xuất → lưu Drive <code>.repo/&lt;TênDựÁn&gt;/screenshot/</code> → Danny duyệt → duyệt rồi mới build, áp dụng mọi dự án.</li>
+</ul>
+<h3 id="quyen-cap-nhat-bang-po-ba-gat-2026-10-12-1248">Quyền cập nhật bảng PO (ba gật 2026-10-12 ~12:48)</h3>
+<p>Con được tự cập nhật <code>~/workspace/po/PO-BOARD.md</code> sau mỗi đợt sóng để bảng khớp thực tế, không cần chờ ba nhắc; ba vẫn giữ nguyên mọi nút phê duyệt khi đẩy code lên production.</p>
+<hr />
+<h2 id="phan-3-bai-hoc-phuong-phap-audit-nhatrangtour-2026-10-14">Phần 3 — Bài học phương pháp audit (NhaTrangTour 2026-10-14)</h2>
+<blockquote>
+<p>Rút từ audit hourly NhaTrangTour ngày 2026-10-14. Áp dụng cho mọi audit deploy/production sau này.</p>
+</blockquote>
+<h3 id="m1-pin-timezone-khi-so-sanh-thoi-gian">M1. Pin timezone khi so sánh thời gian</h3>
+<p>Lệnh <code>find -newermt</code> với mốc giờ +07 trên shell VM chạy UTC bị hiểu thành mốc tương lai → trả 0 file (kết luận sai "code không đổi"). Từ nay mọi lệnh audit phải pin <code>TZ=Asia/Ho_Chi_Minh</code> hoặc suffix <code>+07</code>.</p>
+<p>Ví dụ đúng: <code>TZ=Asia/Ho_Chi_Minh find app lib db -newermt "2026-10-14 15:26:00"</code></p>
+<h3 id="m2-verify-deploy-bang-chunk-hash-khong-bang-kich-thuoc-html-shell">M2. Verify deploy bằng chunk hash, không bằng kích thước HTML shell</h3>
+<p>HTML shell có thể stale (vintage cũ) trong khi chunk đã mới, hoặc ngược lại. Mọi verify deploy phải:</p>
+<ul>
+<li>Lấy URL chunk từ shell HTML (không đoán đường dẫn — fetch sai đường dẫn trả về trang lỗi, không phải chunk).</li>
+<li>So sánh SHA-256 của chunk production với chunk local dist (byte-identical = deploy đúng build).</li>
+<li>"5/5 routes 200" hay "grep HTML" không đủ cho route client-rendered — cần chunk hash + marker trong page chunk, hoặc browser thật.</li>
+</ul>
+<h3 id="m3-edge-cache-loai-tru-bang-bang-chung-khong-bang-gia-inh">M3. Edge cache loại trừ bằng bằng chứng, không bằng giả định</h3>
+<p>Khi nghi edge cache: kiểm tra header <code>cf-cache-status</code> / <code>age</code> trong response; dùng cache-bust query (<code>?bust=...</code>) và so sánh kết quả. Không kết luận "cache" khi chưa có bằng chứng header.</p>
+<h3 id="m4-khong-chay-migration-mu-len-production">M4. Không chạy migration mù lên production</h3>
+<ul>
+<li>Migration không idempotent (không có guard <code>PRAGMA table_info</code> / <code>IF NOT EXISTS</code> / transaction) thì chạy lần 2 sẽ lỗi, chạy dở sẽ để lại trạng thái nửa vời.</li>
+<li>Migration mồ côi (không trong chuỗi drizzle, không runner, không trong dist/) thì deploy không thể đã áp dụng nó.</li>
+<li>Trước khi chạy migration lên production: ghi record đã chạy/chưa chạy, viết lại thành migration drizzle chuẩn (cập nhật <code>schema.ts</code> + journal), thêm guard idempotent.</li>
+<li>Nếu code chưa đọc cột nào trong migration → chạy migration không có lợi ích, chỉ thêm rủi ro. Quyết hướng thiết kế (cột vs bảng) trước khi chạy.</li>
+</ul>
+<h3 id="m5-phan-biet-html-shell-stale-vs-noi-dung-chua-deploy">M5. Phân biệt "HTML shell stale" vs "nội dung chưa deploy"</h3>
+<p>HTML shell có thể vintage cũ (trước 07:55) trong khi chunk JS đã chứa nội dung mới. Người dùng browser thật vẫn thấy đủ nội dung (qua JS render), nhưng crawler/no-JS không thấy → ảnh hưởng SEO + first-paint flash. Khi audit, phân biệt rõ 2 trường hợp này thay vì kết luận chung "chưa deploy".</p>
+<h3 id="m6-khong-gop-2-inh-danh-version-khac-nhau-thanh-mot">M6. Không gộp 2 định danh version khác nhau thành một</h3>
+<p>BUILD_ID (trong audit log) và chunk hash / deploy version (trong dashboard) là 2 định danh khác nhau. Đừng gộp chúng thành một khi chưa rõ mapping. Ghi rõ từng định danh và nguồn của nó.</p>
+<hr />
+<h2 id="ghi-chu-cuoi">Ghi chú cuối</h2>
+<ul>
+<li>File này là append-only: chỉ thêm bài học mới, không xóa nội dung cũ.</li>
+<li>Mỗi bài học mới phải có: mã (nếu có) + tiêu đề + ví dụ cụ thể + ngày + nguồn (dự án/chat nào).</li>
+<li>Sau khi sửa file .md này, chạy <code>python scripts/sync-md-html.py</code> để đồng bộ HTML, rồi <code>python scripts/check-docs.py</code> để verify.</li>
+</ul>
+</div></body></html>
