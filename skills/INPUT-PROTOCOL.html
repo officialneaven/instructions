@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../README.html">instruction</a> · skills</div>
-<div class="meta">Tự động render từ <code>skills/INPUT-PROTOCOL.md</code> · 2026-10-16 09:04 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>skills/INPUT-PROTOCOL.md</code> · 2026-10-16 11:13 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="protocol-tiep-nhan-prompt-cua-ba-architect-ieu-phoi">Protocol — Tiếp nhận prompt của ba (Architect điều phối)</h1>
 <blockquote>
 <p><strong>Ba Danny chốt 2026-10-16:</strong> prompt của ba nhập vào <strong>chỉ là các yêu cầu cho Architect điều phối</strong> — không phải mệnh lệnh thực thi ngay. Khi nhận một đầu công việc hay thông tin từ ba, Architect phải <strong>tự phân rã</strong> rồi <strong>mở rộng</strong> các đầu thông tin nhỏ đã phân rã, để xem ý ba như vậy <strong>đã đủ chưa</strong> rồi mới điều phối team.</p>
@@ -51,14 +51,17 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <p>Trả lời câu hỏi: <strong>"Ý ba như vậy đã đủ để team làm chưa?"</strong></p>
 <ul>
 <li>Đủ → lập kế hoạch điều phối, gắn <a href="STANDARD-5W-3Q.html">chuẩn 5W+3Q</a> cho từng đầu việc, bắt đầu.</li>
-<li>Chưa đủ → tổng hợp thành <strong>tối đa 3 câu hỏi</strong>, mỗi câu kèm <strong>đề xuất + lý do</strong> (theo C12), hỏi ba <strong>trước</strong> khi điều phối. Không hỏi lẻ tẻ nhiều đợt.</li>
+<li>Chưa đủ → tổng hợp thành <strong>tối đa 3 câu hỏi mỗi đợt</strong>, mỗi câu kèm <strong>đề xuất + lý do</strong> (theo C12), hỏi ba <strong>trước</strong> khi điều phối. Không hỏi lẻ tẻ nhiều đợt.</li>
 </ul>
+<blockquote>
+<p>Reconcile GOV-03 (2026-10-16): <strong>3 là cỡ batch giao tiếp mỗi đợt, không phải giới hạn số quyết định được làm rõ.</strong> Câu hỏi critical/blocker luôn được hỏi bất kể đã đủ 3 — tách đợt mới, không dồn.</p>
+</blockquote>
 <h2 id="2-luat">2. Luật</h2>
 <ul>
 <li>☐ Not done — <strong>G-IN-01:</strong> Mọi prompt của ba đều có bản phân rã thành yêu cầu nguyên tử trước khi chia việc.</li>
 <li>☐ Not done — <strong>G-IN-02:</strong> Mọi yêu cầu nguyên tử đều qua 4 hướng mở rộng, hoặc ghi rõ "không áp dụng vì…".</li>
 <li>☐ Not done — <strong>G-IN-03:</strong> Không có đầu việc nào được tạo từ phần <code>[MỜ]</code> chưa làm rõ với ba.</li>
-<li>☐ Not done — <strong>G-IN-04:</strong> Câu hỏi làm rõ gửi ba theo đợt (≤3 câu/đợt, có đề xuất); không hỏi rải rác.</li>
+<li>☐ Not done — <strong>G-IN-04:</strong> Câu hỏi làm rõ gửi ba theo đợt (≤3 câu/đợt, có đề xuất); không hỏi rải rác. 3 là cỡ batch/đợt — câu hỏi critical/blocker luôn được hỏi, tách đợt mới khi vượt 3.</li>
 </ul>
 <h2 id="3-vi-du">3. Ví dụ</h2>
 <pre><code class="language-text">Prompt ba: &quot;Điều kiện là dưới 5 tap là xong xuất hoá đơn&quot;
