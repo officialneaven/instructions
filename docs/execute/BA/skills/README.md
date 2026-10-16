@@ -5,9 +5,10 @@ Tài liệu tại đây bổ sung nghiên cứu nghiệp vụ và cách mô tả
 ## Tài liệu tham chiếu
 
 - [KY-NANG-DAC-TA-CONTRACT.md](KY-NANG-DAC-TA-CONTRACT.md): Goal/Constraints/Output/Failure, task có owner và hợp đồng kiểm chứng được từ nguồn Btalk.
-- [MAU-KE-HOACH-THONG-TIN.md](MAU-KE-HOACH-THONG-TIN.md): nguồn mẫu duy nhất cho chuỗi input → nhu cầu/tác vụ → giá trị thông tin → dữ liệu/hình thức/SSOT → acceptance; bản điền nằm tại BAData, trước quyết định UI.
 - [Nền tảng kỹ thuật chung](../../../plan/architect/skills/ENGINEERING-BASELINE.html): chuẩn dùng chung, không chép lại theo từng Agent.
-- [MAU-TRA-LOI-ONE-SHOT.md](MAU-TRA-LOI-ONE-SHOT.md): dẫn chiếu kế hoạch thông tin đã chốt để đề xuất component/layout/tương tác theo tác vụ trước khi triển khai phần UI.
+- [MAU-TRA-LOI-ONE-SHOT.md](MAU-TRA-LOI-ONE-SHOT.md): mẫu chuẩn bị yêu cầu, thông tin, giao diện, tương tác và kiểm chứng trước khi code.
+- [KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.md](KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.md): phân rã yêu cầu thô thành 6 nhóm + mở rộng edge case/failure mode, hỏi lại ≤3 câu có đề xuất (C12).
+- [KY-NANG-VE-FLOW-ERD.md](KY-NANG-VE-FLOW-ERD.md): vẽ user flow, luồng nghiệp vụ, ERD, state diagram bằng draw.io trước khi code (C11).
 
 ## Cách áp dụng
 
@@ -21,8 +22,6 @@ Chủ đề nên bổ sung khi có tài liệu phù hợp: nghiên cứu nguồn
 ## Trong mỗi chu trình
 
 Theo [chu trình xây dựng chung](../../../../framework/CHU-TRINH-XAY-DUNG.html), BA sở hữu yêu cầu nghiệp vụ và tiêu chí nghiệm thu, phối hợp QC thiết kế kiểm thử ngay từ đặc tả. Architect điều phối kỹ thuật, các Agent chuyên môn bổ sung ràng buộc; BAData giữ một nguồn đặc tả cho phạm vi/rủi ro, cổng tính năng, release và kiểm chứng sau deploy. Product Design/AI Evals chỉ bổ sung khi điều kiện áp dụng đã chốt.
-
-Với phần có UI, BA dùng kế hoạch thông tin để chốt nhu cầu và giá trị từng nội dung trước layout. BA/FE/Data/QC xác nhận phần áp dụng tại G1; nghiên cứu chuyên sâu của Product Design không thay nghĩa vụ phân tích này. Reuse kế hoạch còn hiệu lực cho thay đổi nhỏ, cập nhật phần bị ảnh hưởng và giữ quyết định/uncertainty có owner tại BAData.
 
 ## SaaS production
 
