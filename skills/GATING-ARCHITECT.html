@@ -25,10 +25,11 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../README.html">instruction</a> · skills</div>
-<div class="meta">Tự động render từ <code>skills/GATING-ARCHITECT.md</code> · 2026-10-16 09:04 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>skills/GATING-ARCHITECT.md</code> · 2026-10-16 10:29 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="gating-architect-anh-gia-va-cham-iem-tung-role">Gating — Architect: đánh giá và chấm điểm từng role</h1>
 <blockquote>
-<p><strong>Vai trò của Architect (ba chốt 2026-10-16):</strong> không chỉ điều phối — Architect phải <strong>đánh giá và chấm điểm</strong> công việc của từng role trong team và hệ thống. Điểm của Architect là điều kiện qua cổng.</p>
+<p><strong>Vai trò của Architect (ba chốt 2026-10-16):</strong> không chỉ điều phối — Architect phải <strong>đánh giá và chấm điểm</strong> công việc của từng role trong team và hệ thống. Điểm của Architect là điều kiện qua cổng.
+<strong>Ép theo Agent (ba chốt 2026-10-16):</strong> Architect chỉ chấm mỗi role trên <strong>rules của chính role đó</strong> — tra <a href="RULE-OWNERSHIP.html">RULE-OWNERSHIP</a>. Cấm dùng FE rules để chấm BA và ngược lại. Điểm dựa trên rule không thuộc về role bị chấm = chấm sai, phải hủy.</p>
 </blockquote>
 <h2 id="1-thang-iem-chung-ap-dung-moi-role">1. Thang điểm chung (áp dụng mọi role)</h2>
 <div class="table-scroll"><table>
@@ -71,7 +72,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <h2 id="2-tieu-chi-cham-tung-role">2. Tiêu chí chấm từng role</h2>
 <h3 id="ba-ac-ta">BA — đặc tả</h3>
 <ul>
-<li><strong>G-BA-01:</strong> Bảng phân rã 6 nhóm đầy đủ, không còn "không rõ" treo (xem <a href="../docs/execute/BA/skills/KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.html">KY-NANG-PHAN-RA-MO-RONG-YEU-CAU</a>).</li>
+<li><strong>G-BA-01:</strong> Bảng phân rã 12 nhóm đầy đủ, không còn "không rõ" treo (xem <a href="../docs/execute/BA/skills/KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.html">KY-NANG-PHAN-RA-MO-RONG-YEU-CAU</a>).</li>
 <li><strong>G-BA-02:</strong> Có user flow + luồng nghiệp vụ + ERD (nếu có dữ liệu), nhánh lỗi đã vẽ.</li>
 <li><strong>G-BA-03:</strong> Acceptance đo được cho mọi yêu cầu; non-goal liệt kê tường minh.</li>
 <li><strong>G-BA-04:</strong> Mọi task/test gắn REQ-ID, truy vết được từ câu của ba tới test.</li>
@@ -91,8 +92,8 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </ul>
 <h3 id="fe-frontend">FE — frontend</h3>
 <ul>
-<li><strong>G-FE-01:</strong> 100% giá trị visual qua design tokens, 0 magic number (xem <a href="../docs/execute/FEAgent/skills/KY-NANG-DESIGN-TOKENS.html">KY-NANG-DESIGN-TOKENS</a>).</li>
-<li><strong>G-FE-02:</strong> Căn chỉnh đúng 3 luật (gióng mép, đối xứng padding–gap, nhịp dọc) ở 3 viewport.</li>
+<li><strong>G-FE-01:</strong> Giá trị visual dùng chung qua design tokens theo <a href="../docs/execute/FEAgent/skills/KY-NANG-DESIGN-TOKENS.html">KY-NANG-DESIGN-TOKENS</a> v2 (phân biệt quyết định thiết kế vs cơ học CSS; audit bằng AST lint).</li>
+<li><strong>G-FE-02:</strong> Căn chỉnh đúng 3 luật v2 (gióng mép theo track, đối xứng padding–gap theo mức quan hệ, nhịp dọc phân cấp), verify theo ma trận (viewport × container × content × state × text × theme).</li>
 <li><strong>G-FE-03:</strong> Mobile parity: cái gì hiện trên PC thì mobile cũng thấy (cấm <code>display:none</code> giấu nội dung quyết định).</li>
 <li><strong>G-FE-04:</strong> Touch target ≥44px; console sạch theo chuẩn CONSOLE_CLEAN.</li>
 </ul>
