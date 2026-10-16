@@ -402,6 +402,23 @@ BUILD_ID (trong audit log) và chunk hash / deploy version (trong dashboard) là
 
 ---
 
+## Phần 4 — SELF REINFORCEMENT LEARNING (tự dùng instruction, đánh giá ngược)
+
+> Ba Danny lệnh 2026-10-16: "Con tự dùng instruction, đánh giá ngược và self reinforcement learning."
+> Cách làm: lấy chính công việc vừa xong, cho chạy ngược qua các cổng của instruction (từ "xong" lùi lại tìm mắt xích thiếu), tự chấm điểm, fix gap, rồi mã hoá bài học vào đây để lần sau không lặp lại.
+
+### SRL-1. File HTML viết tay phải qua screenshot browser thật (2026-10-16)
+Nguồn: tự review đợt tạo `skills/status-tracker-template.html` — con chỉ chạy `node --check` rồi báo xong, chưa từng mở browser xem nó render ra sao. Đó chính là lỗi A2/A3 (báo xong không bằng chứng) mà instruction cấm.
+→ **Luật:** mọi file HTML viết tay (kể cả template của instruction) đều phải có ảnh chụp Playwright 1920×1080 + console 0 lỗi trước khi coi là xong. `node --check` chỉ kiểm cú pháp, không thay thế mắt nhìn.
+
+### SRL-2. Chuẩn mới phải được dogfood ngay trong chu trình tạo ra nó (2026-10-16)
+Nguồn: con tạo `skills/STATUS-TRACKER.md` bắt Architect generate file HTML theo dõi, nhưng chính con lại dùng todo list thay vì generate tracker. Tiêu chuẩn mình viết mà mình không dùng thì không có trọng lượng.
+→ **Luật:** khi ban hành chuẩn mới, chu trình đầu tiên áp dụng nó phải là chính công việc đang làm. Ghi rõ trong báo cáo: "đã dogfood chuẩn X tại đây".
+
+### SRL-3. Đánh giá ngược là bước mặc định sau mỗi đợt việc (2026-10-16)
+Nguồn: đợt self-review 16/10 dùng tư duy ngược (từ Done lùi lại: "để gọi là xong thì ngay trước đó phải có gì?") đã bắt được 2 gap mà kiểm xuôi bỏ sót (thiếu screenshot template, thiếu dogfood tracker).
+→ **Luật:** sau mỗi đợt việc, chạy bảng đánh giá ngược 3 cột (Việc đã báo xong | Lùi 1 bước cần gì | Đạt/Chưa) trước khi báo cáo ba. Mẫu bảng xem `skills/GATING-QC-QA.md` mục 2.
+
 ## Ghi chú cuối
 
 - File này là append-only: chỉ thêm bài học mới, không xóa nội dung cũ.
