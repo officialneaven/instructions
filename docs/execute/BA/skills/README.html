@@ -25,15 +25,16 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / BA / skills</div>
-<div class="meta">Tự động render từ <code>docs\execute\BA\skills\README.md</code> · 2026-10-09 18:20 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs/execute/BA/skills/README.md</code> · 2026-10-16 08:50 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="skills-ba-agent">Skills — BA Agent</h1>
 <p>Tài liệu tại đây bổ sung nghiên cứu nghiệp vụ và cách mô tả tính năng; không thay thế <a href="../../../../framework/QUY-TRINH-MULTI-AGENT.html">quy trình phối hợp</a>, yêu cầu dự án hoặc đặc tả đã chốt. Kế hoạch chung của BA và Data Engineers vẫn lưu tại <code>docs/plan/BAData/roundXX.md</code>; thư mục BA dẫn chiếu nguồn này, không tạo bản đặc tả thứ hai.</p>
 <h2 id="tai-lieu-tham-chieu">Tài liệu tham chiếu</h2>
 <ul>
 <li><a href="KY-NANG-DAC-TA-CONTRACT.md">KY-NANG-DAC-TA-CONTRACT.md</a>: Goal/Constraints/Output/Failure, task có owner và hợp đồng kiểm chứng được từ nguồn Btalk.</li>
-<li><a href="MAU-KE-HOACH-THONG-TIN.md">MAU-KE-HOACH-THONG-TIN.md</a>: nguồn mẫu duy nhất cho chuỗi input → nhu cầu/tác vụ → giá trị thông tin → dữ liệu/hình thức/SSOT → acceptance; bản điền nằm tại BAData, trước quyết định UI.</li>
 <li><a href="../../../plan/architect/skills/ENGINEERING-BASELINE.html">Nền tảng kỹ thuật chung</a>: chuẩn dùng chung, không chép lại theo từng Agent.</li>
-<li><a href="MAU-TRA-LOI-ONE-SHOT.md">MAU-TRA-LOI-ONE-SHOT.md</a>: dẫn chiếu kế hoạch thông tin đã chốt để đề xuất component/layout/tương tác theo tác vụ trước khi triển khai phần UI.</li>
+<li><a href="MAU-TRA-LOI-ONE-SHOT.md">MAU-TRA-LOI-ONE-SHOT.md</a>: mẫu chuẩn bị yêu cầu, thông tin, giao diện, tương tác và kiểm chứng trước khi code.</li>
+<li><a href="KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.md">KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.md</a>: phân rã yêu cầu thô thành 6 nhóm + mở rộng edge case/failure mode, hỏi lại ≤3 câu có đề xuất (C12).</li>
+<li><a href="KY-NANG-VE-FLOW-ERD.md">KY-NANG-VE-FLOW-ERD.md</a>: vẽ user flow, luồng nghiệp vụ, ERD, state diagram bằng draw.io trước khi code (C11).</li>
 </ul>
 <h2 id="cach-ap-dung">Cách áp dụng</h2>
 <ol>
@@ -45,7 +46,6 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <p>Chủ đề nên bổ sung khi có tài liệu phù hợp: nghiên cứu nguồn, mô hình nghiệp vụ, mapping yêu cầu, hợp đồng dữ liệu/API và tiêu chí nghiệm thu. Mỗi nguồn mới cần ghi xuất xứ, phiên bản và phạm vi áp dụng.</p>
 <h2 id="trong-moi-chu-trinh">Trong mỗi chu trình</h2>
 <p>Theo <a href="../../../../framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng chung</a>, BA sở hữu yêu cầu nghiệp vụ và tiêu chí nghiệm thu, phối hợp QC thiết kế kiểm thử ngay từ đặc tả. Architect điều phối kỹ thuật, các Agent chuyên môn bổ sung ràng buộc; BAData giữ một nguồn đặc tả cho phạm vi/rủi ro, cổng tính năng, release và kiểm chứng sau deploy. Product Design/AI Evals chỉ bổ sung khi điều kiện áp dụng đã chốt.</p>
-<p>Với phần có UI, BA dùng kế hoạch thông tin để chốt nhu cầu và giá trị từng nội dung trước layout. BA/FE/Data/QC xác nhận phần áp dụng tại G1; nghiên cứu chuyên sâu của Product Design không thay nghĩa vụ phân tích này. Reuse kế hoạch còn hiệu lực cho thay đổi nhỏ, cập nhật phần bị ảnh hưởng và giữ quyết định/uncertainty có owner tại BAData.</p>
 <h2 id="saas-production">SaaS production</h2>
 <p><a href="../../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html">Checklist SaaS</a> là nguồn chung bổ sung tenant/quyền, bảo mật, dữ liệu, release/vận hành và evals. Đọc phần thuộc vai trò, chọn mục áp dụng và đưa vào báo cáo có mã/nguồn/bằng chứng; không sao chép checklist thành nguồn đặc tả khác.</p>
 </div></body></html>
