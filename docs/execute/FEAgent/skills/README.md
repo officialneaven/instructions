@@ -9,8 +9,12 @@ Tài liệu tại đây bổ sung cách thiết kế và triển khai giao diệ
 - [FE-ONE-SHOT-FRAMEWORK.md](FE-ONE-SHOT-FRAMEWORK.md): phối hợp BA → UI → UX → Code, trạng thái giao diện và kiểm tra bàn giao.
 - [FE-INFORMATION-HIERARCHY.md](FE-INFORMATION-HIERARCHY.md): chọn, phân tầng và trình bày thông tin theo nhu cầu người dùng.
 - [FFCLS-LAYOUT-SYSTEM.md](FFCLS-LAYOUT-SYSTEM.md): tổ chức frame, layout, spacing và token nhất quán.
-- [KY-NANG-DESIGN-TOKENS.md](KY-NANG-DESIGN-TOKENS.md): design tokens và variables — một nguồn sự thật cho mọi giá trị visual, cấm magic number trong component (C10).
-- [KY-NANG-CAN-CHINH.md](KY-NANG-CAN-CHINH.md): căn chỉnh và nhịp visual — gióng mép, đối xứng padding–gap, nhịp dọc nhất quán.
+- [KY-NANG-DESIGN-TOKENS.md](KY-NANG-DESIGN-TOKENS.md): design tokens và variables v2 — kiến trúc 3 tầng (primitive/semantic/component), registry JSON là nguồn sự thật, phân biệt quyết định thiết kế vs cơ học CSS, audit bằng AST lint (C10, C14).
+- [KY-NANG-CAN-CHINH.md](KY-NANG-CAN-CHINH.md): căn chỉnh và nhịp visual v2 — gióng mép theo track, đối xứng padding–gap theo mức quan hệ + phân tầng proximity, nhịp dọc phân cấp, ma trận verify.
+- [KY-NANG-COMPONENT-CONTRACT.md](KY-NANG-COMPONENT-CONTRACT.md): hợp đồng hành vi component — 4 hợp đồng (semantic/visual/behavioral/lifecycle), variant bằng data-*, composition over configuration (C14).
+- [KY-NANG-ASYNC-STATES.md](KY-NANG-ASYNC-STATES.md): 8 trạng thái bất đồng bộ bắt buộc, chống race condition, chính sách mutation, hòa giải realtime (C14).
+- [KY-NANG-PAGE-CONTRACT.md](KY-NANG-PAGE-CONTRACT.md): template trang + layout primitives, geometry contract toàn cục, container query, chiến lược responsive cho data table (C14).
+- [KY-NANG-HIEU-NANG-A11Y.md](KY-NANG-HIEU-NANG-A11Y.md): ngưỡng Core Web Vitals + attribution LCP/INP/CLS, thanh accessibility WCAG 2.2 AA tối thiểu, protocol test tay (C14).
 
 ## Cách áp dụng
 
