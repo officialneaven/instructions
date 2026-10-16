@@ -2,6 +2,8 @@
 
 Tài liệu tại đây bổ sung cách thiết kế và triển khai giao diện; không thay thế [quy trình phối hợp](../../../../framework/QUY-TRINH-MULTI-AGENT.html), yêu cầu dự án hoặc đặc tả hiện hành tại `docs/plan/BAData/roundXX.md`.
 
+> **Phạm vi ép (ba chốt 2026-10-16):** FE Agent chỉ bị ép các rules **BT-TK / BT-CC / BT-CP / BT-PG / BT-AS / BT-PA / BT-FE** trong thư mục này — xem [RULE-OWNERSHIP](../../../../skills/RULE-OWNERSHIP.md).
+
 ## Tài liệu tham chiếu
 
 - [KY-NANG-FRONTEND-CONTRACT.md](KY-NANG-FRONTEND-CONTRACT.md): component/runtime, API contract, trạng thái và accessibility; chắt lọc từ Btalk, bổ sung cho các tài liệu thiết kế bên dưới.
