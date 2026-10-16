@@ -134,11 +134,15 @@ Không có text nào dưới 12px. Không có ô chứa text nào thấp hơn 20
 
 **Icon & hình ảnh:** mọi icon (kể cả font-awesome), hình ảnh đều tham chiếu theo ô vuông nhỏ nhất **20×20** — kích thước mặc định là 20×20, căn theo lưới. Chỉ làm lớn hơn 20px khi **user (ba) chỉ thị rõ ràng**.
 
+**Phạm vi & ngoại lệ BT-CC-06 (reconcile FE-03, 2026-10-16):** lưới 20px là hệ hoạch định **tỉ lệ layout tại breakpoint thiết kế** (landscape), không thay thế responsive CSS. Giữa các breakpoint được scale fluid; text wrap tự nhiên theo container, không ép chiều cao dòng đúng 20px; column widths là bội số 20px *tại breakpoint thiết kế*, container queries/flex co giãn tự nhiên ở giữa.
+
 ---
 
 ## 6. Luật convert PC → Mobile Landscape / Portrait (luật nhà, ba chốt 2026-10-16)
 
 **Nguyên tắc gốc:** Landscape PC và Landscape Mobile cùng trục ngang, cấu trúc gần giống nhau → convert bằng cách **bóp tỉ lệ**, không đổi cấu trúc. Portrait là đổi trục → reflow dọc.
+
+> Định nghĩa mobile parity (2026-10-16, con quyết theo đề xuất ChatGPT #4): parity = **thông tin và chức năng**, không phải layout giống hệt. Cái gì quyết định booking trên PC thì mobile cũng phải thấy và làm được — hình thức trình bày được reflow theo form factor.
 
 ### A. PC → Mobile Landscape (bóp tỉ lệ)
 1. **Giữ nguyên cấu trúc** (số cột, thứ tự block, quan hệ cha-con), bóp tỉ lệ theo chiều ngang. Chia lưới lại: mobile landscape 844×390 → 42×19 ô (làm tròn xuống để không vượt viewport).
