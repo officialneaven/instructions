@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FE ONE-SHOT FRAMEWORK</title><style>
+<title>﻿# FE ONE-SHOT FRAMEWORK</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
 body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
@@ -25,12 +25,11 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs\execute\FEAgent\skills\FE-ONE-SHOT-FRAMEWORK.md</code> · 2026-10-09 18:31 (Asia/Saigon) · .md là bản chuẩn</div>
-<h1 id="fe-one-shot-framework">FE ONE-SHOT FRAMEWORK</h1>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/FE-ONE-SHOT-FRAMEWORK.md</code> · 2026-10-16 11:13 (Asia/Saigon) · .md là bản chuẩn</div>
+<p>﻿# FE ONE-SHOT FRAMEWORK</p>
 <h3 id="he-thong-quyet-inh-noi-dung-gi-thiet-ke-gi-lam-the-nao">Hệ thống quyết định: Nội dung gì → Thiết kế gì → Làm thế nào</h3>
-<p><strong>Phiên bản:</strong> 1.1</p>
-<p><strong>Mục tiêu:</strong> Từ đầu vào về tính năng → làm rõ nhu cầu, chọn thông tin và hiện thực giao diện theo đặc tả đã chốt. Bộ <strong>5 tính năng</strong> bên dưới là ví dụ, không phải số lượng hoặc phạm vi bắt buộc.</p>
-<p><strong>Nguồn quyết định:</strong> Dùng <a href="../../BA/skills/MAU-KE-HOACH-THONG-TIN.html">kế hoạch thông tin lấy người dùng làm trung tâm</a>, điền trong <code>docs/plan/BAData/roundXX.md</code>. FE dẫn <code>NEED-ID</code>/<code>INFO-ID</code> từ cùng phiên bản BAData khi chọn vị trí, hình thức/media, component và bằng chứng; không tạo inventory yêu cầu thứ hai. Các quota, tỉ lệ và bố cục mẫu trong tài liệu này là gợi ý theo bối cảnh, không ghi đè thông tin bắt buộc hoặc acceptance đã chốt. Quyền, hợp đồng dữ liệu và accessibility vẫn phải đạt yêu cầu áp dụng.</p>
+<p><strong>Phiên bản:</strong> 1.0
+<strong>Mục tiêu:</strong> Từ input <strong>5 đầu tính năng</strong> → giao diện hoàn chỉnh, chạy được, đúng yêu cầu, trong 1 lần giao.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -42,18 +41,18 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <tbody>
 <tr>
 <td><strong>BA</strong></td>
-<td>Ai cần làm gì, cần biết gì?</td>
-<td>Kế hoạch nhu cầu/thông tin tại BAData + Ma trận quyền</td>
-</tr>
-<tr>
-<td><strong>UX</strong></td>
-<td>Hiểu, quyết định và hành động thế nào?</td>
-<td>Tác vụ + Chuỗi tương tác + Acceptance</td>
+<td>Nội dung gì?</td>
+<td>Inventory nội dung + Ma trận quyền</td>
 </tr>
 <tr>
 <td><strong>UI</strong></td>
-<td>Trình bày thế nào để hỗ trợ tác vụ?</td>
-<td>Vị trí + Hình thức/media + Component + Frame layout</td>
+<td>Nên thiết kế gì?</td>
+<td>Component đã quyết + Frame layout</td>
+</tr>
+<tr>
+<td><strong>UX</strong></td>
+<td>Làm thế nào?</td>
+<td>Chuỗi tương tác + Motion</td>
 </tr>
 <tr>
 <td><strong>Code</strong></td>
@@ -62,11 +61,11 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </tr>
 </tbody>
 </table></div>
-<p><strong>Thứ tự chốt:</strong> đầu vào → người dùng/tác vụ → thông tin và điều kiện cần → tương tác/cách trình bày → Code. UI và UX có thể lặp để kiểm chứng lựa chọn; không chốt component/layout chỉ từ tên feature hoặc schema. Trước triển khai phần phụ thuộc, BA/FE/QC chốt kế hoạch và acceptance tại G1 theo <a href="../../../../framework/CHU-TRINH-XAY-DUNG.html">chu trình chung</a>; phần độc lập vẫn tiếp tục. Đây là bước chốt hợp đồng trong phạm vi đã giao, không thêm lần xin phép người dùng.</p>
+<p><strong>Thứ tự bắt buộc:</strong> BA → UI → UX → Code. Không bao giờ đảo.</p>
 <hr />
 <h1 id="part-1-ba-noi-dung-gi">PART 1 — BA: NỘI DUNG GÌ</h1>
 <h2 id="11-input-contract">1.1 Input contract</h2>
-<p>Tên tính năng là <strong>điểm xuất phát</strong>, chưa đủ để suy ra nhu cầu hoặc giao diện chắc chắn cần. Đối chiếu đầu vào, vai trò, tác vụ, hậu quả thiếu thông tin và dữ liệu/API thật trong kế hoạch BAData; không cần chọn trước màu sắc, layout hay thư viện.</p>
+<p>Input tối thiểu: <strong>tên 5 tính năng</strong>. Không cần biết trước màu sắn, layout, hay thư viện.</p>
 <pre><code class="language-yaml">input:
   - feature_1: &quot;Lịch chấm công&quot;
   - feature_2: &quot;Quản lý nhân sự&quot;
@@ -74,10 +73,9 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
   - feature_4: &quot;Teams&quot;
   - feature_5: &quot;Cài đặt&quot;
 </code></pre>
-<h2 id="12-buoc-ba-1-lam-ro-noi-dung-moi-feature-tra-loi-6-cau">1.2 Bước BA-1: Làm rõ nội dung — mỗi feature trả lời 6 câu</h2>
-<p>Với <strong>TỪNG</strong> feature, dẫn nhu cầu/tác vụ đã chốt trước khi liệt kê dữ liệu. Khi chưa rõ, ghi <code>UNKNOWN</code>, giả thuyết, owner và cách nghiên cứu/xác minh trong BAData; không tự coi là non-goal. Thiếu đầu vào thiết yếu thì ghi blocker cho phần phụ thuộc, tiếp tục phần độc lập. Non-goal là quyết định phạm vi có lý do đã chốt.</p>
+<h2 id="12-buoc-ba-1-nhan-ban-noi-dung-moi-feature-tra-loi-6-cau">1.2 Bước BA-1: Nhân bản nội dung — mỗi feature trả lời 6 câu</h2>
+<p>Với <strong>TỪNG</strong> feature. Không câu nào trả lời "không rõ" — không rõ = non-goal.</p>
 <pre><code class="language-yaml">feature: &quot;Lịch chấm công&quot;
-need_id: &quot;NEED-01&quot;   # dẫn bảng nhu cầu BAData, không suy ra từ tên feature
 1_thuc_the:  &quot;Xem lịch theo ngày, thấy ai đi muộn/nghỉ/vắng&quot;
 2_du_lieu:   [&quot;ngày&quot;, &quot;nhân viên&quot;, &quot;trạng thái&quot;, &quot;giờ check-in&quot;]
 3_quan_he:   &quot;ngày 1-n nhân viên; nhân viên 1-1 nhân sự&quot;
@@ -86,7 +84,7 @@ need_id: &quot;NEED-01&quot;   # dẫn bảng nhu cầu BAData, không suy ra t�
 6_khong_lam: [&quot;in lịch&quot;, &quot;gửi email&quot;]      # non-goal
 </code></pre>
 <h2 id="13-buoc-ba-2-chuan-hoa-thanh-entity">1.3 Bước BA-2: Chuẩn hoá thành Entity</h2>
-<p>Sáu dạng dưới đây giúp nhận diện dữ liệu sau khi đã xác định tác vụ. Chọn hoặc bổ sung dạng theo hợp đồng BAData/Data/BE; không ép nhu cầu vào taxonomy hoặc dùng entity để tự quyết định thông tin cần hiển thị.</p>
+<p>Mọi feature phải quy về 1 trong 6 entity gốc. Không thêm entity mới.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -167,20 +165,17 @@ need_id: &quot;NEED-01&quot;   # dẫn bảng nhu cầu BAData, không suy ra t�
 </tbody>
 </table></div>
 <h2 id="15-buoc-ba-4-content-inventory">1.5 Bước BA-4: Content inventory</h2>
-<p>Inventory FE là dẫn chiếu triển khai của bảng thông tin BAData. Với mỗi <code>INFO-ID</code>, ghi <code>NEED-ID</code>, phân loại bắt buộc/có điều kiện/có thể hữu ích, điều kiện áp dụng và mức chắc chắn theo bản đã chốt; không tự nâng giả thuyết thành yêu cầu. Kiểm tra nguồn, định nghĩa, quyền và trạng thái dữ liệu thật trước khi chọn biểu diễn.</p>
 <pre><code class="language-yaml">inventory:
   - id: kpi_nhan_su
-    info_id: &quot;INFO-01&quot;
-    need_id: &quot;NEED-01&quot;
     type: Aggregate
     primary:   &quot;Tổng nhân sự&quot;                     # chữ lớn nhất
-    secondary: [&quot;tăng/giảm %&quot;, &quot;so với tháng trước&quot;]  # ví dụ khi so sánh này phục vụ tác vụ
+    secondary: [&quot;tăng/giảm %&quot;, &quot;so với tháng trước&quot;]  # tối đa 2
     action:    &quot;click → mở danh sách&quot;
     ssot: true
 </code></pre>
-<h2 id="16-mau-compaction-khong-thay-the-ssot-nhu-cau">1.6 Mẫu compaction — không thay thế SSOT nhu cầu</h2>
+<h2 id="16-ssot-quy-tac-compaction">1.6 SSOT — Quy tắc compaction</h2>
 <blockquote>
-<p><strong>Gợi ý cho card tóm tắt:</strong> 1 nội dung chính + khoảng 2 dòng phụ + đường tới chi tiết khi tác vụ cần. Nội dung quyết định/điều kiện thiết yếu phải xuất hiện trước hành động liên quan; không cắt bỏ chỉ để vừa card.</p>
+<p><strong>1 nội dung lớn chính + tối đa 2 dòng phụ nhỏ + "Xem thêm" → popup.</strong></p>
 </blockquote>
 <pre><code class="language-text">┌─ card 280×112 ────────────────────┐
 │  NGUY HIỂM                  ← 1 nội dung chính (text-2xl)  │
@@ -192,93 +187,91 @@ need_id: &quot;NEED-01&quot;   # dẫn bảng nhu cầu BAData, không suy ra t�
 <ul>
 <li>Chiều cao: <code>64px + 2×18px + 14px = 114px → token 112px</code></li>
 <li>Bề rộng chữ: <code>min(240px, 60% frame)</code></li>
-<li>Nếu card quá tải, cân nhắc nhóm, bảng, chi tiết hoặc component phù hợp. Không tự tách thành nhiều card chỉ vì vượt hai dòng; ghi lý do và acceptance trong kế hoạch trình bày.</li>
+<li><strong>Cấm 3 dòng phụ trở lên.</strong> 3 dòng phụ = phải tách thành 2 card.</li>
 </ul>
 <h2 id="17-buoc-ba-5-non-goal">1.7 Bước BA-5: Non-goal</h2>
-<p>Ghi các non-goal đã chốt trong BAData và lý do loại khỏi phạm vi; không đặt quota ba mục hoặc dùng non-goal để che điểm chưa xác minh.</p>
+<p>Mỗi feature tối đa <strong>3 non-goal</strong>. Đây là hàng rào chống scope creep.</p>
 <hr />
 <h1 id="part-2-ui-nen-thiet-ke-gi">PART 2 — UI: NÊN THIẾT KẾ GÌ</h1>
-<h2 id="21-bang-goi-y-tac-vu-du-lieu-component">2.1 Bảng gợi ý — Tác vụ + dữ liệu → Component</h2>
-<p>Chọn theo <code>NEED-ID</code>/<code>INFO-ID</code>, tác vụ đọc/so sánh/tra cứu/hành động, số lượng và dữ liệu thực tế. Bảng chỉ gợi ý; lựa chọn khác cần lý do và acceptance, không cần xin phép mới nếu trong thẩm quyền đã giao. Ưu tiên component/pattern SSOT phù hợp; không nhân bản chi tiết giao diện cùng ý nghĩa/hành vi.</p>
+<h2 id="21-bang-tra-cuu-entity-component">2.1 Bảng tra cứu — Entity → Component</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Entity / Dạng dữ liệu</th>
-<th>Component có thể phù hợp</th>
-<th>Frame gợi ý</th>
-<th>Điều kiện lựa chọn</th>
+<th>Component bắt buộc</th>
+<th>Frame chiếm</th>
+<th>Không được dùng</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Aggregate đơn lẻ</strong></td>
 <td>StatCard</td>
-<td>Theo ưu tiên</td>
-<td>Cần nhận biết một số cùng kỳ đo/định nghĩa</td>
+<td>1/6 chiều ngang</td>
+<td>Bảng</td>
 </tr>
 <tr>
 <td><strong>Aggregate nhiều chiều</strong></td>
-<td>ChartCard hoặc bảng</td>
-<td>Theo tác vụ</td>
-<td>Chart để thấy quan hệ/xu hướng; bảng để tra cứu số chính xác</td>
+<td>ChartCard</td>
+<td>2/3 chiều ngang</td>
+<td>StatCard lặp</td>
 </tr>
 <tr>
 <td><strong>Time-slot</strong></td>
-<td>GridCalendar, agenda hoặc bảng</td>
-<td>Vùng chính khi cần</td>
-<td>Cần đọc phân bố thời gian, lịch hoặc danh sách việc</td>
+<td>GridCalendar</td>
+<td>1fr (rộng nhất)</td>
+<td>Bảng</td>
 </tr>
 <tr>
 <td><strong>Record nhiều, cột cố định</strong></td>
 <td>DataTable</td>
-<td>Đủ bề ngang</td>
-<td>Cần so sánh/tra cứu thuộc tính giữa bản ghi</td>
+<td>1fr</td>
+<td>Card grid</td>
 </tr>
 <tr>
 <td><strong>Record ít, giàu text/ảnh</strong></td>
 <td>CardGrid</td>
-<td>Theo nhận diện</td>
-<td>Ảnh hoặc tóm tắt hỗ trợ lựa chọn; ít dòng không tự bắt buộc grid</td>
+<td>1fr</td>
+<td>Bảng</td>
 </tr>
 <tr>
 <td><strong>Relation</strong> (tag, team, kỹ năng)</td>
-<td>Chip hoặc text/link</td>
+<td>Chip</td>
 <td>intrinsic</td>
-<td>Chọn/lọc/điều hướng hoặc chỉ đọc quan hệ</td>
+<td>Pill to</td>
 </tr>
 <tr>
 <td><strong>Trạng thái đơn lẻ</strong></td>
-<td>Badge cùng nhãn chữ</td>
+<td>Badge</td>
 <td>intrinsic</td>
-<td>Cần nhận biết trạng thái, không chỉ dựa màu</td>
+<td>Chip</td>
 </tr>
 <tr>
 <td><strong>Việc chờ duyệt</strong></td>
-<td>Queue/table hoặc KanbanBoard</td>
-<td>Vùng chính</td>
-<td>Queue để xử lý/so sánh; Kanban khi giai đoạn workflow là trọng tâm</td>
+<td>KanbanBoard</td>
+<td>1fr</td>
+<td>Table</td>
 </tr>
 <tr>
 <td><strong>Cấu hình</strong></td>
-<td>FormPanel hoặc form phù hợp</td>
-<td>Theo độ dài</td>
-<td>Cần chỉnh sửa và hiểu tác động</td>
+<td>FormPanel</td>
+<td>1/3 chiều ngang</td>
+<td>Modal</td>
 </tr>
 <tr>
 <td><strong>Chi tiết 1 record</strong></td>
-<td>Modal, drawer hoặc trang riêng</td>
-<td>Theo nội dung/viewport</td>
-<td>Giữ ngữ cảnh, đọc sâu, chia sẻ URL hoặc thao tác dài</td>
+<td>Modal giữa màn hình</td>
+<td>900px cố định</td>
+<td>Drawer</td>
 </tr>
 <tr>
-<td><strong>Nội dài/thiết yếu</strong></td>
-<td>Nội dung tại chỗ hoặc trang/panel chi tiết</td>
-<td>Theo tác vụ</td>
-<td>Không giấu thông tin thiết yếu trong tooltip; bảo đảm truy cập bằng bàn phím</td>
+<td><strong>Nội dài &gt; 3 dòng</strong></td>
+<td>Popover/Modal</td>
+<td>theo nội dung</td>
+<td>Tooltip</td>
 </tr>
 </tbody>
 </table></div>
-<p>Chọn text, ảnh, slide, video, audio hoặc công cụ tương tác theo giá trị cho tác vụ trong kế hoạch BAData; không thêm media chỉ vì có asset. Nếu dùng, phải có nguồn/quyền và cách truy cập phù hợp (ví dụ text thay thế, caption/transcript khi áp dụng); thông tin thiết yếu có đường truy cập tương đương. KPI/chart/Top-N chỉ thêm khi trả lời câu hỏi đã chốt, có định nghĩa, kỳ đo, thứ tự/xếp hạng và đường tới dữ liệu liên quan khi cần.</p>
 <h2 id="22-vi-du-chuan-hoa-lich-cham-cong">2.2 Ví dụ chuẩn hoá — Lịch chấm công</h2>
 <pre><code class="language-yaml">feature: &quot;Lịch chấm công&quot;
 quyet_dinh:
@@ -289,11 +282,11 @@ quyet_dinh:
   - &quot;sửa từng mục&quot;           → Modal có Edit từng chip → form → Save/Cancel
   - &quot;không phải ai cũng sửa&quot; → can(perm.edit) mới render nút Edit
 </code></pre>
-<p><strong>Kết quả cần chốt:</strong> lựa chọn trình bày dẫn nhu cầu/thông tin, dữ liệu/quyền, lý do và acceptance tại BAData; ví dụ trên không tự cấp nhu cầu cho màn hình khác.</p>
+<p><strong>Kết quả bắt buộc:</strong></p>
 <h2 id="23-layout-frame-system-dan-giao-co-inh">2.3 Layout frame system — dàn giáo cố định</h2>
 <h3 id="nguyen-tac-cot-loi">Nguyên tắc cốt lõi</h3>
 <blockquote>
-<p><strong>Mẫu app-shell với nhiều vùng làm việc:</strong> body không scroll, frame con sở hữu scroll. Chỉ áp dụng khi phù hợp tác vụ/viewport; trang dịch vụ hoặc nội dung dài có thể dùng document scroll. Chốt scroll ownership trong kế hoạch, tránh vùng không truy cập được và bảo đảm bàn phím/focus.</p>
+<p><strong>Body KHÔNG BAO GIỜ scroll. Mỗi frame con tự scroll riêng.</strong></p>
 </blockquote>
 <pre><code class="language-css">/* L0 — Viewport */
 html, body, #root { height: 100%; overflow: hidden; }
@@ -379,7 +372,6 @@ html, body, #root { height: 100%; overflow: hidden; }
 <p><strong>Điều kiện của Truncate:</strong> mọi tầng cha phải có <code>min-width: 0</code>. Không có nó thì <code>truncate</code> không hoạt động.</p>
 </blockquote>
 <h2 id="25-ti-le-thong-tin-bai-toan-trinh-bay-5-tinh-nang-mvp">2.5 Tỉ lệ thông tin — bài toán trình bày 5 tính năng MVP</h2>
-<p>Các tỉ lệ dưới đây minh họa app-shell trong ví dụ MVP. Chọn vùng chính, số tầng và kích thước theo kế hoạch thông tin BAData; màn hình không cần dashboard/KPI thì không thêm chúng để vừa mẫu. Kiểm chứng với dữ liệu/viewport thật và ghi lý do khi dùng tỉ lệ khác.</p>
 <h3 id="251-nguyen-tac">2.5.1 Nguyên tắc</h3>
 <blockquote>
 <p><strong>Không chia đều. Chia theo mức độ ra quyết định.</strong>
@@ -479,14 +471,12 @@ Thông tin dùng để <strong>quyết</strong> chiếm nhiều diện tích hơ
 
 # PART 3 — UX: LÀM THẾ NÀO
 
-## 3.1 Mẫu chuỗi tương tác (Click chéo tham chiếu)
-
-Mẫu dưới đây dùng khi xem/sửa chi tiết ngắn tại chỗ. Hành trình thực tế và nơi mở chi tiết phải được chốt theo tác vụ trong BAData; không buộc mọi row/card mở modal. Chọn trang riêng hoặc pattern khác khi cần đọc sâu, URL chia sẻ hoặc thao tác dài, giữ focus và trạng thái đúng.
+## 3.1 Chuỗi tương tác chuẩn (Click chéo tham chiếu)
 
 ```text
-BƯỚC 1  Kích hoạt đơn vị có hành động xem chi tiết (cell / chip / row / stat)
+BƯỚC 1  Click vào bất kỳ đơn vị thông tin nào (cell / chip / row / stat)
    ↓
-BƯỚC 2  Mở modal theo pattern đã chọn trong mẫu này
+BƯỚC 2  Modal mở GIỮA MÀN HÌNH (không phải sidebar, không phải drawer)
    ↓
 BƯỚC 3  Modal hiện: tiêu đề + nội dung chi tiết đầy đủ
    ↓        └─ mỗi hạng mục có icon Edit riêng (nếu có quyền edit)
@@ -498,10 +488,10 @@ BƯỚC 5  Save  → lưu + đóng form + giữ modal
    ↓
 BƯỚC 6  Đóng modal (Esc / click nền) → trở về đúng vị trí đang xem
 </code></pre>
-<p><strong>Điều kiện của mẫu này:</strong>
-- Modal dùng kích thước/scroll phù hợp viewport; không làm nội dung hoặc thao tác thiết yếu mất khả năng truy cập
-- Chọn sửa từng hạng mục hoặc form liên quan theo tác vụ và tính toàn vẹn dữ liệu
-- Save/Cancel dễ tìm khi đang edit; không mất dữ liệu vô lý khi chuyển/đóng
+<p><strong>Bất biến của chuỗi này:</strong>
+- Modal <strong>luôn ở giữa màn hình</strong>, max-width cố định, cao tối đa 90dvh, tự scroll bên trong
+- Edit <strong>theo từng hạng mục</strong>, không edit cả modal một lần
+- Save/Cancel <strong>luôn hiện</strong> khi đang edit, nằm trong modal
 - Không có quyền <code>edit</code> → không có icon Edit ở đâu cả</p>
 <h2 id="32-contract-cua-modal">3.2 Contract của Modal</h2>
 <pre><code class="language-jsx">&lt;DetailModal
@@ -552,7 +542,6 @@ BƯỚC 6  Đóng modal (Esc / click nền) → trở về đúng vị trí đan
 </tbody>
 </table></div>
 <h2 id="33-quyet-inh-tuong-tac-theo-oi-tuong">3.3 Quyết định tương tác theo đối tượng</h2>
-<p>Các đích mở dưới đây minh họa mẫu modal; thay bằng đích đã chốt trong kế hoạch. Không biến nội dung chỉ đọc thành pointer nếu không có hành động.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -980,7 +969,7 @@ theme: { extend: {
 <pre><code class="language-text">src/
 ├── styles/
 │   ├── tokens.css        ← SSOT: màu, space, radius, motion, font, z
-│   ├── base.css          ← reset + scroll ownership theo loại màn + reduced-motion
+│   ├── base.css          ← reset + html/body overflow:hidden + reduced-motion
 │   └── utilities.css     ← .frame, .frame__fill, .frame__scroll, .truncate-1
 ├── primitives/           ← contract ổn định, KHÔNG chứa domain
 │   └── Card, Button, Chip, Badge, Modal, Toast, Input, Select, Table, Skeleton
@@ -1030,7 +1019,6 @@ theme: { extend: {
 }
 </code></pre>
 <h2 id="53-base-nen-tang-bat-buoc">5.3 Base — nền tảng bắt buộc</h2>
-<p>Ví dụ CSS cho app-shell đã chọn document không scroll; trang dùng document scroll điều chỉnh ownership theo mục 2.3, vẫn giữ reset, focus và reduced-motion áp dụng.</p>
 <pre><code class="language-css">*, *::before, *::after { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; overflow: hidden; }
 body { font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
@@ -1040,7 +1028,6 @@ body { font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
 }
 </code></pre>
 <h2 id="54-workflow-code-10-buoc-bat-buoc">5.4 Workflow Code — 10 bước bắt buộc</h2>
-<p>Chỉ bắt đầu phần phụ thuộc khi kế hoạch thông tin/trình bày và hợp đồng tương ứng đã chốt tại G1. Số component/pattern/view dưới đây là ví dụ triển khai, không phải quota thêm nội dung hoặc code thừa.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1053,9 +1040,9 @@ body { font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
 <tbody>
 <tr>
 <td>1</td>
-<td>Dẫn kế hoạch BAData, viết <code>schema.js</code></td>
-<td><code>NEED-ID</code>/<code>INFO-ID</code> + entity + field + quyền</td>
-<td>Không tự thêm/bỏ thông tin; dữ liệu/điều kiện/quyền đã chốt</td>
+<td>Viết <code>schema.js</code></td>
+<td>entity + field + quyền</td>
+<td>Không field nào chưa có quyền</td>
 </tr>
 <tr>
 <td>2</td>
@@ -1065,33 +1052,33 @@ body { font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
 </tr>
 <tr>
 <td>3</td>
-<td>Viết shell phù hợp</td>
-<td>Dàn giáo/scroll ownership</td>
-<td>Nội dung và hành động truy cập được ở viewport mục tiêu</td>
+<td>Viết <code>AppShell</code></td>
+<td>Dàn giáo grid</td>
+<td><code>body</code> không scroll</td>
 </tr>
 <tr>
 <td>4</td>
-<td>Dùng/viết primitives</td>
-<td>Component nền cần cho tác vụ</td>
-<td>Dùng SSOT, mỗi cái có contract rõ</td>
+<td>Viết primitives</td>
+<td>8 component nền</td>
+<td>Mỗi cái có contract rõ</td>
 </tr>
 <tr>
 <td>5</td>
-<td>Dùng/viết patterns</td>
-<td>Pattern phù hợp</td>
-<td>Dùng SSOT, layout không tràn/mất nội dung</td>
+<td>Viết patterns</td>
+<td>6 pattern layout</td>
+<td>Dùng <code>minmax(0,1fr)</code></td>
 </tr>
 <tr>
 <td>6</td>
 <td>Viết feature view</td>
-<td>View trong phạm vi</td>
-<td>Theo kế hoạch <code>NEED-ID</code>/<code>INFO-ID</code>, không ép số tầng</td>
+<td>5 view</td>
+<td>Mỗi view là <code>frame</code> + 3 tầng</td>
 </tr>
 <tr>
 <td>7</td>
 <td>Gắn interaction</td>
-<td>Hành trình đã chốt</td>
-<td>Tác vụ và tình huống lỗi/quyền chạy hết</td>
+<td>Modal + Edit + Save/Cancel</td>
+<td>Chuỗi 6 bước chạy hết</td>
 </tr>
 <tr>
 <td>8</td>
@@ -1108,8 +1095,8 @@ body { font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
 <tr>
 <td>10</td>
 <td>Chạy audit</td>
-<td>Báo cáo 5 mục + đối chiếu kế hoạch thông tin</td>
-<td>Acceptance áp dụng đạt; không nhận quota mẫu là bằng chứng nhu cầu</td>
+<td>Báo cáo 5 mục</td>
+<td>0 FAIL</td>
 </tr>
 </tbody>
 </table></div>
@@ -1138,6 +1125,9 @@ body { font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
 <hr />
 <h1 id="part-6-audit-flow">PART 6 — AUDIT FLOW</h1>
 <h2 id="61-audit-5-muc-chay-truoc-khi-ban-giao">6.1 Audit 5 mục — chạy trước khi bàn giao</h2>
+<blockquote>
+<p>Ghi chú reconcile FE-07 (2026-10-16): các lệnh grep dưới đây là <strong>tạm thời</strong> — thay dần bằng Stylelint/token validator có kiểu cho các thuộc tính được quản trị; grep dễ báo sai (false positive) với code hợp lệ.</p>
+</blockquote>
 <h3 id="audit-1-token-compliance">Audit 1 — Token compliance</h3>
 <pre><code class="language-bash"># Cấm: literal px trong component
 grep -rn &quot;fontSize: '[0-9]&quot; src/            # kết quả phải = 0
@@ -1156,7 +1146,7 @@ grep -rn &quot;min-h-0&quot; src/ | wc -l        # phải ≥ số scroll contai
 <h3 id="audit-3-scroll-ownership">Audit 3 — Scroll ownership</h3>
 <pre><code class="language-bash">grep -rn &quot;overflow-y-auto\|overflow-auto&quot; src/ | wc -l
 </code></pre>
-<p><strong>Pass:</strong> scroll ownership đúng loại màn đã chốt; với app-shell theo mục 2.3, vùng scroll nằm trong frame có <code>flex:1; min-height:0</code> và body không scroll. Với document scroll, nội dung/hành động vẫn truy cập được bằng bàn phím và không bị cắt.</p>
+<p><strong>Pass:</strong> mỗi vùng scroll nằm trong 1 frame có <code>flex:1; min-height:0</code>; <code>body</code> không bao giờ scroll.</p>
 <h3 id="audit-4-a11y">Audit 4 — A11y</h3>
 <pre><code class="language-bash">grep -rn &quot;onClick=&quot; src/ | wc -l
 grep -rn &quot;aria-label\|role=&quot; src/ | wc -l
@@ -1169,18 +1159,11 @@ grep -rn &quot;animation:&quot; src/ | wc -l
 </code></pre>
 <p><strong>Pass:</strong> có keyframe cho enter/exit/loading/skeleton/error; có bảng 4.4 áp dụng.</p>
 <h2 id="62-checklist-ban-giao-definition-of-done">6.2 Checklist bàn giao (Definition of Done)</h2>
-<p>Chọn checklist theo kế hoạch BAData; mục riêng của mẫu app-shell/modal hoặc quota minh họa ghi phạm vi áp dụng. Chỉ PASS theo acceptance/bằng chứng thật; không bỏ thông tin bắt buộc để đạt số lượng trong mẫu.</p>
-<p><strong>Thông tin và tác vụ</strong>
-- ☐ Not done - Các vị trí/hình thức/media/component dẫn <code>NEED-ID</code>/<code>INFO-ID</code> và phiên bản BAData
-- ☐ Not done - Thông tin bắt buộc/có điều kiện có thể tìm, hiểu và dùng trước hành động liên quan; điều kiện và quyền đúng
-- ☐ Not done - Giả thuyết hữu ích/UNKNOWN có owner và cách kiểm chứng; không tự thành yêu cầu hoặc non-goal
-- ☐ Not done - KPI/chart/Top-N/media có lý do theo tác vụ, nguồn dữ liệu thật và acceptance; không thêm chỉ vì mẫu có
-- ☐ Not done - Components/patterns/tokens dùng SSOT; lựa chọn khác có lý do, contract và kiểm chứng</p>
 <p><strong>Frame &amp; Layout</strong>
-- ☐ Not done - Scroll ownership đúng loại màn (app-shell mục 2.3 dùng <code>overflow: hidden</code> ở body)
+- ☐ Not done - <code>html,body,#root { overflow: hidden }</code>
 - ☐ Not done - AppShell dùng <code>grid-template</code> cố định + <code>minmax(0,1fr)</code>
 - ☐ Not done - Mọi frame con có <code>min-width:0; min-height:0</code>
-- ☐ Not done - Nội dung/hành động truy cập được trong scroll owner đã chọn
+- ☐ Not done - Body không scroll; frame con tự scroll
 - ☐ Not done - Không có <code>100vh/100vw</code>
 - ☐ Not done - Dùng <code>fr</code> + <code>minmax()</code> ít nhất 1 chỗ cho mỗi view</p>
 <p><strong>Token</strong>
@@ -1191,12 +1174,12 @@ grep -rn &quot;animation:&quot; src/ | wc -l
 - ☐ Not done - Font không có bậc &lt; 11px</p>
 <p><strong>Component</strong>
 - ☐ Not done - <code>gap</code> thay <code>margin</code> ở mọi sibling
-- ☐ Not done - Dùng components SSOT phù hợp; không bắt thêm <code>StatCard</code>/<code>Modal</code>/<code>DataTable</code> nếu tác vụ không cần
+- ☐ Not done - Có <code>PageHeader</code>, <code>StatCard</code>, <code>Chip</code>, <code>Badge</code>, <code>Modal</code>, <code>Toast</code>, <code>Skeleton</code>, <code>DataTable</code>
 - ☐ Not done - Chip/Table có truncate + <code>+N</code>
 - ☐ Not done - Mọi tương tác có 6 trạng thái</p>
 <p><strong>UX</strong>
-- ☐ Not done - Hành trình xem/sửa/hoàn tất đã chốt chạy hết (mẫu modal chỉ khi phù hợp)
-- ☐ Not done - Nếu dùng modal: có tên truy cập, Esc, focus trap và trả focus về trigger
+- ☐ Not done - Chuỗi click → modal → edit → save/cancel chạy hết
+- ☐ Not done - Modal ở giữa, có Esc, có focus trap
 - ☐ Not done - Edit theo từng hạng mục
 - ☐ Not done - Quyền: ẩn nút, không disable
 - ☐ Not done - Mọi hành động có feedback (toast/skeleton)</p>
@@ -1213,11 +1196,8 @@ grep -rn &quot;animation:&quot; src/ | wc -l
 <p>Hỏi: <strong>"Frame cha nào đang sai?"</strong> — Không bao giờ sửa con trước.</p>
 <hr />
 <h1 id="phu-luc-mau-tra-loi-1-lan">PHỤ LỤC — MẪU TRẢ LỜI 1 LẦN</h1>
-<p>Trước khi code, dẫn <strong>ba bảng liên kết tại <a href="../../BA/skills/MAU-KE-HOACH-THONG-TIN.html">kế hoạch thông tin BA</a></strong> trong BAData: nhu cầu; thông tin và điều kiện/mức chắc chắn; cách trình bày và nghiệm thu. Bảng bên dưới chỉ là dẫn chiếu triển khai cho ví dụ năm feature; không thay bảng BAData, không tự áp layout hay non-goal từ tên feature.</p>
-<pre><code class="language-markdown">## Dẫn kế hoạch BAData và phân tích các tính năng trong phạm vi
-
-Phiên bản BAData: ... · NEED-ID/INFO-ID liên quan: ... · UNKNOWN/blocker/owner: ...
-Vị trí, media/component và acceptance: dẫn hàng đã chốt của kế hoạch BAData; dữ liệu/API/quyền: dẫn contract tương ứng.
+<p>Khi nhận input 5 tính năng, trả lời theo mẫu này <strong>trước khi code</strong>:</p>
+<pre><code class="language-markdown">## Phân tích 5 tính năng
 
 | # | Feature | Entity | Component | Frame chiếm | Hành động | Quyền | Non-goal |
 |---|---------|--------|-----------|--------------|-----------|-------|----------|
@@ -1227,18 +1207,18 @@ Vị trí, media/component và acceptance: dẫn hàng đã chốt của kế ho
 | 4 | Teams        | Relation | CardGrid   | 1/3 ngang | xem, sửa | view, edit | phân quyền |
 | 5 | Cài đặt      | Config  | FormPanel  | 3/4 ngang | sửa | edit | đặt lịch năm |
 
-## Layout tỉ lệ — ví dụ theo tác vụ đã chốt
+## Layout tỉ lệ
 - Dashboard: `minmax(0,7fr) minmax(0,3fr)`
 - Lịch: `minmax(0,4fr) minmax(0,1fr)`
 - Nhân sự: `100% ngang`
 - Duyệt đơn: `repeat(N, minmax(0,1fr))`
 - Cài đặt: `minmax(0,1fr) minmax(0,3fr)`
 
-## Chuỗi tương tác — ví dụ khi phù hợp
-Kích hoạt chi tiết → đích modal/trang/panel đã chọn → sửa theo tác vụ (nếu có quyền) → Save/Cancel + feedback + giữ/trả focus
+## Chuỗi tương tác chung
+Click bất kỳ ô/chip/row → Modal giữa → Edit từng mục (nếu có quyền) → Save/Cancel
 </code></pre>
 <hr />
-<p>Framework này hỗ trợ hiện thực lựa chọn đã chốt từ nhu cầu người dùng và dữ liệu thật. Mỗi lần đầu vào, tác vụ hoặc điều kiện thay đổi phải đối chiếu kế hoạch BAData; mẫu không tự quyết định layout hoặc thay nghiệm thu.</p>
+<p><strong>Kết luận:</strong> Framework này biến "5 t��nh năng" thành quyết định layout cụ thể, không cần suy nghĩ lại ở mỗi lần giao.</p>
 <pre><code>    &lt;button className="chip__x" onClick={onRemove} aria-label={`Xóa ${label}`}&gt;
       &lt;X size={12} /&gt;
     &lt;/button&gt;
