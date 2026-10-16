@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/FE-INFORMATION-HIERARCHY.md</code> · 2026-10-16 10:21 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/FE-INFORMATION-HIERARCHY.md</code> · 2026-10-16 11:13 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="bai-toan-trinh-bay-thong-tin-quyet-inh-layout-nhu-the-nao">BÀI TOÁN TRÌNH BÀY THÔNG TIN — Quyết định Layout như thế nào</h1>
 <blockquote>
 <p><strong>Bài toán gốc:</strong> Người dùng có 100 thông tin muốn biết. Màn hình chỉ chứa được 12.
@@ -95,6 +95,7 @@ Ví dụ: home có khối "Người dùng mới" → chỉ hiện 5 người dù
 <p><strong>Chiều 2 — mỗi item: tối đa 5 thông tin khái quát nhất.</strong>
 Ví dụ trang danh sách người dùng (mỗi record gọi tạm là A): mỗi A chỉ hiện 5 thông tin khái quát nhất — ảnh, tên + tuổi, contacts, ID (nếu là nhân viên; khách hàng thì không), nút CRUD (chỉnh sửa nhanh, <strong>không phải</strong> chi tiết). Muốn xem thêm → click vào A → mở <strong>trang hồ sơ chi tiết</strong> của người dùng đó (đây mới là nơi hiển thị đầy đủ).</p>
 <p><strong>Người dùng chỉ là ví dụ — áp dụng cho mọi loại đối tượng khác</strong> (tour, đơn hàng, bài viết, sản phẩm...): trang khái quát = tối đa 5 item mới nhất × tối đa 5 field khái quát nhất mỗi item; chi tiết đầy đủ luôn nằm ở popup/trang riêng.</p>
+<p><strong>Ngoại lệ (reconcile FE-05, 2026-10-16):</strong> thông tin <strong>an toàn / hành động đang chờ / trạng thái khẩn</strong> luôn được ưu tiên hiển thị, được vượt 5 khi cần — 5 là heuristic mặc định, không phải trần cứng cho thông tin sống còn.</p>
 <hr />
 <h1 id="phan-2-cong-thuc-cham-iem-quan-trong">PHẦN 2 — CÔNG THỨC CHẤM ĐIỂM QUAN TRỌNG</h1>
 <h2 id="21-thang-iem-cho-moi-thong-tin-010">2.1 Thang điểm cho mỗi thông tin (0–10)</h2>
