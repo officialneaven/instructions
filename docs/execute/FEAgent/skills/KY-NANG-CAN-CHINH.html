@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-CAN-CHINH.md</code> · 2026-10-16 10:40 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-CAN-CHINH.md</code> · 2026-10-16 10:41 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="ky-nang-fe-can-chinh-nhip-visual-v2">Kỹ năng FE — Căn chỉnh &amp; nhịp visual (v2)</h1>
 <blockquote>
 <p><strong>Vấn đề gốc (ba Danny đánh giá 2026-10-16):</strong> con chưa biết căn chỉnh — các khối lệch mép, khoảng cách chỗ thưa chỗ dày, nhìn là thấy "tự code" chứ không phải "thiết kế".
@@ -206,7 +206,7 @@ group gap 24px                   khó đọc
 <p><strong>Đơn vị cơ sở: 20px.</strong> Ô text có chiều cao nhỏ nhất là 20px — không được phép nhỏ hơn 20px.</p>
 <p><strong>Chia lưới:</strong> với màn hình Landscape, lấy chiều dài và chiều rộng chia cho 20px, làm tròn ra số ô giao diện.
 - Ví dụ 1920×1080 → 91 ô chiều dài × 54 ô chiều rộng.
-- Webapp chia 3 cột tỉ lệ 4:xx:10 → cột trái 4 ô (4×20px), cột giữa giãn (flexible), cột phải 10 ô (10×20px).</p>
+- <strong>Độ rộng cột luôn là bội số của 20px</strong> (N×20px); cột giữa có thể giãn (flexible). Ví dụ minh họa — không áp cứng vào thực tế: webapp 3 cột tỉ lệ 4:xx:10 → trái 4 ô (80px), giữa giãn, phải 10 ô (200px).</p>
 <p><strong>Thang chữ liên đới</strong> (tính từ đơn vị 20px, theo tỉ lệ vàng):</p>
 <div class="table-scroll"><table>
 <thead>
