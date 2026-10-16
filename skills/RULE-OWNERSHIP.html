@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rule Ownership — Ép rule theo Agent, không ép chéo</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · skills</div>
+<div class="meta">Tự động render từ <code>skills/RULE-OWNERSHIP.md</code> · 2026-10-16 10:29 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="rule-ownership-ep-rule-theo-agent-khong-ep-cheo">Rule Ownership — Ép rule theo Agent, không ép chéo</h1>
+<blockquote>
+<p><strong>Luật nhà (ba chốt 2026-10-16):</strong> Rules được <strong>băm theo Agent</strong> — mỗi Agent chỉ bị ép (gated) trên rules của chính mình. <strong>Cấm dùng FE rules để chấm BA, cấm dùng BA rules để chấm FE.</strong> Rules của Agent khác chỉ đọc để <strong>phối hợp</strong>, không dùng để chấm điểm hay bắt làm lại.</p>
+</blockquote>
+<hr />
+<h2 id="1-nguyen-tac-ep">1. Nguyên tắc ép</h2>
+<ol>
+<li><strong>Một rule — một chủ sở hữu.</strong> Mỗi mã rule (BT-<em>, G-</em>) thuộc về đúng một Agent (bảng mục 2).</li>
+<li><strong>Ép đúng chủ:</strong> Architect chấm mỗi role <strong>chỉ</strong> trên rules của role đó. Điểm &lt; 3 trên rule không thuộc về mình = chấm sai, phải hủy.</li>
+<li><strong>Đọc chéo để phối hợp, không để ép:</strong> BA được đọc FE rules để đặc tả khả thi; FE được đọc BA rules để hiểu yêu cầu — nhưng không ai bị gate trên rules của người khác.</li>
+<li><strong>QC là ngoại lệ có kiểm soát:</strong> QC verify output của các Agent <strong>đối chiếu với rules của chính Agent đó</strong> (QC check FE theo FE rules, check BA theo BA rules) — QC không tự đặt thêm rule, không dùng rule của A để đánh B.</li>
+<li><strong>BT-EX (exception policy) là governance chung:</strong> do Architect sở hữu, mọi Agent tuân thủ khi xin ngoại lệ.</li>
+</ol>
+<h2 id="2-ma-tran-ownership">2. Ma trận ownership</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Mã rules sở hữu</th>
+<th>Docs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architect</td>
+<td>LAP-10X, điều phối/review, ENGINEERING-BASELINE, SAAS-READINESS; G-AR-<em>; </em><em>BT-EX-01..04</em>* (governance chung)</td>
+<td><code>docs/plan/architect/skills/</code>, <code>skills/GATING-ARCHITECT.md</code>, <code>skills/INPUT-PROTOCOL.md</code>, <code>skills/STANDARD-5W-3Q.md</code>, <code>skills/STATUS-TRACKER.md</code>, <code>docs/CHINH-SACH-NGOAI-LE.md</code></td>
+</tr>
+<tr>
+<td>BA</td>
+<td><strong>BT-RQ-01..07</strong> (phân rã yêu cầu), <strong>BT-BA-01..04</strong> (đặc tả contract), <strong>BT-FL-01..05</strong> (flow/ERD)</td>
+<td><code>docs/execute/BA/skills/</code></td>
+</tr>
+<tr>
+<td>FE</td>
+<td><strong>BT-TK-01..07</strong> (tokens), <strong>BT-CC-01..05</strong> (căn chỉnh), <strong>BT-CP-01..11</strong> (component), <strong>BT-PG-01..06</strong> (page), <strong>BT-AS-01..05</strong> (async), <strong>BT-PA-01..05</strong> (hiệu năng/a11y), <strong>BT-FE-01..04</strong> (frontend contract)</td>
+<td><code>docs/execute/FEAgent/skills/</code></td>
+</tr>
+<tr>
+<td>BE</td>
+<td><strong>BT-BE-01..04</strong></td>
+<td><code>docs/execute/BEAgent/skills/</code></td>
+</tr>
+<tr>
+<td>Data</td>
+<td><strong>BT-DATA-01..04</strong></td>
+<td><code>docs/execute/DataAgent/skills/</code></td>
+</tr>
+<tr>
+<td>QC</td>
+<td>Quy trình audit theo vòng, checklists, VISUAL-QA-FAANG; <strong>G-QC-</strong>*</td>
+<td><code>docs/execute/QCAgent/skills/</code>, <code>skills/GATING-QC-QA.md</code></td>
+</tr>
+<tr>
+<td>Security</td>
+<td><strong>G-SE-01..03</strong></td>
+<td>framework gates</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td><strong>G-PL-01..03</strong></td>
+<td>framework gates</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-vi-du-ep-ung-ep-sai">3. Ví dụ ép đúng / ép sai</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Đúng / Sai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architect chấm BA thấp vì BA không dùng design tokens</td>
+<td><strong>SAI</strong> — tokens là BT-TK (FE), không phải việc của BA</td>
+</tr>
+<tr>
+<td>Architect chấm FE thấp vì component có magic number</td>
+<td><strong>ĐÚNG</strong> — BT-TK-02 là FE rule</td>
+</tr>
+<tr>
+<td>QC báo FE fail vì thiếu async states</td>
+<td><strong>ĐÚNG</strong> — QC đối chiếu FE output với BT-AS (FE rules)</td>
+</tr>
+<tr>
+<td>QC báo BA fail vì flow thiếu nhánh lỗi</td>
+<td><strong>ĐÚNG</strong> — QC đối chiếu BA output với BT-FL (BA rules)</td>
+</tr>
+<tr>
+<td>BA bị yêu cầu "sửa padding cho đều"</td>
+<td><strong>SAI</strong> — padding là BT-CC/BT-TK (FE); BA chỉ ghi nhận nếu là yêu cầu từ ba</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-quy-tac">4. Quy tắc</h2>
+<ul>
+<li>☐ Not done — <strong>BT-OW-01:</strong> Mọi điểm chấm/gate đều ghi rõ mã rule; mã rule phải thuộc Agent bị chấm (tra bảng mục 2).</li>
+<li>☐ Not done — <strong>BT-OW-02:</strong> Không dùng rule của Agent A làm lý do bắt Agent B làm lại.</li>
+<li>☐ Not done — <strong>BT-OW-03:</strong> Thêm rule mới phải ghi ownership (Agent nào) ngay khi tạo; rule không có owner = chưa phải rule.</li>
+</ul>
+<p><strong>Nguồn:</strong> ba chỉ đạo 2026-10-16 — "băm ra cho các Agents thành skills và ép cho từng Agents chứ đừng ép FE Rules cho BA".</p>
+</div></body></html>
