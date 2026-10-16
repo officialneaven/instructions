@@ -150,10 +150,10 @@ function scoreCell(v){
 
   document.getElementById("t-summary").innerHTML = Object.entries(byRole).map(([role, arr]) => {
     const avg = (arr.reduce((a,b)=>a+b,0) / arr.length);
-    const cls = avg >= 4 ? "s5" : avg >= 3 ? "s3" : "s1";
     const label = avg >= 3 ? "ĐẠT" : "CHƯA ĐẠT";
+    const color = avg >= 3 ? "var(--color-ok)" : "var(--color-bad)";
     return `<div class="card"><div class="role">${esc(role)}</div>
-      <div class="avg ${cls === 's1' ? '' : ''}" style="color:${avg>=3?'var(--color-ok)':'var(--color-bad)'}">${avg.toFixed(1)}</div>
+      <div class="avg" style="color:${color}">${avg.toFixed(1)}</div>
       <div style="font-size:12px;color:var(--color-muted)">${label} · ${arr.length} tiêu chí</div></div>`;
   }).join("");
 
