@@ -87,6 +87,7 @@ Form, group, field có trách nhiệm cấu trúc khác nhau — 3 con số khô
 
 Không cần full tổ hợp — chọn combo theo rủi ro. Pixel-compare không thay thế review mắt người về cân bằng quang học.
 - ☐ Not done — **BT-CC-06 (luật nhà, ba chốt 2026-10-16 — lưới proportion 20px):** Layout landscape chia theo lưới 20px (chiều dài/rộng ÷ 20, làm tròn ra số ô); ô text tối thiểu 20px chiều cao, không nhỏ hơn; icon/hình ảnh mặc định 20×20 theo lưới, chỉ lớn hơn khi ba chỉ thị; font-size theo thang 12/14/16/20 (chi tiết mục 5).
+- ☐ Not done — **BT-CC-07 (luật nhà, ba chốt 2026-10-16 — convert PC → Mobile):** Landscape PC → Landscape Mobile = bóp tỉ lệ, giữ cấu trúc; text không bóp dưới floor BT-CC-06; icon giữ 20×20. PC → Portrait = reflow dọc theo thứ tự ưu tiên; nội dung quyết định luôn hiển thị, cấm `display:none` (chi tiết mục 6).
 
 ---
 
@@ -132,3 +133,26 @@ Không cần full tổ hợp — chọn combo theo rủi ro. Pixel-compare khôn
 Không có text nào dưới 12px. Không có ô chứa text nào thấp hơn 20px. Thang chữ này map vào typography roles trong [KY-NANG-DESIGN-TOKENS](KY-NANG-DESIGN-TOKENS.html) (BT-TK-04).
 
 **Icon & hình ảnh:** mọi icon (kể cả font-awesome), hình ảnh đều tham chiếu theo ô vuông nhỏ nhất **20×20** — kích thước mặc định là 20×20, căn theo lưới. Chỉ làm lớn hơn 20px khi **user (ba) chỉ thị rõ ràng**.
+
+---
+
+## 6. Luật convert PC → Mobile Landscape / Portrait (luật nhà, ba chốt 2026-10-16)
+
+**Nguyên tắc gốc:** Landscape PC và Landscape Mobile cùng trục ngang, cấu trúc gần giống nhau → convert bằng cách **bóp tỉ lệ**, không đổi cấu trúc. Portrait là đổi trục → reflow dọc.
+
+### A. PC → Mobile Landscape (bóp tỉ lệ)
+1. **Giữ nguyên cấu trúc** (số cột, thứ tự block, quan hệ cha-con), bóp tỉ lệ theo chiều ngang. Chia lưới lại: mobile landscape 844×390 → 42×19 ô (làm tròn xuống để không vượt viewport).
+2. **Text không được bóp quá nhỏ** — floor cứng theo thang chữ BT-CC-06: tooltip ≥ 12px, text copy ≥ 14px, heading nhỏ ≥ 16px, title trang ≥ 20px.
+3. Nếu bóp tỉ lệ khiến text chạm floor mà vẫn thiếu chỗ → **không bóp text nữa**, chuyển sang rút gọn nội dung: `line-clamp`, rule-of-5 (tối đa 5 item × 5 field), phần thừa vào popup/trang chi tiết.
+4. **Icon giữ 20×20** — không bóp icon theo tỉ lệ layout.
+5. Grid nhiều card trên landscape mobile → grid 2 cột compact (theo mobile parity 2026-10-10).
+
+### B. PC → Mobile Portrait (reflow dọc)
+1. **Cột ngang → stack dọc** theo thứ tự ưu tiên thông tin — quan trọng nhất lên đầu.
+2. Grid nhiều card → **slider ngang** trong container (scroll nội bộ theo BT-PG-06); mỗi card giữ kích thước đọc được, không bóp card.
+3. Thông tin quyết định (ảnh, giá, tiêu đề, CTA) **luôn hiển thị** — cấm `display:none` nội dung quan trọng trên mobile (mobile parity 2026-10-10).
+4. Mô tả phụ, field thứ 6 trở đi → trang chi tiết (rule-of-5).
+5. Chia lưới portrait: 390×844 → 19×42 ô; độ rộng cột là bội số của 20px.
+
+### C. Thứ tự convert chuẩn
+PC (thiết kế gốc) → Mobile Landscape (bóp tỉ lệ, giữ cấu trúc) → Mobile Portrait (reflow dọc). Verify cả 3 form factor bằng **screenshot thật** trước khi coi là xong.
