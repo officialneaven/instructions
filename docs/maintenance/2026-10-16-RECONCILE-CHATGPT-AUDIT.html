@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reconcile audit ChatGPT full-system — bảng quyết định (2026-10-16)</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../README.html">instruction</a> · docs / maintenance</div>
+<div class="meta">Tự động render từ <code>docs/maintenance/2026-10-16-RECONCILE-CHATGPT-AUDIT.md</code> · 2026-10-16 11:13 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="reconcile-audit-chatgpt-full-system-bang-quyet-inh-2026-10-16">Reconcile audit ChatGPT full-system — bảng quyết định (2026-10-16)</h1>
+<p>Nguồn: <code>~/workspace/chatgpt-full-audit-2026-10-16.md</code> (Engineering Audit — officialneaven/instructions, 144 dòng, 20KB).
+Ủy quyền: ba nói "con đọc và quyết" (2026-10-16 11:02). Nguyên tắc: <strong>luật nhà ba đã chốt thì giữ</strong>, chỉ bổ sung phạm vi/ngoại lệ theo C14; mâu thuẫn quy trình thì con quyết; mọi quyết định ghi ở đây để ba đảo ngược khi cần.</p>
+<h2 id="p0-a-xu-ly">P0 — đã xử lý</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Vấn đề</th>
+<th>Quyết định</th>
+<th>File đổi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GOV-01</td>
+<td>Drive vs repo ai là canonical</td>
+<td><strong>GIỮ</strong> luật hai nguồn của ba; bổ sung C15: phiên bản áp dụng = ngày đồng bộ mirror local, task ghi ngày mirror đã đọc</td>
+<td>AGENTS.md</td>
+</tr>
+<tr>
+<td>GOV-02</td>
+<td>10 vòng sạch vs dừng khi hết findings vs LAP-10X</td>
+<td><strong>Reconcile:</strong> task vẫn đủ 10 vòng; hết findings → dừng fix-cycle, các vòng còn lại thành vòng hồi quy/edge</td>
+<td>QUY-TRINH-AUDIT-THEO-VONG.md</td>
+</tr>
+<tr>
+<td>GOV-03</td>
+<td>≤3 câu hỏi vs risk-based</td>
+<td><strong>Theo gợi ý của ChatGPT:</strong> 3 = cỡ batch/đợt giao tiếp; câu hỏi critical/blocker luôn được hỏi</td>
+<td>INPUT-PROTOCOL.md, AGENTS.md C12</td>
+</tr>
+<tr>
+<td>GOV-04</td>
+<td>Ownership thiếu BT-CC-06/07, BT-ARC-06</td>
+<td><strong>Đã sửa trước</strong> (push 2026-10-16 ~11:00)</td>
+<td>RULE-OWNERSHIP.md</td>
+</tr>
+<tr>
+<td>FE-01</td>
+<td>Cấm scroll trang (BT-PG-06)</td>
+<td><strong>GIỮ luật nhà</strong>; thêm ngoại lệ: trang đọc (blog/article/docs) dùng document scroll bình thường</td>
+<td>KY-NANG-PAGE-CONTRACT.md</td>
+</tr>
+<tr>
+<td>FE-02</td>
+<td>Truncate vs bảo toàn thông tin</td>
+<td><strong>GIỮ luật nhà</strong>; thêm: thông tin quyết định (giá/tên/CTA/trạng thái) không bao giờ truncate</td>
+<td>KY-NANG-COMPONENT-CONTRACT.md</td>
+</tr>
+<tr>
+<td>FE-03</td>
+<td>Lưới 20px sai số học + cứng nhắc</td>
+<td><strong>GIỮ luật nhà</strong> (đã sửa 91→96); thêm phạm vi: hoạch định tỉ lệ tại breakpoint, không thay responsive CSS</td>
+<td>KY-NANG-CAN-CHINH.md</td>
+</tr>
+<tr>
+<td>SEC-01</td>
+<td>Agent isolation chưa rõ</td>
+<td>Bổ sung: secret theo lease + thu hồi; hành động không đảo ngược cần human approve</td>
+<td>KY-NANG-SECURITY-REVIEW.md</td>
+</tr>
+<tr>
+<td>QC-01</td>
+<td>Test tự chứng nhận sửa của mình</td>
+<td>Bổ sung: evidence gắn build hash/version; người build không tự approve release</td>
+<td>QUY-TRINH-AUDIT-THEO-VONG.md</td>
+</tr>
+<tr>
+<td>REL-01</td>
+<td>Gates declarative</td>
+<td><strong>Ghi nhận</strong> — đã thừa nhận trong DANH-GIA-ONE-SHOT; không đổi doc</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="p1-a-xu-ly">P1 — đã xử lý</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Vấn đề</th>
+<th>Quyết định</th>
+<th>File đổi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ENG-01</td>
+<td>BE-03 "lưu mọi output"</td>
+<td><strong>Đã được SAAS-10 xử lý từ trước</strong> ("không đồng nhất lưu mọi output với lưu vô hạn dữ liệu nhạy cảm"); không đổi</td>
+<td>—</td>
+</tr>
+<tr>
+<td>ENG-02</td>
+<td>G-DT-01 bắt rollback mọi migration</td>
+<td>Ưu tiên expand-contract + forward-compatible; rollback chỉ khi đã test + có backup/recovery plan</td>
+<td>GATING-ARCHITECT.md</td>
+</tr>
+<tr>
+<td>FE-04</td>
+<td>Animate bắt buộc mọi show/appear</td>
+<td><strong>GIỮ luật nhà</strong> (BT-CP-10); thêm: motion phục vụ nhận biết trạng thái; không animate lại toàn list khi 1 item đổi</td>
+<td>KY-NANG-COMPONENT-CONTRACT.md</td>
+</tr>
+<tr>
+<td>FE-05</td>
+<td>Rule-of-5 cứng nhắc</td>
+<td><strong>GIỮ luật nhà</strong>; thêm ngoại lệ: an toàn/hành động chờ/trạng thái khẩn được vượt 5</td>
+<td>FE-INFORMATION-HIERARCHY.md</td>
+</tr>
+<tr>
+<td>FE-06</td>
+<td>id/class bắt buộc mọi block</td>
+<td><strong>GIỮ luật nhà</strong> (BT-CP-07); thêm: ưu tiên semantic HTML trước</td>
+<td>KY-NANG-COMPONENT-CONTRACT.md</td>
+</tr>
+<tr>
+<td>FE-07</td>
+<td>Audit bằng grep vs AST</td>
+<td>Grep = tạm thời; thay dần bằng Stylelint/token validator</td>
+<td>FE-ONE-SHOT-FRAMEWORK.md</td>
+</tr>
+<tr>
+<td>ENG-03</td>
+<td>One-feature-at-a-time khóa throughput</td>
+<td><strong>GIỮ luật của ba</strong> (WIP limit = 1 tự nó đã là WIP limit); không đổi</td>
+<td>—</td>
+</tr>
+<tr>
+<td>GOV-05</td>
+<td>C14 không áp nhất quán</td>
+<td>Đợt này đã bổ sung phạm vi/ngoại lệ cho mọi luật nhà mới (BT-CC-06/07, BT-PG-06, BT-CP-07/08/10/11, rule-of-5)</td>
+<td>nhiều file</td>
+</tr>
+<tr>
+<td>QA-02</td>
+<td>Checklist 500 mục quá tải</td>
+<td>Bộ 500 = catalogue chọn theo rủi ro, không phải suite bắt buộc</td>
+<td>QCAgent/skills/README.md</td>
+</tr>
+<tr>
+<td>GOV-06</td>
+<td>☐/☑ hai trạng thái mất thông tin</td>
+<td>Thêm tag [BLOCKED]/[SUPERSEDED]; phân biệt verified vs released</td>
+<td>STATUS-TRACKER.md</td>
+</tr>
+<tr>
+<td>GOV-07</td>
+<td>roundXX/LAP-10X/audit_N ghi trùng</td>
+<td><strong>Hoãn</strong> — ghi nhận trùng lặp; chưa tách event store (việc lớn, cần ba duyệt scope)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SPECS-01</td>
+<td>"dưới 5 tap" mơ hồ</td>
+<td>Rõ nghĩa: &lt;5 tap ⟺ ≤4 tap</td>
+<td>ke-hoach-hoa-don-60-giay.md</td>
+</tr>
+<tr>
+<td>DATA-01</td>
+<td>Thiếu golden vertical slice</td>
+<td><strong>Ghi nhận</strong> — đã thừa nhận trong DANH-GIA-ONE-SHOT; không đổi</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="p2-a-xu-ly">P2 — đã xử lý</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Vấn đề</th>
+<th>Quyết định</th>
+<th>File đổi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FE-08</td>
+<td>BT-CP-11 cỡ card tĩnh</td>
+<td><strong>GIỮ luật nhà</strong>; rõ nghĩa: ~6 là ngân sách variant, variant mới thay variant cũ</td>
+<td>KY-NANG-COMPONENT-CONTRACT.md</td>
+</tr>
+<tr>
+<td>QA-03</td>
+<td>Screenshot coverage cố định</td>
+<td><strong>Đã có</strong> ma trận BT-CC-05 (320/375/768/1440, text 200%, themes); không đổi</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SEC-02</td>
+<td>.env vs secret store mơ hồ</td>
+<td><code>.env</code> chỉ cho dev/local tooling; production dùng vault + rotation</td>
+<td>AGENTS.md C9</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-e-xuat-cu-ot-chatgpt-au-quyet-ot-nay">4 đề xuất cũ (đợt ChatGPT đầu) — quyết đợt này</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Đề xuất</th>
+<th>Quyết định</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thay LAP-10X bằng adaptive/risk-based</td>
+<td><strong>TỪ CHỐI thay thế</strong> — LAP-10X là luật lõi của ba; đã reconcile qua GOV-02 (vòng sau hết findings thành vòng hồi quy)</td>
+</tr>
+<tr>
+<td><code>green_bug_free</code> → <code>verified_for_release</code> + residual risks</td>
+<td><strong>Giữ tên gọi của ba, sửa ngữ nghĩa:</strong> <code>green_bug_free</code> = mọi cổng pass có bằng chứng + residual risks đã log + ba chấp nhận release</td>
+</tr>
+<tr>
+<td>Demote chấm 1–5 thành advisory</td>
+<td><strong>Giữ chấm điểm + làm rõ:</strong> điểm 1–5 là diagnostic; gates pass/fail mới quyết định release; điểm &lt;3 luôn kéo review lại gate</td>
+</tr>
+<tr>
+<td>Mobile parity = parity thông tin/chức năng</td>
+<td><strong>CHẤP NHẬN</strong> — ghi định nghĩa vào luật convert</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chua-lam-can-viec-lon-ba-duyet-scope">Chưa làm (cần việc lớn / ba duyệt scope)</h2>
+<ul>
+<li>GOV-07: event store thống nhất (thay roundXX/LAP-10X/audit_N rời rạc)</li>
+<li>Backlog ChatGPT: RULE-001 registry machine-readable, APP-001 vertical slice chạy thật, SEC-001 sandbox runtime</li>
+</ul>
+</div></body></html>
