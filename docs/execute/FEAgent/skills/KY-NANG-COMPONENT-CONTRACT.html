@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-COMPONENT-CONTRACT.md</code> · 2026-10-16 09:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-COMPONENT-CONTRACT.md</code> · 2026-10-16 10:13 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="ky-nang-fe-component-contract-hop-ong-hanh-vi-component">Kỹ năng FE — Component Contract (hợp đồng hành vi component)</h1>
 <blockquote>
 <p><strong>Vấn đề gốc (distill từ ChatGPT 2026-10-16):</strong> design system của mình mới chỉ là "thư viện CSS đẹp" — component trông đúng trong docs nhưng chưa ai định nghĩa nó <strong>hành xử</strong> thế nào: bấm Escape thì sao? focus đi đâu khi đóng dialog? Tab có kẹt trong modal không? Component không có behavior spec thì không thể gọi là xong.
@@ -170,6 +170,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>☐ Not done — <strong>BT-CP-04:</strong> Keyboard contract được test tay: Tab/Shift+Tab/Enter/Space/arrows/Escape đúng spec.</li>
 <li>☐ Not done — <strong>BT-CP-05:</strong> Component chịu được text dài, nội dung rỗng, viewport hẹp.</li>
 <li>☐ Not done — <strong>BT-CP-06:</strong> Public API có document; internal selector đánh dấu private, docs không hướng dẫn selector phụ thuộc cấu trúc internal.</li>
+<li>☐ Not done — <strong>BT-CP-07 (luật nhà, ba chốt 2026-10-16):</strong> Mọi block HTML đều phải có <strong>id hoặc class name</strong> để sau này dễ tham chiếu (debug, test, analytics, deep-link) — không để element "vô danh" trôi nổi. Format class: <code>block_subblock_components</code> — ví dụ <code>header_nav_link</code>, <code>card_body_price</code>, <code>hero_banner_cta</code>, <code>booking_form_submit</code>. Id cho landmark duy nhất mỗi trang (<code>#main-booking-form</code>); class cho pattern lặp lại.</li>
 </ul>
 <h2 id="3-bang-chung-ban-giao">3. Bằng chứng bàn giao</h2>
 <ul>
