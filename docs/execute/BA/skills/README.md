@@ -2,6 +2,8 @@
 
 Tài liệu tại đây bổ sung nghiên cứu nghiệp vụ và cách mô tả tính năng; không thay thế [quy trình phối hợp](../../../../framework/QUY-TRINH-MULTI-AGENT.html), yêu cầu dự án hoặc đặc tả đã chốt. Kế hoạch chung của BA và Data Engineers vẫn lưu tại `docs/plan/BAData/roundXX.md`; thư mục BA dẫn chiếu nguồn này, không tạo bản đặc tả thứ hai.
 
+> **Phạm vi ép (ba chốt 2026-10-16):** BA Agent chỉ bị ép các rules **BT-RQ / BT-BA / BT-FL** trong thư mục này — xem [RULE-OWNERSHIP](../../../../skills/RULE-OWNERSHIP.md). Rules FE (BT-TK/BT-CC/BT-CP/...) **không** áp dụng để ép BA.
+
 ## Tài liệu tham chiếu
 
 - [KY-NANG-DAC-TA-CONTRACT.md](KY-NANG-DAC-TA-CONTRACT.md): Goal/Constraints/Output/Failure, task có owner và hợp đồng kiểm chứng được từ nguồn Btalk.
