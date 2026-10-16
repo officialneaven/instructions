@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / QCAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs\execute\QCAgent\skills\QUY-TRINH-AUDIT-THEO-VONG.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs/execute/QCAgent/skills/QUY-TRINH-AUDIT-THEO-VONG.md</code> · 2026-10-16 10:44 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="quy-trinh-audit-theo-vong-audit_n-fixreport_n-audit_n1">Quy trình Audit theo vòng — audit_N → fixReport_N → audit_N+1</h1>
 <blockquote>
 <p>Chuẩn của Danny (2026-10-06): <strong>mỗi lần audit là một vòng riêng, nằm trong folder riêng</strong>. Fix xong lại audit lại — vòng mới, số mới, không ghi đè vòng cũ. Lịch sử audit phải đọc được từ đầu đến cuối như một cuốn sổ.</p>
@@ -81,4 +81,18 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>Audit của dự án: <code>&lt;dự-án&gt;/audit/</code> (local) hoặc <code>.repo/&lt;TênDựÁn&gt;/audit/</code> (Drive) — một dự án chỉ dùng một chỗ, thống nhất từ đầu.</li>
 <li><strong>Không nhầm</strong> với <code>docs/execute/QCAgent/skills/</code> — đó là nơi chứa <strong>chuẩn</strong> audit (checklist tốt/kém), không phải báo cáo vòng audit của dự án.</li>
 </ul>
+<h2 id="5-audit-full-team-khi-ba-yeu-cau-luat-nha-ba-chot-2026-10-16">5. Audit full-team khi ba yêu cầu (luật nhà, ba chốt 2026-10-16)</h2>
+<p>Khi ba nói <strong>"audit"</strong> (không chỉ rõ phạm vi hẹp), đó là lệnh <strong>audit full-team</strong> — do <strong>Architect điều phối</strong>, không phải chỉ QC làm:</p>
+<ol>
+<li><strong>Architect phát lệnh</strong> audit, chỉ định vòng số mấy, phạm vi, ref dùng để đối chiếu.</li>
+<li><strong>Mỗi Agent tự rà soát output của chính mình theo rules của Agent đó</strong> (tra <a href="../../../../skills/RULE-OWNERSHIP.html">RULE-OWNERSHIP</a>):</li>
+<li>BA rà theo BT-RQ / BT-BA / BT-FL</li>
+<li>FE rà theo BT-TK / BT-CC / BT-CP / BT-PG / BT-AS / BT-PA / BT-FE</li>
+<li>BE rà theo BT-BE; Data rà theo BT-DATA</li>
+<li>Security rà theo G-SE; Platform rà theo G-PL</li>
+<li><strong>Mỗi Agent viết báo cáo rà soát của mình</strong>: mã rule đã rà, bằng chứng, kết luận đạt/chưa đạt từng rule.</li>
+<li><strong>QC verify độc lập sau đó</strong> + kiểm tra chéo — không dùng rule của Agent A để đánh Agent B.</li>
+<li><strong>Architect tổng hợp</strong> toàn team, chấm điểm từng role (<a href="../../../../skills/GATING-ARCHITECT.html">GATING-ARCHITECT</a>), ra quyết định qua cổng hay làm lại.</li>
+</ol>
+<p>Ép tại: Architect (điều phối) + quy trình này. Không Agent nào được "ngồi chờ QC audit hộ".</p>
 </div></body></html>
