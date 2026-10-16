@@ -124,6 +124,7 @@ Validator phải nối giá trị contract với implementation — file YAML đ
   - Grid nội dung lớn hơn 100dvh/dvw → trang hiển thị dạng **rút gọn** + nút "Xem thêm"; click mở **popup hoặc trang mới đầy đủ**. Không đổ toàn bộ overview lên trang lớn.
   - Dạng list → **auto scroll to load more** (infinite scroll trong list container).
   - Bảng, flex, các khối nằm gọn trong 1 trang (kể cả khối wrap toàn bộ nội dung bằng đúng 1 trang) → **trang không được scroll**; chỉ cho phép scroll **bên trong** component (table, grid, flex...).
+  - **Ngoại lệ (reconcile FE-01, 2026-10-16):** trang đọc tài liệu (blog / article / docs / điều khoản) dùng **document scroll bình thường** — BT-PG-06 áp cho webapp/app-like pages, không áp cho trang đọc.
 
 ## 7. Bằng chứng bàn giao
 
