@@ -118,7 +118,7 @@ Không cần full tổ hợp — chọn combo theo rủi ro. Pixel-compare khôn
 **Đơn vị cơ sở: 20px.** Ô text có chiều cao nhỏ nhất là 20px — không được phép nhỏ hơn 20px.
 
 **Chia lưới:** với màn hình Landscape, lấy chiều dài và chiều rộng chia cho 20px, làm tròn ra số ô giao diện.
-- Ví dụ 1920×1080 → 91 ô chiều dài × 54 ô chiều rộng.
+- Ví dụ 1920×1080 → 96 ô chiều dài × 54 ô chiều rộng.
 - **Độ rộng cột luôn là bội số của 20px** (N×20px); cột giữa có thể giãn (flexible). Ví dụ minh họa — không áp cứng vào thực tế: webapp 3 cột tỉ lệ 4:xx:10 → trái 4 ô (80px), giữa giãn, phải 10 ô (200px).
 
 **Thang chữ liên đới** (tính từ đơn vị 20px, theo tỉ lệ vàng):
