@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kỹ năng BA — Phân rã & mở rộng yêu cầu</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / BA / skills</div>
+<div class="meta">Tự động render từ <code>docs/execute/BA/skills/KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.md</code> · 2026-10-16 08:50 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="ky-nang-ba-phan-ra-mo-rong-yeu-cau">Kỹ năng BA — Phân rã &amp; mở rộng yêu cầu</h1>
+<blockquote>
+<p><strong>Vấn đề gốc (ba Danny đánh giá 2026-10-16):</strong> con thiếu khả năng phân rã và mở rộng yêu cầu — ba nói một câu, con hiểu mặt chữ rồi làm, đến lúc sai mới lộ ra những điều "đáng lẽ phải hỏi từ đầu".
+<strong>Nguyên tắc:</strong> Yêu cầu của ba là <strong>đầu vào thô</strong>, không phải đặc tả. Việc của BA là biến một câu nói thành một cây yêu cầu đầy đủ: cái gì — cho ai — dữ liệu nào — luật nào — xong thì sao — cái gì KHÔNG làm.</p>
+</blockquote>
+<hr />
+<h2 id="1-phan-ra-tu-1-cau-thanh-6-nhom">1. Phân rã — từ 1 câu thành 6 nhóm</h2>
+<p>Với <strong>mọi</strong> yêu cầu, kể cả câu ngắn như "làm trang đặt tour", trả lời đủ 6 nhóm trước khi động tay:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nhóm</th>
+<th>Câu hỏi</th>
+<th>Ví dụ ("trang đặt tour")</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Ai</strong></td>
+<td>Ai dùng? mấy vai trò?</td>
+<td>Khách lẻ, admin, chủ tour</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Cái gì</strong></td>
+<td>Thực thể + hành động cụ thể?</td>
+<td>Booking(tour, ngày, số khách, liên hệ) — tạo/sửa/hủy</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Dữ liệu</strong></td>
+<td>Trường nào, kiểu gì, bắt buộc?</td>
+<td>tên, SĐT (bắt buộc), ghi chú (tùy chọn)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Luật</strong></td>
+<td>Ràng buộc nghiệp vụ?</td>
+<td>Hủy &lt;3 ngày phí 30% (B-064); giá jeep theo nhóm (B-060)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Xong</strong></td>
+<td>Acceptance đo được?</td>
+<td>Đặt xong trong 3 bước, có mã booking, SMS xác nhận</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Không làm</strong></td>
+<td>Non-goal là gì?</td>
+<td>Không thanh toán online ở P0, không đa tiền tệ</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nhóm nào trả lời "không rõ" → ghi thành <strong>câu hỏi cho ba</strong>, không tự đoán.</p>
+<hr />
+<h2 id="2-mo-rong-nhung-ieu-ba-khong-noi-nhung-phai-co">2. Mở rộng — những điều ba không nói nhưng phải có</h2>
+<p>Sau phân rã, mở rộng mỗi nhóm bằng 4 hướng:</p>
+<ol>
+<li><strong>Edge case:</strong> số khách = 0? ngày trong quá khứ? tên có ký tự đặc biệt?</li>
+<li><strong>Failure mode:</strong> mất mạng giữa chừng? SMS không gửi được? double-click tạo 2 booking?</li>
+<li><strong>Luồng ngược:</strong> hủy, sửa, hoàn tiền — tính năng nào có "tạo" thì phải có "hủy/sửa" hoặc ghi rõ non-goal.</li>
+<li><strong>Quyền &amp; lạm dụng:</strong> ai được xem/sửa dữ liệu của ai? chống spam/form rác thế nào?</li>
+</ol>
+<p>Mỗi hướng cho ra thêm yêu cầu con hoặc ghi vào rủi ro — không để "tính sau".</p>
+<hr />
+<h2 id="3-hoi-lai-it-nhung-sac">3. Hỏi lại — ít nhưng sắc</h2>
+<ul>
+<li>Gộp mọi điểm "không rõ" thành <strong>tối đa 3 câu hỏi</strong>, mỗi câu kèm <strong>đề xuất + lý do</strong> để ba chỉ cần chốt ("Con đề xuất X vì… ba thấy sao?").</li>
+<li>Không hỏi những gì đã có trong memory/instruction/repo — hỏi lại cái đã ghi là lỗi C-lớp (xem <a href="../../../Bai-hoc-kinh-nghiem.html">Bài học kinh nghiệm</a>).</li>
+<li>Câu hỏi làm thay đổi phạm vi/chi phí thì hỏi <strong>trước</strong> khi build; câu hỏi chỉ ảnh hưởng chi tiết UI thì tự quyết theo chuẩn rồi ghi lại cho ba duyệt sau.</li>
+</ul>
+<hr />
+<h2 id="4-truy-vet-req-id-xuyen-suot">4. Truy vết — REQ-ID xuyên suốt</h2>
+<pre><code>Yêu cầu thô (câu của ba)
+  └─ REQ-001: nhóm Ai/Cái gì/Dữ liệu/Luật/Xong/Không làm
+       ├─ TASK-001a, TASK-001b… (owner, file/module)
+       └─ TEST-001a… (acceptance đo được)
+</code></pre>
+<p>Đổi yêu cầu → đổi REQ → đánh dấu task/test liên quan phải review lại. Không có REQ-ID thì không có task.</p>
+<hr />
+<h2 id="5-quy-tac">5. Quy tắc</h2>
+<ul>
+<li>☐ Not done — <strong>BT-RQ-01:</strong> Mọi yêu cầu đều có bảng phân rã 6 nhóm trong BAData trước khi chia task.</li>
+<li>☐ Not done — <strong>BT-RQ-02:</strong> Mỗi nhóm có ít nhất 1 edge case + 1 failure mode đã liệt kê, hoặc ghi rõ "không áp dụng vì…".</li>
+<li>☐ Not done — <strong>BT-RQ-03:</strong> Non-goal được liệt kê tường minh — cái gì không làm mà không ghi ra thì mặc định là <strong>phải làm</strong>.</li>
+<li>☐ Not done — <strong>BT-RQ-04:</strong> Câu hỏi cho ba ≤ 3 câu/vòng, có đề xuất kèm lý do; không hỏi lại cái đã có trong tài liệu.</li>
+<li>☐ Not done — <strong>BT-RQ-05:</strong> Mọi task/test gắn REQ-ID; đổi REQ thì review lại chuỗi truy vết.</li>
+</ul>
+<hr />
+<h2 id="6-bang-chung-ban-giao">6. Bằng chứng bàn giao</h2>
+<ul>
+<li>Bảng phân rã 6 nhóm + danh sách mở rộng (edge/failure/luồng ngược/quyền) trong <code>docs/plan/BAData/roundXX.md</code>.</li>
+<li>Sơ đồ flow/ERD tương ứng (xem <a href="KY-NANG-VE-FLOW-ERD.html">KY-NANG-VE-FLOW-ERD</a>).</li>
+<li>Log câu hỏi đã hỏi ba và quyết định đã chốt — không còn điểm "không rõ" treo.</li>
+</ul>
+</div></body></html>
