@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kỹ năng FE — Design Tokens & Variables (tái sử dụng)</title><style>
+<title>Kỹ năng FE — Design Tokens & Variables (v2)</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
 body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
@@ -25,102 +25,216 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-DESIGN-TOKENS.md</code> · 2026-10-16 08:50 (Asia/Saigon) · .md là bản chuẩn</div>
-<h1 id="ky-nang-fe-design-tokens-variables-tai-su-dung">Kỹ năng FE — Design Tokens &amp; Variables (tái sử dụng)</h1>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-DESIGN-TOKENS.md</code> · 2026-10-16 09:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="ky-nang-fe-design-tokens-variables-v2">Kỹ năng FE — Design Tokens &amp; Variables (v2)</h1>
 <blockquote>
 <p><strong>Vấn đề gốc (ba Danny đánh giá 2026-10-16):</strong> con còn yếu ở tái sử dụng token/variables — mỗi component tự đặt màu, padding, radius riêng nên giao diện NhaTrangTour lệch lạc, sửa một chỗ vỡ chỗ khác.
-<strong>Nguyên tắc:</strong> Mọi giá trị visual (màu, khoảng cách, chữ, bo góc, bóng, z-index, chuyển động) chỉ được định nghĩa <strong>một lần</strong> trong file tokens, component chỉ được <strong>dùng lại</strong> qua <code>var()</code>. Giá trị hard-code trong component là lỗi.</p>
+<strong>v2 (revise 2026-10-16 từ phản biện ChatGPT):</strong> sửa 5 lỗi kỹ thuật của v1 — (1) quy tắc "chỉ 0 và 100% được phép" là <strong>sai</strong>, cấm cả <code>1fr</code>, <code>aspect-ratio</code>, <code>margin-inline: auto</code> hợp lệ → thay bằng phân biệt <em>quyết định thiết kế</em> vs <em>cơ học CSS</em>; (2) audit bằng <code>grep</code> là <strong>sai</strong>, grep không bắt được <code>rgb()/hsl()/oklch()/calc()</code> → thay bằng lint AST + validate token graph; (3) đặt tên semantic một lớp (<code>--color-danger</code>) <strong>thiếu thông tin</strong> (danger cho text? nền? viền?) → thêm lớp primitive + semantic theo role; (4) "một file tokens.css là nguồn sự thật" <strong>sai</strong> → registry JSON (DTCG) mới là nguồn, CSS chỉ là bản sinh ra; (5) typography bộ ba cố định <strong>thiếu</strong> responsive/bounds/letter-spacing.
+<strong>Nguyên tắc giữ nguyên:</strong> Mọi <em>quyết định visual dùng chung</em> (màu, khoảng cách, chữ, bo góc, bóng, z-index, chuyển động) chỉ định nghĩa <strong>một lần</strong> trong registry, component chỉ <strong>dùng lại</strong> qua <code>var()</code>.</p>
 </blockquote>
 <p>Áp dụng cùng <a href="FFCLS-LAYOUT-SYSTEM.html">FFCLS</a> (quy tắc 11: một nguồn sự thật cho dimensions/tokens) và <a href="FE-ONE-SHOT-FRAMEWORK.html">FE-ONE-SHOT-FRAMEWORK</a> (tầng Code: File + Token + Contract).</p>
 <hr />
-<h2 id="1-token-taxonomy-8-nhom-bat-buoc">1. Token taxonomy — 8 nhóm bắt buộc</h2>
+<h2 id="1-kien-truc-token-3-tang">1. Kiến trúc token — 3 tầng</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>Nhóm</th>
-<th>Prefix</th>
+<th>Tầng</th>
+<th>Mục đích</th>
 <th>Ví dụ</th>
+<th>Ai được dùng</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Màu sắc</td>
-<td><code>--color-*</code></td>
-<td><code>--color-brand-600</code>, <code>--color-text-primary</code>, <code>--color-danger</code></td>
+<td>Primitive (reference)</td>
+<td>Giá trị thô, không ngữ cảnh. Không bao giờ dùng trực tiếp trong component.</td>
+<td><code>--ref-blue-600: #2563eb;</code></td>
+<td>Chỉ tầng semantic</td>
 </tr>
 <tr>
-<td>Khoảng cách</td>
-<td><code>--space-*</code></td>
-<td><code>--space-1</code> … <code>--space-16</code> (bước 4px)</td>
+<td>Semantic</td>
+<td>Ý định trong ngữ cảnh. Themeable.</td>
+<td><code>--color-action-primary-bg: var(--ref-blue-600);</code></td>
+<td>Component, app code</td>
 </tr>
 <tr>
-<td>Chữ</td>
-<td><code>--text-*</code>, <code>--font-*</code></td>
-<td><code>--text-body-md</code>, <code>--font-weight-bold</code></td>
-</tr>
-<tr>
-<td>Bo góc</td>
-<td><code>--radius-*</code></td>
-<td><code>--radius-sm/md/lg/full</code></td>
-</tr>
-<tr>
-<td>Bóng</td>
-<td><code>--shadow-*</code></td>
-<td><code>--shadow-card</code>, <code>--shadow-modal</code></td>
-</tr>
-<tr>
-<td>Viền</td>
-<td><code>--border-*</code></td>
-<td><code>--border-width-thin</code>, <code>--border-color</code></td>
-</tr>
-<tr>
-<td>Thứ tự lớp</td>
-<td><code>--z-*</code></td>
-<td><code>--z-header</code>, <code>--z-modal</code>, <code>--z-toast</code></td>
-</tr>
-<tr>
-<td>Chuyển động</td>
-<td><code>--motion-*</code></td>
-<td><code>--motion-fast: 150ms</code>, <code>--motion-ease</code></td>
+<td>Component alias</td>
+<td>Điểm override ổn định cho <strong>một</strong> component, chỉ tạo khi consumer thật sự cần</td>
+<td><code>--button-radius: var(--radius-md);</code></td>
+<td>Một component</td>
 </tr>
 </tbody>
 </table></div>
-<p>Đặt tên theo <strong>ngữ nghĩa (semantic)</strong>, không theo giá trị literal:</p>
-<pre><code class="language-css">/* ĐÚNG — đổi theme không phải sửa component */
---color-danger: #e5484d;
---color-text-primary: #1a1a1a;
-
-/* SAI — tên gắn cứng giá trị */
---color-red: #e5484d;
---color-black-text: #1a1a1a;
-</code></pre>
-<hr />
-<h2 id="2-quy-tac-tai-su-dung">2. Quy tắc tái sử dụng</h2>
+<p>Quy tắc tầng:
+- CSS component <strong>không được</strong> trỏ thẳng vào primitive (ngoại lệ hẹp: utility cấp thấp, phải ghi lý do).
+- Mọi token semantic phải resolve được trong <strong>mọi theme</strong> được hỗ trợ.
+- Không tạo component alias kiểu <code>--button-bg: var(--color-action-primary-bg)</code> khi không ai cần override — indirection không consumer là kiến trúc diễn.
+- Alias phải tạo thành đồ thị <strong>không chu trình</strong>; reference không tồn tại hoặc chu trình → build fail.</p>
+<h3 id="11-nguon-su-that-la-registry-khong-phai-file-css">1.1 Nguồn sự thật là registry, không phải file CSS</h3>
 <ul>
-<li>☐ Not done — <strong>BT-TK-01:</strong> File <code>tokens.css</code> (hoặc <code>theme.ts</code>) được chốt <strong>trước component đầu tiên</strong>. Không component nào được merge khi tokens chưa tồn tại.</li>
-<li>☐ Not done — <strong>BT-TK-02:</strong> Cấm magic number trong component. Mọi <code>px</code>, mã màu hex, <code>font-size</code>, <code>border-radius</code> trong file component đều phải là <code>var(--*)</code>. Ngoại lệ duy nhất: giá trị <code>0</code> và <code>100%</code>.</li>
-<li>☐ Not done — <strong>BT-TK-03:</strong> Spacing chỉ dùng thang 4px: <code>--space-1: 4px</code>, <code>--space-2: 8px</code>, <code>--space-3: 12px</code>, <code>--space-4: 16px</code>, <code>--space-6: 24px</code>, <code>--space-8: 32px</code>. Giá trị lẻ (13px, 17px) phải chứng minh bằng ảnh so sánh, nếu không thì cấm.</li>
-<li>☐ Not done — <strong>BT-TK-04:</strong> Typography là bộ ba cố định (size/line-height/weight), không ráp lẻ: <code>--text-body-md: 16px/1.5/400</code>. Component chỉ chọn token, không tự ghép <code>font-size</code> + <code>line-height</code> riêng.</li>
-<li>☐ Not done — <strong>BT-TK-05:</strong> Dark mode / theme đổi bằng cách <strong>ghi đè token</strong>, không viết CSS riêng cho từng component. Nếu phải thêm selector <code>.dark .card { ... }</code> cho một component cụ thể thì tokens đang thiếu — bổ sung token, không vá component.</li>
-<li>☐ Not done — <strong>BT-TK-06:</strong> Audit token mỗi vòng QC: <code>grep -rn '#[0-9a-fA-F]\{3,6\}\|[0-9]\+px' src/components --include='*.css'</code> — mọi kết quả ngoài file tokens đều là bug phải sửa trước khi qua cổng.</li>
+<li>Canonical: <code>tokens.json</code> tương thích DTCG (tên, kiểu, giá trị, alias, mô tả, owner).</li>
+<li>File CSS là <strong>bản sinh ra</strong> (projection) từ registry, không bao giờ sửa tay.</li>
+<li>Kèm <code>tokens.manifest.json</code> cho docs và validation.</li>
+<li>Drift check trong CI: CSS sinh ra phải khớp registry.</li>
+</ul>
+<h3 id="12-ngu-phap-at-ten">1.2 Ngữ pháp đặt tên</h3>
+<p>Format: <code>--{category}-{role}-{property}-{state?}</code></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Bao phủ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>color</code></td>
+<td>text, surface, border, action, focus, status roles</td>
+</tr>
+<tr>
+<td><code>space</code></td>
+<td>các bước thang spacing</td>
+</tr>
+<tr>
+<td><code>font</code></td>
+<td>family, size, weight, line-height, letter-spacing</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>bo góc</td>
+</tr>
+<tr>
+<td><code>shadow</code></td>
+<td>độ nổi</td>
+</tr>
+<tr>
+<td><code>z</code></td>
+<td>thứ tự lớp</td>
+</tr>
+<tr>
+<td><code>motion</code></td>
+<td>duration, easing</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-css">/* Primitive — literal được phép Ở TẦNG NÀY */
+--ref-red-600: #dc2626;
+--ref-red-100: #fee2e2;
+
+/* Semantic — theo ROLE, không theo giá trị */
+--color-danger-fg: var(--ref-red-700);
+--color-danger-bg: var(--ref-red-100);
+--color-danger-border: var(--ref-red-300);
+
+/* SAI — một token danger không phân biệt text/nền/viền */
+/* --color-danger: #dc2626; */
+</code></pre>
+<h3 id="13-thang-spacing-va-typography-roles">1.3 Thang spacing và typography roles</h3>
+<p>Spacing mặc định theo bước 4px (<code>--space-1: 4px</code> … <code>--space-16: 64px</code>), nhưng <strong>cho phép ngoại lệ có lý do</strong> (optical alignment, border 1px, fluid spacing) — xem BT-TK-03.</p>
+<p>Typography là <strong>role</strong>, không phải bộ ba cố định:</p>
+<pre><code class="language-css">--font-body-md-size: 1rem;
+--font-body-md-line: 1.6;
+--font-body-md-weight: 400;
+--font-body-md-tracking: 0;
+--font-heading-xl-size: clamp(2rem, 1.25rem + 2.5vw, 3.5rem); /* bounds rõ ràng */
+</code></pre>
+<p>Mỗi role định nghĩa: family + fallback, size (kèm min/max khi fluid), weight, line-height, letter-spacing, text-wrap policy, measure tối đa (45–75ch cho body).</p>
+<h3 id="14-dark-mode-theme">1.4 Dark mode / theme</h3>
+<ol>
+<li>Dark mode = <strong>ghi đè mapping của semantic token</strong>, không bao giờ viết selector <code>.dark .card</code> riêng cho từng component.</li>
+<li>Hỗ trợ 3 mode: <code>light</code>, <code>dark</code>, <code>system</code> (qua <code>prefers-color-scheme</code>).</li>
+<li>Theme <strong>lồng được</strong>: <code>[data-theme="dark"]</code> trên subtree bất kỳ re-scope token cho subtree đó.</li>
+<li>Validate: mọi cặp foreground/background bắt buộc đạt contrast target trong <strong>mọi theme và mọi state</strong> (default, hover, focus, error).</li>
+</ol>
+<hr />
+<h2 id="2-quy-tac-tai-su-dung-v2">2. Quy tắc tái sử dụng (v2)</h2>
+<blockquote>
+<p>Nguyên tắc phân biệt (thay thế BT-TK-02 v1): <strong>tokenize quyết định thiết kế dùng chung; cho phép cơ học CSS.</strong></p>
+</blockquote>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Lớp giá trị</th>
+<th>Ví dụ</th>
+<th>Quy tắc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Giá trị thiết kế dùng chung</td>
+<td><code>padding: 24px</code></td>
+<td>Dùng token</td>
+</tr>
+<tr>
+<td>Vai trò màu</td>
+<td><code>background: #fff</code></td>
+<td>Dùng semantic token</td>
+</tr>
+<tr>
+<td>Hình học public của component</td>
+<td><code>height: 44px</code></td>
+<td>Dùng control/component token</td>
+</tr>
+<tr>
+<td>Số cấu trúc</td>
+<td><code>flex: 1</code>, <code>grid-template-columns: repeat(3, minmax(0, 1fr))</code></td>
+<td>Cho phép</td>
+</tr>
+<tr>
+<td>Tỉ lệ cấu trúc</td>
+<td><code>aspect-ratio: 16/9</code></td>
+<td>Cho phép (tokenize nếu là chuẩn lặp lại)</td>
+</tr>
+<tr>
+<td>Căn giữa</td>
+<td><code>margin-inline: auto</code></td>
+<td>Cho phép</td>
+</tr>
+<tr>
+<td>Từ khóa intrinsic</td>
+<td><code>width: min(100%, 80rem)</code></td>
+<td>Cho phép; tokenize max-width thiết kế</td>
+</tr>
+<tr>
+<td>Border kỹ thuật</td>
+<td><code>1px</code></td>
+<td>Tokenize nếu được quản trị; cho phép ngoại lệ kỹ thuật có ghi chú</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td><code>180ms</code></td>
+<td>Dùng motion token</td>
+</tr>
+</tbody>
+</table></div>
+<p>Một giá trị <strong>trở thành token</strong> khi: nó là quyết định thiết kế lặp lại; phải đổi theo theme/brand/density; thuộc public customization contract; mang ý nghĩa ngữ nghĩa dùng chung. Không tạo <code>--number-one</code> / <code>--percentage-fifty</code> chỉ để qua linter.</p>
+<ul>
+<li>☐ Not done — <strong>BT-TK-01:</strong> Registry <code>tokens.json</code> được chốt <strong>trước component đầu tiên</strong>. Không component nào được merge khi registry chưa tồn tại.</li>
+<li>☐ Not done — <strong>BT-TK-02 (v2):</strong> Giá trị <em>thiết kế dùng chung</em> (màu, spacing, radius, shadow, font, motion) trong component phải là <code>var(--*)</code>. <em>Cơ học CSS</em> (fr, %, aspect-ratio, calc hình học, intrinsic keywords) được phép — xem bảng phân lớp trên.</li>
+<li>☐ Not done — <strong>BT-TK-03 (v2):</strong> Spacing mặc định theo thang 4px. Giá trị lẻ (13px, 17px) phải có lý do ghi trong exception record (optical alignment, border, fluid) — không lý do thì cấm.</li>
+<li>☐ Not done — <strong>BT-TK-04 (v2):</strong> Typography dùng role (family/size/weight/line-height/tracking/bounds), không ráp lẻ <code>font-size</code> + <code>line-height</code> riêng trong component.</li>
+<li>☐ Not done — <strong>BT-TK-05:</strong> Dark mode / theme đổi bằng <strong>ghi đè token</strong>, không CSS riêng từng component. Nếu phải thêm selector <code>.dark .card</code> cho một component cụ thể thì tokens đang thiếu — bổ sung token, không vá component. (Ngoại lệ rendering đặc biệt phải được document.)</li>
+<li>☐ Not done — <strong>BT-TK-06 (v2):</strong> Audit token mỗi vòng QC bằng <strong>CSS AST lint + validate token graph</strong>, không dùng grep (grep không bắt được <code>rgb()/hsl()/oklch()/calc(12px+4px)</code> và có thể flag nhầm media query/border). Gates cứng (tolerance 0): token type invalid; alias chu trình/không resolve; màu/spacing thô chưa approve trong governed declarations; public token trùng tên; semantic token thiếu mapping theme; contrast pair fail.</li>
 </ul>
 <hr />
 <h2 id="3-trich-xuat-token-tu-mau-ba-duyet">3. Trích xuất token từ mẫu ba duyệt</h2>
 <p>Khi ba duyệt một mẫu (ảnh/screenshot):</p>
 <ol>
-<li>Liệt kê mọi màu xuất hiện → gộp thành palette ≤ 12 màu → đặt tên semantic.</li>
-<li>Đo mọi khoảng cách → quy về thang 4px gần nhất → ghi lại chỗ nào lệch và lý do.</li>
-<li>Liệt kê mọi cỡ chữ → gộp thành ≤ 6 bậc typography.</li>
+<li>Liệt kê mọi màu xuất hiện → gộp thành palette ≤ 12 màu → đặt tên theo <strong>role</strong> (fg/bg/border), không theo giá trị.</li>
+<li>Đo mọi khoảng cách → quy về thang 4px gần nhất → ghi lại chỗ nào lệch và lý do (exception record).</li>
+<li>Liệt kê mọi cỡ chữ → gộp thành ≤ 6 typography roles.</li>
 <li>Liệt kê bo góc, bóng → gộp thành ≤ 4 bậc mỗi loại.</li>
-<li>Xuất file <code>tokens.css</code> + bảng đối chiếu (giá trị gốc → token) để ba đối chiếu.</li>
+<li>Xuất <code>tokens.json</code> + sinh <code>tokens.css</code> + bảng đối chiếu (giá trị gốc → token) để ba đối chiếu.</li>
 </ol>
 <p>Không bắt đầu code component khi bảng đối chiếu chưa xong.</p>
 <hr />
 <h2 id="4-bang-chung-ban-giao">4. Bằng chứng bàn giao</h2>
 <ul>
-<li>File <code>tokens.css</code> (hoặc tương đương) có version, kèm bảng đối chiếu từ mẫu duyệt.</li>
-<li>Kết quả <code>grep</code> audit token của vòng: 0 magic number ngoài file tokens.</li>
+<li><code>tokens.json</code> có version + <code>tokens.css</code> sinh ra khớp registry (drift check PASS).</li>
+<li>Kết quả AST lint vòng: 0 violation chưa approve.</li>
+<li>Contrast pairs pass trong mọi theme và state.</li>
 <li>Screenshot dark/light mode chứng minh chỉ đổi token, giao diện đổi theo đúng.</li>
 </ul>
 <p><strong>Lỗi từng gặp (NhaTrangTour):</strong> mỗi card tự đặt <code>border-radius</code>/<code>padding</code> riêng → 6 ảnh Cẩm nang vỡ layout, body padding 24px phải vá tay từng trang. Có tokens từ đầu thì một chỗ sửa, cả hệ đổi theo.</p>
+<p><strong>Lịch sử revise:</strong> v1 (2026-10-16) → v2 (2026-10-16): sửa 5 lỗi kỹ thuật theo phản biện ChatGPT — bỏ quy tắc "chỉ 0 và 100%", bỏ grep audit, thêm 3 tầng token + role-specific naming, registry JSON là nguồn sự thật, typography roles thay bộ ba cố định.</p>
 </div></body></html>
