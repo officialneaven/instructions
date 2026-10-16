@@ -23,6 +23,11 @@ Khi câu của Danny có hai nghĩa đối lập (ví dụ: "trách" vs "ra lu�
 ### C9 — Quy tắc lưu credential (đính chính 2026-10-14)
 Câu ngày 2026-10-12 ("Gửi cho bất cứ cái gì ko bao giờ lưu lại") là câu **trách** vì không lưu cái Danny gửi, không phải luật tuyệt đối cấm lưu. Từ 2026-10-14, Danny cho phép lưu token/credential cần dùng lâu dài (như Cloudflare API token) vào `.env` để tái sử dụng. Vẫn tuyệt đối không ghi giá trị credential vào chat, memory hay báo cáo. Token lưu tại file `.env` (chmod 600, đã thêm vào .gitignore).
 
+> Phạm vi reconcile SEC-02 (2026-10-16): `.env` chỉ cho **dev/local tooling** — credential production (vault, signing keys, dữ liệu khách hàng) không bao giờ vào `.env`; có chính sách rotation và thu hồi khi lộ.
+
+### C15 — Phiên bản instruction khi làm việc (2026-10-16, reconcile GOV-01)
+Luật hai nguồn (Drive `.instruction` + repo `officialneaven/instructions`) giữ nguyên — hai nguồn mâu thuẫn thì báo ba. **Phiên bản áp dụng = ngày đồng bộ mirror local** (`~/workspace/instruction/`); mỗi task ghi nhận ngày mirror đã đọc trong báo cáo để truy vết.
+
 ### C10 — Design tokens bắt buộc trước component (2026-10-16)
 Mọi giá trị visual chỉ định nghĩa một lần trong file tokens, component chỉ dùng lại qua `var()`. Magic number (mã màu, px lẻ) trong component là lỗi phải sửa trước cổng. Chi tiết: `docs/execute/FEAgent/skills/KY-NANG-DESIGN-TOKENS.md`.
 
@@ -31,6 +36,8 @@ Tính năng chưa có user flow + luồng nghiệp vụ + ERD (nếu có dữ li
 
 ### C12 — Phân rã yêu cầu trước khi nhận việc (2026-10-16)
 Yêu cầu thô phải qua bảng phân rã 6 nhóm (Ai / Cái gì / Dữ liệu / Luật / Xong / Không làm) + mở rộng edge case, failure mode, luồng ngược, quyền. Điểm "không rõ" thành câu hỏi ≤3 câu có đề xuất. Chi tiết: `docs/execute/BA/skills/KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.md`.
+
+> Reconcile GOV-03 (2026-10-16): 3 là cỡ batch giao tiếp mỗi đợt hỏi ba, không phải giới hạn số quyết định được làm rõ; câu hỏi critical/blocker luôn được hỏi.
 
 ### C13 — Gating chất lượng theo role + chuẩn 5W+3Q (2026-10-16)
 Thư mục `skills/` đặt tiêu chuẩn tối thiểu cho từng đầu role: Architect chấm điểm từng role theo thang 1–5 (dưới 3 = không qua cổng); QC/QA luôn hỏi "tại sao chưa xong" và tư duy xuôi–ngược; mọi thành viên với mọi đầu việc đều trả lời 5W (what/where/when/how/who) + 3Q (what missing / what bottleneck / what ok). Prompt của ba là yêu cầu cho Architect điều phối — phải qua phân rã → mở rộng → kiểm đủ mới chia việc. Architect generate file HTML theo dõi liên tục từ `skills/status-tracker-template.html`.
