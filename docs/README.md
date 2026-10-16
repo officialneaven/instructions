@@ -6,6 +6,7 @@ Các thư mục đã được tạo cho 8 vai trò cốt lõi. Checklist trách 
 docs/
 ├── PROJECT-STATUS.md / .html          # Architect tổng hợp trạng thái
 ├── DANH-GIA-ONE-SHOT-2026-10-16.md / .html  # tự đánh giá one-shot readiness (2026-10-16)
+├── CHINH-SACH-NGOAI-LE.md / .html    # exception policy: bản ghi ngoại lệ có owner/expiry (C14, 2026-10-16)
 ├── plan/
 │   ├── architect/
 │   │   ├── skills/                    # nền tảng chung, điều phối/review, SaaS, Lặp 10X
