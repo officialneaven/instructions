@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="README.html">instruction</a> · gốc</div>
-<div class="meta">Tự động render từ <code>AGENTS.md</code> · 2026-10-14 18:31 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>AGENTS.md</code> · 2026-10-16 08:50 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="huong-dan-agent-trong-repository">Hướng dẫn Agent trong repository</h1>
 <p>Đọc <a href="framework/QUY-TRINH-MULTI-AGENT.html">quy trình 8 Agent</a>, <a href="framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng</a> và README skills của vai trò được giao trước khi làm việc. Các tài liệu này là nguồn chung cho task contract, owner, bàn giao, kiểm chứng và giới hạn thử lại; không sao chép thành một quy trình khác.</p>
 <p>Repository này chứa bộ instruction. Cập nhật tài liệu không đồng nghĩa đã xây hoặc nghiệm thu SaaS; chỉ đánh dấu <code>☑ Done</code> cho công việc có bằng chứng đúng phạm vi. Báo cáo sản phẩm chưa chạy giữ <code>☐ Not done</code>, không tạo vòng, kết quả test hay <code>green_bug_free</code> giả.</p>
@@ -44,4 +44,10 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <p>Ảnh Danny gửi có thể chứa nội dung giả (ví dụ: screenshot cuộc hội thoại bị chỉnh sửa). Luôn đối chiếu với memory/log đã ghi. Nếu ảnh mâu thuẫn với memory có bằng chứng (nhiều bản ghi, ngày giờ cụ thể), tin memory và hỏi lại Danny.</p>
 <h3 id="c9-quy-tac-luu-credential-inh-chinh-2026-10-14">C9 — Quy tắc lưu credential (đính chính 2026-10-14)</h3>
 <p>Câu ngày 2026-10-12 ("Gửi cho bất cứ cái gì ko bao giờ lưu lại") là câu <strong>trách</strong> vì không lưu cái Danny gửi, không phải luật tuyệt đối cấm lưu. Từ 2026-10-14, Danny cho phép lưu token/credential cần dùng lâu dài (như Cloudflare API token) vào <code>.env</code> để tái sử dụng. Vẫn tuyệt đối không ghi giá trị credential vào chat, memory hay báo cáo. Token lưu tại file <code>.env</code> (chmod 600, đã thêm vào .gitignore).</p>
+<h3 id="c10-design-tokens-bat-buoc-truoc-component-2026-10-16">C10 — Design tokens bắt buộc trước component (2026-10-16)</h3>
+<p>Mọi giá trị visual chỉ định nghĩa một lần trong file tokens, component chỉ dùng lại qua <code>var()</code>. Magic number (mã màu, px lẻ) trong component là lỗi phải sửa trước cổng. Chi tiết: <code>docs/execute/FEAgent/skills/KY-NANG-DESIGN-TOKENS.md</code>.</p>
+<h3 id="c11-ve-flowerd-truoc-khi-code-2026-10-16">C11 — Vẽ flow/ERD trước khi code (2026-10-16)</h3>
+<p>Tính năng chưa có user flow + luồng nghiệp vụ + ERD (nếu có dữ liệu) thì chưa được code. Flow phải có happy path và nhánh lỗi, vẽ bằng canvas draw.io. Chi tiết: <code>docs/execute/BA/skills/KY-NANG-VE-FLOW-ERD.md</code>.</p>
+<h3 id="c12-phan-ra-yeu-cau-truoc-khi-nhan-viec-2026-10-16">C12 — Phân rã yêu cầu trước khi nhận việc (2026-10-16)</h3>
+<p>Yêu cầu thô phải qua bảng phân rã 6 nhóm (Ai / Cái gì / Dữ liệu / Luật / Xong / Không làm) + mở rộng edge case, failure mode, luồng ngược, quyền. Điểm "không rõ" thành câu hỏi ≤3 câu có đề xuất. Chi tiết: <code>docs/execute/BA/skills/KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.md</code>.</p>
 </div></body></html>
