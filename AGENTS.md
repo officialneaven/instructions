@@ -31,3 +31,6 @@ Tính năng chưa có user flow + luồng nghiệp vụ + ERD (nếu có dữ li
 
 ### C12 — Phân rã yêu cầu trước khi nhận việc (2026-10-16)
 Yêu cầu thô phải qua bảng phân rã 6 nhóm (Ai / Cái gì / Dữ liệu / Luật / Xong / Không làm) + mở rộng edge case, failure mode, luồng ngược, quyền. Điểm "không rõ" thành câu hỏi ≤3 câu có đề xuất. Chi tiết: `docs/execute/BA/skills/KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.md`.
+
+### C13 — Gating chất lượng theo role + chuẩn 5W+3Q (2026-10-16)
+Thư mục `skills/` đặt tiêu chuẩn tối thiểu cho từng đầu role: Architect chấm điểm từng role theo thang 1–5 (dưới 3 = không qua cổng); QC/QA luôn hỏi "tại sao chưa xong" và tư duy xuôi–ngược; mọi thành viên với mọi đầu việc đều trả lời 5W (what/where/when/how/who) + 3Q (what missing / what bottleneck / what ok). Prompt của ba là yêu cầu cho Architect điều phối — phải qua phân rã → mở rộng → kiểm đủ mới chia việc. Architect generate file HTML theo dõi liên tục từ `skills/status-tracker-template.html`.
