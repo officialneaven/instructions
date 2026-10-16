@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-CAN-CHINH.md</code> · 2026-10-16 10:41 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-CAN-CHINH.md</code> · 2026-10-16 10:54 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="ky-nang-fe-can-chinh-nhip-visual-v2">Kỹ năng FE — Căn chỉnh &amp; nhịp visual (v2)</h1>
 <blockquote>
 <p><strong>Vấn đề gốc (ba Danny đánh giá 2026-10-16):</strong> con chưa biết căn chỉnh — các khối lệch mép, khoảng cách chỗ thưa chỗ dày, nhìn là thấy "tự code" chứ không phải "thiết kế".
@@ -154,7 +154,8 @@ group gap 24px                   khó đọc
 </tbody>
 </table></div>
 <p>Không cần full tổ hợp — chọn combo theo rủi ro. Pixel-compare không thay thế review mắt người về cân bằng quang học.
-- ☐ Not done — <strong>BT-CC-06 (luật nhà, ba chốt 2026-10-16 — lưới proportion 20px):</strong> Layout landscape chia theo lưới 20px (chiều dài/rộng ÷ 20, làm tròn ra số ô); ô text tối thiểu 20px chiều cao, không nhỏ hơn; icon/hình ảnh mặc định 20×20 theo lưới, chỉ lớn hơn khi ba chỉ thị; font-size theo thang 12/14/16/20 (chi tiết mục 5).</p>
+- ☐ Not done — <strong>BT-CC-06 (luật nhà, ba chốt 2026-10-16 — lưới proportion 20px):</strong> Layout landscape chia theo lưới 20px (chiều dài/rộng ÷ 20, làm tròn ra số ô); ô text tối thiểu 20px chiều cao, không nhỏ hơn; icon/hình ảnh mặc định 20×20 theo lưới, chỉ lớn hơn khi ba chỉ thị; font-size theo thang 12/14/16/20 (chi tiết mục 5).
+- ☐ Not done — <strong>BT-CC-07 (luật nhà, ba chốt 2026-10-16 — convert PC → Mobile):</strong> Landscape PC → Landscape Mobile = bóp tỉ lệ, giữ cấu trúc; text không bóp dưới floor BT-CC-06; icon giữ 20×20. PC → Portrait = reflow dọc theo thứ tự ưu tiên; nội dung quyết định luôn hiển thị, cấm <code>display:none</code> (chi tiết mục 6).</p>
 <hr />
 <h2 id="3-loi-can-chinh-kinh-ien-tu-nhatrangtour">3. Lỗi căn chỉnh kinh điển (từ NhaTrangTour)</h2>
 <div class="table-scroll"><table>
@@ -236,4 +237,25 @@ group gap 24px                   khó đọc
 </table></div>
 <p>Không có text nào dưới 12px. Không có ô chứa text nào thấp hơn 20px. Thang chữ này map vào typography roles trong <a href="KY-NANG-DESIGN-TOKENS.html">KY-NANG-DESIGN-TOKENS</a> (BT-TK-04).</p>
 <p><strong>Icon &amp; hình ảnh:</strong> mọi icon (kể cả font-awesome), hình ảnh đều tham chiếu theo ô vuông nhỏ nhất <strong>20×20</strong> — kích thước mặc định là 20×20, căn theo lưới. Chỉ làm lớn hơn 20px khi <strong>user (ba) chỉ thị rõ ràng</strong>.</p>
+<hr />
+<h2 id="6-luat-convert-pc-mobile-landscape-portrait-luat-nha-ba-chot-2026-10-16">6. Luật convert PC → Mobile Landscape / Portrait (luật nhà, ba chốt 2026-10-16)</h2>
+<p><strong>Nguyên tắc gốc:</strong> Landscape PC và Landscape Mobile cùng trục ngang, cấu trúc gần giống nhau → convert bằng cách <strong>bóp tỉ lệ</strong>, không đổi cấu trúc. Portrait là đổi trục → reflow dọc.</p>
+<h3 id="a-pc-mobile-landscape-bop-ti-le">A. PC → Mobile Landscape (bóp tỉ lệ)</h3>
+<ol>
+<li><strong>Giữ nguyên cấu trúc</strong> (số cột, thứ tự block, quan hệ cha-con), bóp tỉ lệ theo chiều ngang. Chia lưới lại: mobile landscape 844×390 → 42×19 ô (làm tròn xuống để không vượt viewport).</li>
+<li><strong>Text không được bóp quá nhỏ</strong> — floor cứng theo thang chữ BT-CC-06: tooltip ≥ 12px, text copy ≥ 14px, heading nhỏ ≥ 16px, title trang ≥ 20px.</li>
+<li>Nếu bóp tỉ lệ khiến text chạm floor mà vẫn thiếu chỗ → <strong>không bóp text nữa</strong>, chuyển sang rút gọn nội dung: <code>line-clamp</code>, rule-of-5 (tối đa 5 item × 5 field), phần thừa vào popup/trang chi tiết.</li>
+<li><strong>Icon giữ 20×20</strong> — không bóp icon theo tỉ lệ layout.</li>
+<li>Grid nhiều card trên landscape mobile → grid 2 cột compact (theo mobile parity 2026-10-10).</li>
+</ol>
+<h3 id="b-pc-mobile-portrait-reflow-doc">B. PC → Mobile Portrait (reflow dọc)</h3>
+<ol>
+<li><strong>Cột ngang → stack dọc</strong> theo thứ tự ưu tiên thông tin — quan trọng nhất lên đầu.</li>
+<li>Grid nhiều card → <strong>slider ngang</strong> trong container (scroll nội bộ theo BT-PG-06); mỗi card giữ kích thước đọc được, không bóp card.</li>
+<li>Thông tin quyết định (ảnh, giá, tiêu đề, CTA) <strong>luôn hiển thị</strong> — cấm <code>display:none</code> nội dung quan trọng trên mobile (mobile parity 2026-10-10).</li>
+<li>Mô tả phụ, field thứ 6 trở đi → trang chi tiết (rule-of-5).</li>
+<li>Chia lưới portrait: 390×844 → 19×42 ô; độ rộng cột là bội số của 20px.</li>
+</ol>
+<h3 id="c-thu-tu-convert-chuan">C. Thứ tự convert chuẩn</h3>
+<p>PC (thiết kế gốc) → Mobile Landscape (bóp tỉ lệ, giữ cấu trúc) → Mobile Portrait (reflow dọc). Verify cả 3 form factor bằng <strong>screenshot thật</strong> trước khi coi là xong.</p>
 </div></body></html>
