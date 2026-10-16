@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gating — Architect: đánh giá và chấm điểm từng role</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · skills</div>
+<div class="meta">Tự động render từ <code>skills/GATING-ARCHITECT.md</code> · 2026-10-16 09:04 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="gating-architect-anh-gia-va-cham-iem-tung-role">Gating — Architect: đánh giá và chấm điểm từng role</h1>
+<blockquote>
+<p><strong>Vai trò của Architect (ba chốt 2026-10-16):</strong> không chỉ điều phối — Architect phải <strong>đánh giá và chấm điểm</strong> công việc của từng role trong team và hệ thống. Điểm của Architect là điều kiện qua cổng.</p>
+</blockquote>
+<h2 id="1-thang-iem-chung-ap-dung-moi-role">1. Thang điểm chung (áp dụng mọi role)</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Điểm</th>
+<th>Mức</th>
+<th>Nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>Xuất sắc</td>
+<td>Vượt yêu cầu, có sáng kiến cải thiện được ghi lại</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Tốt</td>
+<td>Đạt mọi tiêu chí, bằng chứng đầy đủ, không phải sửa</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Đạt</td>
+<td><strong>Mốc tối thiểu qua cổng</strong> — đạt tiêu chí, bằng chứng đủ</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Yếu</td>
+<td>Thiếu tiêu chí hoặc bằng chứng không đủ — làm lại</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Kém</td>
+<td>Sai hướng hoặc không có bằng chứng — làm lại từ đầu</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Luật:</strong> điểm &lt; 3 = không qua cổng. Điểm 3–4 cần ghi rõ "đạt nhưng còn gì có thể tốt hơn" để vòng sau cải thiện.</p>
+<h2 id="2-tieu-chi-cham-tung-role">2. Tiêu chí chấm từng role</h2>
+<h3 id="ba-ac-ta">BA — đặc tả</h3>
+<ul>
+<li><strong>G-BA-01:</strong> Bảng phân rã 6 nhóm đầy đủ, không còn "không rõ" treo (xem <a href="../docs/execute/BA/skills/KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.html">KY-NANG-PHAN-RA-MO-RONG-YEU-CAU</a>).</li>
+<li><strong>G-BA-02:</strong> Có user flow + luồng nghiệp vụ + ERD (nếu có dữ liệu), nhánh lỗi đã vẽ.</li>
+<li><strong>G-BA-03:</strong> Acceptance đo được cho mọi yêu cầu; non-goal liệt kê tường minh.</li>
+<li><strong>G-BA-04:</strong> Mọi task/test gắn REQ-ID, truy vết được từ câu của ba tới test.</li>
+</ul>
+<h3 id="data-du-lieu">Data — dữ liệu</h3>
+<ul>
+<li><strong>G-DT-01:</strong> ERD đã review, schema khớp ERD, migration idempotent và có rollback.</li>
+<li><strong>G-DT-02:</strong> Không có dữ liệu giả trong luồng chính; dữ liệu mẫu ghi rõ là mẫu.</li>
+<li><strong>G-DT-03:</strong> Contract dữ liệu (kiểu, null/default, đơn vị) đã chốt với BE/FE.</li>
+</ul>
+<h3 id="be-backend">BE — backend</h3>
+<ul>
+<li><strong>G-BE-01:</strong> API đúng contract đã chốt; error envelope nhất quán.</li>
+<li><strong>G-BE-02:</strong> Idempotency cho mọi thao tác tạo/sửa tiền (booking, thanh toán, hóa đơn).</li>
+<li><strong>G-BE-03:</strong> Phân quyền đúng: không lộ dữ liệu của tenant/user khác.</li>
+<li><strong>G-BE-04:</strong> Log đủ để truy vết một request từ đầu tới cuối.</li>
+</ul>
+<h3 id="fe-frontend">FE — frontend</h3>
+<ul>
+<li><strong>G-FE-01:</strong> 100% giá trị visual qua design tokens, 0 magic number (xem <a href="../docs/execute/FEAgent/skills/KY-NANG-DESIGN-TOKENS.html">KY-NANG-DESIGN-TOKENS</a>).</li>
+<li><strong>G-FE-02:</strong> Căn chỉnh đúng 3 luật (gióng mép, đối xứng padding–gap, nhịp dọc) ở 3 viewport.</li>
+<li><strong>G-FE-03:</strong> Mobile parity: cái gì hiện trên PC thì mobile cũng thấy (cấm <code>display:none</code> giấu nội dung quyết định).</li>
+<li><strong>G-FE-04:</strong> Touch target ≥44px; console sạch theo chuẩn CONSOLE_CLEAN.</li>
+</ul>
+<h3 id="qc-qa-kiem-thu">QC / QA — kiểm thử</h3>
+<ul>
+<li><strong>G-QC-01:</strong> Đủ 10 vòng theo <a href="../docs/execute/QCAgent/skills/QUY-TRINH-AUDIT-THEO-VONG.html">quy trình QC</a>; mỗi vòng có audit + fixReport.</li>
+<li><strong>G-QC-02:</strong> Mọi kết luận truy được về file số liệu + bảng + ảnh chụp thật (không kết luận bằng đọc code).</li>
+<li><strong>G-QC-03:</strong> Hồi quy: vòng N+1 verify fixReport của vòng N.</li>
+<li><strong>G-QC-04:</strong> Áp dụng <a href="GATING-QC-QA.html">tư duy QC/QA</a>: hỏi "tại sao chưa xong" từ sớm, không đợi cuối.</li>
+</ul>
+<h3 id="security-bao-mat">Security — bảo mật</h3>
+<ul>
+<li><strong>G-SE-01:</strong> Mọi cổng G1/G2/G3 có review bảo mật theo phạm vi/rủi ro.</li>
+<li><strong>G-SE-02:</strong> Không có credential/secret trong code, log, báo cáo.</li>
+<li><strong>G-SE-03:</strong> Mọi giả định "client không spoof được" đều phải có chứng minh.</li>
+</ul>
+<h3 id="platform-van-hanh">Platform — vận hành</h3>
+<ul>
+<li><strong>G-PL-01:</strong> Build/test/migration/deploy bằng lệnh thật đã ghi lại, chạy lại được.</li>
+<li><strong>G-PL-02:</strong> Production và staging tách bạch; deploy production chỉ khi có duyệt rõ ràng.</li>
+<li><strong>G-PL-03:</strong> Backup/restore đã kiểm chứng, không chỉ "có script".</li>
+</ul>
+<h3 id="architect-tu-cham-ba-la-nguoi-cham-cuoi">Architect — tự chấm (ba là người chấm cuối)</h3>
+<ul>
+<li><strong>G-AR-01:</strong> Mọi role đã được chấm điểm có bằng chứng trước khi qua cổng.</li>
+<li><strong>G-AR-02:</strong> Tracker HTML được cập nhật liên tục, không để trạng thái cũ quá 1 vòng.</li>
+<li><strong>G-AR-03:</strong> Blocker nào quá 2 vòng chưa xong thì phải leo thang báo ba kèm phương án.</li>
+</ul>
+<h2 id="3-quy-trinh-cham-iem">3. Quy trình chấm điểm</h2>
+<ol>
+<li>Role <strong>tự chấm</strong> theo tiêu chí trên, đính kèm bằng chứng, ghi vào tracker.</li>
+<li>Architect <strong>chấm độc lập</strong> — không nhìn điểm tự chấm trước.</li>
+<li>Lệch &gt;1 bậc giữa tự chấm và Architect chấm → cả hai cùng review lại bằng chứng.</li>
+<li>Điểm chốt + bằng chứng ghi vào <a href="STATUS-TRACKER.html">STATUS-TRACKER</a>. Điểm không có bằng chứng = chưa chấm.</li>
+</ol>
+<h2 id="4-bang-chung-ban-giao">4. Bằng chứng bàn giao</h2>
+<ul>
+<li>Tracker HTML có đầy đủ điểm từng role, từng tiêu chí, link bằng chứng.</li>
+<li>Mọi điểm &lt; 3 có ghi rõ yêu cầu làm lại và đã verify lại ở vòng sau.</li>
+</ul>
+</div></body></html>
