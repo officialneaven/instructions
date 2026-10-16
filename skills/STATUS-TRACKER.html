@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quy cách — File HTML theo dõi tình trạng công việc (Architect generate)</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · skills</div>
+<div class="meta">Tự động render từ <code>skills/STATUS-TRACKER.md</code> · 2026-10-16 09:04 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="quy-cach-file-html-theo-doi-tinh-trang-cong-viec-architect-generate">Quy cách — File HTML theo dõi tình trạng công việc (Architect generate)</h1>
+<blockquote>
+<p><strong>Ba Danny chốt 2026-10-16:</strong> Architect phải generate file HTML để <strong>theo dõi tình trạng công việc liên tục</strong>. Đây là "bảng điều khiển" duy nhất — nhìn vào là biết việc nào đang ở đâu, ai chịu trách nhiệm, điểm số ra sao, cái gì đang nghẽn.</p>
+</blockquote>
+<h2 id="1-khi-nao-tao-cap-nhat">1. Khi nào tạo / cập nhật</h2>
+<ul>
+<li><strong>Tạo mới</strong> khi bắt đầu một chu trình/vòng: copy từ <code>skills/status-tracker-template.html</code>, điền dữ liệu của phạm vi lần này, lưu vào thư mục báo cáo của dự án.</li>
+<li><strong>Cập nhật liên tục:</strong> mỗi khi có điểm chấm mới, blocker mới/giải quyết xong, hoặc qua cổng. Không để trạng thái cũ quá 1 vòng (G-AR-02).</li>
+<li>File là HTML độc lập (mở bằng browser là xem được, không cần server).</li>
+</ul>
+<h2 id="2-noi-dung-bat-buoc">2. Nội dung bắt buộc</h2>
+<h3 id="bang-1-au-viec">Bảng 1 — Đầu việc</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Cột</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đầu việc</td>
+<td>Tên + mã (REQ-ID / TASK-ID)</td>
+</tr>
+<tr>
+<td>5W</td>
+<td>What / Where / When / How / Who (tóm tắt)</td>
+</tr>
+<tr>
+<td>3Q</td>
+<td>Missing / Bottleneck / OK (cập nhật mới nhất)</td>
+</tr>
+<tr>
+<td>Owner</td>
+<td>Role + tên người chịu trách nhiệm</td>
+</tr>
+<tr>
+<td>Trạng thái</td>
+<td><code>☐ Not done</code> / <code>◐ Doing</code> / <code>☑ Done</code> (Done = có bằng chứng)</td>
+</tr>
+<tr>
+<td>Bằng chứng</td>
+<td>Link tới file/log/ảnh</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="bang-2-iem-cac-role-theo-gating-architect">Bảng 2 — Điểm các role (theo <a href="GATING-ARCHITECT.html">GATING-ARCHITECT</a>)</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Cột</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Role</td>
+<td>BA / Data / BE / FE / QC / Security / Platform</td>
+</tr>
+<tr>
+<td>Tiêu chí</td>
+<td>Mã tiêu chí (G-BA-01…)</td>
+</tr>
+<tr>
+<td>Tự chấm</td>
+<td>Điểm role tự chấm</td>
+</tr>
+<tr>
+<td>Architect chấm</td>
+<td>Điểm Architect chấm độc lập</td>
+</tr>
+<tr>
+<td>Chênh lệch</td>
+<td>Tô đỏ nếu lệch &gt;1 bậc</td>
+</tr>
+<tr>
+<td>Bằng chứng</td>
+<td>Link</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="bang-3-blocker">Bảng 3 — Blocker</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Cột</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blocker</td>
+<td>Mô tả ngắn</td>
+</tr>
+<tr>
+<td>Chặn việc gì</td>
+<td>TASK-ID bị ảnh hưởng</td>
+</tr>
+<tr>
+<td>Người gỡ</td>
+<td>Tên cụ thể</td>
+</tr>
+<tr>
+<td>Từ khi nào</td>
+<td>Ngày phát sinh — quá 2 vòng thì leo thang báo ba (G-AR-03)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-gating">3. Gating</h2>
+<ul>
+<li>☐ Not done — <strong>G-TR-01:</strong> Tracker được tạo ngay khi chu trình bắt đầu, trước khi chia việc.</li>
+<li>☐ Not done — <strong>G-TR-02:</strong> Mọi đầu việc trong tracker đều có đủ 5W+3Q; thiếu thì không được chuyển <code>◐ Doing</code>.</li>
+<li>☐ Not done — <strong>G-TR-03:</strong> Mọi điểm số đều có link bằng chứng; điểm không bằng chứng bị gạch.</li>
+<li>☐ Not done — <strong>G-TR-04:</strong> Blocker quá 2 vòng có ghi rõ phương án leo thang.</li>
+</ul>
+<h2 id="4-template">4. Template</h2>
+<p><code>skills/status-tracker-template.html</code> là file HTML viết tay (không sinh từ .md — xem quy ước trong <code>00-QUY-TRINH-DONG-BO-MD-HTML.md</code>). Architect copy và điền khối <code>TRACKER_DATA</code> bằng JSON của dự án; trang tự render 3 bảng + tổng điểm.</p>
+</div></body></html>
