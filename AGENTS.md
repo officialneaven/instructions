@@ -22,3 +22,12 @@ Khi câu của Danny có hai nghĩa đối lập (ví dụ: "trách" vs "ra lu�
 
 ### C9 — Quy tắc lưu credential (đính chính 2026-10-14)
 Câu ngày 2026-10-12 ("Gửi cho bất cứ cái gì ko bao giờ lưu lại") là câu **trách** vì không lưu cái Danny gửi, không phải luật tuyệt đối cấm lưu. Từ 2026-10-14, Danny cho phép lưu token/credential cần dùng lâu dài (như Cloudflare API token) vào `.env` để tái sử dụng. Vẫn tuyệt đối không ghi giá trị credential vào chat, memory hay báo cáo. Token lưu tại file `.env` (chmod 600, đã thêm vào .gitignore).
+
+### C10 — Design tokens bắt buộc trước component (2026-10-16)
+Mọi giá trị visual chỉ định nghĩa một lần trong file tokens, component chỉ dùng lại qua `var()`. Magic number (mã màu, px lẻ) trong component là lỗi phải sửa trước cổng. Chi tiết: `docs/execute/FEAgent/skills/KY-NANG-DESIGN-TOKENS.md`.
+
+### C11 — Vẽ flow/ERD trước khi code (2026-10-16)
+Tính năng chưa có user flow + luồng nghiệp vụ + ERD (nếu có dữ liệu) thì chưa được code. Flow phải có happy path và nhánh lỗi, vẽ bằng canvas draw.io. Chi tiết: `docs/execute/BA/skills/KY-NANG-VE-FLOW-ERD.md`.
+
+### C12 — Phân rã yêu cầu trước khi nhận việc (2026-10-16)
+Yêu cầu thô phải qua bảng phân rã 6 nhóm (Ai / Cái gì / Dữ liệu / Luật / Xong / Không làm) + mở rộng edge case, failure mode, luồng ngược, quyền. Điểm "không rõ" thành câu hỏi ≤3 câu có đề xuất. Chi tiết: `docs/execute/BA/skills/KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.md`.
