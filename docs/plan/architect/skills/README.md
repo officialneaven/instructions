@@ -2,6 +2,8 @@
 
 Tài liệu tại đây bổ sung cách điều phối và rà soát; không thay thế [quy trình phối hợp](../../../../framework/QUY-TRINH-MULTI-AGENT.html), yêu cầu người dùng hoặc đặc tả BAData đã chốt.
 
+> **Phạm vi ép (ba chốt 2026-10-16):** Architect chỉ bị ép các rules điều phối/gating của chính mình (LAP-10X, G-AR-*, BT-EX governance) — xem [RULE-OWNERSHIP](../../../../skills/RULE-OWNERSHIP.md).
+
 ## Tài liệu tham chiếu
 
 - [ENGINEERING-BASELINE.md](ENGINEERING-BASELINE.md): chuẩn kỹ thuật dùng chung, chắt lọc một lần từ Btalk cho 8 vai trò.
