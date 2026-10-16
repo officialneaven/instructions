@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-PAGE-CONTRACT.md</code> · 2026-10-16 10:17 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-PAGE-CONTRACT.md</code> · 2026-10-16 11:13 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="ky-nang-fe-page-contract-template-trang-layout-primitives">Kỹ năng FE — Page Contract (template trang + layout primitives)</h1>
 <blockquote>
 <p><strong>Vấn đề gốc (distill từ ChatGPT 2026-10-16):</strong> 50 trang mà mỗi trang tự invent max-width, sidebar, gutter riêng thì 5 layout primitives cũng không cứu được drift. Thiếu <strong>hợp đồng layout</strong>: geometry contract toàn cục, template contract theo loại trang, và quy tắc ai được override cái gì.
@@ -266,6 +266,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>Grid nội dung lớn hơn 100dvh/dvw → trang hiển thị dạng <strong>rút gọn</strong> + nút "Xem thêm"; click mở <strong>popup hoặc trang mới đầy đủ</strong>. Không đổ toàn bộ overview lên trang lớn.</li>
 <li>Dạng list → <strong>auto scroll to load more</strong> (infinite scroll trong list container).</li>
 <li>Bảng, flex, các khối nằm gọn trong 1 trang (kể cả khối wrap toàn bộ nội dung bằng đúng 1 trang) → <strong>trang không được scroll</strong>; chỉ cho phép scroll <strong>bên trong</strong> component (table, grid, flex...).</li>
+<li><strong>Ngoại lệ (reconcile FE-01, 2026-10-16):</strong> trang đọc tài liệu (blog / article / docs / điều khoản) dùng <strong>document scroll bình thường</strong> — BT-PG-06 áp cho webapp/app-like pages, không áp cho trang đọc.</li>
 </ul>
 <h2 id="7-bang-chung-ban-giao">7. Bằng chứng bàn giao</h2>
 <ul>
