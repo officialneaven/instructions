@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kỹ năng FE — Component Contract (hợp đồng hành vi component)</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-COMPONENT-CONTRACT.md</code> · 2026-10-16 09:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="ky-nang-fe-component-contract-hop-ong-hanh-vi-component">Kỹ năng FE — Component Contract (hợp đồng hành vi component)</h1>
+<blockquote>
+<p><strong>Vấn đề gốc (distill từ ChatGPT 2026-10-16):</strong> design system của mình mới chỉ là "thư viện CSS đẹp" — component trông đúng trong docs nhưng chưa ai định nghĩa nó <strong>hành xử</strong> thế nào: bấm Escape thì sao? focus đi đâu khi đóng dialog? Tab có kẹt trong modal không? Component không có behavior spec thì không thể gọi là xong.
+<strong>Nguyên tắc:</strong> Mỗi component có <strong>4 hợp đồng</strong>: Semantic (HTML/ARIA) — Visual (CSS/variant/state) — Behavioral (events, keyboard, focus) — Lifecycle (mount, đóng, cleanup). CSS-first không có nghĩa là CSS-only.</p>
+</blockquote>
+<p>Áp dụng cùng <a href="KY-NANG-DESIGN-TOKENS.html">KY-NANG-DESIGN-TOKENS</a> (token) và <a href="KY-NANG-CAN-CHINH.html">KY-NANG-CAN-CHINH</a> (layout).</p>
+<hr />
+<h2 id="1-bon-hop-ong-cua-mot-component">1. Bốn hợp đồng của một component</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Hợp đồng</th>
+<th>Định nghĩa</th>
+<th>Ví dụ (Dialog)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Semantic</td>
+<td>Element HTML + ARIA role đúng</td>
+<td><code>&lt;dialog&gt;</code>, <code>role="dialog"</code></td>
+</tr>
+<tr>
+<td>Visual</td>
+<td>CSS, variant, state</td>
+<td>size, intent, density</td>
+</tr>
+<tr>
+<td>Behavioral</td>
+<td>Events, chuyển trạng thái, keyboard</td>
+<td>Escape đóng, Tab kẹt trong modal</td>
+</tr>
+<tr>
+<td>Lifecycle</td>
+<td>Mount, mở, đóng, cleanup</td>
+<td>Trả focus về nút trigger, hủy listener</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="11-api-component">1.1 API component</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Bề mặt API</th>
+<th>Hướng dẫn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variant</td>
+<td>Attribute <code>data-*</code> (<code>data-variant="primary"</code>, <code>data-size="md"</code>), không dùng modifier class</td>
+</tr>
+<tr>
+<td>Boolean state</td>
+<td>Attribute native / ARIA (<code>disabled</code>, <code>aria-pressed</code>)</td>
+</tr>
+<tr>
+<td>Nội dung</td>
+<td>Slot / children, không phải prop chuỗi <code>title</code>/<code>label</code></td>
+</tr>
+<tr>
+<td>Events</td>
+<td>DOM events native; document tên custom event</td>
+</tr>
+<tr>
+<td>Styling hook</td>
+<td>Chỉ public class, token, <code>data-*</code> đã document</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-html">&lt;button class=&quot;ds-button&quot; data-variant=&quot;primary&quot; data-size=&quot;md&quot;&gt;
+  Lưu thay đổi
+&lt;/button&gt;
+</code></pre>
+<h3 id="12-composition-over-configuration">1.2 Composition over configuration</h3>
+<ul>
+<li><code>Card</code> expose slot <code>header</code>/<code>body</code>/<code>footer</code> — không nhận prop <code>headerTitle</code>, <code>footerText</code>, <code>showDivider</code>.</li>
+<li>Configuration chỉ cho variant liệt kê được (tối đa ~5 kiểu hiển thị, ~3 cỡ). Composition cho cấu trúc nội dung.</li>
+<li>Anti-pattern: <code>Modal</code> có 14 props điều khiển layout bên trong. Nếu caller cứ phải "đánh nhau" với props thì boundary của component sai — tách nhỏ nó ra.</li>
+</ul>
+<h3 id="13-quan-ly-variant">1.3 Quản lý variant</h3>
+<ol>
+<li>Một trục variant = một attribute <code>data-*</code> (<code>data-variant</code>, <code>data-size</code>, <code>data-density</code>).</li>
+<li>Giới hạn ~5 kiểu hiển thị, ~3 cỡ mỗi component; nhiều hơn nghĩa là component đang làm 2 việc.</li>
+<li>State (hover, focus-visible, pressed, disabled, loading) <strong>trực giao</strong> với variant — xử lý trong CSS, không tạo variant mới.</li>
+<li>Document mọi tổ hợp variant được hỗ trợ chính thức; tổ hợp chưa test = chưa hỗ trợ.</li>
+</ol>
+<h3 id="14-vi-du-behavior-spec-cua-dialog">1.4 Ví dụ: behavior spec của Dialog</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Hành vi bắt buộc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mở</td>
+<td>Gọi <code>showModal()</code>; native top-layer áp dụng</td>
+</tr>
+<tr>
+<td>Focus ban đầu</td>
+<td>Đặt focus vào phần tử hợp lý theo chiến lược rõ ràng</td>
+</tr>
+<tr>
+<td>Tab / Shift+Tab</td>
+<td>Focus ở yên trong modal</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Đóng, trừ khi cancellation bị chặn một cách có chủ ý và accessible</td>
+</tr>
+<tr>
+<td>Nút đóng</td>
+<td>Đóng + emit lý do đóng nếu cần</td>
+</tr>
+<tr>
+<td>Dismiss</td>
+<td>Trả focus về trigger hoặc điểm đến hợp lý</td>
+</tr>
+<tr>
+<td>Unmount</td>
+<td>Gỡ listener, khôi phục state đã sửa</td>
+</tr>
+</tbody>
+</table></div>
+<p>Test behavior dạng <strong>invariant assertions</strong>: trigger mở được dialog; dialog có accessible name; focus di chuyển đúng; Tab không thoát modal; Escape theo policy; đóng thì focus được trả về; nội dung dài vẫn scroll/đóng được ở màn hẹp; listener được cleanup khi gỡ.</p>
+<p>Anti-pattern: component qua automated accessibility scanner → team đánh dấu "keyboard xong". Static analysis không validate được bug tương tác theo thời gian.</p>
+<h3 id="15-loading-disabled-readonly-la-3-thu-khac-nhau">1.5 Loading, disabled, readonly là 3 thứ khác nhau</h3>
+<ul>
+<li><code>disabled</code> = action không khả dụng; nút disabled native rời khỏi thứ tự Tab.</li>
+<li><code>aria-disabled="true"</code> chỉ <strong>thông báo</strong> không khả dụng, không chặn activation — phải tự implement suppression (nguy hiểm với payment: double transaction).</li>
+<li><code>aria-busy="true"</code> thông báo đang cập nhật, không chặn trùng lặp.</li>
+<li>Nút loading: giữ accessible name, chặn submit trùng, định nghĩa focus retention/cancellability.</li>
+</ul>
+<hr />
+<h2 id="2-quy-tac">2. Quy tắc</h2>
+<ul>
+<li>☐ Not done — <strong>BT-CP-01:</strong> Mọi component interactive đều có behavior spec (states, keyboard map, focus strategy, events, lifecycle) trước khi code.</li>
+<li>☐ Not done — <strong>BT-CP-02:</strong> Variant dùng <code>data-*</code> attribute; tối đa ~5 kiểu hiển thị / ~3 cỡ; state trực giao với variant.</li>
+<li>☐ Not done — <strong>BT-CP-03:</strong> Composition cho cấu trúc nội dung (slot), configuration chỉ cho variant liệt kê được.</li>
+<li>☐ Not done — <strong>BT-CP-04:</strong> Keyboard contract được test tay: Tab/Shift+Tab/Enter/Space/arrows/Escape đúng spec.</li>
+<li>☐ Not done — <strong>BT-CP-05:</strong> Component chịu được text dài, nội dung rỗng, viewport hẹp.</li>
+<li>☐ Not done — <strong>BT-CP-06:</strong> Public API có document; internal selector đánh dấu private, docs không hướng dẫn selector phụ thuộc cấu trúc internal.</li>
+</ul>
+<h2 id="3-bang-chung-ban-giao">3. Bằng chứng bàn giao</h2>
+<ul>
+<li>File behavior spec + ví dụ live light/dark cho mọi variant được hỗ trợ.</li>
+<li>Kết quả test keyboard tay + test invariant (mục 1.4).</li>
+<li>Visual regression baseline đã duyệt.</li>
+</ul>
+<p><strong>Nguồn:</strong> distill từ ChatGPT 2026-10-16 (prompt 1 + follow-up) — phần "component cần behavioral specification, không chỉ CSS variants".</p>
+</div></body></html>
