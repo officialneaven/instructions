@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chính sách ngoại lệ (Exception Policy)</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · docs</div>
+<div class="meta">Tự động render từ <code>docs/CHINH-SACH-NGOAI-LE.md</code> · 2026-10-16 09:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="chinh-sach-ngoai-le-exception-policy">Chính sách ngoại lệ (Exception Policy)</h1>
+<blockquote>
+<p><strong>Vấn đề gốc (distill từ ChatGPT 2026-10-16):</strong> standard không có cơ chế ngoại lệ thì sẽ <strong>mục rữa</strong> theo một trong hai cách: hoặc team lách luật âm thầm (standard thành giấy), hoặc standard phình to vì cố cover mọi case (standard thành bách khoa toàn thư không ai đọc). Ngoại lệ phải là <strong>bản ghi có quản trị</strong>, không phải lời xin phép miệng.
+<strong>Nguyên tắc:</strong> Ngoại lệ nhỏ nhất có thể, có owner, có lý do, có thời hạn. Không ngoại lệ nào được override an toàn / bảo mật / accessibility.</p>
+</blockquote>
+<hr />
+<h2 id="1-format-ban-ghi-ngoai-le">1. Format bản ghi ngoại lệ</h2>
+<pre><code class="language-yaml">exception:
+  id: FE-EX-0042
+  standard: B  # chuẩn nào (A/B/C/...)
+  rule: approved-spacing-scale
+  scope:
+    component: checkout-totals
+  reason: &quot;Optical alignment với tabular numerals cần nudge 2px&quot;
+  owner: fe-platform
+  expires: 2026-12-31  # null nếu là ngoại lệ vĩnh viễn có ADR
+</code></pre>
+<h2 id="2-chinh-sach">2. Chính sách</h2>
+<ol>
+<li><strong>Phạm vi nhỏ nhất có thể</strong> — một component, một rule, không blanket exception.</li>
+<li><strong>Không bao giờ</strong> override: an toàn, bảo mật, accessibility, toàn vẹn dữ liệu.</li>
+<li>Mọi exception đều có <strong>owner + reason</strong> — không reason thì không phải exception, là vi phạm.</li>
+<li>Exception <strong>tạm thời</strong> phải có expiry; hết hạn → CI fail sau grace period cho đến khi gia hạn hoặc sửa.</li>
+<li>Exception <strong>vĩnh viễn</strong> phải có ADR hoặc cập nhật standard — không được "tạm" mãi mãi.</li>
+<li><strong>Chống exception creep:</strong> cùng một rule bị exception quá 3 lần trong 6 tháng → xem lại rule (có thể rule sai, không phải team lười).</li>
+</ol>
+<h2 id="3-quy-trinh">3. Quy trình</h2>
+<pre><code>Phát hiện cần ngoại lệ
+  → Viết exception record (format mục 1)
+  → Architect duyệt (rủi ro thấp) / ba duyệt (rủi ro cao)
+  → Merge kèm record → CI theo dõi expiry
+  → Hết hạn: gia hạn có lý do mới, hoặc sửa code cho đúng chuẩn, hoặc nâng thành ADR
+</code></pre>
+<h2 id="4-quy-tac">4. Quy tắc</h2>
+<ul>
+<li>☐ Not done — <strong>BT-EX-01:</strong> Mọi điểm không tuân chuẩn đều có exception record hoặc được sửa cho đúng chuẩn — không có "để đó tính sau".</li>
+<li>☐ Not done — <strong>BT-EX-02:</strong> Exception tạm thời có expiry; CI fail khi hết hạn chưa xử lý.</li>
+<li>☐ Not done — <strong>BT-EX-03:</strong> Không exception nào chạm vào an toàn/bảo mật/a11y/toàn vẹn dữ liệu.</li>
+<li>☐ Not done — <strong>BT-EX-04:</strong> Review định kỳ: rule nào bị exception nhiều → sửa rule.</li>
+</ul>
+<h2 id="5-bang-chung-ban-giao">5. Bằng chứng bàn giao</h2>
+<ul>
+<li>Registry exception (file hoặc bảng) với đầy đủ id/standard/rule/scope/reason/owner/expires.</li>
+<li>CI check expiry PASS.</li>
+</ul>
+<p><strong>Nguồn:</strong> distill từ ChatGPT 2026-10-16 (prompt 3 + follow-up) — "Define an exception policy or the standards will decay".</p>
+</div></body></html>
