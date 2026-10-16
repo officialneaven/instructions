@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / QCAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs/execute/QCAgent/skills/QUY-TRINH-AUDIT-THEO-VONG.md</code> · 2026-10-16 10:44 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs/execute/QCAgent/skills/QUY-TRINH-AUDIT-THEO-VONG.md</code> · 2026-10-16 11:03 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="quy-trinh-audit-theo-vong-audit_n-fixreport_n-audit_n1">Quy trình Audit theo vòng — audit_N → fixReport_N → audit_N+1</h1>
 <blockquote>
 <p>Chuẩn của Danny (2026-10-06): <strong>mỗi lần audit là một vòng riêng, nằm trong folder riêng</strong>. Fix xong lại audit lại — vòng mới, số mới, không ghi đè vòng cũ. Lịch sử audit phải đọc được từ đầu đến cuối như một cuốn sổ.</p>
@@ -81,18 +81,41 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>Audit của dự án: <code>&lt;dự-án&gt;/audit/</code> (local) hoặc <code>.repo/&lt;TênDựÁn&gt;/audit/</code> (Drive) — một dự án chỉ dùng một chỗ, thống nhất từ đầu.</li>
 <li><strong>Không nhầm</strong> với <code>docs/execute/QCAgent/skills/</code> — đó là nơi chứa <strong>chuẩn</strong> audit (checklist tốt/kém), không phải báo cáo vòng audit của dự án.</li>
 </ul>
-<h2 id="5-audit-full-team-khi-ba-yeu-cau-luat-nha-ba-chot-2026-10-16">5. Audit full-team khi ba yêu cầu (luật nhà, ba chốt 2026-10-16)</h2>
-<p>Khi ba nói <strong>"audit"</strong> (không chỉ rõ phạm vi hẹp), đó là lệnh <strong>audit full-team</strong> — do <strong>Architect điều phối</strong>, không phải chỉ QC làm:</p>
-<ol>
-<li><strong>Architect phát lệnh</strong> audit, chỉ định vòng số mấy, phạm vi, ref dùng để đối chiếu.</li>
-<li><strong>Mỗi Agent tự rà soát output của chính mình theo rules của Agent đó</strong> (tra <a href="../../../../skills/RULE-OWNERSHIP.html">RULE-OWNERSHIP</a>):</li>
-<li>BA rà theo BT-RQ / BT-BA / BT-FL</li>
-<li>FE rà theo BT-TK / BT-CC / BT-CP / BT-PG / BT-AS / BT-PA / BT-FE</li>
-<li>BE rà theo BT-BE; Data rà theo BT-DATA</li>
-<li>Security rà theo G-SE; Platform rà theo G-PL</li>
-<li><strong>Mỗi Agent viết báo cáo rà soát của mình</strong>: mã rule đã rà, bằng chứng, kết luận đạt/chưa đạt từng rule.</li>
-<li><strong>QC verify độc lập sau đó</strong> + kiểm tra chéo — không dùng rule của Agent A để đánh Agent B.</li>
-<li><strong>Architect tổng hợp</strong> toàn team, chấm điểm từng role (<a href="../../../../skills/GATING-ARCHITECT.html">GATING-ARCHITECT</a>), ra quyết định qua cổng hay làm lại.</li>
-</ol>
-<p>Ép tại: Architect (điều phối) + quy trình này. Không Agent nào được "ngồi chờ QC audit hộ".</p>
+<h2 id="5-pham-vi-audit-4-muc-luat-nha-ba-chot-2026-10-16-revise-2026-10-16-theo-audit-chatgpt-khong-mac-inh-full-team">5. Phạm vi audit — 4 mức (luật nhà, ba chốt 2026-10-16; revise 2026-10-16 theo audit ChatGPT: không mặc định full-team)</h2>
+<p>Không phải mọi lệnh "audit" đều là full-team. Architect xác định phạm vi theo 4 mức:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Mức</th>
+<th>Phạm vi</th>
+<th>Ai làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Audit component</strong></td>
+<td>1 component / 1 file / 1 rule cụ thể</td>
+<td>Owner tự kiểm + QC độc lập có mục tiêu</td>
+</tr>
+<tr>
+<td><strong>Audit tính năng</strong></td>
+<td>1 tính năng end-to-end (các layer liên quan)</td>
+<td>Owners các layer + QC tích hợp</td>
+</tr>
+<tr>
+<td><strong>Audit release</strong></td>
+<td>1 đợt release / 1 milestone</td>
+<td>Review đầy đủ specialist (FE/BE/Data/QC/Security/Platform)</td>
+</tr>
+<tr>
+<td><strong>Audit toàn hệ thống</strong></td>
+<td>Toàn bộ hệ thống hoặc toàn bộ instruction</td>
+<td>Full-team: mỗi Agent tự rà theo rules của mình, QC verify độc lập, Architect tổng hợp</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quy tắc gọi:
+- Ba nói "audit" không chỉ rõ phạm vi → Architect <strong>xác nhận phạm vi</strong> với ba (mặc định đề xuất: mức hẹp nhất bao phủ công việc vừa xong). Không tự mặc định full-team.
+- <strong>Full-team chỉ khi ba gọi rõ</strong> "audit full-team" / "audit toàn hệ thống".
+- Mỗi Agent được gọi chỉ rà theo rules của chính Agent đó (tra <a href="../../../../skills/RULE-OWNERSHIP.html">RULE-OWNERSHIP</a>), viết báo cáo riêng; QC verify độc lập sau; Architect tổng hợp + chấm điểm + quyết định qua cổng.</p>
 </div></body></html>
