@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs\execute\FEAgent\skills\FE-INFORMATION-HIERARCHY.md</code> · 2026-10-09 18:28 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/FE-INFORMATION-HIERARCHY.md</code> · 2026-10-16 10:21 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="bai-toan-trinh-bay-thong-tin-quyet-inh-layout-nhu-the-nao">BÀI TOÁN TRÌNH BÀY THÔNG TIN — Quyết định Layout như thế nào</h1>
 <blockquote>
 <p><strong>Bài toán gốc:</strong> Người dùng có 100 thông tin muốn biết. Màn hình chỉ chứa được 12.
@@ -85,6 +85,16 @@ Cần trong 1 lần cuộn mắt         → TẦNG 2 (List, 1 dòng)
 Cần khi điều tra                  → TẦNG 3 (Detail, tab)
 Cần khi kế toán cuối năm         → báo cáo/export/giao diện theo tác vụ đã chốt, không tự loại khỏi UI
 </code></pre>
+<hr />
+<h1 id="luat-nha-quy-tac-so-5-khi-trinh-bay-thong-tin-ba-chot-2026-10-16">LUẬT NHÀ — QUY TẮC SỐ 5 KHI TRÌNH BÀY THÔNG TIN (ba chốt 2026-10-16)</h1>
+<blockquote>
+<p>Trang chính / trang khái quát (home...) không phải nơi đổ toàn bộ dữ liệu. Áp dụng <strong>quy tắc số 5</strong> ở hai chiều — số lượng item và số field mỗi item. Muốn xem thêm → popup hoặc trang chi tiết, không nhồi vào trang khái quát. Xem thêm <a href="KY-NANG-PAGE-CONTRACT.html">BT-PG-06</a> (trang rút gọn + "Xem thêm").</p>
+</blockquote>
+<p><strong>Chiều 1 — mỗi khối trên trang khái quát: tối đa 5 item mới nhất.</strong>
+Ví dụ: home có khối "Người dùng mới" → chỉ hiện 5 người dùng mới nhất. Muốn xem thêm → nút "Xem thêm" mở popup hoặc trang danh sách đầy đủ.</p>
+<p><strong>Chiều 2 — mỗi item: tối đa 5 thông tin khái quát nhất.</strong>
+Ví dụ trang danh sách người dùng (mỗi record gọi tạm là A): mỗi A chỉ hiện 5 thông tin khái quát nhất — ảnh, tên + tuổi, contacts, ID (nếu là nhân viên; khách hàng thì không), nút CRUD (chỉnh sửa nhanh, <strong>không phải</strong> chi tiết). Muốn xem thêm → click vào A → mở <strong>trang hồ sơ chi tiết</strong> của người dùng đó (đây mới là nơi hiển thị đầy đủ).</p>
+<p><strong>Người dùng chỉ là ví dụ — áp dụng cho mọi loại đối tượng khác</strong> (tour, đơn hàng, bài viết, sản phẩm...): trang khái quát = tối đa 5 item mới nhất × tối đa 5 field khái quát nhất mỗi item; chi tiết đầy đủ luôn nằm ở popup/trang riêng.</p>
 <hr />
 <h1 id="phan-2-cong-thuc-cham-iem-quan-trong">PHẦN 2 — CÔNG THỨC CHẤM ĐIỂM QUAN TRỌNG</h1>
 <h2 id="21-thang-iem-cho-moi-thong-tin-010">2.1 Thang điểm cho mỗi thông tin (0–10)</h2>
