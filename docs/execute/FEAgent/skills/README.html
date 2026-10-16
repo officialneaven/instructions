@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/README.md</code> · 2026-10-16 08:50 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/README.md</code> · 2026-10-16 09:55 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="skills-fe-agent">Skills — FE Agent</h1>
 <p>Tài liệu tại đây bổ sung cách thiết kế và triển khai giao diện; không thay thế <a href="../../../../framework/QUY-TRINH-MULTI-AGENT.html">quy trình phối hợp</a>, yêu cầu dự án hoặc đặc tả hiện hành tại <code>docs/plan/BAData/roundXX.md</code>.</p>
 <h2 id="tai-lieu-tham-chieu">Tài liệu tham chiếu</h2>
@@ -35,8 +35,12 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li><a href="FE-ONE-SHOT-FRAMEWORK.md">FE-ONE-SHOT-FRAMEWORK.md</a>: phối hợp BA → UI → UX → Code, trạng thái giao diện và kiểm tra bàn giao.</li>
 <li><a href="FE-INFORMATION-HIERARCHY.md">FE-INFORMATION-HIERARCHY.md</a>: chọn, phân tầng và trình bày thông tin theo nhu cầu người dùng.</li>
 <li><a href="FFCLS-LAYOUT-SYSTEM.md">FFCLS-LAYOUT-SYSTEM.md</a>: tổ chức frame, layout, spacing và token nhất quán.</li>
-<li><a href="KY-NANG-DESIGN-TOKENS.md">KY-NANG-DESIGN-TOKENS.md</a>: design tokens và variables — một nguồn sự thật cho mọi giá trị visual, cấm magic number trong component (C10).</li>
-<li><a href="KY-NANG-CAN-CHINH.md">KY-NANG-CAN-CHINH.md</a>: căn chỉnh và nhịp visual — gióng mép, đối xứng padding–gap, nhịp dọc nhất quán.</li>
+<li><a href="KY-NANG-DESIGN-TOKENS.md">KY-NANG-DESIGN-TOKENS.md</a>: design tokens và variables v2 — kiến trúc 3 tầng (primitive/semantic/component), registry JSON là nguồn sự thật, phân biệt quyết định thiết kế vs cơ học CSS, audit bằng AST lint (C10, C14).</li>
+<li><a href="KY-NANG-CAN-CHINH.md">KY-NANG-CAN-CHINH.md</a>: căn chỉnh và nhịp visual v2 — gióng mép theo track, đối xứng padding–gap theo mức quan hệ + phân tầng proximity, nhịp dọc phân cấp, ma trận verify.</li>
+<li><a href="KY-NANG-COMPONENT-CONTRACT.md">KY-NANG-COMPONENT-CONTRACT.md</a>: hợp đồng hành vi component — 4 hợp đồng (semantic/visual/behavioral/lifecycle), variant bằng data-*, composition over configuration (C14).</li>
+<li><a href="KY-NANG-ASYNC-STATES.md">KY-NANG-ASYNC-STATES.md</a>: 8 trạng thái bất đồng bộ bắt buộc, chống race condition, chính sách mutation, hòa giải realtime (C14).</li>
+<li><a href="KY-NANG-PAGE-CONTRACT.md">KY-NANG-PAGE-CONTRACT.md</a>: template trang + layout primitives, geometry contract toàn cục, container query, chiến lược responsive cho data table (C14).</li>
+<li><a href="KY-NANG-HIEU-NANG-A11Y.md">KY-NANG-HIEU-NANG-A11Y.md</a>: ngưỡng Core Web Vitals + attribution LCP/INP/CLS, thanh accessibility WCAG 2.2 AA tối thiểu, protocol test tay (C14).</li>
 </ul>
 <h2 id="cach-ap-dung">Cách áp dụng</h2>
 <ol>
