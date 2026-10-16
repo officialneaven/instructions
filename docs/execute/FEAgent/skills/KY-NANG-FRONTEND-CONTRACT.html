@@ -25,11 +25,11 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs\execute\FEAgent\skills\KY-NANG-FRONTEND-CONTRACT.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-FRONTEND-CONTRACT.md</code> · 2026-10-16 12:19 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="ky-nang-fe-giao-dien-khop-contract-va-trang-thai">Kỹ năng FE — giao diện khớp contract và trạng thái</h1>
 <p>Nguồn: <code>standards.frontend</code> trong <a href="../../../../-old/references/Btalk-skills-2026-10-07/fe-dev.yaml">fe-dev.yaml</a>, visual checks của <a href="../../../../-old/references/Btalk-skills-2026-10-07/vision.yaml">vision.yaml</a>. Đọc <a href="../../../plan/architect/skills/ENGINEERING-BASELINE.html">nền tảng chung</a>; giữ các skills thiết kế hiện có cho bố cục/thứ bậc thông tin.</p>
 <ul>
-<li>☐ Not done — <strong>BT-FE-01:</strong> Dùng contract BE/BAData và một lớp API/client chuẩn; chốt tên/kiểu/đơn vị trường, auth/tenant, lỗi và reconnect. Giữ dữ liệu từ BE đã xử lý/lưu DB, không gọi nguồn ngoài hoặc truy cập DB để lách hợp đồng.</li>
+<li>☐ Not done — <strong>BT-FE-01:</strong> Dùng contract BE/BAData và một lớp API/client chuẩn; chốt tên/kiểu/đơn vị trường, auth/tenant, lỗi và reconnect. Giữ dữ liệu từ BE đã xử lý/lưu DB, không gọi nguồn ngoài hoặc truy cập DB để lách hợp đồng. <strong>FE chỉ đọc để hiển thị</strong> — cấm tính toán nghiệp vụ ở FE, mọi tính toán thuộc về BE (<a href="../../BEAgent/skills/KY-NANG-BACKEND-CONTRACT.html">BT-BE-05</a>).</li>
 <li>☐ Not done — <strong>BT-FE-02:</strong> Nếu dùng React: component thuần, hooks đúng quy tắc, không mutate props, key ổn định, effect/subscription cleanup và trạng thái null rõ. Chỉ memoize/lazy load/chia bundle khi có nhu cầu hoặc phép đo; không buộc mọi stack dùng React/function component.</li>
 <li>☐ Not done — <strong>BT-FE-03:</strong> Dùng semantic HTML, nhãn/tên truy cập, keyboard/focus và CSS tokens theo design system; kiểm mobile/tablet/desktop. Thể hiện loading/empty/error/permission/reconnect, tránh trạng thái mâu thuẫn và escape/sanitize theo ngữ cảnh nội dung.</li>
 <li>☐ Not done — <strong>BT-FE-04:</strong> Chạy lint/type/build phù hợp rồi kiểm hành trình thật với BE; cung cấp trang/trạng thái thay đổi và screenshot baseline nếu có cho QC. Loại debug log không cần ở production, vẫn giữ báo lỗi có cấu trúc và đã redact. Build PASS không tự xác nhận visual/a11y.</li>
