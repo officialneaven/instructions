@@ -13,6 +13,8 @@ Tài liệu tại đây bổ sung phương pháp audit và cách lưu bằng ch�
 - [VISUAL-QA-FAANG.md](VISUAL-QA-FAANG.md): hướng dẫn kiểm tra giao diện và bằng chứng trực quan.
 - [CHECKLIST-UI-TOT.md](CHECKLIST-UI-TOT.md), [CHECKLIST-UI-KEM.md](CHECKLIST-UI-KEM.md): đối chiếu điểm tốt và anti-patterns theo phạm vi áp dụng.
 - [CHECKLIST-500-LOI-TRINH-BAY-THONG-TIN.md](CHECKLIST-500-LOI-TRINH-BAY-THONG-TIN.md): mục lục bộ 500 lỗi trình bày & ngữ nghĩa thông tin — 5 phần (P1 trình bày 120, P2 ngữ nghĩa 100, P3 thông tin quyết định 120, P4 ý nghĩa mục 80, P5 điều kiện trình bày 80); ghi finding theo mã `Pn-XXX`.
+
+> Reconcile QA-02 (2026-10-16): bộ 500 là **catalogue để chọn theo rủi ro/phạm vi**, không phải suite bắt buộc chạy hết mỗi lần. QC chọn mục theo yêu cầu bị ảnh hưởng; chạy mù toàn bộ = rote pass/fail.
 - [QA-LAB-TEMPLATE.html](QA-LAB-TEMPLATE.html): theo dõi giả định và bằng chứng thực tế; xuất/lưu kết quả kèm báo cáo vòng, không chỉ giữ trong trình duyệt.
 
 ## Cách áp dụng
