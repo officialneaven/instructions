@@ -64,6 +64,8 @@ Ví dụ trang danh sách người dùng (mỗi record gọi tạm là A): mỗi
 
 **Người dùng chỉ là ví dụ — áp dụng cho mọi loại đối tượng khác** (tour, đơn hàng, bài viết, sản phẩm...): trang khái quát = tối đa 5 item mới nhất × tối đa 5 field khái quát nhất mỗi item; chi tiết đầy đủ luôn nằm ở popup/trang riêng.
 
+**Ngoại lệ (reconcile FE-05, 2026-10-16):** thông tin **an toàn / hành động đang chờ / trạng thái khẩn** luôn được ưu tiên hiển thị, được vượt 5 khi cần — 5 là heuristic mặc định, không phải trần cứng cho thông tin sống còn.
+
 ---
 
 # PHẦN 2 — CÔNG THỨC CHẤM ĐIỂM QUAN TRỌNG
