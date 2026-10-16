@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kỹ năng FE — Căn chỉnh & nhịp visual (alignment)</title><style>
+<title>Kỹ năng FE — Căn chỉnh & nhịp visual (v2)</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
 body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
@@ -25,17 +25,18 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-CAN-CHINH.md</code> · 2026-10-16 08:50 (Asia/Saigon) · .md là bản chuẩn</div>
-<h1 id="ky-nang-fe-can-chinh-nhip-visual-alignment">Kỹ năng FE — Căn chỉnh &amp; nhịp visual (alignment)</h1>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-CAN-CHINH.md</code> · 2026-10-16 09:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="ky-nang-fe-can-chinh-nhip-visual-v2">Kỹ năng FE — Căn chỉnh &amp; nhịp visual (v2)</h1>
 <blockquote>
 <p><strong>Vấn đề gốc (ba Danny đánh giá 2026-10-16):</strong> con chưa biết căn chỉnh — các khối lệch mép, khoảng cách chỗ thưa chỗ dày, nhìn là thấy "tự code" chứ không phải "thiết kế".
+<strong>v2 (revise 2026-10-16 từ phản biện ChatGPT):</strong> giữ luật đối xứng padding–gap ba duyệt 2026-10-11, nhưng <strong>bổ sung phân tầng quan hệ</strong> — luật đối xứng áp dụng trong cùng một mức quan hệ, không ép mọi gap trong toolbar về một số. Sửa 3 điểm yếu: (1) "chung đường mép" phải chỉ rõ là <strong>mép của box nào</strong> (border/padding/content/optical); (2) "2–3 bậc spacing" chưa đủ — cần <strong>phân cấp vai trò</strong> (section/group/field); (3) screenshot 3 viewport <strong>không chứng minh được</strong> căn chỉnh đúng — cần ma trận verify.
 <strong>Nguyên tắc:</strong> Mọi phần tử trên màn hình phải gióng theo một hệ lưới chung. Người dùng không đọc spec, họ <strong>nhìn</strong> — lệch 4px cũng thấy.</p>
 </blockquote>
 <p>Áp dụng cùng <a href="FFCLS-LAYOUT-SYSTEM.html">FFCLS</a> (padding định biên, gap định quan hệ) và <a href="KY-NANG-DESIGN-TOKENS.html">KY-NANG-DESIGN-TOKENS</a> (mọi khoảng cách là token).</p>
 <hr />
-<h2 id="1-ba-luat-can-chinh">1. Ba luật căn chỉnh</h2>
-<h3 id="luat-1-giong-mep-edge-alignment">Luật 1 — Gióng mép (edge alignment)</h3>
-<p>Mọi khối cùng cột phải chung một đường mép trái/phải. Không có khối nào "thò ra" 8px so với hàng xóm trừ khi là chủ ý thiết kế đã ghi rõ.</p>
+<h2 id="1-ba-luat-can-chinh-v2">1. Ba luật căn chỉnh (v2)</h2>
+<h3 id="luat-1-giong-mep-theo-track-edge-alignment">Luật 1 — Gióng mép theo track (edge alignment)</h3>
+<p>Các phần tử cùng một alignment track phải chung <strong>cùng một mép của cùng một loại box</strong> (border box / padding box / content box — phải chỉ rõ, mặc định là content box của parent). Không tính "nhìn bằng mắt", mà dùng <strong>chung một grid track hoặc content box của parent</strong> — cấm margin độc lập tính bằng mắt cho từng khối.</p>
 <pre><code class="language-text">ĐÚNG:                    SAI:
 ┌──────────────┐         ┌──────────────┐
 │ Tiêu đề      │           │ Tiêu đề    │
@@ -43,21 +44,116 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 │ │ Card     │ │         │ │ Card     │ │
 │ └──────────┘ │           └──────────┘ │
 └──────────────┘         └──────────────┘
-mép trái thẳng hàng       card lệch 8px
+chung content box         card lệch 8px do margin riêng
+của parent
 </code></pre>
-<h3 id="luat-2-oi-xung-paddinggap-luat-nha-ba-duyet-2026-10-11">Luật 2 — Đối xứng padding–gap (luật nhà, ba duyệt 2026-10-11)</h3>
-<p>Padding ~12px thì gap giữa các phần ~12px. Mức trình bày nào thì khoảng cách trong/ngoài của mức đó tương quan đối xứng. Section lớn (padding 24px) thì gap giữa các section ~24px; card con (padding 12px) thì gap giữa các card ~12px.</p>
-<h3 id="luat-3-nhip-doc-nhat-quan-vertical-rhythm">Luật 3 — Nhịp dọc nhất quán (vertical rhythm)</h3>
-<p>Khoảng cách giữa các section trên một trang chỉ dùng 2–3 bậc trong thang spacing (ví dụ 16/24/32). Trang nào section cách nhau lúc 18px lúc 27px lúc 31px là chưa qua cổng.</p>
+<p>Ngoại lệ optical (glyph text, icon) được phép nudge 1–2px nhưng <strong>phải ghi lý do</strong> trong exception record. Lỗi kinh điển cần tránh: double-padding — content lồng nhau thụt vào quá sâu.</p>
+<h3 id="luat-2-oi-xung-paddinggap-theo-muc-quan-he-luat-nha-ba-duyet-2026-10-11-bo-sung-phan-tang">Luật 2 — Đối xứng padding–gap theo mức quan hệ (luật nhà, ba duyệt 2026-10-11, bổ sung phân tầng)</h3>
+<p>Luật ba duyệt giữ nguyên ý: <strong>mức trình bày nào thì khoảng cách trong/ngoài của mức đó tương quan đối xứng</strong>. Bổ sung từ phản biện: các mức quan hệ <strong>khác nhau</strong> thì gap <strong>khác nhau</strong> theo phân cấp gần gũi (proximity hierarchy) — không ép mọi gap về một số.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Mức quan hệ</th>
+<th>Gap mặc định</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>icon → label</td>
+<td>4–8px</td>
+<td>icon + chữ trong nút</td>
+</tr>
+<tr>
+<td>label → control</td>
+<td>4–8px</td>
+<td>nhãn + ô nhập</td>
+</tr>
+<tr>
+<td>control liên quan</td>
+<td>8–12px</td>
+<td>các nút trong toolbar</td>
+</tr>
+<tr>
+<td>control → action</td>
+<td>16–24px</td>
+<td>form → nút submit</td>
+</tr>
+<tr>
+<td>group khác nhau</td>
+<td>24–32px</td>
+<td>các card trong section</td>
+</tr>
+<tr>
+<td>section lớn</td>
+<td>32–64px</td>
+<td>các vùng trang</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quy tắc: gap giữa các group <strong>không liên quan</strong> thường phải lớn hơn gap giữa các phần tử <strong>liên quan chặt</strong>. Trong cùng một mức quan hệ: padding ~12px thì gap ~12px (đối xứng theo luật ba duyệt).</p>
+<pre><code class="language-text">Toolbar ĐÚNG:                    Toolbar SAI (ép đối xứng mù):
+padding ngoài 16px               mọi gap đều 16px
+icon–label gap 8px               → icon cách chữ quá xa,
+control liên quan gap 12px         group dính vào nhau,
+group gap 24px                   khó đọc
+</code></pre>
+<h3 id="luat-3-nhip-doc-phan-cap-vertical-rhythm">Luật 3 — Nhịp dọc phân cấp (vertical rhythm)</h3>
+<p>Không chỉ giới hạn số bậc spacing — mỗi bậc phải gắn với <strong>vai trò cấu trúc</strong>:</p>
+<pre><code class="language-css">.ds-page {
+  --_section-gap: clamp(1.5rem, 1rem + 1vw, 2.5rem); /* section lớn */
+  --_group-gap: var(--ds-space-6);                    /* group trong section */
+  --_field-gap: var(--ds-space-3);                     /* field trong group */
+  display: grid;
+  gap: var(--_section-gap);
+}
+</code></pre>
+<p>Form, group, field có trách nhiệm cấu trúc khác nhau — 3 con số không gắn vai trò không đảm bảo đúng phân cấp.</p>
+<p><strong>Quyền sở hữu spacing (từ phản biện):</strong> parent sở hữu khoảng cách giữa các con (dùng <code>gap</code>); component sở hữu padding nội bộ của mình. Cấm <code>margin</code> dùng để căn chỉnh giữa các khối anh em — nhưng <code>margin-inline: auto</code> để căn giữa và các ngoại lệ kỹ thuật được phép.</p>
 <hr />
-<h2 id="2-checklist-can-chinh-truoc-khi-giao">2. Checklist căn chỉnh trước khi giao</h2>
+<h2 id="2-checklist-can-chinh-truoc-khi-giao-v2">2. Checklist căn chỉnh trước khi giao (v2)</h2>
 <ul>
-<li>☐ Not done — <strong>BT-CC-01:</strong> Chụp screenshot, kẻ đường gióng mép trái/phải của từng cột — mọi khối cùng cột phải chạm đường gióng.</li>
-<li>☐ Not done — <strong>BT-CC-02:</strong> Mọi khoảng cách đều là token <code>--space-*</code> (không số lẻ), đối chiếu luật đối xứng padding–gap.</li>
+<li>☐ Not done — <strong>BT-CC-01:</strong> Chụp screenshot, kẻ đường gióng mép của từng track — mọi khối cùng track phải chạm đường gióng (sai số cho phép ≤ 1px CSS cho các mép yêu cầu gióng chính xác).</li>
+<li>☐ Not done — <strong>BT-CC-02:</strong> Mọi khoảng cách đều là token <code>--space-*</code> hoặc exception có lý do; đối chiếu bảng phân tầng quan hệ (luật 2).</li>
 <li>☐ Not done — <strong>BT-CC-03:</strong> Text trong cùng một khối gióng baseline chung; không để tiêu đề card này cao hơn card kia 2px.</li>
 <li>☐ Not done — <strong>BT-CC-04:</strong> Icon + text luôn căn giữa theo trục cross (dùng flex <code>align-items: center</code>, không margin-top vá).</li>
-<li>☐ Not done — <strong>BT-CC-05:</strong> Kiểm tra ở 3 viewport (desktop 1920, portrait 390, landscape 844): căn chỉnh đúng ở desktop nhưng vỡ ở mobile = chưa xong.</li>
+<li>☐ Not done — <strong>BT-CC-05 (v2):</strong> Verify theo <strong>ma trận</strong>, không chỉ 3 viewport:</li>
 </ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Chiều</th>
+<th>Các case bắt buộc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Viewport</td>
+<td>320, 375, 768, 1440px</td>
+</tr>
+<tr>
+<td>Container component</td>
+<td>hẹp, thường, rộng</td>
+</tr>
+<tr>
+<td>Nội dung</td>
+<td>ngắn, dài, rỗng</td>
+</tr>
+<tr>
+<td>State</td>
+<td>default, loading, error</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>thường, phóng to 200%</td>
+</tr>
+<tr>
+<td>Theme</td>
+<td>light, dark</td>
+</tr>
+</tbody>
+</table></div>
+<p>Không cần full tổ hợp — chọn combo theo rủi ro. Pixel-compare không thay thế review mắt người về cân bằng quang học.</p>
 <hr />
 <h2 id="3-loi-can-chinh-kinh-ien-tu-nhatrangtour">3. Lỗi căn chỉnh kinh điển (từ NhaTrangTour)</h2>
 <div class="table-scroll"><table>
@@ -89,13 +185,19 @@ mép trái thẳng hàng       card lệch 8px
 <td>Card cao thấp khác nhau do nội dung</td>
 <td>Card cùng hàng <code>align-items: stretch</code>, nội dung co giãn bên trong</td>
 </tr>
+<tr>
+<td>Ép đối xứng mù</td>
+<td>Toolbar mọi gap bằng nhau, khó đọc</td>
+<td>Phân tầng quan hệ (luật 2 v2)</td>
+</tr>
 </tbody>
 </table></div>
 <hr />
 <h2 id="4-bang-chung-ban-giao">4. Bằng chứng bàn giao</h2>
 <ul>
-<li>Screenshot 3 viewport có kẻ đường gióng (vẽ đè bằng công cụ annotate), ghi rõ từng đường.</li>
-<li>Bảng đối chiếu khoảng cách: vị trí → token đã dùng → đúng luật đối xứng nào.</li>
-<li>Không có <code>margin</code> dùng để căn chỉnh (grep <code>margin</code> trong CSS layout = 0 kết quả ngoài trường hợp đặc biệt đã ghi lý do).</li>
+<li>Screenshot các viewport trong ma trận có kẻ đường gióng (annotate), ghi rõ từng đường.</li>
+<li>Bảng đối chiếu khoảng cách: vị trí → token đã dùng → mức quan hệ (luật 2 v2).</li>
+<li>Không có <code>margin</code> dùng để căn chỉnh giữa các khối anh em (ngoại lệ <code>margin-inline: auto</code> và kỹ thuật được phép).</li>
 </ul>
+<p><strong>Lịch sử revise:</strong> v1 (2026-10-16) → v2 (2026-10-16): giữ luật đối xứng ba duyệt, bổ sung phân tầng quan hệ; luật 1 chỉ rõ loại box; luật 3 gắn vai trò cấu trúc; BT-CC-05 thành ma trận verify.</p>
 </div></body></html>
