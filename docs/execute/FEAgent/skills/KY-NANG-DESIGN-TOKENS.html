@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kỹ năng FE — Design Tokens & Variables (tái sử dụng)</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-DESIGN-TOKENS.md</code> · 2026-10-16 08:50 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="ky-nang-fe-design-tokens-variables-tai-su-dung">Kỹ năng FE — Design Tokens &amp; Variables (tái sử dụng)</h1>
+<blockquote>
+<p><strong>Vấn đề gốc (ba Danny đánh giá 2026-10-16):</strong> con còn yếu ở tái sử dụng token/variables — mỗi component tự đặt màu, padding, radius riêng nên giao diện NhaTrangTour lệch lạc, sửa một chỗ vỡ chỗ khác.
+<strong>Nguyên tắc:</strong> Mọi giá trị visual (màu, khoảng cách, chữ, bo góc, bóng, z-index, chuyển động) chỉ được định nghĩa <strong>một lần</strong> trong file tokens, component chỉ được <strong>dùng lại</strong> qua <code>var()</code>. Giá trị hard-code trong component là lỗi.</p>
+</blockquote>
+<p>Áp dụng cùng <a href="FFCLS-LAYOUT-SYSTEM.html">FFCLS</a> (quy tắc 11: một nguồn sự thật cho dimensions/tokens) và <a href="FE-ONE-SHOT-FRAMEWORK.html">FE-ONE-SHOT-FRAMEWORK</a> (tầng Code: File + Token + Contract).</p>
+<hr />
+<h2 id="1-token-taxonomy-8-nhom-bat-buoc">1. Token taxonomy — 8 nhóm bắt buộc</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Prefix</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Màu sắc</td>
+<td><code>--color-*</code></td>
+<td><code>--color-brand-600</code>, <code>--color-text-primary</code>, <code>--color-danger</code></td>
+</tr>
+<tr>
+<td>Khoảng cách</td>
+<td><code>--space-*</code></td>
+<td><code>--space-1</code> … <code>--space-16</code> (bước 4px)</td>
+</tr>
+<tr>
+<td>Chữ</td>
+<td><code>--text-*</code>, <code>--font-*</code></td>
+<td><code>--text-body-md</code>, <code>--font-weight-bold</code></td>
+</tr>
+<tr>
+<td>Bo góc</td>
+<td><code>--radius-*</code></td>
+<td><code>--radius-sm/md/lg/full</code></td>
+</tr>
+<tr>
+<td>Bóng</td>
+<td><code>--shadow-*</code></td>
+<td><code>--shadow-card</code>, <code>--shadow-modal</code></td>
+</tr>
+<tr>
+<td>Viền</td>
+<td><code>--border-*</code></td>
+<td><code>--border-width-thin</code>, <code>--border-color</code></td>
+</tr>
+<tr>
+<td>Thứ tự lớp</td>
+<td><code>--z-*</code></td>
+<td><code>--z-header</code>, <code>--z-modal</code>, <code>--z-toast</code></td>
+</tr>
+<tr>
+<td>Chuyển động</td>
+<td><code>--motion-*</code></td>
+<td><code>--motion-fast: 150ms</code>, <code>--motion-ease</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Đặt tên theo <strong>ngữ nghĩa (semantic)</strong>, không theo giá trị literal:</p>
+<pre><code class="language-css">/* ĐÚNG — đổi theme không phải sửa component */
+--color-danger: #e5484d;
+--color-text-primary: #1a1a1a;
+
+/* SAI — tên gắn cứng giá trị */
+--color-red: #e5484d;
+--color-black-text: #1a1a1a;
+</code></pre>
+<hr />
+<h2 id="2-quy-tac-tai-su-dung">2. Quy tắc tái sử dụng</h2>
+<ul>
+<li>☐ Not done — <strong>BT-TK-01:</strong> File <code>tokens.css</code> (hoặc <code>theme.ts</code>) được chốt <strong>trước component đầu tiên</strong>. Không component nào được merge khi tokens chưa tồn tại.</li>
+<li>☐ Not done — <strong>BT-TK-02:</strong> Cấm magic number trong component. Mọi <code>px</code>, mã màu hex, <code>font-size</code>, <code>border-radius</code> trong file component đều phải là <code>var(--*)</code>. Ngoại lệ duy nhất: giá trị <code>0</code> và <code>100%</code>.</li>
+<li>☐ Not done — <strong>BT-TK-03:</strong> Spacing chỉ dùng thang 4px: <code>--space-1: 4px</code>, <code>--space-2: 8px</code>, <code>--space-3: 12px</code>, <code>--space-4: 16px</code>, <code>--space-6: 24px</code>, <code>--space-8: 32px</code>. Giá trị lẻ (13px, 17px) phải chứng minh bằng ảnh so sánh, nếu không thì cấm.</li>
+<li>☐ Not done — <strong>BT-TK-04:</strong> Typography là bộ ba cố định (size/line-height/weight), không ráp lẻ: <code>--text-body-md: 16px/1.5/400</code>. Component chỉ chọn token, không tự ghép <code>font-size</code> + <code>line-height</code> riêng.</li>
+<li>☐ Not done — <strong>BT-TK-05:</strong> Dark mode / theme đổi bằng cách <strong>ghi đè token</strong>, không viết CSS riêng cho từng component. Nếu phải thêm selector <code>.dark .card { ... }</code> cho một component cụ thể thì tokens đang thiếu — bổ sung token, không vá component.</li>
+<li>☐ Not done — <strong>BT-TK-06:</strong> Audit token mỗi vòng QC: <code>grep -rn '#[0-9a-fA-F]\{3,6\}\|[0-9]\+px' src/components --include='*.css'</code> — mọi kết quả ngoài file tokens đều là bug phải sửa trước khi qua cổng.</li>
+</ul>
+<hr />
+<h2 id="3-trich-xuat-token-tu-mau-ba-duyet">3. Trích xuất token từ mẫu ba duyệt</h2>
+<p>Khi ba duyệt một mẫu (ảnh/screenshot):</p>
+<ol>
+<li>Liệt kê mọi màu xuất hiện → gộp thành palette ≤ 12 màu → đặt tên semantic.</li>
+<li>Đo mọi khoảng cách → quy về thang 4px gần nhất → ghi lại chỗ nào lệch và lý do.</li>
+<li>Liệt kê mọi cỡ chữ → gộp thành ≤ 6 bậc typography.</li>
+<li>Liệt kê bo góc, bóng → gộp thành ≤ 4 bậc mỗi loại.</li>
+<li>Xuất file <code>tokens.css</code> + bảng đối chiếu (giá trị gốc → token) để ba đối chiếu.</li>
+</ol>
+<p>Không bắt đầu code component khi bảng đối chiếu chưa xong.</p>
+<hr />
+<h2 id="4-bang-chung-ban-giao">4. Bằng chứng bàn giao</h2>
+<ul>
+<li>File <code>tokens.css</code> (hoặc tương đương) có version, kèm bảng đối chiếu từ mẫu duyệt.</li>
+<li>Kết quả <code>grep</code> audit token của vòng: 0 magic number ngoài file tokens.</li>
+<li>Screenshot dark/light mode chứng minh chỉ đổi token, giao diện đổi theo đúng.</li>
+</ul>
+<p><strong>Lỗi từng gặp (NhaTrangTour):</strong> mỗi card tự đặt <code>border-radius</code>/<code>padding</code> riêng → 6 ảnh Cẩm nang vỡ layout, body padding 24px phải vá tay từng trang. Có tokens từ đầu thì một chỗ sửa, cả hệ đổi theo.</p>
+</div></body></html>
