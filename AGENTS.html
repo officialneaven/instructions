@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="README.html">instruction</a> · gốc</div>
-<div class="meta">Tự động render từ <code>AGENTS.md</code> · 2026-10-16 09:04 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>AGENTS.md</code> · 2026-10-16 09:55 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="huong-dan-agent-trong-repository">Hướng dẫn Agent trong repository</h1>
 <p>Đọc <a href="framework/QUY-TRINH-MULTI-AGENT.html">quy trình 8 Agent</a>, <a href="framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng</a> và README skills của vai trò được giao trước khi làm việc. Các tài liệu này là nguồn chung cho task contract, owner, bàn giao, kiểm chứng và giới hạn thử lại; không sao chép thành một quy trình khác.</p>
 <p>Repository này chứa bộ instruction. Cập nhật tài liệu không đồng nghĩa đã xây hoặc nghiệm thu SaaS; chỉ đánh dấu <code>☑ Done</code> cho công việc có bằng chứng đúng phạm vi. Báo cáo sản phẩm chưa chạy giữ <code>☐ Not done</code>, không tạo vòng, kết quả test hay <code>green_bug_free</code> giả.</p>
@@ -52,4 +52,6 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <p>Yêu cầu thô phải qua bảng phân rã 6 nhóm (Ai / Cái gì / Dữ liệu / Luật / Xong / Không làm) + mở rộng edge case, failure mode, luồng ngược, quyền. Điểm "không rõ" thành câu hỏi ≤3 câu có đề xuất. Chi tiết: <code>docs/execute/BA/skills/KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.md</code>.</p>
 <h3 id="c13-gating-chat-luong-theo-role-chuan-5w3q-2026-10-16">C13 — Gating chất lượng theo role + chuẩn 5W+3Q (2026-10-16)</h3>
 <p>Thư mục <code>skills/</code> đặt tiêu chuẩn tối thiểu cho từng đầu role: Architect chấm điểm từng role theo thang 1–5 (dưới 3 = không qua cổng); QC/QA luôn hỏi "tại sao chưa xong" và tư duy xuôi–ngược; mọi thành viên với mọi đầu việc đều trả lời 5W (what/where/when/how/who) + 3Q (what missing / what bottleneck / what ok). Prompt của ba là yêu cầu cho Architect điều phối — phải qua phân rã → mở rộng → kiểm đủ mới chia việc. Architect generate file HTML theo dõi liên tục từ <code>skills/status-tracker-template.html</code>.</p>
+<h3 id="c14-distill-tu-chatgpt-meta-rule-viet-chuan-2026-10-16">C14 — Distill từ ChatGPT + meta-rule viết chuẩn (2026-10-16)</h3>
+<p>Ba cho phép distill kiến thức từ ChatGPT vào instruction (scope: website, web app, design system). Kỹ thuật distill: <strong>một prompt không moi hết kiến thức</strong> — sau mỗi prompt chính phải có follow-up đào sâu ("khía cạnh nào bị bỏ sót? phần nào còn chung chung? viết lại cho sắc hơn"). Meta-rule cho mọi chuẩn mới: <strong>mỗi quy tắc normative phải ghi rõ phạm vi, ngoại lệ cho phép, cách thực thi, tiêu chí fail, và bằng chứng verify</strong> — thiếu một trong năm thì chưa phải chuẩn, chỉ là lời khuyên. Quy tắc sai về kỹ thuật (ví dụ: cấm số trong CSS, audit bằng grep) phải sửa ngay khi phát hiện, ghi rõ lịch sử revise. Không tự ý thay đổi luật ba đã duyệt (LAP-10X, green_bug_free, luật đối xứng padding–gap) — điểm ChatGPT phản biện đúng thì trình ba quyết, không tự áp.</p>
 </div></body></html>
