@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-DESIGN-TOKENS.md</code> · 2026-10-16 09:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-DESIGN-TOKENS.md</code> · 2026-10-16 10:12 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="ky-nang-fe-design-tokens-variables-v2">Kỹ năng FE — Design Tokens &amp; Variables (v2)</h1>
 <blockquote>
 <p><strong>Vấn đề gốc (ba Danny đánh giá 2026-10-16):</strong> con còn yếu ở tái sử dụng token/variables — mỗi component tự đặt màu, padding, radius riêng nên giao diện NhaTrangTour lệch lạc, sửa một chỗ vỡ chỗ khác.
@@ -215,6 +215,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>☐ Not done — <strong>BT-TK-04 (v2):</strong> Typography dùng role (family/size/weight/line-height/tracking/bounds), không ráp lẻ <code>font-size</code> + <code>line-height</code> riêng trong component.</li>
 <li>☐ Not done — <strong>BT-TK-05:</strong> Dark mode / theme đổi bằng <strong>ghi đè token</strong>, không CSS riêng từng component. Nếu phải thêm selector <code>.dark .card</code> cho một component cụ thể thì tokens đang thiếu — bổ sung token, không vá component. (Ngoại lệ rendering đặc biệt phải được document.)</li>
 <li>☐ Not done — <strong>BT-TK-06 (v2):</strong> Audit token mỗi vòng QC bằng <strong>CSS AST lint + validate token graph</strong>, không dùng grep (grep không bắt được <code>rgb()/hsl()/oklch()/calc(12px+4px)</code> và có thể flag nhầm media query/border). Gates cứng (tolerance 0): token type invalid; alias chu trình/không resolve; màu/spacing thô chưa approve trong governed declarations; public token trùng tên; semantic token thiếu mapping theme; contrast pair fail.</li>
+<li>☐ Not done — <strong>BT-TK-07 (luật nhà, ba chốt 2026-10-16):</strong> Mọi block đều phải khai báo padding <strong>rõ ràng</strong> — padding không bao giờ được "thiếu". Khối cực lớn không muốn padding tổng thì giá trị là <strong>0 một cách chủ ý</strong> (<code>padding: var(--space-0)</code>), không được bỏ trống không khai báo. Phân biệt "cố ý bằng 0" với "quên set": cái gì không ghi ra thì không kiểm soát được.</li>
 </ul>
 <hr />
 <h2 id="3-trich-xuat-token-tu-mau-ba-duyet">3. Trích xuất token từ mẫu ba duyệt</h2>
