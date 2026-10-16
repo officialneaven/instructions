@@ -86,7 +86,7 @@ Form, group, field có trách nhiệm cấu trúc khác nhau — 3 con số khô
 | Theme | light, dark |
 
 Không cần full tổ hợp — chọn combo theo rủi ro. Pixel-compare không thay thế review mắt người về cân bằng quang học.
-- ☐ Not done — **BT-CC-06 (luật nhà, ba chốt 2026-10-16 — lưới proportion 20px):** Layout landscape chia theo lưới 20px (chiều dài/rộng ÷ 20, làm tròn ra số ô); ô text tối thiểu 20px chiều cao, không nhỏ hơn; font-size theo thang 12/14/16/20 (chi tiết mục 5).
+- ☐ Not done — **BT-CC-06 (luật nhà, ba chốt 2026-10-16 — lưới proportion 20px):** Layout landscape chia theo lưới 20px (chiều dài/rộng ÷ 20, làm tròn ra số ô); ô text tối thiểu 20px chiều cao, không nhỏ hơn; icon/hình ảnh mặc định 20×20 theo lưới, chỉ lớn hơn khi ba chỉ thị; font-size theo thang 12/14/16/20 (chi tiết mục 5).
 
 ---
 
@@ -130,3 +130,5 @@ Không cần full tổ hợp — chọn combo theo rủi ro. Pixel-compare khôn
 | Title của trang | 20px |
 
 Không có text nào dưới 12px. Không có ô chứa text nào thấp hơn 20px. Thang chữ này map vào typography roles trong [KY-NANG-DESIGN-TOKENS](KY-NANG-DESIGN-TOKENS.html) (BT-TK-04).
+
+**Icon & hình ảnh:** mọi icon (kể cả font-awesome), hình ảnh đều tham chiếu theo ô vuông nhỏ nhất **20×20** — kích thước mặc định là 20×20, căn theo lưới. Chỉ làm lớn hơn 20px khi **user (ba) chỉ thị rõ ràng**.
