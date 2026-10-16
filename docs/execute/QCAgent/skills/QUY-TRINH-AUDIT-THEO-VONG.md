@@ -56,3 +56,19 @@ Mẫu: `docs/execute/QCAgent/skills/MAU-FIX-REPORT.md`.
 
 - Audit của dự án: `<dự-án>/audit/` (local) hoặc `.repo/<TênDựÁn>/audit/` (Drive) — một dự án chỉ dùng một chỗ, thống nhất từ đầu.
 - **Không nhầm** với `docs/execute/QCAgent/skills/` — đó là nơi chứa **chuẩn** audit (checklist tốt/kém), không phải báo cáo vòng audit của dự án.
+
+## 5. Audit full-team khi ba yêu cầu (luật nhà, ba chốt 2026-10-16)
+
+Khi ba nói **"audit"** (không chỉ rõ phạm vi hẹp), đó là lệnh **audit full-team** — do **Architect điều phối**, không phải chỉ QC làm:
+
+1. **Architect phát lệnh** audit, chỉ định vòng số mấy, phạm vi, ref dùng để đối chiếu.
+2. **Mỗi Agent tự rà soát output của chính mình theo rules của Agent đó** (tra [RULE-OWNERSHIP](../../../../skills/RULE-OWNERSHIP.html)):
+   - BA rà theo BT-RQ / BT-BA / BT-FL
+   - FE rà theo BT-TK / BT-CC / BT-CP / BT-PG / BT-AS / BT-PA / BT-FE
+   - BE rà theo BT-BE; Data rà theo BT-DATA
+   - Security rà theo G-SE; Platform rà theo G-PL
+3. **Mỗi Agent viết báo cáo rà soát của mình**: mã rule đã rà, bằng chứng, kết luận đạt/chưa đạt từng rule.
+4. **QC verify độc lập sau đó** + kiểm tra chéo — không dùng rule của Agent A để đánh Agent B.
+5. **Architect tổng hợp** toàn team, chấm điểm từng role ([GATING-ARCHITECT](../../../../skills/GATING-ARCHITECT.html)), ra quyết định qua cổng hay làm lại.
+
+Ép tại: Architect (điều phối) + quy trình này. Không Agent nào được "ngồi chờ QC audit hộ".
