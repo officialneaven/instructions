@@ -2,6 +2,8 @@
 
 Tài liệu tại đây bổ sung cách xây dựng và kiểm chứng Backend; không thay thế [quy trình phối hợp](../../../../framework/QUY-TRINH-MULTI-AGENT.html) hoặc đặc tả hiện hành tại `docs/plan/BAData/roundXX.md`.
 
+> **Phạm vi ép (ba chốt 2026-10-16):** BE Agent chỉ bị ép các rules **BT-BE-01..04** trong thư mục này — xem [RULE-OWNERSHIP](../../../../skills/RULE-OWNERSHIP.md).
+
 ## Tài liệu tham chiếu
 
 - [KY-NANG-BACKEND-CONTRACT.md](KY-NANG-BACKEND-CONTRACT.md): contract, xử lý/lưu/phục vụ dữ liệu, runtime và phục hồi; chắt lọc từ Btalk.
