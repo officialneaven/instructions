@@ -7,7 +7,7 @@ Tài liệu tại đây bổ sung nghiên cứu nghiệp vụ và cách mô tả
 - [KY-NANG-DAC-TA-CONTRACT.md](KY-NANG-DAC-TA-CONTRACT.md): Goal/Constraints/Output/Failure, task có owner và hợp đồng kiểm chứng được từ nguồn Btalk.
 - [Nền tảng kỹ thuật chung](../../../plan/architect/skills/ENGINEERING-BASELINE.html): chuẩn dùng chung, không chép lại theo từng Agent.
 - [MAU-TRA-LOI-ONE-SHOT.md](MAU-TRA-LOI-ONE-SHOT.md): mẫu chuẩn bị yêu cầu, thông tin, giao diện, tương tác và kiểm chứng trước khi code.
-- [KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.md](KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.md): phân rã yêu cầu thô thành 6 nhóm + mở rộng edge case/failure mode, hỏi lại ≤3 câu có đề xuất (C12).
+- [KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.md](KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.md): phân rã yêu cầu thô thành 12 nhóm v2 + mở rộng edge case/failure mode, câu hỏi xếp theo rủi ro, phân biệt fact/đề xuất/quyết định, giải quyết mâu thuẫn (C12, C14).
 - [KY-NANG-VE-FLOW-ERD.md](KY-NANG-VE-FLOW-ERD.md): vẽ user flow, luồng nghiệp vụ, ERD, state diagram bằng draw.io trước khi code (C11).
 
 ## Cách áp dụng
