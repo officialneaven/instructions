@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kỹ năng FE — Async States (trạng thái bất đồng bộ)</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-ASYNC-STATES.md</code> · 2026-10-16 09:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="ky-nang-fe-async-states-trang-thai-bat-ong-bo">Kỹ năng FE — Async States (trạng thái bất đồng bộ)</h1>
+<blockquote>
+<p><strong>Vấn đề gốc (distill từ ChatGPT 2026-10-16):</strong> đây là standard <strong>tốn kém nhất khi thiếu</strong>. Một trang có thể đạt chuẩn token (A) và căn chỉnh (B) nhưng vẫn <strong>không dùng được</strong> khi request fail, race, hoặc trả dữ liệu cũ — dashboard đẹp với mock data nhưng vỡ khi loading/error thật.
+<strong>Nguyên tắc:</strong> Mọi vùng dữ liệu bất đồng bộ phải thiết kế đủ 8 trạng thái. Không có trạng thái nào là "tính sau".</p>
+</blockquote>
+<hr />
+<h2 id="1-tam-trang-thai-bat-buoc">1. Tám trạng thái bắt buộc</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Trạng thái</th>
+<th>Yêu cầu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Initial loading</td>
+<td>Skeleton <strong>khớp hình học</strong> nội dung thật (anti-pattern: skeleton 40px thay bằng chart 400px → CLS)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Empty</td>
+<td>Giải thích + hành động tiếp theo (không phải trang trắng)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ready</td>
+<td>Nội dung đầy đủ</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Error</td>
+<td>Thông báo <strong>actionable</strong> + nút retry</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Partial data</td>
+<td>Hiển thị phần có được, đánh dấu phần thiếu</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Refreshing</td>
+<td>Giữ nội dung cũ trong khi refresh, không chớp trắng</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Offline</td>
+<td>Trạng thái offline hiển thị rõ nơi cần thiết</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Reconnecting</td>
+<td>Đang kết nối lại, dữ liệu có thể cũ — nói rõ</td>
+</tr>
+</tbody>
+</table></div>
+<p>Test ở 320 / 768 / 1440px <strong>và</strong> container hẹp/rộng. Anti-pattern: test responsive bằng mock data, vỡ khi loading/error thật.</p>
+<h2 id="2-race-condition-response-cu-khong-uoc-ghi-e-response-moi">2. Race condition — response cũ không được ghi đè response mới</h2>
+<p>User gõ <code>q=a</code> (600ms) rồi <code>q=alex</code> (120ms); nếu response cũ về sau mà ghi đè thì UI hiển thị kết quả sai:</p>
+<pre><code class="language-js">let activeController = null;
+let requestVersion = 0;
+async function searchCustomers(query) {
+  activeController?.abort();
+  const version = ++requestVersion;
+  activeController = new AbortController();
+  const result = await fetch(`/api/customers?q=${query}`, { signal: activeController.signal });
+  if (version !== requestVersion) return; // stale → bỏ
+  render(result);
+}
+</code></pre>
+<p>Lưu ý: abort chỉ hủy phía client — server có thể đã xử lý xong; cancellation không undo được side effect.</p>
+<h2 id="3-mutation-chinh-sach-ong-bo-ro-rang">3. Mutation — chính sách đồng bộ rõ ràng</h2>
+<p>Với mỗi mutation ghi rõ:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operation</td>
+<td>Xóa đơn hàng</td>
+</tr>
+<tr>
+<td>Authority</td>
+<td>Backend nào validate/commit</td>
+</tr>
+<tr>
+<td>Optimistic UI</td>
+<td>Cho phép / cấm</td>
+</tr>
+<tr>
+<td>Conflict</td>
+<td>reject / merge / retry khi xung đột</td>
+</tr>
+<tr>
+<td>Idempotency</td>
+<td>Bắt buộc? key phạm vi nào?</td>
+</tr>
+<tr>
+<td>Cache update</td>
+<td>invalidate / reconcile query nào</td>
+</tr>
+<tr>
+<td>Failure</td>
+<td>rollback / giữ draft / recovery thế nào</td>
+</tr>
+<tr>
+<td>Audit</td>
+<td>Có cần event bền vững?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chính sách: action rủi ro thấp + đảo ngược được → optimistic UI được; action destructive → confirm + recovery; <strong>tài chính chỉ hiển thị thành công sau khi backend xác nhận</strong>; disable phía client không bao giờ thay thế idempotency phía server; retry không được lặp mù side effect non-idempotent.</p>
+<h2 id="4-realtime-quy-tac-hoa-giai">4. Realtime — quy tắc hòa giải</h2>
+<p>Đừng assume "message mới nhất nhận được" = "state mới nhất có thẩm quyền":</p>
+<pre><code class="language-json">{ &quot;eventId&quot;: &quot;evt-9021&quot;, &quot;entityType&quot;: &quot;order&quot;, &quot;entityId&quot;: &quot;ord-102&quot;,
+  &quot;entityVersion&quot;: 18, &quot;eventType&quot;: &quot;status_changed&quot; }
+</code></pre>
+<p>Quy tắc consumer: bỏ qua eventId trùng; từ chối state regression (version cũ hơn đã áp); version gap → refetch snapshot có thẩm quyền; reconnect → cursor/resubscribe + reconcile; không assume thứ tự transport = thứ tự nghiệp vụ; thay đổi quyền → invalidate cache; test disconnect, duplicate, stale event, reconnect.</p>
+<p>Anti-pattern: <code>setOrder(event.payload)</code> cho mọi WebSocket message.</p>
+<h2 id="5-quy-tac">5. Quy tắc</h2>
+<ul>
+<li>☐ Not done — <strong>BT-AS-01:</strong> Mọi vùng dữ liệu async đều có thiết kế cho đủ 8 trạng thái (mục 1), test ở 3 viewport + container hẹp/rộng.</li>
+<li>☐ Not done — <strong>BT-AS-02:</strong> Mọi search/filter async đều có chống race (version/abort) — response stale không được render.</li>
+<li>☐ Not done — <strong>BT-AS-03:</strong> Mọi mutation đều có bảng chính sách (mục 3); mutation tài chính/tiền bạc bắt buộc idempotency key + xác nhận backend.</li>
+<li>☐ Not done — <strong>BT-AS-04:</strong> Realtime có quy tắc hòa giải (mục 4): dedupe eventId, version check, reconnect reconcile.</li>
+<li>☐ Not done — <strong>BT-AS-05:</strong> Skeleton khớp hình học nội dung thật; error state có retry; empty state có hành động tiếp theo.</li>
+</ul>
+<h2 id="6-bang-chung-ban-giao">6. Bằng chứng bàn giao</h2>
+<ul>
+<li>Screenshot/video 8 trạng thái của mỗi vùng dữ liệu chính.</li>
+<li>Test: refresh giữ state, back/forward khôi phục filter, stale response không ghi đè, mutation fail không báo thành công giả, retry không duplicate side effect.</li>
+<li>Bảng chính sách mutation cho mọi action ghi dữ liệu.</li>
+</ul>
+<p><strong>Nguồn:</strong> distill từ ChatGPT 2026-10-16 (follow-up prompt 2 + follow-up prompt 3) — "frontend data architecture", omission có tác động kỹ thuật lớn nhất.</p>
+</div></body></html>
