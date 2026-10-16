@@ -6,12 +6,13 @@ Bộ instruction hiện hành cho Architect, BA, Data, BE, FE, QC, Security và 
 
 1. Đọc [quy trình phối hợp và checklist từng Agent](framework/QUY-TRINH-MULTI-AGENT.html) — [bản Markdown](framework/QUY-TRINH-MULTI-AGENT.md), rồi dùng [chu trình xây dựng chung](framework/CHU-TRINH-XAY-DUNG.html) cho mọi lần build/thay đổi.
 2. Đọc [cấu trúc công việc](docs/README.html) và `skills/README.md` của vai trò được giao; dùng phần phù hợp để bổ sung kế hoạch, thực thi hoặc audit.
-3. Architect điều phối kỹ thuật, khởi tạo tính năng và phiên bản trong [bảng trạng thái dự án](docs/PROJECT-STATUS.html); BA chủ trì nghiệp vụ/nghiệm thu, Data và các Agent chuyên môn phối hợp chốt đặc tả tại `docs/plan/BAData/`. Với phần có giao diện hoặc thay đổi thông tin người dùng thấy, BA lập [kế hoạch thông tin từ nhu cầu người dùng](docs/execute/BA/skills/MAU-KE-HOACH-THONG-TIN.html#bang-ke-hoach-thong-tin) trước khi khóa thiết kế G1; FE, Data và QC review phần liên quan.
+3. Architect điều phối kỹ thuật, khởi tạo tính năng và phiên bản trong [bảng trạng thái dự án](docs/PROJECT-STATUS.html); BA chủ trì nghiệp vụ/nghiệm thu, Data và các Agent chuyên môn phối hợp chốt đặc tả tại `docs/plan/BAData/`.
 4. Cập nhật báo cáo `roundXX.md` theo quy trình; đồng bộ Markdown sang HTML sau khi sửa. Các checklist khởi tạo không phải báo cáo đã hoàn thành.
 5. QC thiết kế kiểm thử từ đặc tả và phối hợp Platform đưa kiểm tra tự động vào CI; dev tự kiểm tra, QC kiểm chứng độc lập/hồi quy, Security xác minh phần bắt buộc theo phạm vi/rủi ro trong từng chu trình.
 6. Với SaaS, đọc [khoảng thiếu và cổng sẵn sàng vận hành](docs/plan/architect/skills/SAAS-PRODUCTION-READINESS.html); chốt các mục áp dụng trong BAData trước khi triển khai phụ thuộc. Product Design chỉ áp dụng khi phạm vi cần thiết kế sản phẩm; AI Evals chỉ áp dụng khi sản phẩm có AI/Agent hoặc thay đổi liên quan.
 7. `green_bug_free` của tính năng và phê duyệt release là các cổng riêng. Khi phát hành, Platform, QC và Security lưu bằng chứng sau triển khai theo chu trình chung.
 8. Đã bổ sung skills từ [10 YAML Btalk đã rà soát](docs/maintenance/2026-10-07-BTALK-SKILLS-REVIEW.html): một nền tảng chung và kỹ năng riêng cho 8 vai trò; nguồn nguyên bản có checksum trong `-old/`.
+9. [Gating chất lượng theo vai trò](skills/README.html): tiêu chuẩn tối thiểu mỗi role phải đạt mới qua cổng — Architect chấm điểm từng role, QC/QA tư duy xuôi–ngược, mọi thành viên áp dụng chuẩn 5W+3Q cho mọi đầu việc.
 
 ## Tài liệu theo vai trò
 
