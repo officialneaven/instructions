@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kỹ năng BA — Vẽ flow, luồng nghiệp vụ, ERD</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / BA / skills</div>
+<div class="meta">Tự động render từ <code>docs/execute/BA/skills/KY-NANG-VE-FLOW-ERD.md</code> · 2026-10-16 08:50 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="ky-nang-ba-ve-flow-luong-nghiep-vu-erd">Kỹ năng BA — Vẽ flow, luồng nghiệp vụ, ERD</h1>
+<blockquote>
+<p><strong>Vấn đề gốc (ba Danny đánh giá 2026-10-16):</strong> con chưa biết vẽ flow, ERD, luồng nghiệp vụ — nhảy thẳng vào đặc tả chữ rồi code, nên NhaTrangTour sai luồng booking (CTA gửi <code>?tour=&lt;id&gt;</code> nhưng không có consumer), sai quan hệ dữ liệu.
+<strong>Nguyên tắc:</strong> Tính năng nào chưa có sơ đồ thì chưa được code. Vẽ là cách rẻ nhất để phát hiện luồng gãy — rẻ hơn mọi vòng QC.</p>
+</blockquote>
+<p>Sơ đồ vẽ bằng <strong>canvas draw.io tương tác</strong> (kéo-thả, zoom tại con trỏ, toolbar +/−/reset) theo quyết định của ba 2026-10-04 — không nộp ảnh tĩnh chụp màn hình thay sơ đồ gốc.</p>
+<hr />
+<h2 id="1-bon-loai-so-o-bat-buoc">1. Bốn loại sơ đồ bắt buộc</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Loại</th>
+<th>Trả lời câu hỏi</th>
+<th>Khi nào vẽ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>User flow</strong></td>
+<td>Người dùng đi qua những màn hình/bước nào để xong việc?</td>
+<td>Mọi tính năng có &gt;2 bước</td>
+</tr>
+<tr>
+<td><strong>Luồng nghiệp vụ</strong> (swimlane)</td>
+<td>Ai làm gì, hệ thống nào chịu trách nhiệm ở bước nào?</td>
+<td>Mọi tính năng đụng ≥2 vai trò/hệ thống</td>
+</tr>
+<tr>
+<td><strong>ERD</strong></td>
+<td>Dữ liệu gồm thực thể nào, quan hệ ra sao?</td>
+<td>Trước khi Data chốt schema — không ERD thì không migration</td>
+</tr>
+<tr>
+<td><strong>State diagram</strong></td>
+<td>Một đối tượng có những trạng thái nào, chuyển khi nào?</td>
+<td>Mọi đối tượng có vòng đời (đơn hàng, booking, hóa đơn…)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-ky-hieu-toi-thieu-u-dung-khong-hoc-thuoc-long-bpmnuml">2. Ký hiệu tối thiểu (đủ dùng, không học thuộc lòng BPMN/UML)</h2>
+<p><strong>Flow / luồng nghiệp vụ:</strong>
+- <code>○</code> bắt đầu / <code>◎</code> kết thúc
+- Hình chữ nhật: bước xử lý — ghi <strong>động từ + đối tượng</strong> ("Khách chọn tour", không ghi "xử lý dữ liệu")
+- Hình thoi: rẽ nhánh — mỗi nhánh ghi <strong>điều kiện cụ thể</strong> ("còn phòng", không ghi "nếu hợp lệ")
+- Swimlane: mỗi vai trò/hệ thống một làn — bước nào nằm làn nào thì bên đó chịu trách nhiệm
+- Mọi nhánh lỗi phải vẽ ra: timeout, từ chối, hết hàng — nhánh nào không vẽ = chưa nghĩ tới</p>
+<p><strong>ERD:</strong>
+- Hình chữ nhật: thực thể — liệt kê thuộc tính, gạch chân khóa chính
+- Đường nối ghi lực lượng (1-n, n-n) ở cả hai đầu
+- Thuộc tính nào chưa rõ kiểu/dữ liệu thì đánh dấu <code>?</code> — không đoán</p>
+<p><strong>State diagram:</strong>
+- Mỗi trạng thái là một ô; mũi tên ghi <strong>sự kiện gây chuyển</strong> ("khách thanh toán", "quá hạn 24h")
+- Trạng thái nào không có đường vào = không bao giờ tới được → xóa hoặc sửa luồng</p>
+<hr />
+<h2 id="3-quy-tac">3. Quy tắc</h2>
+<ul>
+<li>☐ Not done — <strong>BT-FL-01:</strong> Mỗi tính năng có user flow + luồng nghiệp vụ (nếu đụng ≥2 bên) <strong>trước</strong> khi viết đặc tả chi tiết. File <code>.drawio</code> lưu trong repo dự án, có version.</li>
+<li>☐ Not done — <strong>BT-FL-02:</strong> Mọi flow phải có <strong>happy path + ít nhất 2 nhánh lỗi</strong>. Flow chỉ có đường thẳng là flow chưa xong.</li>
+<li>☐ Not done — <strong>BT-FL-03:</strong> ERD được Data review và ký trước khi viết migration. Schema đổi thì ERD đổi trước, migration theo sau — không làm ngược.</li>
+<li>☐ Not done — <strong>BT-FL-04:</strong> Luồng booking/thanh toán/đăng ký phải vẽ <strong>end-to-end từ click đầu đến trạng thái cuối</strong>, đối chiếu từng bước với code thật (tránh lỗi kiểu CTA gửi param nhưng không consumer như F-034 NhaTrangTour).</li>
+<li>☐ Not done — <strong>BT-FL-05:</strong> Sơ đồ review cùng BA + Data + FE/BE liên quan; người review ký tên vào file trước khi sang vòng build.</li>
+</ul>
+<hr />
+<h2 id="4-bang-chung-ban-giao">4. Bằng chứng bàn giao</h2>
+<ul>
+<li>File <code>.drawio</code> gốc trong repo + bản export để review.</li>
+<li>Checklist: happy path / nhánh lỗi / swimlane đủ vai trò / ERD khớp schema / state có đường vào-ra đầy đủ.</li>
+<li>Biên bản review có chữ ký (tên) của BA + Data + bên thực thi.</li>
+</ul>
+</div></body></html>
