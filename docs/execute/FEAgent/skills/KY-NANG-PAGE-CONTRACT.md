@@ -120,6 +120,10 @@ Validator phải nối giá trị contract với implementation — file YAML đ
 - ☐ Not done — **BT-PG-03:** Component phụ thuộc slot dùng container query; chuyển đổi viewport dùng media query; type/spacing fluid có bounds rõ ràng.
 - ☐ Not done — **BT-PG-04:** Data table khai báo chiến lược mobile rõ ràng (scroll/record-card/list-detail); không giấu dữ liệu thiết yếu bằng `display: none`.
 - ☐ Not done — **BT-PG-05:** Mọi route có page contract; async states + performance budget + a11y notes được liệt kê.
+- ☐ Not done — **BT-PG-06 (luật nhà, ba chốt 2026-10-16 — scroll ownership):** Trang không scroll — chỉ component bên trong được scroll.
+  - Grid nội dung lớn hơn 100dvh/dvw → trang hiển thị dạng **rút gọn** + nút "Xem thêm"; click mở **popup hoặc trang mới đầy đủ**. Không đổ toàn bộ overview lên trang lớn.
+  - Dạng list → **auto scroll to load more** (infinite scroll trong list container).
+  - Bảng, flex, các khối nằm gọn trong 1 trang (kể cả khối wrap toàn bộ nội dung bằng đúng 1 trang) → **trang không được scroll**; chỉ cho phép scroll **bên trong** component (table, grid, flex...).
 
 ## 7. Bằng chứng bàn giao
 
