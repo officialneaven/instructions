@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-CAN-CHINH.md</code> · 2026-10-16 11:03 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-CAN-CHINH.md</code> · 2026-10-16 11:13 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="ky-nang-fe-can-chinh-nhip-visual-v2">Kỹ năng FE — Căn chỉnh &amp; nhịp visual (v2)</h1>
 <blockquote>
 <p><strong>Vấn đề gốc (ba Danny đánh giá 2026-10-16):</strong> con chưa biết căn chỉnh — các khối lệch mép, khoảng cách chỗ thưa chỗ dày, nhìn là thấy "tự code" chứ không phải "thiết kế".
@@ -237,9 +237,13 @@ group gap 24px                   khó đọc
 </table></div>
 <p>Không có text nào dưới 12px. Không có ô chứa text nào thấp hơn 20px. Thang chữ này map vào typography roles trong <a href="KY-NANG-DESIGN-TOKENS.html">KY-NANG-DESIGN-TOKENS</a> (BT-TK-04).</p>
 <p><strong>Icon &amp; hình ảnh:</strong> mọi icon (kể cả font-awesome), hình ảnh đều tham chiếu theo ô vuông nhỏ nhất <strong>20×20</strong> — kích thước mặc định là 20×20, căn theo lưới. Chỉ làm lớn hơn 20px khi <strong>user (ba) chỉ thị rõ ràng</strong>.</p>
+<p><strong>Phạm vi &amp; ngoại lệ BT-CC-06 (reconcile FE-03, 2026-10-16):</strong> lưới 20px là hệ hoạch định <strong>tỉ lệ layout tại breakpoint thiết kế</strong> (landscape), không thay thế responsive CSS. Giữa các breakpoint được scale fluid; text wrap tự nhiên theo container, không ép chiều cao dòng đúng 20px; column widths là bội số 20px <em>tại breakpoint thiết kế</em>, container queries/flex co giãn tự nhiên ở giữa.</p>
 <hr />
 <h2 id="6-luat-convert-pc-mobile-landscape-portrait-luat-nha-ba-chot-2026-10-16">6. Luật convert PC → Mobile Landscape / Portrait (luật nhà, ba chốt 2026-10-16)</h2>
 <p><strong>Nguyên tắc gốc:</strong> Landscape PC và Landscape Mobile cùng trục ngang, cấu trúc gần giống nhau → convert bằng cách <strong>bóp tỉ lệ</strong>, không đổi cấu trúc. Portrait là đổi trục → reflow dọc.</p>
+<blockquote>
+<p>Định nghĩa mobile parity (2026-10-16, con quyết theo đề xuất ChatGPT #4): parity = <strong>thông tin và chức năng</strong>, không phải layout giống hệt. Cái gì quyết định booking trên PC thì mobile cũng phải thấy và làm được — hình thức trình bày được reflow theo form factor.</p>
+</blockquote>
 <h3 id="a-pc-mobile-landscape-bop-ti-le">A. PC → Mobile Landscape (bóp tỉ lệ)</h3>
 <ol>
 <li><strong>Giữ nguyên cấu trúc</strong> (số cột, thứ tự block, quan hệ cha-con), bóp tỉ lệ theo chiều ngang. Chia lưới lại: mobile landscape 844×390 → 42×19 ô (làm tròn xuống để không vượt viewport).</li>
