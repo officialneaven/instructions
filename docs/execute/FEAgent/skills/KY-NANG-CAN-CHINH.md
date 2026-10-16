@@ -1,16 +1,17 @@
-# Kỹ năng FE — Căn chỉnh & nhịp visual (alignment)
+# Kỹ năng FE — Căn chỉnh & nhịp visual (v2)
 
 > **Vấn đề gốc (ba Danny đánh giá 2026-10-16):** con chưa biết căn chỉnh — các khối lệch mép, khoảng cách chỗ thưa chỗ dày, nhìn là thấy "tự code" chứ không phải "thiết kế".
+> **v2 (revise 2026-10-16 từ phản biện ChatGPT):** giữ luật đối xứng padding–gap ba duyệt 2026-10-11, nhưng **bổ sung phân tầng quan hệ** — luật đối xứng áp dụng trong cùng một mức quan hệ, không ép mọi gap trong toolbar về một số. Sửa 3 điểm yếu: (1) "chung đường mép" phải chỉ rõ là **mép của box nào** (border/padding/content/optical); (2) "2–3 bậc spacing" chưa đủ — cần **phân cấp vai trò** (section/group/field); (3) screenshot 3 viewport **không chứng minh được** căn chỉnh đúng — cần ma trận verify.
 > **Nguyên tắc:** Mọi phần tử trên màn hình phải gióng theo một hệ lưới chung. Người dùng không đọc spec, họ **nhìn** — lệch 4px cũng thấy.
 
 Áp dụng cùng [FFCLS](FFCLS-LAYOUT-SYSTEM.html) (padding định biên, gap định quan hệ) và [KY-NANG-DESIGN-TOKENS](KY-NANG-DESIGN-TOKENS.html) (mọi khoảng cách là token).
 
 ---
 
-## 1. Ba luật căn chỉnh
+## 1. Ba luật căn chỉnh (v2)
 
-### Luật 1 — Gióng mép (edge alignment)
-Mọi khối cùng cột phải chung một đường mép trái/phải. Không có khối nào "thò ra" 8px so với hàng xóm trừ khi là chủ ý thiết kế đã ghi rõ.
+### Luật 1 — Gióng mép theo track (edge alignment)
+Các phần tử cùng một alignment track phải chung **cùng một mép của cùng một loại box** (border box / padding box / content box — phải chỉ rõ, mặc định là content box của parent). Không tính "nhìn bằng mắt", mà dùng **chung một grid track hoặc content box của parent** — cấm margin độc lập tính bằng mắt cho từng khối.
 
 ```text
 ĐÚNG:                    SAI:
@@ -20,24 +21,71 @@ Mọi khối cùng cột phải chung một đường mép trái/phải. Không 
 │ │ Card     │ │         │ │ Card     │ │
 │ └──────────┘ │           └──────────┘ │
 └──────────────┘         └──────────────┘
-mép trái thẳng hàng       card lệch 8px
+chung content box         card lệch 8px do margin riêng
+của parent
 ```
 
-### Luật 2 — Đối xứng padding–gap (luật nhà, ba duyệt 2026-10-11)
-Padding ~12px thì gap giữa các phần ~12px. Mức trình bày nào thì khoảng cách trong/ngoài của mức đó tương quan đối xứng. Section lớn (padding 24px) thì gap giữa các section ~24px; card con (padding 12px) thì gap giữa các card ~12px.
+Ngoại lệ optical (glyph text, icon) được phép nudge 1–2px nhưng **phải ghi lý do** trong exception record. Lỗi kinh điển cần tránh: double-padding — content lồng nhau thụt vào quá sâu.
 
-### Luật 3 — Nhịp dọc nhất quán (vertical rhythm)
-Khoảng cách giữa các section trên một trang chỉ dùng 2–3 bậc trong thang spacing (ví dụ 16/24/32). Trang nào section cách nhau lúc 18px lúc 27px lúc 31px là chưa qua cổng.
+### Luật 2 — Đối xứng padding–gap theo mức quan hệ (luật nhà, ba duyệt 2026-10-11, bổ sung phân tầng)
+Luật ba duyệt giữ nguyên ý: **mức trình bày nào thì khoảng cách trong/ngoài của mức đó tương quan đối xứng**. Bổ sung từ phản biện: các mức quan hệ **khác nhau** thì gap **khác nhau** theo phân cấp gần gũi (proximity hierarchy) — không ép mọi gap về một số.
+
+| Mức quan hệ | Gap mặc định | Ví dụ |
+|---|---|---|
+| icon → label | 4–8px | icon + chữ trong nút |
+| label → control | 4–8px | nhãn + ô nhập |
+| control liên quan | 8–12px | các nút trong toolbar |
+| control → action | 16–24px | form → nút submit |
+| group khác nhau | 24–32px | các card trong section |
+| section lớn | 32–64px | các vùng trang |
+
+Quy tắc: gap giữa các group **không liên quan** thường phải lớn hơn gap giữa các phần tử **liên quan chặt**. Trong cùng một mức quan hệ: padding ~12px thì gap ~12px (đối xứng theo luật ba duyệt).
+
+```text
+Toolbar ĐÚNG:                    Toolbar SAI (ép đối xứng mù):
+padding ngoài 16px               mọi gap đều 16px
+icon–label gap 8px               → icon cách chữ quá xa,
+control liên quan gap 12px         group dính vào nhau,
+group gap 24px                   khó đọc
+```
+
+### Luật 3 — Nhịp dọc phân cấp (vertical rhythm)
+Không chỉ giới hạn số bậc spacing — mỗi bậc phải gắn với **vai trò cấu trúc**:
+
+```css
+.ds-page {
+  --_section-gap: clamp(1.5rem, 1rem + 1vw, 2.5rem); /* section lớn */
+  --_group-gap: var(--ds-space-6);                    /* group trong section */
+  --_field-gap: var(--ds-space-3);                     /* field trong group */
+  display: grid;
+  gap: var(--_section-gap);
+}
+```
+
+Form, group, field có trách nhiệm cấu trúc khác nhau — 3 con số không gắn vai trò không đảm bảo đúng phân cấp.
+
+**Quyền sở hữu spacing (từ phản biện):** parent sở hữu khoảng cách giữa các con (dùng `gap`); component sở hữu padding nội bộ của mình. Cấm `margin` dùng để căn chỉnh giữa các khối anh em — nhưng `margin-inline: auto` để căn giữa và các ngoại lệ kỹ thuật được phép.
 
 ---
 
-## 2. Checklist căn chỉnh trước khi giao
+## 2. Checklist căn chỉnh trước khi giao (v2)
 
-- ☐ Not done — **BT-CC-01:** Chụp screenshot, kẻ đường gióng mép trái/phải của từng cột — mọi khối cùng cột phải chạm đường gióng.
-- ☐ Not done — **BT-CC-02:** Mọi khoảng cách đều là token `--space-*` (không số lẻ), đối chiếu luật đối xứng padding–gap.
+- ☐ Not done — **BT-CC-01:** Chụp screenshot, kẻ đường gióng mép của từng track — mọi khối cùng track phải chạm đường gióng (sai số cho phép ≤ 1px CSS cho các mép yêu cầu gióng chính xác).
+- ☐ Not done — **BT-CC-02:** Mọi khoảng cách đều là token `--space-*` hoặc exception có lý do; đối chiếu bảng phân tầng quan hệ (luật 2).
 - ☐ Not done — **BT-CC-03:** Text trong cùng một khối gióng baseline chung; không để tiêu đề card này cao hơn card kia 2px.
 - ☐ Not done — **BT-CC-04:** Icon + text luôn căn giữa theo trục cross (dùng flex `align-items: center`, không margin-top vá).
-- ☐ Not done — **BT-CC-05:** Kiểm tra ở 3 viewport (desktop 1920, portrait 390, landscape 844): căn chỉnh đúng ở desktop nhưng vỡ ở mobile = chưa xong.
+- ☐ Not done — **BT-CC-05 (v2):** Verify theo **ma trận**, không chỉ 3 viewport:
+
+| Chiều | Các case bắt buộc |
+|---|---|
+| Viewport | 320, 375, 768, 1440px |
+| Container component | hẹp, thường, rộng |
+| Nội dung | ngắn, dài, rỗng |
+| State | default, loading, error |
+| Text | thường, phóng to 200% |
+| Theme | light, dark |
+
+Không cần full tổ hợp — chọn combo theo rủi ro. Pixel-compare không thay thế review mắt người về cân bằng quang học.
 
 ---
 
@@ -49,11 +97,14 @@ Khoảng cách giữa các section trên một trang chỉ dùng 2–3 bậc tro
 | Padding mỗi trang một kiểu | Trang A padding 24px, trang B 16px | Token `--space-6` dùng chung cho body wrapper |
 | Nút CTA lệch trục | Nút "Đặt tour" không thẳng hàng với giá | Flex row, `align-items: center`, cùng một parent |
 | Tiêu đề "nhảy" giữa các card | Card cao thấp khác nhau do nội dung | Card cùng hàng `align-items: stretch`, nội dung co giãn bên trong |
+| Ép đối xứng mù | Toolbar mọi gap bằng nhau, khó đọc | Phân tầng quan hệ (luật 2 v2) |
 
 ---
 
 ## 4. Bằng chứng bàn giao
 
-- Screenshot 3 viewport có kẻ đường gióng (vẽ đè bằng công cụ annotate), ghi rõ từng đường.
-- Bảng đối chiếu khoảng cách: vị trí → token đã dùng → đúng luật đối xứng nào.
-- Không có `margin` dùng để căn chỉnh (grep `margin` trong CSS layout = 0 kết quả ngoài trường hợp đặc biệt đã ghi lý do).
+- Screenshot các viewport trong ma trận có kẻ đường gióng (annotate), ghi rõ từng đường.
+- Bảng đối chiếu khoảng cách: vị trí → token đã dùng → mức quan hệ (luật 2 v2).
+- Không có `margin` dùng để căn chỉnh giữa các khối anh em (ngoại lệ `margin-inline: auto` và kỹ thuật được phép).
+
+**Lịch sử revise:** v1 (2026-10-16) → v2 (2026-10-16): giữ luật đối xứng ba duyệt, bổ sung phân tầng quan hệ; luật 1 chỉ rõ loại box; luật 3 gắn vai trò cấu trúc; BT-CC-05 thành ma trận verify.
