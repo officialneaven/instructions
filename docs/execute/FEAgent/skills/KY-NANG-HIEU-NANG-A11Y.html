@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kỹ năng FE — Hiệu năng & Accessibility (ngưỡng tối thiểu)</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-HIEU-NANG-A11Y.md</code> · 2026-10-16 09:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="ky-nang-fe-hieu-nang-accessibility-nguong-toi-thieu">Kỹ năng FE — Hiệu năng &amp; Accessibility (ngưỡng tối thiểu)</h1>
+<blockquote>
+<p><strong>Vấn đề gốc (distill từ ChatGPT 2026-10-16):</strong> hiệu năng và a11y của mình mới ở mức "khuyên nên làm", chưa thành <strong>gate đo được</strong>. Chuẩn này đặt ngưỡng cứng: Core Web Vitals theo field data, checklist LCP/INP/CLS theo nguyên nhân (attribution), và thanh a11y tối thiểu mọi trang phải qua — automation + test tay.
+<strong>Nguyên tắc:</strong> Không có con số thì không có gate. Không qua gate thì không release.</p>
+</blockquote>
+<hr />
+<h2 id="1-nguong-core-web-vitals-p75-real-user-o-rieng-mobile-va-desktop">1. Ngưỡng Core Web Vitals (p75, real-user, đo riêng mobile và desktop)</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Ngưỡng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LCP</td>
+<td>≤ 2.5s</td>
+</tr>
+<tr>
+<td>INP</td>
+<td>≤ 200ms</td>
+</tr>
+<tr>
+<td>CLS</td>
+<td>≤ 0.1</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="11-lcp-phan-ra-4-pha-e-tim-nguyen-nhan">1.1 LCP — phân rã 4 pha để tìm nguyên nhân</h3>
+<p>Đừng chỉ nhìn con số — phân rã LCP thành: <strong>TTFB + resource load delay + load duration + render delay</strong>. Cơ hội lớn nhất thường là <strong>load delay</strong> (phát hiện muộn), không phải bytes.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Nút thắt</th>
+<th>Cách soi</th>
+<th>Can thiệp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TTFB cao</td>
+<td>Server/CDN timing</td>
+<td>Tối ưu server, cache, CDN</td>
+</tr>
+<tr>
+<td>Load delay</td>
+<td>LCP resource phát hiện muộn trong HTML</td>
+<td>HTML có ý nghĩa sớm, preload có chọn lọc</td>
+</tr>
+<tr>
+<td>Load duration</td>
+<td>File nặng</td>
+<td>AVIF/WebP + <code>srcset</code>, nén đúng</td>
+</tr>
+<tr>
+<td>Render delay</td>
+<td>CSS/JS chặn render</td>
+<td>Inline critical CSS, dời JS không critical</td>
+</tr>
+</tbody>
+</table></div>
+<p>Checklist LCP:
+- Xác định <strong>đúng element LCP</strong> của từng page template (không đoán).
+- Không bao giờ lazy-load ảnh LCP. Anti-pattern: gắn <code>loading="lazy"</code> cho mọi ảnh rồi tuyên bố "đã tối ưu".
+- <code>fetchpriority="high"</code> cho hero image (có chọn lọc).
+- Ảnh có <code>width</code>/<code>height</code> hoặc <code>aspect-ratio</code>; <code>srcset</code> + <code>sizes</code> đúng.
+- Không có JS nặng non-critical trước nội dung hiển thị; rút ngắn critical dependency chain.</p>
+<pre><code class="language-html">&lt;img src=&quot;/images/hero-960.webp&quot;
+     srcset=&quot;/images/hero-480.webp 480w, /images/hero-960.webp 960w, /images/hero-1600.webp 1600w&quot;
+     sizes=&quot;(max-width: 768px) 100vw, 60vw&quot;
+     width=&quot;960&quot; height=&quot;600&quot; fetchpriority=&quot;high&quot; alt=&quot;...&quot;&gt;
+</code></pre>
+<h3 id="12-inp-phan-ra-theo-interaction">1.2 INP — phân rã theo interaction</h3>
+<p>INP = <strong>input delay + processing + presentation delay</strong>. Ví dụ filter 420ms = 130ms input delay (main thread bận) + 210ms processing (lọc 20.000 rows đồng bộ) + 80ms presentation (update DOM lớn).</p>
+<ul>
+<li>Profile interaction chậm <strong>thật</strong>, không đoán.</li>
+<li>Feedback hiển thị ngay, dời phần còn lại; không rerender cả dashboard vì 1 cell.</li>
+<li>Không tính toán đồng bộ trên full dataset mỗi keystroke; debounce search nặng mạng (không delay feedback local).</li>
+<li>Virtualize list thật sự lớn; Web Worker cho tác vụ CPU nặng; tránh layout thrash (đọc/ghi DOM xen kẽ).</li>
+<li>Điều tra main-thread task &gt; 50ms trong interaction critical; đo p75 và đuôi xấu.</li>
+</ul>
+<h3 id="13-cls-attribution-theo-event">1.3 CLS — attribution theo event</h3>
+<p>CLS 0.18 không giải thích nguyên nhân — phải thu thập <strong>element bị shift + event trước đó</strong>:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Nguyên nhân</th>
+<th>Sửa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ảnh không kích thước</td>
+<td>Thêm aspect-ratio</td>
+</tr>
+<tr>
+<td>Font swap</td>
+<td>Căn fallback metrics</td>
+</tr>
+<tr>
+<td>Notification chèn trên nội dung</td>
+<td>Reserve chỗ / overlay</td>
+</tr>
+<tr>
+<td>Chart nở ra</td>
+<td>Reserve hình học cuối</td>
+</tr>
+<tr>
+<td>Ad load muộn</td>
+<td>Slot có kích thước định trước</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quy tắc: mọi ảnh/video/embed reserve chỗ trước; skeleton khớp hình học nội dung; không chèn nội dung <strong>phía trên</strong> nội dung hiện có một cách bất ngờ; chuyển động dùng transform/opacity. (Shift từ user input hợp lệ gần nhất được loại khỏi CLS.)</p>
+<h3 id="14-budget-khoi-iem-ieu-chinh-theo-du-an">1.4 Budget khởi điểm (điều chỉnh theo dự án)</h3>
+<ul>
+<li>Critical-route JS ≤ 150 KB gzip; app CSS khởi đầu ≤ 50 KB gzip.</li>
+<li>1–2 font family tự host; subset font, minimize file load eager.</li>
+<li>0 ảnh lớn chưa tối ưu; 0 preload thừa; third-party script khởi đầu phải được duyệt rõ ràng.</li>
+<li>Tách budget theo route — đừng để admin table chậm trốn trong điểm trung bình của marketing page.</li>
+</ul>
+<p>Đo: DevTools Performance, Lighthouse (lab regression), PageSpeed/CrUX (field), thư viện <code>web-vitals</code> (field theo route/device), Playwright, bundle analyzer. Release gate: không regression p75 vượt tolerance đã duyệt.</p>
+<h2 id="2-thanh-accessibility-toi-thieu-wcag-22-aa">2. Thanh accessibility tối thiểu (WCAG 2.2 AA)</h2>
+<p>Baseline: automation + <strong>test tay bắt buộc</strong>. Automated 100 điểm ≠ accessible.</p>
+<h3 id="21-cau-truc-ieu-huong">2.1 Cấu trúc &amp; điều hướng</h3>
+<ul>
+<li>Một <code>h1</code> có ý nghĩa; heading hierarchy logic; <code>&lt;title&gt;</code> và <code>lang</code> đúng.</li>
+<li>Landmark semantic; skip link; link để điều hướng / button để hành động.</li>
+<li>Mọi control có accessible name; nút icon-only có label; thứ tự Tab logic; không kẹt bàn phím (trừ modal được quản lý).</li>
+</ul>
+<h3 id="22-contrast-focus-target">2.2 Contrast, focus, target</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Yêu cầu</th>
+<th>Tối thiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text thường</td>
+<td>4.5:1</td>
+</tr>
+<tr>
+<td>Text lớn</td>
+<td>3:1</td>
+</tr>
+<tr>
+<td>UI non-text</td>
+<td>3:1</td>
+</tr>
+<tr>
+<td>Pointer target (WCAG 2.2 AA)</td>
+<td>24×24 CSS px</td>
+</tr>
+<tr>
+<td>Touch target (chuẩn nhà, ba duyệt)</td>
+<td><strong>44×44 CSS px</strong> cho control chính</td>
+</tr>
+<tr>
+<td>Focus</td>
+<td>Nhìn thấy rõ, không bị che</td>
+</tr>
+<tr>
+<td>Reflow</td>
+<td>Dùng được ở 320 CSS px</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-css">:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-animated { animation: none; transition: none; }
+}
+</code></pre>
+<h3 id="23-form">2.3 Form</h3>
+<ul>
+<li>Label programmatic persistent (placeholder không thay label).</li>
+<li>Required/invalid được thông báo programmatically; message lỗi chỉ rõ vấn đề + cách sửa.</li>
+<li><code>fieldset</code>/<code>legend</code> group; <code>aria-describedby</code> cho help/error.</li>
+<li>Validation không xóa input user đã nhập; auth không chặn password manager/paste.</li>
+</ul>
+<h3 id="24-noi-dung-ong-phuc-tap">2.4 Nội dung động &amp; phức tạp</h3>
+<ul>
+<li>Alt text có ý nghĩa; ảnh decorative ẩn khỏi AT; không dùng màu làm kênh ý nghĩa duy nhất.</li>
+<li><code>aria-live</code> cho status message, không cướp focus.</li>
+<li>Dialog quản lý focus/modal/dismissal/trả focus; tabs/menu/combobox custom implement đúng keyboard pattern.</li>
+<li>Drag-and-drop có alternative không-drag; tooltip keyboard-accessible.</li>
+</ul>
+<h3 id="25-protocol-test-tay-moi-page-template">2.5 Protocol test tay (mọi page template)</h3>
+<ol>
+<li>Chạy keyboard-only: Tab/Shift+Tab/Enter/Space/arrows/Escape.</li>
+<li>Text 200% + zoom trang 400%.</li>
+<li>Screen reader trên workflow đại diện.</li>
+<li>Forced-colors / high-contrast.</li>
+<li>Reduced motion.</li>
+</ol>
+<h2 id="3-quy-tac">3. Quy tắc</h2>
+<ul>
+<li>☐ Not done — <strong>BT-PA-01:</strong> p75 LCP/INP/CLS đạt ngưỡng (mục 1), đo field data riêng mobile/desktop, riêng từng route template.</li>
+<li>☐ Not done — <strong>BT-PA-02:</strong> Mọi regression hiệu năng đều có attribution (nguyên nhân đo được + owner + before/after), không fix mù.</li>
+<li>☐ Not done — <strong>BT-PA-03:</strong> Mọi page template qua protocol test tay a11y (mục 2.5); không chỉ dựa vào automated score.</li>
+<li>☐ Not done — <strong>BT-PA-04:</strong> Touch target control chính ≥ 44×44px (chuẩn nhà); không control nào dưới 24×24px.</li>
+<li>☐ Not done — <strong>BT-PA-05:</strong> Budget JS/CSS/font được enforce ở build; third-party script mới phải được duyệt.</li>
+</ul>
+<h2 id="4-bang-chung-ban-giao">4. Bằng chứng bàn giao</h2>
+<ul>
+<li>Report field data p75 theo route (LCP/INP/CLS) + lab Lighthouse.</li>
+<li>Checklist attribution cho mọi metric vượt ngưỡng.</li>
+<li>Evidence test tay a11y: keyboard run, screen reader, zoom, forced-colors (ghi lại, không nói suông).</li>
+</ul>
+<p><strong>Nguồn:</strong> distill từ ChatGPT 2026-10-16 (prompt 2 + follow-up) — "performance attribution", "minimum accessibility bar".</p>
+</div></body></html>
