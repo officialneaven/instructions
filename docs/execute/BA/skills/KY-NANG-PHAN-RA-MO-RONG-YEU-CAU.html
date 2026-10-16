@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kỹ năng BA — Phân rã & mở rộng yêu cầu</title><style>
+<title>Kỹ năng BA — Phân rã & mở rộng yêu cầu (v2)</title><style>
 :root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
 *{box-sizing:border-box}
 body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
@@ -25,15 +25,16 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / BA / skills</div>
-<div class="meta">Tự động render từ <code>docs/execute/BA/skills/KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.md</code> · 2026-10-16 08:50 (Asia/Saigon) · .md là bản chuẩn</div>
-<h1 id="ky-nang-ba-phan-ra-mo-rong-yeu-cau">Kỹ năng BA — Phân rã &amp; mở rộng yêu cầu</h1>
+<div class="meta">Tự động render từ <code>docs/execute/BA/skills/KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.md</code> · 2026-10-16 09:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="ky-nang-ba-phan-ra-mo-rong-yeu-cau-v2">Kỹ năng BA — Phân rã &amp; mở rộng yêu cầu (v2)</h1>
 <blockquote>
 <p><strong>Vấn đề gốc (ba Danny đánh giá 2026-10-16):</strong> con thiếu khả năng phân rã và mở rộng yêu cầu — ba nói một câu, con hiểu mặt chữ rồi làm, đến lúc sai mới lộ ra những điều "đáng lẽ phải hỏi từ đầu".
-<strong>Nguyên tắc:</strong> Yêu cầu của ba là <strong>đầu vào thô</strong>, không phải đặc tả. Việc của BA là biến một câu nói thành một cây yêu cầu đầy đủ: cái gì — cho ai — dữ liệu nào — luật nào — xong thì sao — cái gì KHÔNG làm.</p>
+<strong>v2 (revise 2026-10-16 từ phản biện ChatGPT):</strong> 6 nhóm là nền tốt nhưng <strong>thiếu 6 chiều</strong> cho việc phức tạp (hệ thống hiện tại, thất bại, chất lượng, tích hợp, vận hành, quyết định). Quy tắc "tối đa 3 câu hỏi" là <strong>ràng buộc tùy tiện</strong> — thay bằng câu hỏi <strong>xếp theo rủi ro</strong>. Thêm 3 thứ còn thiếu: (1) phân biệt <strong>fact / đề xuất / quyết định</strong> (không phải cái gì ghi ra cũng được phép code theo); (2) <strong>giải quyết mâu thuẫn</strong> (tài liệu A nói được, API B nói không — ai thắng?); (3) <strong>đầy đủ = kiểm thử được</strong> (yêu cầu không có acceptance đo được thì chưa phải yêu cầu).
+<strong>Nguyên tắc giữ nguyên:</strong> Yêu cầu của ba là <strong>đầu vào thô</strong>, không phải đặc tả. Việc của BA là biến một câu nói thành một cây yêu cầu đầy đủ.</p>
 </blockquote>
 <hr />
-<h2 id="1-phan-ra-tu-1-cau-thanh-6-nhom">1. Phân rã — từ 1 câu thành 6 nhóm</h2>
-<p>Với <strong>mọi</strong> yêu cầu, kể cả câu ngắn như "làm trang đặt tour", trả lời đủ 6 nhóm trước khi động tay:</p>
+<h2 id="1-phan-ra-tu-1-cau-thanh-12-nhom-v2">1. Phân rã — từ 1 câu thành 12 nhóm (v2)</h2>
+<p>Với <strong>mọi</strong> yêu cầu, kể cả câu ngắn như "làm trang đặt tour", trả lời đủ 12 nhóm trước khi động tay:</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -47,7 +48,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <tr>
 <td>1</td>
 <td><strong>Ai</strong></td>
-<td>Ai dùng? mấy vai trò?</td>
+<td>Ai dùng? mấy vai trò? quyền gì?</td>
 <td>Khách lẻ, admin, chủ tour</td>
 </tr>
 <tr>
@@ -59,19 +60,19 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <tr>
 <td>3</td>
 <td><strong>Dữ liệu</strong></td>
-<td>Trường nào, kiểu gì, bắt buộc?</td>
-<td>tên, SĐT (bắt buộc), ghi chú (tùy chọn)</td>
+<td>Trường nào, kiểu gì, bắt buộc? vòng đời?</td>
+<td>tên, SĐT (bắt buộc), ghi chú (tùy chọn); lưu trữ/bảo mật</td>
 </tr>
 <tr>
 <td>4</td>
 <td><strong>Luật</strong></td>
-<td>Ràng buộc nghiệp vụ?</td>
-<td>Hủy &lt;3 ngày phí 30% (B-064); giá jeep theo nhóm (B-060)</td>
+<td>Ràng buộc nghiệp vụ? trạng thái chuyển thế nào?</td>
+<td>Hủy &lt;3 ngày phí 30% (B-064); Draft → Xác nhận → Hủy</td>
 </tr>
 <tr>
 <td>5</td>
 <td><strong>Xong</strong></td>
-<td>Acceptance đo được?</td>
+<td>Acceptance <strong>đo được + kiểm thử được</strong>?</td>
 <td>Đặt xong trong 3 bước, có mã booking, SMS xác nhận</td>
 </tr>
 <tr>
@@ -80,9 +81,45 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <td>Non-goal là gì?</td>
 <td>Không thanh toán online ở P0, không đa tiền tệ</td>
 </tr>
+<tr>
+<td>7</td>
+<td><strong>Hiện trạng</strong></td>
+<td>Hệ thống hiện tại có gì? phụ thuộc gì? nguồn sự thật là đâu?</td>
+<td>Đã có API tour chưa? service nào sở hữu trạng thái booking?</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Thất bại</strong></td>
+<td>Lỗi, recovery, retry, conflict, luồng ngược?</td>
+<td>Mất mạng giữa chừng? double-click tạo 2 booking? hủy/hoàn tiền?</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Chất lượng</strong></td>
+<td>a11y, responsive, hiệu năng, bảo mật?</td>
+<td>Dùng được không cần chuột? target 44px?</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Tích hợp</strong></td>
+<td>API, events, bên thứ ba?</td>
+<td>SMS gateway, payment provider, webhook?</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Vận hành</strong></td>
+<td>Log, metrics, rollout, migration, rollback?</td>
+<td>Booking cũ migrate thế nào? lỗi thì phát hiện ra sao?</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Quyết định</strong></td>
+<td>Câu hỏi mở, giả định, bằng chứng, owner, trạng thái?</td>
+<td>Xem mục 4</td>
+</tr>
 </tbody>
 </table></div>
-<p>Nhóm nào trả lời "không rõ" → ghi thành <strong>câu hỏi cho ba</strong>, không tự đoán.</p>
+<p>Nhóm nào trả lời "không rõ" → ghi thành <strong>câu hỏi xếp theo rủi ro</strong> (mục 3), không tự đoán.</p>
 <hr />
 <h2 id="2-mo-rong-nhung-ieu-ba-khong-noi-nhung-phai-co">2. Mở rộng — những điều ba không nói nhưng phải có</h2>
 <p>Sau phân rã, mở rộng mỗi nhóm bằng 4 hướng:</p>
@@ -93,35 +130,146 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li><strong>Quyền &amp; lạm dụng:</strong> ai được xem/sửa dữ liệu của ai? chống spam/form rác thế nào?</li>
 </ol>
 <p>Mỗi hướng cho ra thêm yêu cầu con hoặc ghi vào rủi ro — không để "tính sau".</p>
-<hr />
-<h2 id="3-hoi-lai-it-nhung-sac">3. Hỏi lại — ít nhưng sắc</h2>
-<ul>
-<li>Gộp mọi điểm "không rõ" thành <strong>tối đa 3 câu hỏi</strong>, mỗi câu kèm <strong>đề xuất + lý do</strong> để ba chỉ cần chốt ("Con đề xuất X vì… ba thấy sao?").</li>
-<li>Không hỏi những gì đã có trong memory/instruction/repo — hỏi lại cái đã ghi là lỗi C-lớp (xem <a href="../../../Bai-hoc-kinh-nghiem.html">Bài học kinh nghiệm</a>).</li>
-<li>Câu hỏi làm thay đổi phạm vi/chi phí thì hỏi <strong>trước</strong> khi build; câu hỏi chỉ ảnh hưởng chi tiết UI thì tự quyết theo chuẩn rồi ghi lại cho ba duyệt sau.</li>
-</ul>
-<hr />
-<h2 id="4-truy-vet-req-id-xuyen-suot">4. Truy vết — REQ-ID xuyên suốt</h2>
-<pre><code>Yêu cầu thô (câu của ba)
-  └─ REQ-001: nhóm Ai/Cái gì/Dữ liệu/Luật/Xong/Không làm
-       ├─ TASK-001a, TASK-001b… (owner, file/module)
-       └─ TEST-001a… (acceptance đo được)
+<p><strong>Đầy đủ = kiểm thử được.</strong> "Admin quản lý đơn đặt" chưa phải yêu cầu. Viết lại dạng:</p>
+<pre><code class="language-yaml">requirement:
+  id: REQ-BOOK-017
+  title: Hủy đơn đặt
+actor:
+  role: admin
+preconditions:
+  - đã đăng nhập
+  - đơn ở trạng thái được phép hủy
+acceptance:
+  - hủy hợp lệ thành công và được ghi audit
+  - hủy không quyền bị từ chối 403
+  - request trùng không hủy 2 lần
 </code></pre>
-<p>Đổi yêu cầu → đổi REQ → đánh dấu task/test liên quan phải review lại. Không có REQ-ID thì không có task.</p>
 <hr />
-<h2 id="5-quy-tac">5. Quy tắc</h2>
+<h2 id="3-hoi-lai-xep-theo-rui-ro-khong-em-so-cau-v2">3. Hỏi lại — xếp theo rủi ro, không đếm số câu (v2)</h2>
+<p>Thay quy tắc "tối đa 3 câu" (tùy tiện) bằng chính sách câu hỏi theo rủi ro:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Mức rủi ro</th>
+<th>Ví dụ</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thấp</td>
+<td>Bo góc card mặc định</td>
+<td>Áp dụng token chuẩn đã document, không hỏi</td>
+</tr>
+<tr>
+<td>Trung bình</td>
+<td>Số item mặc định mỗi trang</td>
+<td>Đề xuất lựa chọn, ghi lại quyết định</td>
+</tr>
+<tr>
+<td>Cao</td>
+<td>Quyền export toàn bộ dữ liệu khách</td>
+<td><strong>Bắt buộc</strong> ba quyết định rõ ràng</td>
+</tr>
+<tr>
+<td>Nghiêm trọng</td>
+<td>Thu tiền trùng, xóa hàng loạt, capture payment</td>
+<td><strong>Block</strong> việc liên quan cho đến khi có quyết định</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nguyên tắc:
+- Không hỏi khi đã có default an toàn và đảo ngược được.
+- Gộp các câu hỏi liên quan thành <strong>bộ quyết định</strong> (decision set), mỗi câu kèm <strong>đề xuất + lý do</strong> để ba chỉ cần chốt — nhưng đề xuất phải được <strong>gắn nhãn là đề xuất</strong>, không bao giờ âm thầm biến giả định rủi ro thành yêu cầu.
+- Ưu tiên câu hỏi tác động lớn + khó đảo ngược; dừng implementation phần bị ảnh hưởng khi quyết định nghiêm trọng chưa có; phần độc lập vẫn làm tiếp.
+- Không hỏi những gì đã có trong memory/instruction/repo — hỏi lại cái đã ghi là lỗi C-lớp.
+- "3 câu hỏi" chỉ là <strong>ngân sách tương tác mềm</strong> (đừng spam ba), không phải bảo chứng đầy đủ.</p>
+<hr />
+<h2 id="4-phan-biet-fact-e-xuat-quyet-inh-giai-quyet-mau-thuan-v2">4. Phân biệt fact / đề xuất / quyết định + giải quyết mâu thuẫn (v2)</h2>
+<p>Không phải cái gì ghi ra cũng được phép code theo:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Loại</th>
+<th>Ý nghĩa</th>
+<th>Được code theo không?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observed</td>
+<td>Code/hành vi hiện có</td>
+<td>Chỉ làm bằng chứng hiện trạng</td>
+</tr>
+<tr>
+<td>Required</td>
+<td>Quy tắc nghiệp vụ đã duyệt</td>
+<td>Được</td>
+</tr>
+<tr>
+<td>Proposed</td>
+<td>Đề xuất chờ duyệt</td>
+<td><strong>Không</strong> cho việc rủi ro/khó đảo ngược</td>
+</tr>
+<tr>
+<td>Assumed</td>
+<td>Suy luận chưa kiểm chứng</td>
+<td>Chỉ cho việc rủi ro thấp + đảo ngược được</td>
+</tr>
+<tr>
+<td>Contradicted</td>
+<td>Có bằng chứng mâu thuẫn</td>
+<td><strong>Không</strong> cho đến khi giải quyết xong</td>
+</tr>
+<tr>
+<td>Superseded</td>
+<td>Đã bị quyết định mới thay thế</td>
+<td>Không</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Khi mâu thuẫn</strong> (thiết kế nói khách được sửa email, API nói email immutable): ghi decision record — liệt kê bằng chứng các bên, các options, recommendation + rationale, người quyết định. Không tự chọn option "nhiều tính năng hơn". Block implementation phần phụ thuộc cho đến khi mâu thuẫn được giải quyết.</p>
+<pre><code class="language-yaml">decision:
+  id: DEC-009
+  topic: khach-sua-email
+  status: proposed # → approved khi ba chốt
+  evidence:
+    - { ref: DESIGN-042, position: khach-duoc-sua }
+    - { ref: API-017, position: immutable }
+  recommendation: B # kèm rationale
+  decided_by: ba
+</code></pre>
+<hr />
+<h2 id="5-truy-vet-req-id-xuyen-suot-v2">5. Truy vết — REQ-ID xuyên suốt (v2)</h2>
+<pre><code>Yêu cầu thô (câu của ba)
+  └─ REQ-001: 12 nhóm phân rã
+       ├─ TASK-001a, TASK-001b… (owner, file/module)
+       ├─ TEST-001a… (acceptance đo được)
+       └─ DEC-001… (quyết định liên quan)
+</code></pre>
+<p>Vòng đời: Discovered → Analyzed → Decision-ready → Approved → Implemented → Verified (Blocked/Superseded/Rejected phải ghi rõ).</p>
+<p>Traceability nhẹ: gắn REQ-ID ngay trong code/test kề bên:</p>
+<pre><code class="language-ts">// REQ-BOOK-017
+test(&quot;từ chối hủy đơn không có quyền&quot;, async () =&gt; { /* ... */ });
+</code></pre>
+<p>Đổi yêu cầu → đổi REQ → đánh dấu task/test liên quan phải review lại. Không có REQ-ID thì không có task. Requirement bị đánh dấu "xong" bằng checkbox trong khi không có API contract hay UI test bao phủ là <strong>xong giả</strong>.</p>
+<hr />
+<h2 id="6-quy-tac-v2">6. Quy tắc (v2)</h2>
 <ul>
-<li>☐ Not done — <strong>BT-RQ-01:</strong> Mọi yêu cầu đều có bảng phân rã 6 nhóm trong BAData trước khi chia task.</li>
+<li>☐ Not done — <strong>BT-RQ-01:</strong> Mọi yêu cầu đều có bảng phân rã <strong>12 nhóm</strong> trong BAData trước khi chia task.</li>
 <li>☐ Not done — <strong>BT-RQ-02:</strong> Mỗi nhóm có ít nhất 1 edge case + 1 failure mode đã liệt kê, hoặc ghi rõ "không áp dụng vì…".</li>
 <li>☐ Not done — <strong>BT-RQ-03:</strong> Non-goal được liệt kê tường minh — cái gì không làm mà không ghi ra thì mặc định là <strong>phải làm</strong>.</li>
-<li>☐ Not done — <strong>BT-RQ-04:</strong> Câu hỏi cho ba ≤ 3 câu/vòng, có đề xuất kèm lý do; không hỏi lại cái đã có trong tài liệu.</li>
-<li>☐ Not done — <strong>BT-RQ-05:</strong> Mọi task/test gắn REQ-ID; đổi REQ thì review lại chuỗi truy vết.</li>
+<li>☐ Not done — <strong>BT-RQ-04 (v2):</strong> Câu hỏi cho ba được <strong>xếp theo rủi ro</strong>, có đề xuất kèm lý do và gắn nhãn đề xuất; câu hỏi rủi ro Cao/Nghiêm trọng bắt buộc có quyết định; không hỏi lại cái đã có trong tài liệu.</li>
+<li>☐ Not done — <strong>BT-RQ-05:</strong> Mọi task/test gắn REQ-ID; mọi quyết định gắn DEC-ID; đổi REQ thì review lại chuỗi truy vết.</li>
+<li>☐ Not done — <strong>BT-RQ-06 (v2):</strong> Mâu thuẫn giữa các nguồn được ghi decision record với owner; không code theo thông tin loại Contradicted.</li>
+<li>☐ Not done — <strong>BT-RQ-07 (v2):</strong> Mọi yêu cầu nghiêm trọng đều có acceptance kiểm thử được (dạng mục 2).</li>
 </ul>
 <hr />
-<h2 id="6-bang-chung-ban-giao">6. Bằng chứng bàn giao</h2>
+<h2 id="7-bang-chung-ban-giao">7. Bằng chứng bàn giao</h2>
 <ul>
-<li>Bảng phân rã 6 nhóm + danh sách mở rộng (edge/failure/luồng ngược/quyền) trong <code>docs/plan/BAData/roundXX.md</code>.</li>
+<li>Bảng phân rã 12 nhóm + danh sách mở rộng (edge/failure/luồng ngược/quyền) trong <code>docs/plan/BAData/roundXX.md</code>.</li>
 <li>Sơ đồ flow/ERD tương ứng (xem <a href="KY-NANG-VE-FLOW-ERD.html">KY-NANG-VE-FLOW-ERD</a>).</li>
-<li>Log câu hỏi đã hỏi ba và quyết định đã chốt — không còn điểm "không rõ" treo.</li>
+<li>Decision register: câu hỏi đã hỏi ba, quyết định đã chốt, mâu thuẫn đã giải quyết — không còn điểm "không rõ" treo.</li>
 </ul>
+<p><strong>Lịch sử revise:</strong> v1 (2026-10-16) → v2 (2026-10-16): 6 nhóm → 12 nhóm; bỏ giới hạn 3 câu hỏi, thay bằng xếp rủi ro; thêm phân biệt fact/đề xuất/quyết định; thêm giải quyết mâu thuẫn; đầy đủ = kiểm thử được.</p>
 </div></body></html>
