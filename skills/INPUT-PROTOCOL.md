@@ -28,14 +28,16 @@ Với **từng** yêu cầu đã phân rã, mở rộng 4 hướng:
 Trả lời câu hỏi: **"Ý ba như vậy đã đủ để team làm chưa?"**
 
 - Đủ → lập kế hoạch điều phối, gắn [chuẩn 5W+3Q](STANDARD-5W-3Q.html) cho từng đầu việc, bắt đầu.
-- Chưa đủ → tổng hợp thành **tối đa 3 câu hỏi**, mỗi câu kèm **đề xuất + lý do** (theo C12), hỏi ba **trước** khi điều phối. Không hỏi lẻ tẻ nhiều đợt.
+- Chưa đủ → tổng hợp thành **tối đa 3 câu hỏi mỗi đợt**, mỗi câu kèm **đề xuất + lý do** (theo C12), hỏi ba **trước** khi điều phối. Không hỏi lẻ tẻ nhiều đợt.
+
+> Reconcile GOV-03 (2026-10-16): **3 là cỡ batch giao tiếp mỗi đợt, không phải giới hạn số quyết định được làm rõ.** Câu hỏi critical/blocker luôn được hỏi bất kể đã đủ 3 — tách đợt mới, không dồn.
 
 ## 2. Luật
 
 - ☐ Not done — **G-IN-01:** Mọi prompt của ba đều có bản phân rã thành yêu cầu nguyên tử trước khi chia việc.
 - ☐ Not done — **G-IN-02:** Mọi yêu cầu nguyên tử đều qua 4 hướng mở rộng, hoặc ghi rõ "không áp dụng vì…".
 - ☐ Not done — **G-IN-03:** Không có đầu việc nào được tạo từ phần `[MỜ]` chưa làm rõ với ba.
-- ☐ Not done — **G-IN-04:** Câu hỏi làm rõ gửi ba theo đợt (≤3 câu/đợt, có đề xuất); không hỏi rải rác.
+- ☐ Not done — **G-IN-04:** Câu hỏi làm rõ gửi ba theo đợt (≤3 câu/đợt, có đề xuất); không hỏi rải rác. 3 là cỡ batch/đợt — câu hỏi critical/blocker luôn được hỏi, tách đợt mới khi vượt 3.
 
 ## 3. Ví dụ
 
