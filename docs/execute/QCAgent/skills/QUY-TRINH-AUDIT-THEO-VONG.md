@@ -51,6 +51,8 @@ Mẫu: `docs/execute/QCAgent/skills/MAU-FIX-REPORT.md`.
 4. **audit_N+1 luôn dẫn chiếu audit_N** — trong file ghi rõ "kiểm chứng fixReport_N".
 5. **Dừng khi** `audit_N` cho kết quả 0 finding mở.
 6. **Kết hợp vòng lặp 10X** (`docs/plan/architect/skills/QUY-TRINH-LAP-10X.md`): với tác vụ kiểm thử, mỗi vòng audit là một vòng trong LAP-10X — findings chính là holes/gaps của vòng đó.
+7. **Chính sách thoát thống nhất (reconcile GOV-02, 2026-10-16):** "10 vòng sạch" của QC và "dừng khi hết findings" không mâu thuẫn — task vẫn chạy đủ 10 vòng theo LAP-10X; khi `audit_N` đạt 0 finding mở thì **dừng chu kỳ fix**, các vòng còn lại chuyển thành **vòng hồi quy / mở rộng edge case** (không audit lại cùng checklist). Định nghĩa "xong" có thẩm quyền duy nhất: đủ 10 vòng + vòng cuối 0 finding mở + bằng chứng đã pin theo build.
+8. **Bằng chứng gắn với đúng build (reconcile QC-01, 2026-10-16):** mọi evidence (screenshot, log, test) phải ghi rõ **build hash/version** được kiểm; evidence của build cũ không dùng để PASS build mới. **Người build không tự approve release** — approve release là Architect + ba (human).
 
 ## 4. Đặt folder audit ở đâu
 
