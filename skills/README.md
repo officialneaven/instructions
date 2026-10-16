@@ -12,6 +12,7 @@
 | [STANDARD-5W-3Q.md](STANDARD-5W-3Q.md) | **Mọi thành viên** | Chuẩn bắt buộc cho mọi đầu việc từ nhỏ nhất: trả lời 5W + 3Q |
 | [INPUT-PROTOCOL.md](INPUT-PROTOCOL.md) | Architect | Tiếp nhận prompt của ba: tự phân rã → mở rộng → kiểm đủ mới điều phối |
 | [STATUS-TRACKER.md](STATUS-TRACKER.md) | Architect | Quy cách file HTML theo dõi tình trạng công việc liên tục |
+| [RULE-OWNERSHIP.md](RULE-OWNERSHIP.md) | **Mọi thành viên** | Ma trận ownership rules: mỗi Agent chỉ bị ép rules của chính mình; **cấm ép chéo** (không dùng FE rules chấm BA) |
 
 ## Nguyên tắc gating
 
