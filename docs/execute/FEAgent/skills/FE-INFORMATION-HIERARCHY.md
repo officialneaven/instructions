@@ -52,6 +52,20 @@ Cần khi kế toán cuối năm         → báo cáo/export/giao diện theo t
 
 ---
 
+# LUẬT NHÀ — QUY TẮC SỐ 5 KHI TRÌNH BÀY THÔNG TIN (ba chốt 2026-10-16)
+
+> Trang chính / trang khái quát (home...) không phải nơi đổ toàn bộ dữ liệu. Áp dụng **quy tắc số 5** ở hai chiều — số lượng item và số field mỗi item. Muốn xem thêm → popup hoặc trang chi tiết, không nhồi vào trang khái quát. Xem thêm [BT-PG-06](KY-NANG-PAGE-CONTRACT.html) (trang rút gọn + "Xem thêm").
+
+**Chiều 1 — mỗi khối trên trang khái quát: tối đa 5 item mới nhất.**
+Ví dụ: home có khối "Người dùng mới" → chỉ hiện 5 người dùng mới nhất. Muốn xem thêm → nút "Xem thêm" mở popup hoặc trang danh sách đầy đủ.
+
+**Chiều 2 — mỗi item: tối đa 5 thông tin khái quát nhất.**
+Ví dụ trang danh sách người dùng (mỗi record gọi tạm là A): mỗi A chỉ hiện 5 thông tin khái quát nhất — ảnh, tên + tuổi, contacts, ID (nếu là nhân viên; khách hàng thì không), nút CRUD (chỉnh sửa nhanh, **không phải** chi tiết). Muốn xem thêm → click vào A → mở **trang hồ sơ chi tiết** của người dùng đó (đây mới là nơi hiển thị đầy đủ).
+
+**Người dùng chỉ là ví dụ — áp dụng cho mọi loại đối tượng khác** (tour, đơn hàng, bài viết, sản phẩm...): trang khái quát = tối đa 5 item mới nhất × tối đa 5 field khái quát nhất mỗi item; chi tiết đầy đủ luôn nằm ở popup/trang riêng.
+
+---
+
 # PHẦN 2 — CÔNG THỨC CHẤM ĐIỂM QUAN TRỌNG
 
 ## 2.1 Thang điểm cho mỗi thông tin (0–10)
