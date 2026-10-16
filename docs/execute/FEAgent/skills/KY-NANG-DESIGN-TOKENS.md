@@ -106,6 +106,7 @@ Một giá trị **trở thành token** khi: nó là quyết định thiết k�
 - ☐ Not done — **BT-TK-04 (v2):** Typography dùng role (family/size/weight/line-height/tracking/bounds), không ráp lẻ `font-size` + `line-height` riêng trong component.
 - ☐ Not done — **BT-TK-05:** Dark mode / theme đổi bằng **ghi đè token**, không CSS riêng từng component. Nếu phải thêm selector `.dark .card` cho một component cụ thể thì tokens đang thiếu — bổ sung token, không vá component. (Ngoại lệ rendering đặc biệt phải được document.)
 - ☐ Not done — **BT-TK-06 (v2):** Audit token mỗi vòng QC bằng **CSS AST lint + validate token graph**, không dùng grep (grep không bắt được `rgb()/hsl()/oklch()/calc(12px+4px)` và có thể flag nhầm media query/border). Gates cứng (tolerance 0): token type invalid; alias chu trình/không resolve; màu/spacing thô chưa approve trong governed declarations; public token trùng tên; semantic token thiếu mapping theme; contrast pair fail.
+- ☐ Not done — **BT-TK-07 (luật nhà, ba chốt 2026-10-16):** Mọi block đều phải khai báo padding **rõ ràng** — padding không bao giờ được "thiếu". Khối cực lớn không muốn padding tổng thì giá trị là **0 một cách chủ ý** (`padding: var(--space-0)`), không được bỏ trống không khai báo. Phân biệt "cố ý bằng 0" với "quên set": cái gì không ghi ra thì không kiểm soát được.
 
 ---
 
