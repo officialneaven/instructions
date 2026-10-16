@@ -1,6 +1,7 @@
 # Gating — Architect: đánh giá và chấm điểm từng role
 
 > **Vai trò của Architect (ba chốt 2026-10-16):** không chỉ điều phối — Architect phải **đánh giá và chấm điểm** công việc của từng role trong team và hệ thống. Điểm của Architect là điều kiện qua cổng.
+> **Ép theo Agent (ba chốt 2026-10-16):** Architect chỉ chấm mỗi role trên **rules của chính role đó** — tra [RULE-OWNERSHIP](RULE-OWNERSHIP.html). Cấm dùng FE rules để chấm BA và ngược lại. Điểm dựa trên rule không thuộc về role bị chấm = chấm sai, phải hủy.
 
 ## 1. Thang điểm chung (áp dụng mọi role)
 
@@ -17,7 +18,7 @@
 ## 2. Tiêu chí chấm từng role
 
 ### BA — đặc tả
-- **G-BA-01:** Bảng phân rã 6 nhóm đầy đủ, không còn "không rõ" treo (xem [KY-NANG-PHAN-RA-MO-RONG-YEU-CAU](../docs/execute/BA/skills/KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.html)).
+- **G-BA-01:** Bảng phân rã 12 nhóm đầy đủ, không còn "không rõ" treo (xem [KY-NANG-PHAN-RA-MO-RONG-YEU-CAU](../docs/execute/BA/skills/KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.html)).
 - **G-BA-02:** Có user flow + luồng nghiệp vụ + ERD (nếu có dữ liệu), nhánh lỗi đã vẽ.
 - **G-BA-03:** Acceptance đo được cho mọi yêu cầu; non-goal liệt kê tường minh.
 - **G-BA-04:** Mọi task/test gắn REQ-ID, truy vết được từ câu của ba tới test.
@@ -34,8 +35,8 @@
 - **G-BE-04:** Log đủ để truy vết một request từ đầu tới cuối.
 
 ### FE — frontend
-- **G-FE-01:** 100% giá trị visual qua design tokens, 0 magic number (xem [KY-NANG-DESIGN-TOKENS](../docs/execute/FEAgent/skills/KY-NANG-DESIGN-TOKENS.html)).
-- **G-FE-02:** Căn chỉnh đúng 3 luật (gióng mép, đối xứng padding–gap, nhịp dọc) ở 3 viewport.
+- **G-FE-01:** Giá trị visual dùng chung qua design tokens theo [KY-NANG-DESIGN-TOKENS](../docs/execute/FEAgent/skills/KY-NANG-DESIGN-TOKENS.html) v2 (phân biệt quyết định thiết kế vs cơ học CSS; audit bằng AST lint).
+- **G-FE-02:** Căn chỉnh đúng 3 luật v2 (gióng mép theo track, đối xứng padding–gap theo mức quan hệ, nhịp dọc phân cấp), verify theo ma trận (viewport × container × content × state × text × theme).
 - **G-FE-03:** Mobile parity: cái gì hiện trên PC thì mobile cũng thấy (cấm `display:none` giấu nội dung quyết định).
 - **G-FE-04:** Touch target ≥44px; console sạch theo chuẩn CONSOLE_CLEAN.
 
