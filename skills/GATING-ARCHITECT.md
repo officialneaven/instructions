@@ -15,6 +15,10 @@
 
 **Luật:** điểm < 3 = không qua cổng. Điểm 3–4 cần ghi rõ "đạt nhưng còn gì có thể tốt hơn" để vòng sau cải thiện.
 
+> Reconcile đề xuất ChatGPT #3 (2026-10-16, con quyết): **điểm 1–5 là diagnostic** (chẩn đoán chất lượng, định hướng cải thiện); **gates (pass/fail theo checklist cổng) mới quyết định release**. Điểm thấp không tự động block nếu gate đã pass có bằng chứng — nhưng điểm < 3 luôn kéo theo review lại gate.
+
+> Ngữ nghĩa `green_bug_free` (2026-10-16, con quyết): không ai chứng minh được "không còn bug" bằng test hữu hạn — `green_bug_free` = **mọi cổng đã pass có bằng chứng + residual risks đã log + ba (human) chấp nhận release**. Giữ tên gọi của ba, sửa ngữ nghĩa cho trung thực.
+
 ## 2. Tiêu chí chấm từng role
 
 ### BA — đặc tả
@@ -24,7 +28,7 @@
 - **G-BA-04:** Mọi task/test gắn REQ-ID, truy vết được từ câu của ba tới test.
 
 ### Data — dữ liệu
-- **G-DT-01:** ERD đã review, schema khớp ERD, migration idempotent và có rollback.
+- **G-DT-01:** ERD đã review, schema khớp ERD, migration idempotent. Ưu tiên **expand-contract** và forward-compatible thay vì rollback mù; rollback chỉ khi đã test + có backup và recovery plan (reconcile ENG-02, 2026-10-16).
 - **G-DT-02:** Không có dữ liệu giả trong luồng chính; dữ liệu mẫu ghi rõ là mẫu.
 - **G-DT-03:** Contract dữ liệu (kiểu, null/default, đơn vị) đã chốt với BE/FE.
 
