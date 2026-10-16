@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / QCAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs/execute/QCAgent/skills/QUY-TRINH-AUDIT-THEO-VONG.md</code> · 2026-10-16 11:03 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs/execute/QCAgent/skills/QUY-TRINH-AUDIT-THEO-VONG.md</code> · 2026-10-16 11:13 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="quy-trinh-audit-theo-vong-audit_n-fixreport_n-audit_n1">Quy trình Audit theo vòng — audit_N → fixReport_N → audit_N+1</h1>
 <blockquote>
 <p>Chuẩn của Danny (2026-10-06): <strong>mỗi lần audit là một vòng riêng, nằm trong folder riêng</strong>. Fix xong lại audit lại — vòng mới, số mới, không ghi đè vòng cũ. Lịch sử audit phải đọc được từ đầu đến cuối như một cuốn sổ.</p>
@@ -75,6 +75,8 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li><strong>audit_N+1 luôn dẫn chiếu audit_N</strong> — trong file ghi rõ "kiểm chứng fixReport_N".</li>
 <li><strong>Dừng khi</strong> <code>audit_N</code> cho kết quả 0 finding mở.</li>
 <li><strong>Kết hợp vòng lặp 10X</strong> (<code>docs/plan/architect/skills/QUY-TRINH-LAP-10X.md</code>): với tác vụ kiểm thử, mỗi vòng audit là một vòng trong LAP-10X — findings chính là holes/gaps của vòng đó.</li>
+<li><strong>Chính sách thoát thống nhất (reconcile GOV-02, 2026-10-16):</strong> "10 vòng sạch" của QC và "dừng khi hết findings" không mâu thuẫn — task vẫn chạy đủ 10 vòng theo LAP-10X; khi <code>audit_N</code> đạt 0 finding mở thì <strong>dừng chu kỳ fix</strong>, các vòng còn lại chuyển thành <strong>vòng hồi quy / mở rộng edge case</strong> (không audit lại cùng checklist). Định nghĩa "xong" có thẩm quyền duy nhất: đủ 10 vòng + vòng cuối 0 finding mở + bằng chứng đã pin theo build.</li>
+<li><strong>Bằng chứng gắn với đúng build (reconcile QC-01, 2026-10-16):</strong> mọi evidence (screenshot, log, test) phải ghi rõ <strong>build hash/version</strong> được kiểm; evidence của build cũ không dùng để PASS build mới. <strong>Người build không tự approve release</strong> — approve release là Architect + ba (human).</li>
 </ol>
 <h2 id="4-at-folder-audit-o-au">4. Đặt folder audit ở đâu</h2>
 <ul>
