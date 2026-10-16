@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../README.html">instruction</a> · docs</div>
-<div class="meta">Tự động render từ <code>docs/Bai-hoc-kinh-nghiem.md</code> · 2026-10-14 18:31 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs/Bai-hoc-kinh-nghiem.md</code> · 2026-10-16 09:21 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="bai-hoc-kinh-nghiem-lessons-learned-append-only">Bài học kinh nghiệm — Lessons Learned (Append-only)</h1>
 <blockquote>
 <p><strong>Nguyên tắc:</strong> File này chỉ BỔ SUNG, KHÔNG XÓA bớt nội dung hiện có. Mỗi bài học mới được append vào cuối nhóm tương ứng hoặc thêm nhóm mới.
@@ -313,6 +313,20 @@ Ba: <em>"Tại sao lần đầu tìm không ra?"</em> (NhaTrangTour 2026-10-10)
 <h3 id="m6-khong-gop-2-inh-danh-version-khac-nhau-thanh-mot">M6. Không gộp 2 định danh version khác nhau thành một</h3>
 <p>BUILD_ID (trong audit log) và chunk hash / deploy version (trong dashboard) là 2 định danh khác nhau. Đừng gộp chúng thành một khi chưa rõ mapping. Ghi rõ từng định danh và nguồn của nó.</p>
 <hr />
+<h2 id="phan-4-self-reinforcement-learning-tu-dung-instruction-anh-gia-nguoc">Phần 4 — SELF REINFORCEMENT LEARNING (tự dùng instruction, đánh giá ngược)</h2>
+<blockquote>
+<p>Ba Danny lệnh 2026-10-16: "Con tự dùng instruction, đánh giá ngược và self reinforcement learning."
+Cách làm: lấy chính công việc vừa xong, cho chạy ngược qua các cổng của instruction (từ "xong" lùi lại tìm mắt xích thiếu), tự chấm điểm, fix gap, rồi mã hoá bài học vào đây để lần sau không lặp lại.</p>
+</blockquote>
+<h3 id="srl-1-file-html-viet-tay-phai-qua-screenshot-browser-that-2026-10-16">SRL-1. File HTML viết tay phải qua screenshot browser thật (2026-10-16)</h3>
+<p>Nguồn: tự review đợt tạo <code>skills/status-tracker-template.html</code> — con chỉ chạy <code>node --check</code> rồi báo xong, chưa từng mở browser xem nó render ra sao. Đó chính là lỗi A2/A3 (báo xong không bằng chứng) mà instruction cấm.
+→ <strong>Luật:</strong> mọi file HTML viết tay (kể cả template của instruction) đều phải có ảnh chụp Playwright 1920×1080 + console 0 lỗi trước khi coi là xong. <code>node --check</code> chỉ kiểm cú pháp, không thay thế mắt nhìn.</p>
+<h3 id="srl-2-chuan-moi-phai-uoc-dogfood-ngay-trong-chu-trinh-tao-ra-no-2026-10-16">SRL-2. Chuẩn mới phải được dogfood ngay trong chu trình tạo ra nó (2026-10-16)</h3>
+<p>Nguồn: con tạo <code>skills/STATUS-TRACKER.md</code> bắt Architect generate file HTML theo dõi, nhưng chính con lại dùng todo list thay vì generate tracker. Tiêu chuẩn mình viết mà mình không dùng thì không có trọng lượng.
+→ <strong>Luật:</strong> khi ban hành chuẩn mới, chu trình đầu tiên áp dụng nó phải là chính công việc đang làm. Ghi rõ trong báo cáo: "đã dogfood chuẩn X tại đây".</p>
+<h3 id="srl-3-anh-gia-nguoc-la-buoc-mac-inh-sau-moi-ot-viec-2026-10-16">SRL-3. Đánh giá ngược là bước mặc định sau mỗi đợt việc (2026-10-16)</h3>
+<p>Nguồn: đợt self-review 16/10 dùng tư duy ngược (từ Done lùi lại: "để gọi là xong thì ngay trước đó phải có gì?") đã bắt được 2 gap mà kiểm xuôi bỏ sót (thiếu screenshot template, thiếu dogfood tracker).
+→ <strong>Luật:</strong> sau mỗi đợt việc, chạy bảng đánh giá ngược 3 cột (Việc đã báo xong | Lùi 1 bước cần gì | Đạt/Chưa) trước khi báo cáo ba. Mẫu bảng xem <code>skills/GATING-QC-QA.md</code> mục 2.</p>
 <h2 id="ghi-chu-cuoi">Ghi chú cuối</h2>
 <ul>
 <li>File này là append-only: chỉ thêm bài học mới, không xóa nội dung cũ.</li>
