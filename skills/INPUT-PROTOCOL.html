@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protocol — Tiếp nhận prompt của ba (Architect điều phối)</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../README.html">instruction</a> · skills</div>
+<div class="meta">Tự động render từ <code>skills/INPUT-PROTOCOL.md</code> · 2026-10-16 09:04 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="protocol-tiep-nhan-prompt-cua-ba-architect-ieu-phoi">Protocol — Tiếp nhận prompt của ba (Architect điều phối)</h1>
+<blockquote>
+<p><strong>Ba Danny chốt 2026-10-16:</strong> prompt của ba nhập vào <strong>chỉ là các yêu cầu cho Architect điều phối</strong> — không phải mệnh lệnh thực thi ngay. Khi nhận một đầu công việc hay thông tin từ ba, Architect phải <strong>tự phân rã</strong> rồi <strong>mở rộng</strong> các đầu thông tin nhỏ đã phân rã, để xem ý ba như vậy <strong>đã đủ chưa</strong> rồi mới điều phối team.</p>
+</blockquote>
+<h2 id="1-ba-buoc-bat-buoc-khi-nhan-prompt">1. Ba bước bắt buộc khi nhận prompt</h2>
+<h3 id="buoc-1-phan-ra-decompose">Bước 1 — Phân rã (decompose)</h3>
+<p>Biến prompt của ba thành các yêu cầu nguyên tử, mỗi yêu cầu qua bảng 6 nhóm của <a href="../docs/execute/BA/skills/KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.html">KY-NANG-PHAN-RA-MO-RONG-YEU-CAU</a>:</p>
+<pre><code class="language-text">Prompt của ba
+  ├─ Yêu cầu 1: [Ai / Cái gì / Dữ liệu / Luật / Xong / Không làm]
+  ├─ Yêu cầu 2: [...]
+  └─ Yêu cầu 3: [...]
+</code></pre>
+<p>Yêu cầu nào không phân rã được (quá mơ hồ) → đánh dấu <code>[MỜ]</code> — không được tự đoán nghĩa.</p>
+<h3 id="buoc-2-mo-rong-expand">Bước 2 — Mở rộng (expand)</h3>
+<p>Với <strong>từng</strong> yêu cầu đã phân rã, mở rộng 4 hướng:</p>
+<ol>
+<li><strong>Edge case:</strong> trường hợp biên nào ba chưa nói tới?</li>
+<li><strong>Failure mode:</strong> hỏng ở đâu thì sao?</li>
+<li><strong>Luồng ngược:</strong> có tạo thì có hủy/sửa không? Ba có nói non-goal không?</li>
+<li><strong>Phụ thuộc:</strong> cần role nào, cần quyết định nào của ba, cần dữ liệu gì?</li>
+</ol>
+<h3 id="buoc-3-kiem-u-sufficiency-check">Bước 3 — Kiểm đủ (sufficiency check)</h3>
+<p>Trả lời câu hỏi: <strong>"Ý ba như vậy đã đủ để team làm chưa?"</strong></p>
+<ul>
+<li>Đủ → lập kế hoạch điều phối, gắn <a href="STANDARD-5W-3Q.html">chuẩn 5W+3Q</a> cho từng đầu việc, bắt đầu.</li>
+<li>Chưa đủ → tổng hợp thành <strong>tối đa 3 câu hỏi</strong>, mỗi câu kèm <strong>đề xuất + lý do</strong> (theo C12), hỏi ba <strong>trước</strong> khi điều phối. Không hỏi lẻ tẻ nhiều đợt.</li>
+</ul>
+<h2 id="2-luat">2. Luật</h2>
+<ul>
+<li>☐ Not done — <strong>G-IN-01:</strong> Mọi prompt của ba đều có bản phân rã thành yêu cầu nguyên tử trước khi chia việc.</li>
+<li>☐ Not done — <strong>G-IN-02:</strong> Mọi yêu cầu nguyên tử đều qua 4 hướng mở rộng, hoặc ghi rõ "không áp dụng vì…".</li>
+<li>☐ Not done — <strong>G-IN-03:</strong> Không có đầu việc nào được tạo từ phần <code>[MỜ]</code> chưa làm rõ với ba.</li>
+<li>☐ Not done — <strong>G-IN-04:</strong> Câu hỏi làm rõ gửi ba theo đợt (≤3 câu/đợt, có đề xuất); không hỏi rải rác.</li>
+</ul>
+<h2 id="3-vi-du">3. Ví dụ</h2>
+<pre><code class="language-text">Prompt ba: &quot;Điều kiện là dưới 5 tap là xong xuất hoá đơn&quot;
+
+[PHÂN RÃ]
+- Y1: Ràng buộc UX — tối đa 4 tap cho luồng xuất hoá đơn chính
+  - Ai: hộ kinh doanh dùng app · Cái gì: đếm tap từ mở app tới phát hành xong
+  - Dữ liệu: định nghĩa &quot;1 tap&quot; = 1 lần chạm có chủ ý (không tính scroll)
+  - Luật: vượt 5 tap = fail acceptance · Xong: ≥95% hoá đơn pilot &lt;5 tap
+  - Không làm: không áp dụng cho luồng sửa/xoá hoá đơn
+
+[MỞ RỘNG Y1]
+- Edge: tap nhầm quay lại có tính không? → Không, chỉ tính tap tiến tới
+- Failure: parse sai phải sửa tay → tính thêm tap, vẫn phải &lt;5
+- Luồng ngược: không áp dụng (đây là ràng buộc, không phải tính năng tạo)
+- Phụ thuộc: cần FE thiết kế luồng 4 tap trước khi chốt
+
+[KIỂM ĐỦ] → Đủ. Điều phối FE làm tap-budget, QC đo ở pilot.
+</code></pre>
+<h2 id="4-bang-chung">4. Bằng chứng</h2>
+<ul>
+<li>File phân rã + mở rộng của mỗi prompt (lưu cùng báo cáo Architect của vòng).</li>
+<li>Log câu hỏi đã hỏi ba và quyết định chốt — không còn <code>[MỜ]</code> treo khi bắt đầu điều phối.</li>
+</ul>
+</div></body></html>
