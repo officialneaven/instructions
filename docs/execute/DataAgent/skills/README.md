@@ -2,6 +2,8 @@
 
 Tài liệu tại đây bổ sung cách triển khai và kiểm chứng dữ liệu; không thay thế [quy trình phối hợp](../../../../framework/QUY-TRINH-MULTI-AGENT.html) hoặc đặc tả hiện hành tại `docs/plan/BAData/roundXX.md`.
 
+> **Phạm vi ép (ba chốt 2026-10-16):** Data Agent chỉ bị ép các rules **BT-DATA-01..04** trong thư mục này — xem [RULE-OWNERSHIP](../../../../skills/RULE-OWNERSHIP.md).
+
 ## Tài liệu tham chiếu
 
 - [KY-NANG-DU-LIEU-CONTRACT.md](KY-NANG-DU-LIEU-CONTRACT.md): data dictionary, bất biến, migration/import/export và kiểm chứng; rút từ BA/BE/QC Btalk vì nguồn chưa có Data Agent riêng.
