@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kỹ năng FE — Page Contract (template trang + layout primitives)</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / FEAgent / skills</div>
+<div class="meta">Tự động render từ <code>docs/execute/FEAgent/skills/KY-NANG-PAGE-CONTRACT.md</code> · 2026-10-16 09:55 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="ky-nang-fe-page-contract-template-trang-layout-primitives">Kỹ năng FE — Page Contract (template trang + layout primitives)</h1>
+<blockquote>
+<p><strong>Vấn đề gốc (distill từ ChatGPT 2026-10-16):</strong> 50 trang mà mỗi trang tự invent max-width, sidebar, gutter riêng thì 5 layout primitives cũng không cứu được drift. Thiếu <strong>hợp đồng layout</strong>: geometry contract toàn cục, template contract theo loại trang, và quy tắc ai được override cái gì.
+<strong>Nguyên tắc:</strong> Trang được <strong>lắp ráp</strong> từ primitives và template có sẵn, không phát minh CSS layout mới. Trang nào cũng khai báo contract của nó.</p>
+</blockquote>
+<p>Áp dụng cùng <a href="KY-NANG-DESIGN-TOKENS.html">KY-NANG-DESIGN-TOKENS</a> và <a href="KY-NANG-CAN-CHINH.html">KY-NANG-CAN-CHINH</a>.</p>
+<hr />
+<h2 id="1-nam-layout-primitives">1. Năm layout primitives</h2>
+<ol>
+<li><strong>Stack</strong> — luồng dọc; 2. <strong>Inline</strong> — căn ngang; 3. <strong>Grid</strong> — đặt 2D; 4. <strong>Container</strong> — chiều rộng nội dung + gutter; 5. <strong>App Shell</strong> — navigation + cấu trúc trang dùng chung.</li>
+</ol>
+<p>Quy tắc vàng: <strong>một chủ sở hữu cho mỗi quan hệ spacing</strong> — parent sở hữu khoảng cách giữa các con (dùng <code>gap</code>); component sở hữu padding nội bộ.</p>
+<pre><code class="language-css">.ds-stack { display: flex; flex-direction: column; gap: var(--ds-stack-gap, var(--ds-space-4)); }
+.ds-card { /* Không có external margin */ }
+</code></pre>
+<p>Sai kinh điển: <code>.card { margin-bottom: 24px; }</code> + <code>.section { gap: 20px; }</code> + <code>.card + .card { margin-top: 16px; }</code> — 3 khai báo tranh nhau một quan hệ không gian.</p>
+<h2 id="2-geometry-contract-toan-cuc">2. Geometry contract toàn cục</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Thuộc tính</th>
+<th>Mặc định</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Content max-width</td>
+<td>1280px</td>
+<td><code>--content-max</code></td>
+</tr>
+<tr>
+<td>Reading max-width</td>
+<td>70ch</td>
+<td><code>.ds-prose</code></td>
+</tr>
+<tr>
+<td>Desktop sidebar</td>
+<td>256px</td>
+<td>App shell</td>
+</tr>
+<tr>
+<td>Header height</td>
+<td>64px</td>
+<td>App shell</td>
+</tr>
+<tr>
+<td>Page gutter</td>
+<td>fluid 16–32px</td>
+<td>Container</td>
+</tr>
+<tr>
+<td>Section gap</td>
+<td>32px desktop / 24px compact</td>
+<td>Stack/template</td>
+</tr>
+<tr>
+<td>Card padding</td>
+<td>16/24px</td>
+<td>Component size/density</td>
+</tr>
+<tr>
+<td>Control height chuẩn</td>
+<td>40px</td>
+<td>Component token</td>
+</tr>
+<tr>
+<td>Control height dense</td>
+<td>32px</td>
+<td>Density mode rõ ràng</td>
+</tr>
+</tbody>
+</table></div>
+<p>Không trang dashboard nào được khai báo <code>max-width: 1190px</code> ngẫu nhiên khi contract toàn cục là 1280px.</p>
+<h3 id="21-density-modes">2.1 Density modes</h3>
+<p><code>comfortable</code> (form, marketing, dashboard thường) vs <code>compact</code> (admin table, filter, vận hành dày). Dùng density kế thừa (<code>[data-density="compact"]</code>), không phải mỗi component một bộ variant <code>tiny</code>/<code>micro</code> riêng. Không default touch control về compact khi chưa verify target size (tối thiểu 44px theo chuẩn nhà).</p>
+<h2 id="3-page-templates-46-cau-truc-cho-ca-he">3. Page templates — 4–6 cấu trúc cho cả hệ</h2>
+<p>Với ~50 trang, chỉ dùng ~4–6 template: Marketing, Article, Dashboard, List/detail, Form/workflow, Settings. Trang không được invent max-width/sidebar/gutter mới trừ khi chứng minh được primitives hiện có thật sự không đáp ứng.</p>
+<h3 id="31-quyen-so-huu-css-theo-tang">3.1 Quyền sở hữu CSS theo tầng</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Tầng</th>
+<th>Sở hữu</th>
+<th>Không được override</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tokens</td>
+<td>Quyết định thiết kế toàn cục</td>
+<td>Markup riêng của trang</td>
+</tr>
+<tr>
+<td>Layout primitives</td>
+<td>Gap, track, alignment</td>
+<td>Màu/semantics của component</td>
+</tr>
+<tr>
+<td>Components</td>
+<td>Padding, hình học nội bộ, state</td>
+<td>Hình học của parent page</td>
+</tr>
+<tr>
+<td>Templates</td>
+<td>Sắp xếp vùng, nhịp trang</td>
+<td>Cấu trúc internal của component</td>
+</tr>
+<tr>
+<td>Page composition</td>
+<td>Thứ tự nội dung, config được hỗ trợ</td>
+<td>Giá trị token toàn cục</td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td>Khác biệt one-off đã document</td>
+<td>Hành vi toàn cục không document</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cấm: spacing tùy tiện trong CSS trang khi chưa có exception duyệt; <code>!important</code> để vá layout; selector chọc vào markup private của component con; negative margin như "sửa routine"; fixed height cho vùng text biến đổi; override hình học header/sidebar riêng từng trang.</p>
+<p>Từ chối mẫu: <code>.customers-page .ds-button { height: 43px !important; padding: 11px 19px; }</code> — bypass component contract.</p>
+<h2 id="4-responsive-chon-ung-cong-cu">4. Responsive — chọn đúng công cụ</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Vấn đề</th>
+<th>Công cụ đúng</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Card thích ứng theo chỗ được cấp</td>
+<td>Container query</td>
+<td>Card trong sidebar vs cột chính</td>
+</tr>
+<tr>
+<td>Navigation toàn app đổi</td>
+<td>Media query</td>
+<td>Sidebar desktop → nav mobile</td>
+</tr>
+<tr>
+<td>Headline scale mượt</td>
+<td><code>clamp()</code></td>
+<td>Hero heading</td>
+</tr>
+<tr>
+<td>Số cột theo chỗ trống</td>
+<td>Intrinsic CSS Grid</td>
+<td>Gallery card</td>
+</tr>
+<tr>
+<td>Giảm chuyển động</td>
+<td>Preference media query</td>
+<td>Tắt animation không cần thiết</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quy tắc quyết định: phụ thuộc <strong>viewport</strong> → media query; phụ thuộc <strong>chỗ được cấp cho component</strong> → container query; giá trị <strong>thay đổi liên tục</strong> → fluid CSS function.</p>
+<h3 id="41-container-query">4.1 Container query</h3>
+<pre><code class="language-css">.product-slot { container: product / inline-size; }
+@container product (min-width: 32rem) {
+  .ds-product-card { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); }
+}
+</code></pre>
+<p>Lưu ý: query container phải là <strong>ancestor</strong> của phần tử được restyle — không query chính kích thước của card từ trong card.</p>
+<h3 id="42-responsive-la-hop-ong-chuc-nang-khong-chi-css">4.2 Responsive là hợp đồng chức năng, không chỉ CSS</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Rộng</th>
+<th>Hẹp</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KPI cards</td>
+<td>4 cột</td>
+<td>2 → 1</td>
+<td>Reflow</td>
+</tr>
+<tr>
+<td>Data table</td>
+<td>Đủ cột</td>
+<td>Scroll vùng riêng / record card / list→detail</td>
+<td>Giữ dữ liệu</td>
+</tr>
+<tr>
+<td>Filter toolbar</td>
+<td>1 hàng</td>
+<td>Wrap / panel thu gọn</td>
+<td>Progressive disclosure</td>
+</tr>
+<tr>
+<td>Sidebar nav</td>
+<td>Thường trực</td>
+<td>Drawer/menu</td>
+<td>Đổi model navigation</td>
+</tr>
+<tr>
+<td>Master/detail</td>
+<td>2 pane</td>
+<td>List → details</td>
+<td>Đổi sắp xếp workflow</td>
+</tr>
+<tr>
+<td>Form</td>
+<td>2 cột</td>
+<td>1 cột</td>
+<td>Reflow</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ba pattern hợp lệ cho table trên mobile: (A) scroll ngang trong vùng riêng (lưới tài chính); (B) record card có label (khi không cần so sánh cross-row); (C) workflow list/detail. <strong>Cấm mặc định:</strong> giấu 6/12 cột bằng <code>display: none</code> cho vừa màn hình — chỉ được giấu dữ liệu không thiết yếu hoặc khi đã accessible ở nơi khác (đúng luật mobile parity của ba).</p>
+<p>Tiêu chí: cùng một task quan trọng phải <strong>tìm được và làm xong</strong> ở mọi độ rộng.</p>
+<h2 id="5-page-contract-moi-route-khai-bao">5. Page contract — mỗi route khai báo</h2>
+<p>Mỗi route/nhóm route có <code>page.contract.yaml</code> (tối giản, sinh từ code khi được — không tạo nguồn sự thật thứ hai):</p>
+<pre><code class="language-yaml">page:
+  route: /customers
+  template: list-detail
+  container: { max: 1280px, gutter: fluid }
+  async_states: [loading, empty, error, refreshing]
+  performance: { lcp_budget_ms: 2500 }
+  a11y_notes: &quot;table có scroll region, keyboard đầy đủ&quot;
+</code></pre>
+<p>Validator phải nối giá trị contract với implementation — file YAML đứng một mình không chứng minh gì.</p>
+<h2 id="6-quy-tac">6. Quy tắc</h2>
+<ul>
+<li>☐ Not done — <strong>BT-PG-01:</strong> Mọi trang dùng template đã document hoặc exception đã duyệt; không invent max-width/sidebar/gutter mới.</li>
+<li>☐ Not done — <strong>BT-PG-02:</strong> Spacing tuân thủ quyền sở hữu tầng (mục 3.1); 0 <code>!important</code> vá layout; 0 selector chọc vào private markup.</li>
+<li>☐ Not done — <strong>BT-PG-03:</strong> Component phụ thuộc slot dùng container query; chuyển đổi viewport dùng media query; type/spacing fluid có bounds rõ ràng.</li>
+<li>☐ Not done — <strong>BT-PG-04:</strong> Data table khai báo chiến lược mobile rõ ràng (scroll/record-card/list-detail); không giấu dữ liệu thiết yếu bằng <code>display: none</code>.</li>
+<li>☐ Not done — <strong>BT-PG-05:</strong> Mọi route có page contract; async states + performance budget + a11y notes được liệt kê.</li>
+</ul>
+<h2 id="7-bang-chung-ban-giao">7. Bằng chứng bàn giao</h2>
+<ul>
+<li>Page contract của route + screenshot các template ở ma trận verify (<a href="KY-NANG-CAN-CHINH.html">KY-NANG-CAN-CHINH</a> mục BT-CC-05).</li>
+<li>Test: resize không vỡ, text 200%/zoom 400% vẫn dùng được, table mobile giữ đủ dữ liệu.</li>
+<li>Không có CSS trang nào override geometry toàn cục chưa duyệt.</li>
+</ul>
+<p><strong>Nguồn:</strong> distill từ ChatGPT 2026-10-16 (prompt 2 + follow-up) — "layout contracts", "responsive transformation strategies", "page contract".</p>
+</div></body></html>
