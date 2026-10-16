@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="README.html">instruction</a> · gốc</div>
-<div class="meta">Tự động render từ <code>AGENTS.md</code> · 2026-10-16 08:50 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>AGENTS.md</code> · 2026-10-16 09:04 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="huong-dan-agent-trong-repository">Hướng dẫn Agent trong repository</h1>
 <p>Đọc <a href="framework/QUY-TRINH-MULTI-AGENT.html">quy trình 8 Agent</a>, <a href="framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng</a> và README skills của vai trò được giao trước khi làm việc. Các tài liệu này là nguồn chung cho task contract, owner, bàn giao, kiểm chứng và giới hạn thử lại; không sao chép thành một quy trình khác.</p>
 <p>Repository này chứa bộ instruction. Cập nhật tài liệu không đồng nghĩa đã xây hoặc nghiệm thu SaaS; chỉ đánh dấu <code>☑ Done</code> cho công việc có bằng chứng đúng phạm vi. Báo cáo sản phẩm chưa chạy giữ <code>☐ Not done</code>, không tạo vòng, kết quả test hay <code>green_bug_free</code> giả.</p>
@@ -50,4 +50,6 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <p>Tính năng chưa có user flow + luồng nghiệp vụ + ERD (nếu có dữ liệu) thì chưa được code. Flow phải có happy path và nhánh lỗi, vẽ bằng canvas draw.io. Chi tiết: <code>docs/execute/BA/skills/KY-NANG-VE-FLOW-ERD.md</code>.</p>
 <h3 id="c12-phan-ra-yeu-cau-truoc-khi-nhan-viec-2026-10-16">C12 — Phân rã yêu cầu trước khi nhận việc (2026-10-16)</h3>
 <p>Yêu cầu thô phải qua bảng phân rã 6 nhóm (Ai / Cái gì / Dữ liệu / Luật / Xong / Không làm) + mở rộng edge case, failure mode, luồng ngược, quyền. Điểm "không rõ" thành câu hỏi ≤3 câu có đề xuất. Chi tiết: <code>docs/execute/BA/skills/KY-NANG-PHAN-RA-MO-RONG-YEU-CAU.md</code>.</p>
+<h3 id="c13-gating-chat-luong-theo-role-chuan-5w3q-2026-10-16">C13 — Gating chất lượng theo role + chuẩn 5W+3Q (2026-10-16)</h3>
+<p>Thư mục <code>skills/</code> đặt tiêu chuẩn tối thiểu cho từng đầu role: Architect chấm điểm từng role theo thang 1–5 (dưới 3 = không qua cổng); QC/QA luôn hỏi "tại sao chưa xong" và tư duy xuôi–ngược; mọi thành viên với mọi đầu việc đều trả lời 5W (what/where/when/how/who) + 3Q (what missing / what bottleneck / what ok). Prompt của ba là yêu cầu cho Architect điều phối — phải qua phân rã → mở rộng → kiểm đủ mới chia việc. Architect generate file HTML theo dõi liên tục từ <code>skills/status-tracker-template.html</code>.</p>
 </div></body></html>
