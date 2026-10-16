@@ -86,6 +86,7 @@ Form, group, field có trách nhiệm cấu trúc khác nhau — 3 con số khô
 | Theme | light, dark |
 
 Không cần full tổ hợp — chọn combo theo rủi ro. Pixel-compare không thay thế review mắt người về cân bằng quang học.
+- ☐ Not done — **BT-CC-06 (luật nhà, ba chốt 2026-10-16 — lưới proportion 20px):** Layout landscape chia theo lưới 20px (chiều dài/rộng ÷ 20, làm tròn ra số ô); ô text tối thiểu 20px chiều cao, không nhỏ hơn; font-size theo thang 12/14/16/20 (chi tiết mục 5).
 
 ---
 
@@ -108,3 +109,24 @@ Không cần full tổ hợp — chọn combo theo rủi ro. Pixel-compare khôn
 - Không có `margin` dùng để căn chỉnh giữa các khối anh em (ngoại lệ `margin-inline: auto` và kỹ thuật được phép).
 
 **Lịch sử revise:** v1 (2026-10-16) → v2 (2026-10-16): giữ luật đối xứng ba duyệt, bổ sung phân tầng quan hệ; luật 1 chỉ rõ loại box; luật 3 gắn vai trò cấu trúc; BT-CC-05 thành ma trận verify.
+
+---
+
+## 5. Luật chia proportion — lưới 20px (luật nhà, ba chốt 2026-10-16)
+
+**Đơn vị cơ sở: 20px.** Ô text có chiều cao nhỏ nhất là 20px — không được phép nhỏ hơn 20px.
+
+**Chia lưới:** với màn hình Landscape, lấy chiều dài và chiều rộng chia cho 20px, làm tròn ra số ô giao diện.
+- Ví dụ 1920×1080 → 91 ô chiều dài × 54 ô chiều rộng.
+- Webapp chia 3 cột tỉ lệ 4:xx:10 → cột trái 4 ô (4×20px), cột giữa giãn (flexible), cột phải 10 ô (10×20px).
+
+**Thang chữ liên đới** (tính từ đơn vị 20px, theo tỉ lệ vàng):
+
+| Vai trò | Font-size tối thiểu |
+|---|---|
+| Tooltip / text hướng dẫn cực nhỏ | 12px |
+| Text copy giải thích | 14px |
+| Tiêu đề nhỏ nhất | 16px |
+| Title của trang | 20px |
+
+Không có text nào dưới 12px. Không có ô chứa text nào thấp hơn 20px. Thang chữ này map vào typography roles trong [KY-NANG-DESIGN-TOKENS](KY-NANG-DESIGN-TOKENS.html) (BT-TK-04).
