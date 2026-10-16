@@ -2,6 +2,8 @@
 
 Tài liệu tại đây bổ sung phương pháp audit và cách lưu bằng chứng; không thay thế [quy trình phối hợp](../../../../framework/QUY-TRINH-MULTI-AGENT.html), đặc tả BAData hoặc các cổng nghiệm thu của dự án.
 
+> **Phạm vi ép (ba chốt 2026-10-16):** QC Agent verify output mỗi Agent **đối chiếu với rules của chính Agent đó** (không tự đặt thêm rule, không dùng rule của A để đánh B) — xem [RULE-OWNERSHIP](../../../../skills/RULE-OWNERSHIP.md).
+
 ## Tài liệu tham chiếu
 
 - [KY-NANG-KIEM-THU-TICH-HOP-VISUAL.md](KY-NANG-KIEM-THU-TICH-HOP-VISUAL.md): kiểm tra sớm build/runtime/contract, responsive/console/network và regression; chắt lọc từ QC/Integration/Vision Btalk.
@@ -10,6 +12,7 @@ Tài liệu tại đây bổ sung phương pháp audit và cách lưu bằng ch�
 - [QUY-TRINH-AUDIT-THEO-VONG.md](QUY-TRINH-AUDIT-THEO-VONG.md), [MAU-AUDIT-VONG.md](MAU-AUDIT-VONG.md), [MAU-FIX-REPORT.md](MAU-FIX-REPORT.md): audit, ghi findings, bàn giao sửa và kiểm chứng lại theo vòng.
 - [VISUAL-QA-FAANG.md](VISUAL-QA-FAANG.md): hướng dẫn kiểm tra giao diện và bằng chứng trực quan.
 - [CHECKLIST-UI-TOT.md](CHECKLIST-UI-TOT.md), [CHECKLIST-UI-KEM.md](CHECKLIST-UI-KEM.md): đối chiếu điểm tốt và anti-patterns theo phạm vi áp dụng.
+- [CHECKLIST-500-LOI-TRINH-BAY-THONG-TIN.md](CHECKLIST-500-LOI-TRINH-BAY-THONG-TIN.md): mục lục bộ 500 lỗi trình bày & ngữ nghĩa thông tin — 5 phần (P1 trình bày 120, P2 ngữ nghĩa 100, P3 thông tin quyết định 120, P4 ý nghĩa mục 80, P5 điều kiện trình bày 80); ghi finding theo mã `Pn-XXX`.
 - [QA-LAB-TEMPLATE.html](QA-LAB-TEMPLATE.html): theo dõi giả định và bằng chứng thực tế; xuất/lưu kết quả kèm báo cáo vòng, không chỉ giữ trong trình duyệt.
 
 ## Cách áp dụng
