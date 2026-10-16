@@ -19,7 +19,7 @@
 | Architect | LAP-10X, điều phối/review, ENGINEERING-BASELINE, SAAS-READINESS; G-AR-*; **BT-EX-01..04** (governance chung), **BT-ARC-01..06** (điều phối Architect, gồm audit full-team) | `docs/plan/architect/skills/`, `skills/GATING-ARCHITECT.md`, `skills/INPUT-PROTOCOL.md`, `skills/STANDARD-5W-3Q.md`, `skills/STATUS-TRACKER.md`, `docs/CHINH-SACH-NGOAI-LE.md` |
 | BA | **BT-RQ-01..07** (phân rã yêu cầu), **BT-BA-01..04** (đặc tả contract), **BT-FL-01..05** (flow/ERD) | `docs/execute/BA/skills/` |
 | FE | **BT-TK-01..07** (tokens), **BT-CC-01..07** (căn chỉnh: gồm lưới 20px, convert PC→Mobile), **BT-CP-01..11** (component), **BT-PG-01..06** (page), **BT-AS-01..05** (async), **BT-PA-01..05** (hiệu năng/a11y), **BT-FE-01..04** (frontend contract) | `docs/execute/FEAgent/skills/` |
-| BE | **BT-BE-01..04** | `docs/execute/BEAgent/skills/` |
+| BE | **BT-BE-01..05** (backend contract; gồm BT-BE-05: BE tính toán + lưu DB liên tục, FE chỉ đọc để hiển thị) | `docs/execute/BEAgent/skills/` |
 | Data | **BT-DATA-01..04** | `docs/execute/DataAgent/skills/` |
 | QC | Quy trình audit theo vòng, checklists, VISUAL-QA-FAANG; **G-QC-*** | `docs/execute/QCAgent/skills/`, `skills/GATING-QC-QA.md` |
 | Security | **G-SE-01..03** | framework gates |
