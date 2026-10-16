@@ -78,6 +78,7 @@ Anti-pattern: component qua automated accessibility scanner → team đánh dấ
 - ☐ Not done — **BT-CP-04:** Keyboard contract được test tay: Tab/Shift+Tab/Enter/Space/arrows/Escape đúng spec.
 - ☐ Not done — **BT-CP-05:** Component chịu được text dài, nội dung rỗng, viewport hẹp.
 - ☐ Not done — **BT-CP-06:** Public API có document; internal selector đánh dấu private, docs không hướng dẫn selector phụ thuộc cấu trúc internal.
+- ☐ Not done — **BT-CP-07 (luật nhà, ba chốt 2026-10-16):** Mọi block HTML đều phải có **id hoặc class name** để sau này dễ tham chiếu (debug, test, analytics, deep-link) — không để element "vô danh" trôi nổi. Format class: `block_subblock_components` — ví dụ `header_nav_link`, `card_body_price`, `hero_banner_cta`, `booking_form_submit`. Id cho landmark duy nhất mỗi trang (`#main-booking-form`); class cho pattern lặp lại.
 
 ## 3. Bằng chứng bàn giao
 
