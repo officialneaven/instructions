@@ -57,18 +57,18 @@ Mẫu: `docs/execute/QCAgent/skills/MAU-FIX-REPORT.md`.
 - Audit của dự án: `<dự-án>/audit/` (local) hoặc `.repo/<TênDựÁn>/audit/` (Drive) — một dự án chỉ dùng một chỗ, thống nhất từ đầu.
 - **Không nhầm** với `docs/execute/QCAgent/skills/` — đó là nơi chứa **chuẩn** audit (checklist tốt/kém), không phải báo cáo vòng audit của dự án.
 
-## 5. Audit full-team khi ba yêu cầu (luật nhà, ba chốt 2026-10-16)
+## 5. Phạm vi audit — 4 mức (luật nhà, ba chốt 2026-10-16; revise 2026-10-16 theo audit ChatGPT: không mặc định full-team)
 
-Khi ba nói **"audit"** (không chỉ rõ phạm vi hẹp), đó là lệnh **audit full-team** — do **Architect điều phối**, không phải chỉ QC làm:
+Không phải mọi lệnh "audit" đều là full-team. Architect xác định phạm vi theo 4 mức:
 
-1. **Architect phát lệnh** audit, chỉ định vòng số mấy, phạm vi, ref dùng để đối chiếu.
-2. **Mỗi Agent tự rà soát output của chính mình theo rules của Agent đó** (tra [RULE-OWNERSHIP](../../../../skills/RULE-OWNERSHIP.html)):
-   - BA rà theo BT-RQ / BT-BA / BT-FL
-   - FE rà theo BT-TK / BT-CC / BT-CP / BT-PG / BT-AS / BT-PA / BT-FE
-   - BE rà theo BT-BE; Data rà theo BT-DATA
-   - Security rà theo G-SE; Platform rà theo G-PL
-3. **Mỗi Agent viết báo cáo rà soát của mình**: mã rule đã rà, bằng chứng, kết luận đạt/chưa đạt từng rule.
-4. **QC verify độc lập sau đó** + kiểm tra chéo — không dùng rule của Agent A để đánh Agent B.
-5. **Architect tổng hợp** toàn team, chấm điểm từng role ([GATING-ARCHITECT](../../../../skills/GATING-ARCHITECT.html)), ra quyết định qua cổng hay làm lại.
+| Mức | Phạm vi | Ai làm |
+|---|---|---|
+| **Audit component** | 1 component / 1 file / 1 rule cụ thể | Owner tự kiểm + QC độc lập có mục tiêu |
+| **Audit tính năng** | 1 tính năng end-to-end (các layer liên quan) | Owners các layer + QC tích hợp |
+| **Audit release** | 1 đợt release / 1 milestone | Review đầy đủ specialist (FE/BE/Data/QC/Security/Platform) |
+| **Audit toàn hệ thống** | Toàn bộ hệ thống hoặc toàn bộ instruction | Full-team: mỗi Agent tự rà theo rules của mình, QC verify độc lập, Architect tổng hợp |
 
-Ép tại: Architect (điều phối) + quy trình này. Không Agent nào được "ngồi chờ QC audit hộ".
+Quy tắc gọi:
+- Ba nói "audit" không chỉ rõ phạm vi → Architect **xác nhận phạm vi** với ba (mặc định đề xuất: mức hẹp nhất bao phủ công việc vừa xong). Không tự mặc định full-team.
+- **Full-team chỉ khi ba gọi rõ** "audit full-team" / "audit toàn hệ thống".
+- Mỗi Agent được gọi chỉ rà theo rules của chính Agent đó (tra [RULE-OWNERSHIP](../../../../skills/RULE-OWNERSHIP.html)), viết báo cáo riêng; QC verify độc lập sau; Architect tổng hợp + chấm điểm + quyết định qua cổng.
