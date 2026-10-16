@@ -17,7 +17,7 @@
 | 5W | What / Where / When / How / Who (tóm tắt) |
 | 3Q | Missing / Bottleneck / OK (cập nhật mới nhất) |
 | Owner | Role + tên người chịu trách nhiệm |
-| Trạng thái | `☐ Not done` / `◐ Doing` / `☑ Done` (Done = có bằng chứng) |
+| Trạng thái | `☐ Not done` / `◐ Doing` / `☑ Done` (Done = có bằng chứng). Thêm tag khi cần: `[BLOCKED]` (ghi rõ blocker + ai gỡ), `[SUPERSEDED]` (ghi bản thay thế). Phân biệt `verified` (đã kiểm) và `released` (đã lên production) — không gộp (reconcile GOV-06, 2026-10-16) |
 | Bằng chứng | Link tới file/log/ảnh |
 
 ### Bảng 2 — Điểm các role (theo [GATING-ARCHITECT](GATING-ARCHITECT.html))
