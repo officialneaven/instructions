@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!--
+  STATUS TRACKER TEMPLATE — file HTML viết tay, KHÔNG sinh từ .md
+  (xem quy ước trong 00-QUY-TRINH-DONG-BO-MD-HTML.md)
+  Cách dùng: Architect copy file này vào thư mục báo cáo của dự án,
+  sửa khối TRACKER_DATA bên dưới bằng dữ liệu thật, mở bằng browser.
+  Cập nhật liên tục theo skills/STATUS-TRACKER.md (G-TR-01…04).
+-->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Status Tracker — Template</title>
+<style>
+  :root{
+    --color-bg:#0f1420; --color-surface:#1a2233; --color-surface2:#232e45;
+    --color-text:#e8ecf4; --color-muted:#9aa7c2; --color-brand:#4f8cff;
+    --color-ok:#3fb950; --color-warn:#d29922; --color-bad:#f85149;
+    --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px;
+    --radius-md:10px; --text-body:15px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--color-bg);color:var(--color-text);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:var(--text-body);
+    padding:var(--space-6);max-width:1280px;margin-inline:auto}
+  h1{font-size:24px;margin:0 0 var(--space-2)}
+  h2{font-size:18px;margin:var(--space-6) 0 var(--space-3);color:var(--color-brand)}
+  .meta{color:var(--color-muted);font-size:13px;margin-bottom:var(--space-4)}
+  table{width:100%;border-collapse:collapse;background:var(--color-surface);
+    border-radius:var(--radius-md);overflow:hidden;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--color-surface2);vertical-align:top}
+  th{background:var(--color-surface2);color:var(--color-muted);font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+  .notdone{background:#3a2b12;color:var(--color-warn)}
+  .doing{background:#12283a;color:var(--color-brand)}
+  .done{background:#12331f;color:var(--color-ok)}
+  .diff-bad{background:#3a1414;color:var(--color-bad);font-weight:700}
+  .score{display:inline-flex;align-items:center;gap:8px}
+  .bar{width:90px;height:8px;background:var(--color-surface2);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px}
+  .s5 i{background:var(--color-ok)} .s4 i{background:#7bc98a} .s3 i{background:var(--color-warn)}
+  .s2 i{background:#e8804a} .s1 i{background:var(--color-bad)}
+  .w5w{font-size:12.5px;color:var(--color-muted);line-height:1.5}
+  .w5w b{color:var(--color-text)}
+  a{color:var(--color-brand)}
+  .summary{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--space-3);margin-top:var(--space-3)}
+  .card{background:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-3);text-align:center}
+  .card .role{font-weight:700;margin-bottom:6px}
+  .card .avg{font-size:26px;font-weight:800}
+  .note{background:var(--color-surface);border-left:3px solid var(--color-warn);
+    padding:var(--space-3) var(--space-4);border-radius:0 var(--radius-md) var(--radius-md) 0;
+    margin-top:var(--space-4);font-size:13.5px;color:var(--color-muted)}
+</style>
+</head>
+<body>
+
+<h1 id="t-title">Status Tracker</h1>
+<div class="meta" id="t-meta"></div>
+
+<h2>1 · Đầu việc (5W + 3Q)</h2>
+<table>
+  <thead><tr><th>Đầu việc</th><th>5W</th><th>3Q</th><th>Owner</th><th>Trạng thái</th><th>Bằng chứng</th></tr></thead>
+  <tbody id="t-tasks"></tbody>
+</table>
+
+<h2>2 · Điểm các role</h2>
+<table>
+  <thead><tr><th>Role</th><th>Tiêu chí</th><th>Tự chấm</th><th>Architect chấm</th><th>Chênh lệch</th><th>Bằng chứng</th></tr></thead>
+  <tbody id="t-scores"></tbody>
+</table>
+<div class="summary" id="t-summary"></div>
+
+<h2>3 · Blocker</h2>
+<table>
+  <thead><tr><th>Blocker</th><th>Chặn việc</th><th>Người gỡ</th><th>Từ khi nào</th><th>Số vòng</th></tr></thead>
+  <tbody id="t-blockers"></tbody>
+</table>
+
+<div class="note" id="t-note"></div>
+
+<script>
+/* ============================================================
+   ARCHITECT ĐIỀN DỮ LIỆU TẠI ĐÂY (JSON thuần, không cần biết JS)
+   ============================================================ */
+const TRACKER_DATA = {
+  project: "Tên dự án",
+  cycle: "Vòng 01",
+  updated: "2026-10-16 09:30",
+  tasks: [
+    {
+      id: "TASK-001", name: "Ví dụ: sửa CTA booking đọc ?tour=<id>",
+      w: { what:"Sửa consumer đọc query param", where:"website-controller.ts",
+           when:"Trước QC-03", how:"Sửa + chụp before/after", who:"FE — Minh Triết" },
+      q: { missing:"Ảnh after mobile landscape", bottleneck:"Chờ build local (~30p)", ok:"Root cause đã đúng" },
+      owner: "FE", status: "doing", evidence: "#"
+    }
+  ],
+  scores: [
+    { role:"FE", criterion:"G-FE-01", self:4, architect:3, evidence:"#" }
+  ],
+  blockers: [
+    { desc:"Ví dụ: chờ ba duyệt deploy", tasks:"TASK-009", owner:"Danny", since:"2026-10-15", rounds:1 }
+  ],
+  note: "Ghi chú của Architect: điểm < 3 phải làm lại; blocker quá 2 vòng thì leo thang báo ba."
+};
+/* ============================================================ */
+
+const STATUS_PILL = {
+  notdone: '<span class="pill notdone">☐ Not done</span>',
+  doing:   '<span class="pill doing">◐ Doing</span>',
+  done:    '<span class="pill done">☑ Done</span>'
+};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function scoreCell(v){
+  const pct = Math.max(0, Math.min(5, v)) / 5 * 100;
+  return `<span class="score"><b>${v}</b><span class="bar s${v}"><i style="width:${pct}%"></i></span></span>`;
+}
+
+(function render(){
+  const d = TRACKER_DATA;
+  document.title = `Status Tracker — ${d.project} ${d.cycle}`;
+  document.getElementById("t-title").textContent = `Status Tracker — ${d.project}`;
+  document.getElementById("t-meta").textContent = `${d.cycle} · cập nhật: ${d.updated}`;
+
+  document.getElementById("t-tasks").innerHTML = d.tasks.map(t => `
+    <tr>
+      <td><b>${esc(t.id)}</b><br>${esc(t.name)}</td>
+      <td class="w5w"><b>What:</b> ${esc(t.w.what)}<br><b>Where:</b> ${esc(t.w.where)}<br>
+        <b>When:</b> ${esc(t.w.when)}<br><b>How:</b> ${esc(t.w.how)}<br><b>Who:</b> ${esc(t.w.who)}</td>
+      <td class="w5w"><b>Missing:</b> ${esc(t.q.missing)}<br><b>Bottleneck:</b> ${esc(t.q.bottleneck)}<br>
+        <b>OK:</b> ${esc(t.q.ok)}</td>
+      <td>${esc(t.owner)}</td>
+      <td>${STATUS_PILL[t.status] || t.status}</td>
+      <td>${t.evidence && t.evidence !== "#" ? `<a href="${esc(t.evidence)}">xem</a>` : "—"}</td>
+    </tr>`).join("");
+
+  const byRole = {};
+  document.getElementById("t-scores").innerHTML = d.scores.map(s => {
+    const diff = Math.abs(s.self - s.architect);
+    (byRole[s.role] = byRole[s.role] || []).push(s.architect);
+    return `<tr>
+      <td><b>${esc(s.role)}</b></td><td>${esc(s.criterion)}</td>
+      <td>${scoreCell(s.self)}</td><td>${scoreCell(s.architect)}</td>
+      <td>${diff > 1 ? `<span class="pill diff-bad">lệch ${diff}</span>` : "—"}</td>
+      <td>${s.evidence && s.evidence !== "#" ? `<a href="${esc(s.evidence)}">xem</a>` : "—"}</td>
+    </tr>`;
+  }).join("");
+
+  document.getElementById("t-summary").innerHTML = Object.entries(byRole).map(([role, arr]) => {
+    const avg = (arr.reduce((a,b)=>a+b,0) / arr.length);
+    const cls = avg >= 4 ? "s5" : avg >= 3 ? "s3" : "s1";
+    const label = avg >= 3 ? "ĐẠT" : "CHƯA ĐẠT";
+    return `<div class="card"><div class="role">${esc(role)}</div>
+      <div class="avg ${cls === 's1' ? '' : ''}" style="color:${avg>=3?'var(--color-ok)':'var(--color-bad)'}">${avg.toFixed(1)}</div>
+      <div style="font-size:12px;color:var(--color-muted)">${label} · ${arr.length} tiêu chí</div></div>`;
+  }).join("");
+
+  document.getElementById("t-blockers").innerHTML = d.blockers.map(b => `
+    <tr><td>${esc(b.desc)}</td><td>${esc(b.tasks)}</td><td>${esc(b.owner)}</td>
+    <td>${esc(b.since)}</td>
+    <td>${b.rounds > 2 ? `<span class="pill diff-bad">${b.rounds} vòng — leo thang!</span>` : b.rounds + " vòng"}</td></tr>`
+  ).join("");
+
+  document.getElementById("t-note").textContent = d.note || "";
+})();
+</script>
+</body>
+</html>
