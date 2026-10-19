@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../README.html">instruction</a> · docs / maintenance</div>
-<div class="meta">Tự động render từ <code>docs\maintenance\2026-10-19-GIT-CUON-CHIEU.md</code> · 2026-10-19 10:44 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs\maintenance\2026-10-19-GIT-CUON-CHIEU.md</code> · 2026-10-19 10:46 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="plan-va-checkpoint-git-truoc-trien-khai-cuon-chieu">Plan và checkpoint — Git trước, triển khai cuốn chiếu</h1>
 <p><strong>Ngày:</strong> 2026-10-19, Asia/Saigon. <strong>Owner:</strong> Architect/Lead trong phiên này; reviewer tách tác vụ, cùng model/runtime. <strong>Phạm vi:</strong> sửa bộ instruction, không triển khai một sản phẩm hoặc deploy production. Bản local đã đọc ngày 2026-10-19; base <code>main</code> tại <code>27c9a58</code>, remote <code>origin</code> của <code>officialneaven/instructions</code>.</p>
 <h2 id="1-yeu-cau-va-cach-hieu">1. Yêu cầu và cách hiểu</h2>
@@ -93,7 +93,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <td>P2 — lối vào và checkpoint</td>
 <td>Lead sửa <code>AGENTS.md</code>, <code>README.md</code>, <code>skills/INPUT-PROTOCOL.md</code>, <code>skills/STATUS-TRACKER.md</code>, <code>docs/PROJECT-STATUS.md</code>, Platform <code>KY-NANG-RELEASE-OPERATIONS.md</code>, QC <code>skills/README.md</code> để xử lý đúng một link hỏng nền, file này và HTML.</td>
 <td>Entry points dẫn về nguồn chung; checkpoint có Git/plan/part fields; mẫu trạng thái không giả product Done; catalogue QC chưa có file được ghi đúng là chưa có, không tạo proof/500 mục giả. Sync/check, review scoped diff, commit/push checkpoint.</td>
-<td>☐ Not done</td>
+<td>☑ Done — <code>da83d90</code> đã kiểm/commit/push và so SHA remote trước P3</td>
 </tr>
 <tr>
 <td>P3 — kiểm tích hợp và bàn giao</td>
@@ -115,7 +115,38 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>Kiểm dự kiến theo repository: <code>python scripts/sync-md-html.py &lt;files&gt;</code>; <code>python scripts/check-docs.py</code>; <code>git diff --check</code>; kiểm staged diff; so sánh <code>HEAD</code> với SHA branch trên remote.</li>
 <li>Giới hạn: đây là task biên tập instruction. Build FE–BE–DB, runtime SaaS, production release và kiểm sau deploy không áp dụng; không phát <code>green_bug_free</code> cho sản phẩm.</li>
 <li>P1: commit <code>2b1e5b2c4250a14d5adbba65c941ed3ddcd96c0a</code> đã lên remote đúng SHA; working tree sạch trước P2. Sync 4 cặp và diff check đạt, checker có 74 cặp/332 links, chỉ còn đúng lỗi nền QC đã ghi; không tự gọi full checker PASS.</li>
-<li>P2 hiện tại: đã tích hợp entrypoints/Git fields và ghi catalogue QC thiếu nguồn thay cho link hỏng. Sync/diff check đạt; checker toàn repo PASS: 74 cặp, 339 links, 8 skills entries, 59 archive hashes, 13 original reference mappings và 25 adaptation mappings. Chưa commit/push checkpoint, chưa bắt đầu P3. Template tracker HTML không tự đọc Git, checkpoint dẫn từ báo cáo hiện hành.</li>
-<li>Next action: sync/check/diff P2, commit/push; sau xác minh mới mở P3 review tích hợp và bàn giao.</li>
+<li>P2: commit <code>da83d90e4059546cd285ffe308194bb5b4cf8e76</code> đã lên remote đúng SHA; working tree sạch trước P3. Sync/diff check đạt; checker toàn repo PASS: 74 cặp, 339 links, 8 skills entries, 59 archive hashes, 13 original reference mappings và 25 adaptation mappings. Template tracker HTML không tự đọc Git, checkpoint dẫn từ báo cáo hiện hành.</li>
+<li>P3 hiện tại: integration review <code>/root/video_review</code> PASS trên <code>main...da83d90</code>, không có blocker P1/P2. Review này kiểm instruction/ba checkpoint, không nghiệm thu runtime sản phẩm hoặc các dòng log cuối. Checker sau thêm index PASS: 74 cặp, 340 links, 8 skills entries, 59 archive hashes, 13 original reference mappings và 25 adaptation mappings; <code>git diff --check</code> đạt.</li>
+<li>Browser: đã mở 12 trang HTML thay đổi trên Chromium, mỗi trang ở 390 và 1440px; 24/24 checks không lỗi runtime/console, không overflow document, title hợp lệ. Đã xem ảnh phần GIT-01–08 desktop và plan mobile. Log/ảnh local ở <code>scripts/.qa-git-sequential/</code> (ignored, không coi là evidence đã push); kết quả tóm tắt nằm trong báo cáo này. Lượt thử harness đầu lỗi selector ID bắt đầu bằng số; đã sửa phép định vị bằng DOM ID và chạy lại đủ 24 checks, không sửa sản phẩm để né check.</li>
+<li>Next action: commit/push P3, xác minh SHA remote và working tree; sau đó ghi checkpoint kết quả thật, không nhúng hash của chính commit vào nội dung.</li>
 </ul>
+<h2 id="5-review-tich-hop-va-gioi-han-ket-luan">5. Review tích hợp và giới hạn kết luận</h2>
+<p>Reviewer xác nhận đúng thứ tự Git → plan/recheck → branch mới/push plan → một phần active → kiểm/state/commit; có xử lý dirty/diverged/push lỗi, không force-push; template giữ chưa khởi tạo và QC catalogue thiếu được ghi trung thực. Các SHA-256 nguồn đã review:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Nguồn</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>framework/CHU-TRINH-XAY-DUNG.md</code></td>
+<td><code>6d5886f8b0dcbb924d4ac4e533f0fdc8dfed65da1fb1a998b2503d888379eb29</code></td>
+</tr>
+<tr>
+<td><code>framework/QUY-TRINH-MULTI-AGENT.md</code></td>
+<td><code>29e15e11b411c0de925bc84e8b148862eae7a6a80334ecc5b5b37c058b74f03e</code></td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code></td>
+<td><code>5a0377ffc61b265e48f617a0418a6f56c9ec4a174321b9deba5e9f3ece63c403</code></td>
+</tr>
+<tr>
+<td><code>docs/PROJECT-STATUS.md</code></td>
+<td><code>ed5bc0da08c1d7edd3630a2fa695cfe4f6b8232145970eda1423e43568494dc4</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Không tạo pipeline tự enforce Git policy trong nhiệm vụ này; đây là instruction và bằng chứng đã làm theo thứ tự cho chính task tài liệu. Không merge main hoặc phát hành SaaS. Vòng/điểm kiểm sản phẩm trong các mẫu vẫn chờ dự án thật, không suy từ checker tài liệu sang <code>green_bug_free</code>.</p>
 </div></body></html>
