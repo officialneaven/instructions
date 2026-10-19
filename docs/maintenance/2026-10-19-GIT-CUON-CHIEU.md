@@ -23,7 +23,7 @@ Nguồn: yêu cầu mới nhất của người dùng: kiểm Git → pull khi r
 
 | Phần | Output và file owner | Acceptance / kiểm | Trạng thái |
 |---|---|---|---|
-| P0 — baseline plan | Lead giữ file này và HTML tương ứng. Reviewer chỉ đọc, trả findings. Sau recheck tạo `docs/git-sequential-workflow-20261019`, commit/push plan. | Recheck thực tế, closure findings, checker tài liệu, commit chỉ chứa plan và render; remote SHA khớp HEAD. | ☐ Not done |
+| P0 — baseline plan | Lead giữ file này và HTML tương ứng. Reviewer chỉ đọc, trả findings. Sau recheck tạo `docs/git-sequential-workflow-20261019`, commit/push plan. | Recheck thực tế, closure findings, checker tài liệu, commit chỉ chứa plan và render; remote SHA khớp HEAD. | ☑ Done — `efa3894` đã push và xác minh SHA remote |
 | P1 — nguồn quy trình chung | Lead sửa `framework/CHU-TRINH-XAY-DUNG.md`, `framework/QUY-TRINH-MULTI-AGENT.md`, Architect `KY-NANG-DIEU-PHOI-REVIEW.md`, file này và HTML. | Một nơi định nghĩa Git gate có scope/ngoại lệ/cách thực thi/fail/evidence; loại mâu thuẫn cho phép nhiều phần build song song; không đổi các cổng nghiệm thu sản phẩm. Sync/check, xem diff, commit/push checkpoint. | ☐ Not done |
 | P2 — lối vào và checkpoint | Lead sửa `AGENTS.md`, `README.md`, `skills/INPUT-PROTOCOL.md`, `skills/STATUS-TRACKER.md`, `docs/PROJECT-STATUS.md`, Platform `KY-NANG-RELEASE-OPERATIONS.md`, QC `skills/README.md` để xử lý đúng một link hỏng nền, file này và HTML. | Entry points dẫn về nguồn chung; checkpoint có Git/plan/part fields; mẫu trạng thái không giả product Done; catalogue QC chưa có file được ghi đúng là chưa có, không tạo proof/500 mục giả. Sync/check, review scoped diff, commit/push checkpoint. | ☐ Not done |
 | P3 — kiểm tích hợp và bàn giao | Lead cập nhật `docs/maintenance/README.md` và file này cùng HTML; reviewer đọc thay đổi toàn nhánh. | Review không còn finding chặn; sync/check/render thật; `git diff --check`, git clean sau commit; push và remote SHA đúng. Ghi commit/checks/giới hạn, bàn giao branch. | ☐ Not done |
@@ -39,8 +39,9 @@ Reviewer xác nhận P0 lên remote trước P1, WIP triển khai = 1, một wri
 ## 4. Bằng chứng và checkpoint hiện hành
 
 - Git preflight: `git fetch origin` thành công; `git status --short --branch` sạch trên `main...origin/main`; `git rev-list --left-right --count HEAD...origin/main` trả `0 0`. Không có remote commit mới để pull.
-- Baseline plan: chưa commit/push; implementation chưa bắt đầu.
+- Baseline plan: commit `efa3894a48f21bff32c6156d827bf88607e99b52`; đã push branch mới và so SHA remote với HEAD trước P1. Chỉ plan `.md/.html` nằm trong commit.
 - Check tài liệu tại P0: 74 cặp, 330 links; có một lỗi nền ở QC skills README dẫn tới `CHECKLIST-500-LOI-TRINH-BAY-THONG-TIN.md` không tồn tại. File QC README đang sạch trong Git; lỗi không do plan mới. P2 sẽ thay dangling link bằng trạng thái thiếu tài liệu rõ ràng, không tự tạo catalogue mới. Các phần trước P2 phải báo lỗi nền còn mở, không ghi full checker PASS.
 - Kiểm dự kiến theo repository: `python scripts/sync-md-html.py <files>`; `python scripts/check-docs.py`; `git diff --check`; kiểm staged diff; so sánh `HEAD` với SHA branch trên remote.
 - Giới hạn: đây là task biên tập instruction. Build FE–BE–DB, runtime SaaS, production release và kiểm sau deploy không áp dụng; không phát `green_bug_free` cho sản phẩm.
-- Next action: tạo branch/commit/push P0; xác minh remote SHA rồi mới bắt đầu P1.
+- P1 hiện tại: đã bổ sung GIT-01–08 tại nguồn chung, cập nhật quy tắc một phần active và Architect; chưa kiểm/commit checkpoint, chưa bắt đầu P2.
+- Next action: sync/check/diff phần P1, commit/push checkpoint; sau khi xác minh mới bắt đầu P2.

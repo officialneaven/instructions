@@ -28,6 +28,7 @@ Architect mở mã chu trình `CYCLE-ID`; BAData chốt `REQ-ID`, mỗi Agent t�
 | Đầu vào và phụ thuộc | Phiên bản BAData/kiến trúc, contract API/schema, task cần hoàn thành trước |
 | Kết quả và acceptance | Artifact cần tạo, tình huống đạt/thất bại, ngưỡng và cổng áp dụng |
 | Quyền sửa | File/thư mục phụ trách, branch/worktree, file dùng chung và người tích hợp |
+| Git và plan baseline | Repo/base/upstream, trạng thái sync, đường dẫn/version plan, kết quả recheck bổ sung, branch mới và SHA plan đã commit/push; thứ tự phần việc và phần duy nhất đang triển khai theo mục 7 |
 | Trạng thái | `☐ Not done` hoặc `☑ Done`; giai đoạn hiện tại, blocker/lý do và bước tiếp theo |
 | Bằng chứng | Commit/build, schema/config/model khi áp dụng, môi trường, lệnh/test, kết quả và đường dẫn artifact đã loại bỏ secret |
 | Bàn giao | Output version, finding còn mở, giới hạn kiểm chứng, receiver và kết quả nhận/từ chối |
@@ -62,9 +63,9 @@ Số vòng không thay độ phủ. Tình huống theo phạm vi gồm chức n�
 
 ## 5. Phối hợp file và xử lý blocker
 
-1. Architect phân công mỗi file có một writer tại một thời điểm; Agent khác gửi đề xuất cho owner. Sử dụng branch/worktree riêng khi song song; người tích hợp chốt thay đổi và kiểm tra lại phần tích hợp.
+1. Architect phân công mỗi file có một writer tại một thời điểm; Agent khác gửi đề xuất cho owner. Theo mục 7, chỉ có một phần/TASK-ID đang triển khai; review/phân tích có thể hỗ trợ phần đó nhưng không mở phần implementation khác. Branch/worktree giúp cô lập file, không tự cấp phép triển khai nhiều phần đồng thời.
 2. BAData giữ yêu cầu; hợp đồng schema/API dẫn chiếu phiên bản đã chốt. Các Agent báo cáo delta, kết quả và evidence. HTML trạng thái đọc nguồn/báo cáo hiện hành, không tự trở thành nguồn yêu cầu khác.
-3. Khi input thiếu, test thất bại hoặc có mâu thuẫn: ghi blocker kèm tác động, bằng chứng và bên cần xử lý; tiếp tục việc độc lập. Không suy đoán hợp đồng hoặc đánh dấu PASS để vượt cổng.
+3. Khi input thiếu, test thất bại hoặc có mâu thuẫn: ghi blocker kèm tác động, bằng chứng và bên cần xử lý; chỉ tiếp tục kiểm tra/phân tích hoặc việc không bị chặn trong cùng phần hiện tại. Không mở phần implementation tiếp theo khi phần trước chưa qua checkpoint mục 7. Không suy đoán hợp đồng hoặc đánh dấu PASS để vượt cổng.
 4. Sửa lỗi theo owner của lớp gây lỗi, rồi receiver kiểm chứng lại và QC chạy hồi quy. Architect điều chỉnh phạm vi/thiết kế cùng BA và owner; thay đổi làm mất hiệu lực bằng chứng phải được đánh dấu rõ.
 5. Lưu quyết định bàn giao, đầu vào/đầu ra và lịch sử theo `roundXX.md` trong thư mục vai trò; Security tại `docs/execute/SecurityAgent/`, Platform tại `docs/execute/PlatformAgent/`. Báo cáo phải phân biệt đánh giá tài liệu với phép thử trên sản phẩm thật.
 6. Sau mỗi bàn giao, lỗi chặn hoặc trước khi dừng/chuyển phiên làm việc, lưu **checkpoint** trong báo cáo: `cycle/task`, phiên bản đầu vào/commit/schema/config, branch/worktree, file đã sửa và chưa commit, kết quả/bằng chứng còn hiệu lực, blocker, owner, bước tiếp theo và lệnh cần chạy. Khi tiếp tục, đọc checkpoint, kiểm tra Git/đầu vào/thay đổi thực tế và xác minh lại phần bị ảnh hưởng; không khởi động lại toàn bộ hoặc dùng kết quả hết hiệu lực.
@@ -79,3 +80,32 @@ Số vòng không thay độ phủ. Tình huống theo phạm vi gồm chức n�
 **AI Evals Specialist:** kích hoạt khi sản phẩm dùng AI hoặc thay đổi model/prompt/tool ảnh hưởng hành vi. Chốt dataset, baseline, metric/ngưỡng, rủi ro, latency/cost và fallback; phối hợp QC/Security kiểm chứng. Không bắt buộc vai trò này chỉ vì đội xây dựng dùng Agent viết code.
 
 Các specialist tham gia đúng task và rủi ro, báo cáo vào chu trình hiện hành; không bổ sung quota vòng hoặc tự thay owner/cổng. Checklist trong tài liệu này khởi tạo `☐ Not done`, chờ dự án và bằng chứng thật.
+
+## 7. Git checkpoint và thực thi cuốn chiếu
+
+**Nguồn:** người dùng chốt 2026-10-19. **Phạm vi:** mọi chu trình triển khai trong repository Git, gồm sửa bộ instruction. Architect chịu trách nhiệm thứ tự/plan/checkpoint; Platform hoặc owner được giao thực thi Git; reviewer kiểm plan và kết quả theo scope. Đây là policy của dự án, không là bảo đảm phần mềm đúng chỉ vì có commit.
+
+```text
+Check Git → Fetch/so sánh → Pull fast-forward nếu remote mới hơn và an toàn
+→ Plan → Recheck plan thêm 1 lượt → Tạo branch mới
+→ Commit plan đã recheck → Push và xác minh remote
+→ Làm phần 1 → Kiểm/recheck → Cập nhật hiện trạng → Commit checkpoint
+→ Làm phần 2 → Kiểm/recheck → Cập nhật hiện trạng → Commit checkpoint → …
+```
+
+**Ngoại lệ chung:** khi không có repo/remote/quyền cần thiết hoặc chưa xác định base, ghi blocker và owner xử lý; không giả commit/push hoặc tự đổi remote. Dự án chủ động không dùng Git cần quyết định phạm vi riêng của người dùng. Nhiều Agent có thể đọc/review phần hiện tại; triển khai nhiều phần cùng lúc chỉ khi người dùng đổi yêu cầu này rõ ràng và plan được cập nhật. Các cổng chất lượng/role hiện hành vẫn áp dụng; một lượt recheck plan bổ sung không thay các vòng kiểm chứng sản phẩm. Quyền Git đã được giao thì dùng tiếp, không xin lại; nếu chưa có quyền push thì hoàn thiện plan/diff cục bộ rồi báo đúng blocker.
+
+| Mã / cách thực thi | Tiêu chí fail hoặc chặn | Bằng chứng verify |
+|---|---|---|
+| **GIT-01 — Check trước sửa:** xác định repo root, branch/upstream, remote đích, `status`, staged/unstaged/untracked và tác vụ Git dở dang; fetch remote đã chỉ định rồi so sánh local/base với remote. | Repo/base/remote chưa rõ, fetch lỗi, merge/rebase còn dở hoặc chưa phân biệt thay đổi người dùng với thay đổi task. Không tự stash/reset/clean hay stage toàn repo để vượt chặn. | Repo/branch/base SHA, trạng thái working tree, fetch result và số ahead/behind; không ghi credential. |
+| **GIT-02 — Đồng bộ có điều kiện:** remote đi trước và local có thể fast-forward an toàn thì dùng `git pull --ff-only <remote> <base>` hoặc thao tác fast-forward tương đương trên đúng base. `0/0` thì ghi đã mới nhất, không tạo merge vô ích. | Dirty không an toàn, local ahead/diverged hoặc remote rewrite: giữ nguyên thay đổi, reconcile/checkpoint và chốt cách xử lý trước; không tự rebase/reset hoặc kéo base vào nhánh task đang chạy như bước đồng bộ mặc định. | Trạng thái trước/sau; HEAD/base sau cập nhật; quyết định reconcile khi cần. |
+| **GIT-03 — Plan và recheck:** plan lưu bền vững, chia phần nhỏ theo thứ tự, owner/file boundary/dependency, acceptance/checks, rollback/risk và trạng thái. Review lại plan thêm một lượt trước baseline commit. | Thiếu phần/điều kiện kiểm, có blocker chưa đóng hoặc không có kết quả recheck thực tế. Sửa finding rồi xác minh closure; không gọi đủ một lượt là đủ chất lượng. | Plan path/version, reviewer thực tế, findings/closure và quyết định recheck; nêu kiêm nhiệm hoặc giới hạn independence. |
+| **GIT-04 — Branch mới, commit và push plan:** sau recheck, tạo branch mới từ base đã đồng bộ; kiểm staged diff rồi commit đúng plan cùng bản render cần thiết, push và thiết lập upstream. | Branch đã tồn tại/không đúng base, staged file ngoài owner, plan chưa recheck, push chưa thành công hoặc SHA remote không khớp baseline plan. Chưa cho bắt đầu implementation; không commit plan trực tiếp lên main. | Base/branch, plan commit SHA, push result và SHA đọc lại từ remote. |
+| **GIT-05 — Một phần triển khai:** Architect chọn đúng một phần/TASK-ID active. Owner triển khai, phối hợp các role theo phụ thuộc và kiểm phần đó; không mở thêm implementation khác dù file không đụng nhau. | Phần trước chưa có acceptance/checks, state hoặc commit checkpoint mà đã làm phần sau; blocker bị né bằng mở việc khác. | Task order, active part, owner và checkpoints liên tiếp. |
+| **GIT-06 — Xong phần nào commit phần đó:** đọc actual của checks, xử lý findings chặn và regression bị ảnh hưởng; cập nhật state rồi stage đúng owned paths, đọc staged diff và commit một kết quả có ý nghĩa. Chỉ chuyển phần sau khi commit thành công. | Check bắt buộc thiếu/FAIL, commit chỉ gồm thay đổi dở dang không đủ acceptance, diff chứa phần việc khác hoặc commit thất bại. Commit WIP nếu cần bảo toàn vẫn không mở gate phần tiếp theo. | Criterion/test/evidence của part, current state, staged diff và commit SHA; checkpoint sau ghi SHA vừa tạo, không sửa commit để nhúng hash của chính nó. |
+| **GIT-07 — Push checkpoint và xác minh:** ghi policy push trong task contract; mặc định push từng checkpoint khi quyền/remote đã có, rồi xác minh remote chứa commit. Nếu push là điều kiện chuyển phần thì phải hoàn tất trước phần tiếp theo. | Auth/network/non-fast-forward/protected-branch/CI bắt buộc chặn: giữ commit local, ghi blocker/remote result, reconcile rồi thử lại theo quyền. Không force-push hoặc viết lại lịch sử remote để vượt lỗi. | Local/remote SHA hoặc quan hệ ancestor đã kiểm, push receipt; lỗi và owner xử lý khi chưa lên remote. |
+| **GIT-08 — Resume và đổi plan:** đọc checkpoint, kiểm lại Git và phần đang làm, đối chiếu evidence/version trước khi tiếp tục. Thay scope/thứ tự/acceptance/base phải review tác động, recheck phần plan đổi, commit/push baseline mới trước implementation phụ thuộc. | Tin trạng thái cũ mà không đối chiếu; dùng proof cũ cho artifact đã đổi; plan/local/remote khác nhau chưa reconcile. | Plan version/commit, trạng thái thực tế, evidence còn hiệu lực, phần tiếp theo và quyết định thay đổi. |
+
+**Checkpoint tối thiểu:** repo, remote đích, branch/upstream, base SHA, HEAD và remote SHA đã xác minh; plan path/version, recheck result, plan baseline commit; phần hiện tại/đã đóng/tiếp theo và owner; files/staged/uncommitted; checks/evidence/findings; commit từng phần, push status, blocker và next action. Dùng nguồn trạng thái hiện hành, không dựng bảng Git riêng mâu thuẫn với tracker.
+
+Commit/push là bằng chứng lưu và đồng bộ source. Chúng không thay acceptance, `green_bug_free`, merge vào main, quyền deploy hoặc kiểm chứng sau phát hành; các cổng ở mục 3–4 vẫn tách biệt.
