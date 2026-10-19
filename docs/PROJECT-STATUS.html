@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../README.html">instruction</a> · docs</div>
-<div class="meta">Tự động render từ <code>docs\PROJECT-STATUS.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs\PROJECT-STATUS.md</code> · 2026-10-19 10:43 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="bang-trang-thai-du-an-mau-khoi-tao">Bảng trạng thái dự án — mẫu khởi tạo</h1>
 <p><strong>Dự án / tính năng / phiên bản / chu trình:</strong> chưa khởi tạo. Architect cập nhật file này từ báo cáo có bằng chứng của 8 Agent rồi render lại HTML; dùng <a href="../framework/CHU-TRINH-XAY-DUNG.html">chu trình xây dựng chung</a>.</p>
 <div class="table-scroll"><table>
@@ -90,6 +90,10 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </table></div>
 <h2 id="thong-tin-can-cap-nhat">Thông tin cần cập nhật</h2>
 <ul>
+<li>Git preflight: repo/base/branch/upstream/remote, trạng thái working tree, fetch/ahead-behind và fast-forward hoặc lý do không cần pull: chưa khởi tạo.</li>
+<li>Plan baseline: path/version, recheck bổ sung và reviewer/findings, branch mới, plan commit/push và remote SHA đã xác minh: chưa khởi tạo.</li>
+<li>Cuốn chiếu: thứ tự phần việc, phần/TASK-ID triển khai duy nhất, owner, acceptance/checks, phần đã commit và phần tiếp theo: chưa khởi tạo. Không mở phần sau khi checkpoint phần trước chưa đạt <a href="../framework/CHU-TRINH-XAY-DUNG.html#7-git-checkpoint-va-thuc-thi-cuon-chieu">GIT-06</a>.</li>
+<li>Checkpoint Git: commit mỗi phần, staged/uncommitted, push/remote result, blocker và next action: chưa khởi tạo. Bảng này là mẫu dự án, không lấy commit của task sửa instruction để giả dữ liệu sản phẩm.</li>
 <li>Tính năng hiện tại, các mã yêu cầu, Agent phụ trách, lịch và phụ thuộc: chưa khởi tạo.</li>
 <li>Key/định danh và nội dung dự án cần lưu: chưa có dữ liệu; bổ sung đầy đủ và dẫn nguồn khi dự án bắt đầu.</li>
 <li>Công việc đã làm, TODO và bằng chứng: chưa có báo cáo thực thi.</li>

@@ -48,3 +48,18 @@
 ## 4. Template
 
 `skills/status-tracker-template.html` là file HTML viết tay (không sinh từ .md — xem quy ước trong `00-QUY-TRINH-DONG-BO-MD-HTML.md`). Architect copy và điền khối `TRACKER_DATA` bằng JSON của dự án; trang tự render 3 bảng + tổng điểm.
+
+## 5. Checkpoint Git/plan và phần đang triển khai
+
+Theo [Git checkpoint và thực thi cuốn chiếu](../framework/CHU-TRINH-XAY-DUNG.html#7-git-checkpoint-va-thuc-thi-cuon-chieu), nguồn trạng thái/báo cáo hiện hành phải ghi:
+
+| Nhóm | Trường cần đối chiếu thực tế |
+|---|---|
+| Git preflight | Repo, base/upstream/remote, working tree, fetch/ahead-behind và kết quả fast-forward hoặc lý do không cần pull |
+| Plan baseline | Path/version, lượt recheck bổ sung/reviewer/findings, branch mới, plan commit và remote SHA đã xác minh |
+| Cuốn chiếu | Thứ tự phần việc; phần hiện tại duy nhất và owner; phần đã đóng và phần tiếp theo |
+| Checkpoint | Checks/evidence, commit từng phần, staged/uncommitted, push/remote status, blocker/owner/next action |
+
+Tracker dẫn link đến checkpoint này từ dòng task/evidence; không tự tạo một nguồn trạng thái Git khác. Template HTML hiện chỉ render các trường JSON đã định nghĩa, không tự đọc Git hoặc tự có bảng checkpoint mới. Có thể lưu checkpoint trong [PROJECT-STATUS](../docs/PROJECT-STATUS.html) hoặc báo cáo Architect, render Markdown rồi liên kết vào tracker.
+
+Không chuyển phần tiếp theo sang Doing nếu phần trước chưa kiểm/commit theo GIT-06; push còn là điều kiện khi contract yêu cầu. Thiếu quyền/mạng không được ghi remote đã đồng bộ. `☑ Done` của part và commit/push không tự là sản phẩm released.

@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../README.html">instruction</a> · skills</div>
-<div class="meta">Tự động render từ <code>skills/INPUT-PROTOCOL.md</code> · 2026-10-16 11:13 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>skills\INPUT-PROTOCOL.md</code> · 2026-10-19 10:43 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="protocol-tiep-nhan-prompt-cua-ba-architect-ieu-phoi">Protocol — Tiếp nhận prompt của ba (Architect điều phối)</h1>
 <blockquote>
 <p><strong>Ba Danny chốt 2026-10-16:</strong> prompt của ba nhập vào <strong>chỉ là các yêu cầu cho Architect điều phối</strong> — không phải mệnh lệnh thực thi ngay. Khi nhận một đầu công việc hay thông tin từ ba, Architect phải <strong>tự phân rã</strong> rồi <strong>mở rộng</strong> các đầu thông tin nhỏ đã phân rã, để xem ý ba như vậy <strong>đã đủ chưa</strong> rồi mới điều phối team.</p>
@@ -86,4 +86,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>File phân rã + mở rộng của mỗi prompt (lưu cùng báo cáo Architect của vòng).</li>
 <li>Log câu hỏi đã hỏi ba và quyết định chốt — không còn <code>[MỜ]</code> treo khi bắt đầu điều phối.</li>
 </ul>
+<h2 id="5-chot-plan-truoc-implementation-trong-git">5. Chốt plan trước implementation trong Git</h2>
+<p>Áp dụng <a href="../framework/CHU-TRINH-XAY-DUNG.html#7-git-checkpoint-va-thuc-thi-cuon-chieu">GIT-01–08 của chu trình xây dựng</a>, nguồn chung cho phạm vi/ngoại lệ/fail/evidence. Kiểm repo/fetch/sync trước khi chốt plan; ba bước phân rã/mở rộng/kiểm đủ phía trên tạo đầu vào plan. Sau đó recheck plan thêm một lượt, đóng findings chặn, tạo branch mới, commit/push plan và xác minh remote rồi mới mở phần implementation đầu tiên.</p>
+<p>Plan phải có thứ tự phần nhỏ, owner/file boundary, phụ thuộc và acceptance/checks từng phần. Architect chỉ mở một phần/TASK-ID implementation; kiểm/commit checkpoint xong mới giao phần tiếp theo, push theo contract. Review/phân tích chỉ hỗ trợ phần hiện tại, không là lý do mở nhiều implementation cùng lúc. Thay plan ảnh hưởng implementation phải cập nhật baseline theo GIT-08; không lặng lẽ sửa acceptance sau khi thấy kết quả.</p>
 </div></body></html>

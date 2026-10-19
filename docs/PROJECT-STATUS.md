@@ -15,6 +15,10 @@
 
 ## Thông tin cần cập nhật
 
+- Git preflight: repo/base/branch/upstream/remote, trạng thái working tree, fetch/ahead-behind và fast-forward hoặc lý do không cần pull: chưa khởi tạo.
+- Plan baseline: path/version, recheck bổ sung và reviewer/findings, branch mới, plan commit/push và remote SHA đã xác minh: chưa khởi tạo.
+- Cuốn chiếu: thứ tự phần việc, phần/TASK-ID triển khai duy nhất, owner, acceptance/checks, phần đã commit và phần tiếp theo: chưa khởi tạo. Không mở phần sau khi checkpoint phần trước chưa đạt [GIT-06](../framework/CHU-TRINH-XAY-DUNG.html#7-git-checkpoint-va-thuc-thi-cuon-chieu).
+- Checkpoint Git: commit mỗi phần, staged/uncommitted, push/remote result, blocker và next action: chưa khởi tạo. Bảng này là mẫu dự án, không lấy commit của task sửa instruction để giả dữ liệu sản phẩm.
 - Tính năng hiện tại, các mã yêu cầu, Agent phụ trách, lịch và phụ thuộc: chưa khởi tạo.
 - Key/định danh và nội dung dự án cần lưu: chưa có dữ liệu; bổ sung đầy đủ và dẫn nguồn khi dự án bắt đầu.
 - Công việc đã làm, TODO và bằng chứng: chưa có báo cáo thực thi.

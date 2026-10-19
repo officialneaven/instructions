@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../README.html">instruction</a> · docs / maintenance</div>
-<div class="meta">Tự động render từ <code>docs\maintenance\2026-10-19-GIT-CUON-CHIEU.md</code> · 2026-10-19 10:41 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs\maintenance\2026-10-19-GIT-CUON-CHIEU.md</code> · 2026-10-19 10:44 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="plan-va-checkpoint-git-truoc-trien-khai-cuon-chieu">Plan và checkpoint — Git trước, triển khai cuốn chiếu</h1>
 <p><strong>Ngày:</strong> 2026-10-19, Asia/Saigon. <strong>Owner:</strong> Architect/Lead trong phiên này; reviewer tách tác vụ, cùng model/runtime. <strong>Phạm vi:</strong> sửa bộ instruction, không triển khai một sản phẩm hoặc deploy production. Bản local đã đọc ngày 2026-10-19; base <code>main</code> tại <code>27c9a58</code>, remote <code>origin</code> của <code>officialneaven/instructions</code>.</p>
 <h2 id="1-yeu-cau-va-cach-hieu">1. Yêu cầu và cách hiểu</h2>
@@ -87,7 +87,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <td>P1 — nguồn quy trình chung</td>
 <td>Lead sửa <code>framework/CHU-TRINH-XAY-DUNG.md</code>, <code>framework/QUY-TRINH-MULTI-AGENT.md</code>, Architect <code>KY-NANG-DIEU-PHOI-REVIEW.md</code>, file này và HTML.</td>
 <td>Một nơi định nghĩa Git gate có scope/ngoại lệ/cách thực thi/fail/evidence; loại mâu thuẫn cho phép nhiều phần build song song; không đổi các cổng nghiệm thu sản phẩm. Sync/check, xem diff, commit/push checkpoint.</td>
-<td>☐ Not done</td>
+<td>☑ Done — <code>2b1e5b2</code> đã kiểm/commit/push và so SHA remote trước P2</td>
 </tr>
 <tr>
 <td>P2 — lối vào và checkpoint</td>
@@ -114,7 +114,8 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>Check tài liệu tại P0: 74 cặp, 330 links; có một lỗi nền ở QC skills README dẫn tới <code>CHECKLIST-500-LOI-TRINH-BAY-THONG-TIN.md</code> không tồn tại. File QC README đang sạch trong Git; lỗi không do plan mới. P2 sẽ thay dangling link bằng trạng thái thiếu tài liệu rõ ràng, không tự tạo catalogue mới. Các phần trước P2 phải báo lỗi nền còn mở, không ghi full checker PASS.</li>
 <li>Kiểm dự kiến theo repository: <code>python scripts/sync-md-html.py &lt;files&gt;</code>; <code>python scripts/check-docs.py</code>; <code>git diff --check</code>; kiểm staged diff; so sánh <code>HEAD</code> với SHA branch trên remote.</li>
 <li>Giới hạn: đây là task biên tập instruction. Build FE–BE–DB, runtime SaaS, production release và kiểm sau deploy không áp dụng; không phát <code>green_bug_free</code> cho sản phẩm.</li>
-<li>P1 hiện tại: đã bổ sung GIT-01–08 tại nguồn chung, cập nhật quy tắc một phần active và Architect; chưa kiểm/commit checkpoint, chưa bắt đầu P2.</li>
-<li>Next action: sync/check/diff phần P1, commit/push checkpoint; sau khi xác minh mới bắt đầu P2.</li>
+<li>P1: commit <code>2b1e5b2c4250a14d5adbba65c941ed3ddcd96c0a</code> đã lên remote đúng SHA; working tree sạch trước P2. Sync 4 cặp và diff check đạt, checker có 74 cặp/332 links, chỉ còn đúng lỗi nền QC đã ghi; không tự gọi full checker PASS.</li>
+<li>P2 hiện tại: đã tích hợp entrypoints/Git fields và ghi catalogue QC thiếu nguồn thay cho link hỏng. Sync/diff check đạt; checker toàn repo PASS: 74 cặp, 339 links, 8 skills entries, 59 archive hashes, 13 original reference mappings và 25 adaptation mappings. Chưa commit/push checkpoint, chưa bắt đầu P3. Template tracker HTML không tự đọc Git, checkpoint dẫn từ báo cáo hiện hành.</li>
+<li>Next action: sync/check/diff P2, commit/push; sau xác minh mới mở P3 review tích hợp và bàn giao.</li>
 </ul>
 </div></body></html>

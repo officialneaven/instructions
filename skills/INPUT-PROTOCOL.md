@@ -64,3 +64,9 @@ Prompt ba: "Điều kiện là dưới 5 tap là xong xuất hoá đơn"
 
 - File phân rã + mở rộng của mỗi prompt (lưu cùng báo cáo Architect của vòng).
 - Log câu hỏi đã hỏi ba và quyết định chốt — không còn `[MỜ]` treo khi bắt đầu điều phối.
+
+## 5. Chốt plan trước implementation trong Git
+
+Áp dụng [GIT-01–08 của chu trình xây dựng](../framework/CHU-TRINH-XAY-DUNG.html#7-git-checkpoint-va-thuc-thi-cuon-chieu), nguồn chung cho phạm vi/ngoại lệ/fail/evidence. Kiểm repo/fetch/sync trước khi chốt plan; ba bước phân rã/mở rộng/kiểm đủ phía trên tạo đầu vào plan. Sau đó recheck plan thêm một lượt, đóng findings chặn, tạo branch mới, commit/push plan và xác minh remote rồi mới mở phần implementation đầu tiên.
+
+Plan phải có thứ tự phần nhỏ, owner/file boundary, phụ thuộc và acceptance/checks từng phần. Architect chỉ mở một phần/TASK-ID implementation; kiểm/commit checkpoint xong mới giao phần tiếp theo, push theo contract. Review/phân tích chỉ hỗ trợ phần hiện tại, không là lý do mở nhiều implementation cùng lúc. Thay plan ảnh hưởng implementation phải cập nhật baseline theo GIT-08; không lặng lẽ sửa acceptance sau khi thấy kết quả.

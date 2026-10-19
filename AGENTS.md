@@ -4,10 +4,12 @@
 
 Repository này chứa bộ instruction. Cập nhật tài liệu không đồng nghĩa đã xây hoặc nghiệm thu SaaS; chỉ đánh dấu `☑ Done` cho công việc có bằng chứng đúng phạm vi. Báo cáo sản phẩm chưa chạy giữ `☐ Not done`, không tạo vòng, kết quả test hay `green_bug_free` giả.
 
+Trước implementation trong Git, áp dụng [Git checkpoint và thực thi cuốn chiếu](framework/CHU-TRINH-XAY-DUNG.html#7-git-checkpoint-va-thuc-thi-cuon-chieu): kiểm/fetch và fast-forward nếu cần → plan → recheck thêm một lượt → branch mới → commit/push plan và xác minh remote → làm một phần, kiểm và commit xong mới sang phần tiếp theo. Nhiều Agent hỗ trợ review cùng phần, không mở nhiều phần triển khai song song.
+
 - Markdown là nguồn chuẩn; sửa `.md`, rồi chạy `python scripts/sync-md-html.py` để đồng bộ HTML. App HTML viết tay được ghi rõ trong hướng dẫn đồng bộ.
 - Chạy `python scripts/check-docs.py`: kiểm bản render, liên kết/anchor, cấu trúc skills và SHA-256 archive; mở HTML đã thay đổi để kiểm hiển thị.
 - Giữ bản gốc trong `-old/` nguyên byte; không render hoặc chỉnh nguồn lịch sử. Phiên bản tài liệu hiện hành được lưu trong Git; chỉ archive nguồn hết hiệu lực có dẫn chiếu rõ.
-- Chốt file owner và phiên bản đầu vào trước khi sửa song song. Agent triển khai cung cấp bằng chứng; QC/Security hoặc reviewer độc lập kiểm chứng. Tài liệu chung do owner tích hợp, không để nhiều Agent ghi đè nhau.
+- Chốt file owner và phiên bản đầu vào trước khi giao phần triển khai; giữ một phần/TASK-ID active theo mục Git/cuốn chiếu. Agent triển khai cung cấp bằng chứng; QC/Security hoặc reviewer độc lập kiểm chứng. Tài liệu chung do owner tích hợp, không để nhiều Agent ghi đè nhau.
 - Kiểm tra trạng thái Git trước khi stage; giữ thay đổi của người dùng. Push theo chỉ định đã được người dùng cho phép và xác nhận commit trên remote, không lưu credential trong repo.
 
 Khi áp dụng instruction vào một dự án phần mềm, Architect phải ghi lệnh build/test/migration/deploy thật và giới hạn quyền trong task contract/checkpoint của dự án đó; không suy diễn lệnh hay hạ tầng từ repository tài liệu này.
@@ -44,3 +46,7 @@ Thư mục `skills/` đặt tiêu chuẩn tối thiểu cho từng đầu role: 
 
 ### C14 — Distill từ ChatGPT + meta-rule viết chuẩn (2026-10-16)
 Ba cho phép distill kiến thức từ ChatGPT vào instruction (scope: website, web app, design system). Kỹ thuật distill: **một prompt không moi hết kiến thức** — sau mỗi prompt chính phải có follow-up đào sâu ("khía cạnh nào bị bỏ sót? phần nào còn chung chung? viết lại cho sắc hơn"). Meta-rule cho mọi chuẩn mới: **mỗi quy tắc normative phải ghi rõ phạm vi, ngoại lệ cho phép, cách thực thi, tiêu chí fail, và bằng chứng verify** — thiếu một trong năm thì chưa phải chuẩn, chỉ là lời khuyên. Quy tắc sai về kỹ thuật (ví dụ: cấm số trong CSS, audit bằng grep) phải sửa ngay khi phát hiện, ghi rõ lịch sử revise. Không tự ý thay đổi luật ba đã duyệt (LAP-10X, green_bug_free, luật đối xứng padding–gap) — điểm ChatGPT phản biện đúng thì trình ba quyết, không tự áp.
+
+### C16 — Git trước, plan recheck và commit từng phần (2026-10-19)
+
+Người dùng chốt trình tự tại [mục 7 chu trình xây dựng](framework/CHU-TRINH-XAY-DUNG.html#7-git-checkpoint-va-thuc-thi-cuon-chieu). Giữ WIP implementation = 1 phần/TASK-ID, baseline plan đã recheck phải lên branch mới/remote trước khi triển khai. Dirty/diverged, push lỗi hoặc gate thiếu thì lưu checkpoint và xử lý đúng nguyên nhân; không force-push, xóa thay đổi người dùng hoặc mở phần khác để vượt chặn. Chỉ dẫn chiếu GIT-01–08, không tạo quy trình Git cạnh tranh trong từng role. Commit/push không đồng nghĩa merge main hay deploy.

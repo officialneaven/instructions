@@ -4,6 +4,8 @@ Bộ instruction hiện hành cho Architect, BA, Data, BE, FE, QC, Security và 
 
 ## Bắt đầu
 
+Trình tự Git bắt buộc trước implementation: **Check/fetch → pull fast-forward nếu cần → plan → recheck thêm một lượt → branch mới → commit/push plan → làm từng phần, kiểm và commit xong mới chuyển phần sau.** Phạm vi, ngoại lệ, fail và bằng chứng nằm tại [Git checkpoint và thực thi cuốn chiếu](framework/CHU-TRINH-XAY-DUNG.html#7-git-checkpoint-va-thuc-thi-cuon-chieu).
+
 1. Đọc [quy trình phối hợp và checklist từng Agent](framework/QUY-TRINH-MULTI-AGENT.html) — [bản Markdown](framework/QUY-TRINH-MULTI-AGENT.md), rồi dùng [chu trình xây dựng chung](framework/CHU-TRINH-XAY-DUNG.html) cho mọi lần build/thay đổi.
 2. Đọc [cấu trúc công việc](docs/README.html) và `skills/README.md` của vai trò được giao; dùng phần phù hợp để bổ sung kế hoạch, thực thi hoặc audit.
 3. Architect điều phối kỹ thuật, khởi tạo tính năng và phiên bản trong [bảng trạng thái dự án](docs/PROJECT-STATUS.html); BA chủ trì nghiệp vụ/nghiệm thu, Data và các Agent chuyên môn phối hợp chốt đặc tả tại `docs/plan/BAData/`.

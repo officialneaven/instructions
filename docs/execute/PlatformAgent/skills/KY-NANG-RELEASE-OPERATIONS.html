@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../../../../README.html">instruction</a> · docs / execute / PlatformAgent / skills</div>
-<div class="meta">Tự động render từ <code>docs\execute\PlatformAgent\skills\KY-NANG-RELEASE-OPERATIONS.md</code> · 2026-10-07 19:17 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>docs\execute\PlatformAgent\skills\KY-NANG-RELEASE-OPERATIONS.md</code> · 2026-10-19 10:43 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="ky-nang-platform-build-release-va-van-hanh-co-bang-chung">Kỹ năng Platform — build, release và vận hành có bằng chứng</h1>
 <p>Nguồn: <a href="../../../../-old/references/Btalk-skills-2026-10-07/deliver.yaml">deliver.yaml</a>, <a href="../../../../-old/references/Btalk-skills-2026-10-07/integration.yaml">integration.yaml</a>, phần execution/checkpoint/artifact của <a href="../../../../-old/references/Btalk-skills-2026-10-07/pm.yaml">pm.yaml</a>. Đọc <a href="../../../plan/architect/skills/ENGINEERING-BASELINE.html">nền tảng chung</a>. Deliver/Integration chuyển vào Platform phối hợp QC; không mặc định dùng cloud hay cấu trúc container của Btalk.</p>
 <ul>
@@ -36,4 +36,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li>☐ Not done — <strong>BT-PLAT-05:</strong> Đo backup/restore/rollback và RPO/RTO cùng Data, load/failure/SLO theo <a href="../../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html">SaaS readiness</a>. Worker limit/autoscaling/signal signature trong YAML chỉ được dùng khi có runtime triển khai và phép thử, không phải cơ chế tự xuất hiện từ cấu hình.</li>
 </ul>
 <p><strong>Bằng chứng bàn giao:</strong> build/pipeline logs, artifact, release/migration plan, smoke/restore/rollback/monitoring results và checkpoint. Nguồn nhắc DEPLOY-01–06 nhưng chưa có định nghĩa chi tiết; các task thực tế phải có lệnh và acceptance riêng.</p>
+<h2 id="git-truoc-implementation-va-commit-theo-phan">Git trước implementation và commit theo phần</h2>
+<p>Platform hoặc owner Git thực thi <a href="../../../../framework/CHU-TRINH-XAY-DUNG.html#7-git-checkpoint-va-thuc-thi-cuon-chieu">GIT-01–08</a>: kiểm repo/working tree/upstream → fetch/so sánh → fast-forward đúng base khi an toàn → nhận plan đã recheck → branch mới → commit/push baseline và xác minh remote. Không tự stage thay đổi người dùng, stash/reset/clean/rebase khi dirty/diverged, hoặc force-push để xử lý lỗi.</p>
+<p>Sau mỗi phần được kiểm chứng, kiểm staged diff đúng owner, commit checkpoint và push theo contract; ghi local/remote SHA cùng kết quả xác minh. Push lỗi giữ commit cục bộ và blocker, không báo đã lên remote hoặc mở phần tiếp theo khi push là điều kiện chuyển phần. Architect giữ WIP implementation = 1 và quyết định task tiếp theo theo gate/evidence; Git checkpoint không cấp quyền merge main hoặc production release.</p>
 </div></body></html>

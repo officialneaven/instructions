@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="../README.html">instruction</a> · skills</div>
-<div class="meta">Tự động render từ <code>skills/STATUS-TRACKER.md</code> · 2026-10-16 11:13 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>skills\STATUS-TRACKER.md</code> · 2026-10-19 10:43 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="quy-cach-file-html-theo-doi-tinh-trang-cong-viec-architect-generate">Quy cách — File HTML theo dõi tình trạng công việc (Architect generate)</h1>
 <blockquote>
 <p><strong>Ba Danny chốt 2026-10-16:</strong> Architect phải generate file HTML để <strong>theo dõi tình trạng công việc liên tục</strong>. Đây là "bảng điều khiển" duy nhất — nhìn vào là biết việc nào đang ở đâu, ai chịu trách nhiệm, điểm số ra sao, cái gì đang nghẽn.</p>
@@ -143,4 +143,34 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </ul>
 <h2 id="4-template">4. Template</h2>
 <p><code>skills/status-tracker-template.html</code> là file HTML viết tay (không sinh từ .md — xem quy ước trong <code>00-QUY-TRINH-DONG-BO-MD-HTML.md</code>). Architect copy và điền khối <code>TRACKER_DATA</code> bằng JSON của dự án; trang tự render 3 bảng + tổng điểm.</p>
+<h2 id="5-checkpoint-gitplan-va-phan-ang-trien-khai">5. Checkpoint Git/plan và phần đang triển khai</h2>
+<p>Theo <a href="../framework/CHU-TRINH-XAY-DUNG.html#7-git-checkpoint-va-thuc-thi-cuon-chieu">Git checkpoint và thực thi cuốn chiếu</a>, nguồn trạng thái/báo cáo hiện hành phải ghi:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Trường cần đối chiếu thực tế</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Git preflight</td>
+<td>Repo, base/upstream/remote, working tree, fetch/ahead-behind và kết quả fast-forward hoặc lý do không cần pull</td>
+</tr>
+<tr>
+<td>Plan baseline</td>
+<td>Path/version, lượt recheck bổ sung/reviewer/findings, branch mới, plan commit và remote SHA đã xác minh</td>
+</tr>
+<tr>
+<td>Cuốn chiếu</td>
+<td>Thứ tự phần việc; phần hiện tại duy nhất và owner; phần đã đóng và phần tiếp theo</td>
+</tr>
+<tr>
+<td>Checkpoint</td>
+<td>Checks/evidence, commit từng phần, staged/uncommitted, push/remote status, blocker/owner/next action</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tracker dẫn link đến checkpoint này từ dòng task/evidence; không tự tạo một nguồn trạng thái Git khác. Template HTML hiện chỉ render các trường JSON đã định nghĩa, không tự đọc Git hoặc tự có bảng checkpoint mới. Có thể lưu checkpoint trong <a href="../docs/PROJECT-STATUS.html">PROJECT-STATUS</a> hoặc báo cáo Architect, render Markdown rồi liên kết vào tracker.</p>
+<p>Không chuyển phần tiếp theo sang Doing nếu phần trước chưa kiểm/commit theo GIT-06; push còn là điều kiện khi contract yêu cầu. Thiếu quyền/mạng không được ghi remote đã đồng bộ. <code>☑ Done</code> của part và commit/push không tự là sản phẩm released.</p>
 </div></body></html>

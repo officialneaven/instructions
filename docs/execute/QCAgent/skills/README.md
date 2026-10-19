@@ -12,7 +12,7 @@ Tài liệu tại đây bổ sung phương pháp audit và cách lưu bằng ch�
 - [QUY-TRINH-AUDIT-THEO-VONG.md](QUY-TRINH-AUDIT-THEO-VONG.md), [MAU-AUDIT-VONG.md](MAU-AUDIT-VONG.md), [MAU-FIX-REPORT.md](MAU-FIX-REPORT.md): audit, ghi findings, bàn giao sửa và kiểm chứng lại theo vòng.
 - [VISUAL-QA-FAANG.md](VISUAL-QA-FAANG.md): hướng dẫn kiểm tra giao diện và bằng chứng trực quan.
 - [CHECKLIST-UI-TOT.md](CHECKLIST-UI-TOT.md), [CHECKLIST-UI-KEM.md](CHECKLIST-UI-KEM.md): đối chiếu điểm tốt và anti-patterns theo phạm vi áp dụng.
-- [CHECKLIST-500-LOI-TRINH-BAY-THONG-TIN.md](CHECKLIST-500-LOI-TRINH-BAY-THONG-TIN.md): mục lục bộ 500 lỗi trình bày & ngữ nghĩa thông tin — 5 phần (P1 trình bày 120, P2 ngữ nghĩa 100, P3 thông tin quyết định 120, P4 ý nghĩa mục 80, P5 điều kiện trình bày 80); ghi finding theo mã `Pn-XXX`.
+- `CHECKLIST-500-LOI-TRINH-BAY-THONG-TIN.md`: catalogue được nguồn trước nhắc tới — 5 phần dự kiến (P1 trình bày 120, P2 ngữ nghĩa 100, P3 thông tin quyết định 120, P4 ý nghĩa mục 80, P5 điều kiện trình bày 80), mã `Pn-XXX`. **Chưa có file trong repository tại lần kiểm 2026-10-19**; không dẫn link hỏng hoặc coi 500 mục đã được cung cấp/kiểm chứng. Cần bổ sung nguồn thực tế trước khi sử dụng catalogue này.
 
 > Reconcile QA-02 (2026-10-16): bộ 500 là **catalogue để chọn theo rủi ro/phạm vi**, không phải suite bắt buộc chạy hết mỗi lần. QC chọn mục theo yêu cầu bị ảnh hưởng; chạy mù toàn bộ = rote pass/fail.
 - [QA-LAB-TEMPLATE.html](QA-LAB-TEMPLATE.html): theo dõi giả định và bằng chứng thực tế; xuất/lưu kết quả kèm báo cáo vòng, không chỉ giữ trong trình duyệt.

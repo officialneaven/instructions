@@ -9,3 +9,9 @@ Nguồn: [deliver.yaml](../../../../-old/references/Btalk-skills-2026-10-07/deli
 - ☐ Not done — **BT-PLAT-05:** Đo backup/restore/rollback và RPO/RTO cùng Data, load/failure/SLO theo [SaaS readiness](../../../plan/architect/skills/SAAS-PRODUCTION-READINESS.html). Worker limit/autoscaling/signal signature trong YAML chỉ được dùng khi có runtime triển khai và phép thử, không phải cơ chế tự xuất hiện từ cấu hình.
 
 **Bằng chứng bàn giao:** build/pipeline logs, artifact, release/migration plan, smoke/restore/rollback/monitoring results và checkpoint. Nguồn nhắc DEPLOY-01–06 nhưng chưa có định nghĩa chi tiết; các task thực tế phải có lệnh và acceptance riêng.
+
+## Git trước implementation và commit theo phần
+
+Platform hoặc owner Git thực thi [GIT-01–08](../../../../framework/CHU-TRINH-XAY-DUNG.html#7-git-checkpoint-va-thuc-thi-cuon-chieu): kiểm repo/working tree/upstream → fetch/so sánh → fast-forward đúng base khi an toàn → nhận plan đã recheck → branch mới → commit/push baseline và xác minh remote. Không tự stage thay đổi người dùng, stash/reset/clean/rebase khi dirty/diverged, hoặc force-push để xử lý lỗi.
+
+Sau mỗi phần được kiểm chứng, kiểm staged diff đúng owner, commit checkpoint và push theo contract; ghi local/remote SHA cùng kết quả xác minh. Push lỗi giữ commit cục bộ và blocker, không báo đã lên remote hoặc mở phần tiếp theo khi push là điều kiện chuyển phần. Architect giữ WIP implementation = 1 và quyết định task tiếp theo theo gate/evidence; Git checkpoint không cấp quyền merge main hoặc production release.
