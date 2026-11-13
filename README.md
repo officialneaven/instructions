@@ -13,6 +13,7 @@ Bộ instruction hiện hành cho Architect, BA, Data, BE, FE, QC, Security và 
 7. `green_bug_free` của tính năng và phê duyệt release là các cổng riêng. Khi phát hành, Platform, QC và Security lưu bằng chứng sau triển khai theo chu trình chung.
 8. Đã bổ sung skills từ [10 YAML Btalk đã rà soát](docs/maintenance/2026-10-07-BTALK-SKILLS-REVIEW.html): một nền tảng chung và kỹ năng riêng cho 8 vai trò; nguồn nguyên bản có checksum trong `-old/`.
 9. [Gating chất lượng theo vai trò](skills/README.html): tiêu chuẩn tối thiểu mỗi role phải đạt mới qua cổng — Architect chấm điểm từng role, QC/QA tư duy xuôi–ngược, mọi thành viên áp dụng chuẩn 5W+3Q cho mọi đầu việc.
+10. Khi cần đưa bộ luật vào một chat AI không đọc được repo, dùng [bản gói instruction portable](framework/INSTRUCTION-PORTABLE.html) — bản rút gọn giữ luật và cổng, dẫn chi tiết về repo; repo vẫn là nguồn chuẩn.
 
 ## Tài liệu theo vai trò
 

@@ -25,7 +25,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 </style></head>
 <body><div class="wrap">
 <div class="nav">📁 <a href="README.html">instruction</a> · gốc</div>
-<div class="meta">Tự động render từ <code>README.md</code> · 2026-10-16 09:04 (Asia/Saigon) · .md là bản chuẩn</div>
+<div class="meta">Tự động render từ <code>README.md</code> · 2026-11-13 11:18 (Asia/Saigon) · .md là bản chuẩn</div>
 <h1 id="instructions-quy-trinh-phoi-hop-8-agent">Instructions — Quy trình phối hợp 8 Agent</h1>
 <p>Bộ instruction hiện hành cho Architect, BA, Data, BE, FE, QC, Security và Platform. Mỗi chu trình xây dựng có phân tích, triển khai, QA/QC Automation, kiểm tra bảo mật và chuẩn bị vận hành theo phạm vi/rủi ro; kết quả được chốt bằng bằng chứng và cổng tương ứng.</p>
 <h2 id="bat-au">Bắt đầu</h2>
@@ -39,6 +39,7 @@ blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;
 <li><code>green_bug_free</code> của tính năng và phê duyệt release là các cổng riêng. Khi phát hành, Platform, QC và Security lưu bằng chứng sau triển khai theo chu trình chung.</li>
 <li>Đã bổ sung skills từ <a href="docs/maintenance/2026-10-07-BTALK-SKILLS-REVIEW.html">10 YAML Btalk đã rà soát</a>: một nền tảng chung và kỹ năng riêng cho 8 vai trò; nguồn nguyên bản có checksum trong <code>-old/</code>.</li>
 <li><a href="skills/README.html">Gating chất lượng theo vai trò</a>: tiêu chuẩn tối thiểu mỗi role phải đạt mới qua cổng — Architect chấm điểm từng role, QC/QA tư duy xuôi–ngược, mọi thành viên áp dụng chuẩn 5W+3Q cho mọi đầu việc.</li>
+<li>Khi cần đưa bộ luật vào một chat AI không đọc được repo, dùng <a href="framework/INSTRUCTION-PORTABLE.html">bản gói instruction portable</a> — bản rút gọn giữ luật và cổng, dẫn chi tiết về repo; repo vẫn là nguồn chuẩn.</li>
 </ol>
 <h2 id="tai-lieu-theo-vai-tro">Tài liệu theo vai trò</h2>
 <div class="table-scroll"><table>

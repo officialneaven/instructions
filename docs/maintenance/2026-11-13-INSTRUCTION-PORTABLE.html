@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản gói instruction cho chat AI — log tạo (2026-11-13)</title><style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.wrap{max-width:960px;margin:0 auto;padding:32px 24px 80px}
+a{color:var(--accent)}
+h1{font-size:26px;letter-spacing:-.02em;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:16px;margin-top:28px}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 20px;overflow-x:auto}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.table-scroll{overflow-x:auto;margin:16px 0}
+.table-scroll table{min-width:640px;margin:0}
+th,td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+td code{overflow-wrap:anywhere}
+th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{border-left:4px solid var(--accent);background:#eff6ff;margin:16px 0;padding:12px 18px;border-radius:0 8px 8px 0}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.nav{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;margin-bottom:24px}
+</style></head>
+<body><div class="wrap">
+<div class="nav">📁 <a href="../../README.html">instruction</a> · docs / maintenance</div>
+<div class="meta">Tự động render từ <code>docs/maintenance/2026-11-13-INSTRUCTION-PORTABLE.md</code> · 2026-11-13 11:18 (Asia/Saigon) · .md là bản chuẩn</div>
+<h1 id="ban-goi-instruction-cho-chat-ai-log-tao-2026-11-13">Bản gói instruction cho chat AI — log tạo (2026-11-13)</h1>
+<h2 id="boi-canh">Bối cảnh</h2>
+<p>Ba hỏi có <code>Soul.md</code>/<code>Persona.md</code> không, rồi hỏi đưa bộ instruction qua "chat NhatrangtourCRM".</p>
+<p>Kết quả kiểm tra thực tế trước khi làm:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Nơi kiểm</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repo (toàn cây file) + toàn bộ lịch sử Git</td>
+<td>Không có file <code>soul</code>/<code>persona</code> nào từng tồn tại</td>
+</tr>
+<tr>
+<td>Google Drive (tên + fullText)</td>
+<td>0 file định nghĩa tính cách/phản biện; "persona" chỉ là user persona UI/UX</td>
+</tr>
+<tr>
+<td>GitHub <code>officialneaven</code></td>
+<td>Chỉ có <code>instructions</code> (private) + <code>DesGPT</code> (public); không có repo NhatrangtourCRM</td>
+</tr>
+<tr>
+<td>Vercel</td>
+<td>0 project</td>
+</tr>
+<tr>
+<td>Kích thước bộ instruction</td>
+<td>81 file <code>.md</code>, 869 KB, ~128k token → <strong>không dán được</strong> vào ô system prompt</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="quyet-inh">Quyết định</h2>
+<p>Tạo <a href="../../framework/INSTRUCTION-PORTABLE.html">bản gói portable</a> (12 KB, ~1.9k từ) để dán trực tiếp vào chat, giữ nguyên:</p>
+<ul>
+<li>10 luật bất biến (L1–L10) — rút từ AGENTS.md, chu trình, gating;</li>
+<li>chuẩn 5W + 3Q và tư duy xuôi–ngược;</li>
+<li>3 bước tiếp nhận prompt của ba + 3 bài học hành vi C7/C8/C15, reconcile GOV-03;</li>
+<li>bảng 8 vai trò (sở hữu / không được làm) và mốc vòng <code>5/5/2/2/2/10</code>;</li>
+<li>6 giai đoạn + cổng G1–G3, QC audit A–E, phân biệt <code>green_bug_free</code> và <code>production_release_approved</code>;</li>
+<li>mẫu báo cáo tối thiểu, luật "chat không có repo thì không hạ chuẩn", bảng tra chi tiết.</li>
+</ul>
+<p><strong>Không</strong> đưa vào bản gói: toàn bộ skills chuyên môn chi tiết (<code>docs/*/skills/</code>), archive <code>-old/</code>, dữ liệu dự án. Bản gói dẫn link thay vì chép — theo rule "một nơi định nghĩa".</p>
+<h2 id="trang-thai">Trạng thái</h2>
+<ul>
+<li>☑ Done — tạo <code>framework/INSTRUCTION-PORTABLE.md</code> + render <code>.html</code> bằng <code>scripts/sync-md-html.py</code>, <code>check-docs.py</code> PASS cho cặp file mới (không phát sinh lỗi mới; 9 lỗi còn lại là baseline có từ trước: 8 cặp thiếu render trong <code>viewer-tactical-lab</code>/<code>KY-NANG-UI-UX-20-VIDEO</code> và 1 broken link trong <code>QCAgent/skills/README.md</code>).</li>
+<li>☐ Not done — chưa có nội dung riêng cho dự án NhatrangtourCRM (chưa thấy repo/sản phẩm); bản gói này là phần luật chung, khi có dự án thật phải chốt thêm task contract, lệnh build/test/deploy và quyền vận hành theo AGENTS.md.</li>
+<li>☐ Not done — chưa deploy lên Vercel và chưa tạo repo public; chờ ba quyết vì nội dung instruction sẽ công khai.</li>
+</ul>
+<h2 id="bao-tri">Bảo trì</h2>
+<p>Sửa luật gốc ở file nguồn trước, rồi mới cập nhật bản gói. Mỗi lần cập nhật: ghi log tại đây, chạy <code>python scripts/sync-md-html.py</code> và <code>python scripts/check-docs.py</code>.</p>
+</div></body></html>
